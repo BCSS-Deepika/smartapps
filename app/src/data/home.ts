@@ -31,8 +31,8 @@ export const heroPlatforms = [
     slug: 'edugenie',
     logo: '/logos/edugenie.webp',
     alt: 'EduGenie',
-    title: 'Workforce management',
-    sub: 'LMS · HRMS · ERP · CRM',
+    title: 'Enterprise operations',
+    sub: 'Healthcare · Government · Education · Enterprise',
   },
 ];
 
@@ -129,12 +129,12 @@ export const directory = [
     // Kind, text and chips follow the EduGenie page: four engines (LMS, HRMS, ERP, CRM) on one
     // shared record, with the Centre of Excellence as an optional programme for institutions.
     slug: 'edugenie',
-    kind: 'Platform 03 · Workforce management',
+    kind: 'Platform 03 · Enterprise operations',
     name: 'EduGenie',
     logo: '/logos/edugenie.webp',
     accent: 'edu' as Accent,
-    text: 'People, learning, operations and customer journeys, on one platform. EduGenie brings LMS, HRMS, ERP and CRM workflows together for institutions and service-led organisations, with an optional Centre of Excellence for academia–industry programmes.',
-    chips: ['LMS', 'HRMS', 'ERP', 'CRM', 'Optional CoE', 'White-label'],
+    text: 'One platform. Multiple industries. Connected operations. EduGenie connects people, processes, resources, customer relationships and operations through configurable workflows, for hospitals, government departments, education institutions and enterprises.',
+    chips: ['Healthcare', 'Government', 'Education', 'Enterprise', 'LMS · HRMS · ERP · CRM'],
     go: 'Open EduGenie',
   },
 ];
@@ -277,8 +277,8 @@ export const pages: {
   // CHANGED: EduGenie now follows the page rebuilt in PR 6 (62 modules; was "Education ecosystem", 10 modules).
   {
     slug: 'edugenie',
-    kind: 'Workforce management',
-    line: 'People, learning, operations and customer journeys, on one platform.',
+    kind: 'Enterprise operations',
+    line: 'One platform. Multiple industries. Connected operations.',
     count: '62 modules',
     logo: '/logos/edugenie.webp',
     accent: 'edu',

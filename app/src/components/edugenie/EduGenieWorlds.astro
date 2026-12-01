@@ -1,46 +1,46 @@
 ---
-/* "Choose your world": the same engines in four kinds of organisation. Every step says what it
-   is — an EduGenie capability, a connection to another system, or a proposed example workflow —
-   and systems outside EduGenie are drawn as external endpoints, never as modules.
-   Panels are server-rendered; without JavaScript all four show, one after another. */
+/* Industry experiences: the same platform in a hospital, a government department, an education
+   institution and an enterprise. Each tells problem -> how EduGenie helps -> outcome, then shows
+   the workflow with every step's status: an EduGenie capability, a connection to another system,
+   or an example workflow (proposed, or configured per deployment). Systems outside EduGenie are
+   drawn as external endpoints, never as modules. Panels are server-rendered; without JavaScript
+   all four show one after another. */
 import Maturity from '@/components/ui/Maturity.astro';
 import type { Maturity as MaturityKind } from '@/types/product';
-import { ENGINES, EXTERNAL_ICON, SVG_ATTRS, engineVars, type EngineKey } from './engines';
+import EduGenieScene from './EduGenieScene.astro';
+import EduGenieDashboard from './EduGenieDashboard.astro';
+import { BADGE, ENGINES, EXTERNAL_ICON, INDUSTRIES, SVG_ATTRS, industryVars, type EngineKey, type IndustryKey } from './engines';
 
-interface Step {
-  engine: EngineKey | 'external';
-  who?: string;
-  title: string;
-  text: string;
-  maturity: MaturityKind;
-  sla?: string;
-  module?: string;
-}
+type Status = { text: string; maturity: MaturityKind };
+interface Step { engine: EngineKey | 'external'; who?: string; title: string; text: string; maturity: MaturityKind; sla?: string; module?: string }
 interface World {
   id: string;
-  label: string;
+  aliases?: string[];
+  industry: IndustryKey;
   short: string;
-  story: string;
-  summary: string;
-  actors: string[];
-  engines: EngineKey[];
+  headline: string;
   example?: string;
-  steps: Step[];
+  problem: string;
+  solution: string;
+  outcome: string;
+  dashboard: any;
+  chips?: string[];
+  roles?: { engine: EngineKey; title?: string; text: string }[];
+  stepsTitle?: string;
+  steps?: Step[];
+  chainTitle?: string;
+  chain?: { label: string; maturity: MaturityKind }[];
+  areas?: { title: string; rows: { area: string; text: string; maturity: MaturityKind }[] };
+  split?: { title: string; cols: { title: string; engine: EngineKey; items: Status[] }[] };
   adapt?: { title: string; intro: string; verticals: { name: string; rows: { k: string; v: string }[] }[] };
+  coe?: { title: string; text: string; items: string[]; href: string; link: string };
   outside: { title: string; items: string[]; note?: string };
   caution?: { title: string; text: string };
-  more?: { text: string; href: string };
 }
-interface Props {
-  data: { eyebrow: string; title: string; lede: string; worlds: World[] };
-}
+interface Props { data: { eyebrow: string; title: string; lede: string; worlds: World[] } }
 const { data } = Astro.props;
-const BADGE: Record<MaturityKind, string> = {
-  established: 'EduGenie capability',
-  integration: 'Integration required',
-  proposed: 'Example workflow',
-};
-const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie') : `${ENGINES[s.engine].verb} · ${ENGINES[s.engine].name}`);
+const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie') : ENGINES[s.engine].name);
+const short = { established: 'Capability', integration: 'Integration', proposed: 'Example' } as const;
 ---
 
 <div class="egw" data-egw>
@@ -50,7 +50,7 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
     <p class="mt-4 text-lede text-ink-2">{data.lede}</p>
   </header>
 
-  <div class="egw-tabs" role="tablist" aria-label="Choose your world">
+  <div class="egw-tabs" role="tablist" aria-label="Industry experiences">
     {
       data.worlds.map((w, i) => (
         <button
@@ -60,11 +60,16 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
           aria-controls={`world-${w.id}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          data-label={w.label}
-          data-story={w.story}
+          data-label={INDUSTRIES[w.industry].label}
+          data-story={w.headline}
+          data-aliases={(w.aliases ?? []).join(' ')}
+          style={industryVars(w.industry)}
         >
-          <b>{w.label}</b>
-          <span>{w.short}</span>
+          <span class="egw-tic"><svg {...SVG_ATTRS} set:html={INDUSTRIES[w.industry].icon} /></span>
+          <span>
+            <b>{INDUSTRIES[w.industry].label}</b>
+            <small>{w.short}</small>
+          </span>
         </button>
       ))
     }
@@ -80,62 +85,68 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
         aria-labelledby={`world-${w.id}-tab`}
         hidden={i !== 0}
         tabindex="0"
+        style={industryVars(w.industry)}
       >
-        <div class="egw-cols">
-          <div class="egw-side">
-            <p class="egw-kicker">{w.label}</p>
-            <h3>{w.story}</h3>
-            <p class="egw-sum">{w.summary}</p>
-            <dl class="egw-meta">
+        <div class="egw-intro">
+          <div>
+            <p class="egw-kicker">
+              <span class="egw-tic"><svg {...SVG_ATTRS} set:html={INDUSTRIES[w.industry].icon} /></span>
+              {INDUSTRIES[w.industry].label}
+            </p>
+            <h3>{w.headline}</h3>
+            {w.example && <p class="egw-ex">{w.example}</p>}
+            {w.chips && (
+              <p class="egw-chips">
+                {w.chips.map((c) => (
+                  <span>{c}</span>
+                ))}
+              </p>
+            )}
+            <dl class="egw-psr">
               <div>
-                <dt>Who is involved</dt>
-                <dd>
-                  {w.actors.map((a) => (
-                    <span class="egw-chip">{a}</span>
-                  ))}
-                </dd>
+                <dt>The problem</dt>
+                <dd>{w.problem}</dd>
               </div>
               <div>
-                <dt>Engines in play</dt>
-                <dd>
-                  {w.engines.map((e) => (
-                    <span class="egw-chip egw-chip--eng" style={engineVars(e)}>
-                      {ENGINES[e].verb} · {ENGINES[e].name}
-                    </span>
-                  ))}
-                </dd>
+                <dt>How EduGenie helps</dt>
+                <dd>{w.solution}</dd>
+              </div>
+              <div>
+                <dt>The outcome</dt>
+                <dd>{w.outcome}</dd>
               </div>
             </dl>
-            <aside class="egw-out">
-              <h4>
-                <svg {...SVG_ATTRS} set:html={EXTERNAL_ICON} />
-                {w.outside.title}
-              </h4>
-              <ul>
-                {w.outside.items.map((x) => (
-                  <li>{x}</li>
-                ))}
-              </ul>
-              {w.outside.note && <p>{w.outside.note}</p>}
-            </aside>
-            {w.more && (
-              <a class="egw-more" href={w.more.href}>
-                {w.more.text} <span aria-hidden="true">→</span>
-              </a>
-            )}
           </div>
+          <div class="egw-vis">
+            <EduGenieScene industry={w.industry} />
+            <EduGenieDashboard dash={w.dashboard} />
+          </div>
+        </div>
 
-          <div class="egw-main">
-            {w.example && <p class="egw-ex">{w.example}</p>}
+        {w.roles && (
+          <ul class="egw-roles">
+            {w.roles.map((r) => (
+              <li>
+                <span class="egw-ric"><svg {...SVG_ATTRS} set:html={ENGINES[r.engine].icon} /></span>
+                <b>{r.title ?? ENGINES[r.engine].name}</b>
+                <span>{r.text}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {w.steps && (
+          <section class="egw-block" aria-label={w.stepsTitle ?? 'Connected journey'}>
+            <h4>{w.stepsTitle ?? 'Connected journey'}</h4>
             <ol class="egw-lane">
               {w.steps.map((s, k) => (
-                <li class={s.engine === 'external' ? 'is-ext' : ''} style={engineVars(s.engine)}>
+                <li class={s.engine === 'external' ? 'is-ext' : ''} style={s.engine === 'external' ? industryVars('external') : ''}>
                   <span class="egw-n" aria-hidden="true">
                     {s.engine === 'external' ? <svg {...SVG_ATTRS} set:html={EXTERNAL_ICON} /> : k + 1}
                   </span>
                   <div class="egw-step">
                     <p class="egw-who">{who(s)}</p>
-                    <h4>{s.title}</h4>
+                    <h5>{s.title}</h5>
                     <p class="egw-text">{s.text}</p>
                     <div class="egw-tags">
                       <Maturity kind={s.maturity}>{BADGE[s.maturity]}</Maturity>
@@ -150,16 +161,72 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
                 </li>
               ))}
             </ol>
-            {w.caution && (
-              <p class="egw-caution">
-                <b>{w.caution.title}</b> {w.caution.text}
-              </p>
-            )}
-          </div>
-        </div>
+          </section>
+        )}
+
+        {w.chain && (
+          <section class="egw-block" aria-label={w.chainTitle}>
+            <h4>{w.chainTitle}</h4>
+            <ol class="egw-chain">
+              {w.chain.map((c) => (
+                <li data-m={c.maturity}>
+                  {c.label}
+                  <span class="egw-cm">
+                    <span class="sr-only">({BADGE[c.maturity]})</span>
+                    <span aria-hidden="true">{short[c.maturity]}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {w.areas && (
+          <section class="egw-block" aria-label={w.areas.title}>
+            <h4>{w.areas.title}</h4>
+            <ul class="egw-areas">
+              {w.areas.rows.map((r) => (
+                <li>
+                  <b>{r.area}</b>
+                  <span>{r.text}</span>
+                  <Maturity kind={r.maturity}>{BADGE[r.maturity]}</Maturity>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {w.split && (
+          <section class="egw-block" aria-label={w.split.title}>
+            <h4>{w.split.title}</h4>
+            <div class="egw-split">
+              {w.split.cols.map((col) => (
+                <div>
+                  <p class="egw-splh">
+                    <span class="egw-ric"><svg {...SVG_ATTRS} set:html={ENGINES[col.engine].icon} /></span>
+                    {col.title}
+                  </p>
+                  <ul>
+                    {col.items.map((it) => (
+                      <li data-m={it.maturity}>
+                        {it.text}
+                        {it.maturity !== 'established' && (
+                          <span class="egw-cm">
+                            <span class="sr-only">({BADGE[it.maturity]})</span>
+                            <span aria-hidden="true">{short[it.maturity]}</span>
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {w.adapt && (
-          <div class="egw-adapt">
+          <section class="egw-block egw-adapt" aria-label={w.adapt.title}>
             <h4>{w.adapt.title}</h4>
             <p>{w.adapt.intro}</p>
             <ul>
@@ -177,8 +244,43 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         )}
+
+        {w.coe && (
+          <section class="egw-block egw-coe" aria-label={w.coe.title}>
+            <h4>{w.coe.title}</h4>
+            <p>{w.coe.text}</p>
+            <ul>
+              {w.coe.items.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+            <a href={w.coe.href}>
+              {w.coe.link} <span aria-hidden="true">→</span>
+            </a>
+          </section>
+        )}
+
+        <div class="egw-foot">
+          <aside class="egw-out">
+            <h4>
+              <svg {...SVG_ATTRS} set:html={EXTERNAL_ICON} />
+              {w.outside.title}
+            </h4>
+            <ul>
+              {w.outside.items.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+            {w.outside.note && <p>{w.outside.note}</p>}
+          </aside>
+          {w.caution && (
+            <p class="egw-caution">
+              <b>{w.caution.title}</b> {w.caution.text}
+            </p>
+          )}
+        </div>
       </div>
     ))
   }
@@ -188,15 +290,15 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
     <Maturity kind="established">{BADGE.established}</Maturity> is built into EduGenie today.{' '}
     <Maturity kind="integration">{BADGE.integration}</Maturity> depends on connecting another system,
     scoped and tested per deployment.
-    <Maturity kind="proposed">{BADGE.proposed}</Maturity> is a proposed way to combine EduGenie
-    capabilities, validated in a pilot before anyone relies on it.
+    <Maturity kind="proposed">{BADGE.proposed}</Maturity> is proposed, or configured per deployment, using
+    EduGenie capabilities; it is validated in a pilot before anyone relies on it.
   </p>
 </div>
 
 <noscript>
   <style is:inline>
     .egw-panel[hidden] { display: block !important; }
-    .egw-panel + .egw-panel { margin-top: 48px; }
+    .egw-panel + .egw-panel { margin-top: 56px; }
     .egw-tabs { display: none !important; }
   </style>
 </noscript>
@@ -204,108 +306,153 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
 <style>
   .egw-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .egw-tabs button {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; padding: 12px 14px; text-align: left;
-    border: 1px solid var(--color-line-strong); border-radius: var(--radius-card); background: var(--color-surface); cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
+    display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; text-align: left; cursor: pointer;
+    border: 1px solid var(--color-line-strong); border-radius: var(--radius-card); background: var(--color-surface); transition: border-color 0.2s, background 0.2s;
   }
-  .egw-tabs button:hover { border-color: var(--color-ink-3); }
+  .egw-tabs button:hover { border-color: color-mix(in oklab, var(--e) 60%, transparent); }
   .egw-tabs button[aria-selected='true'] {
-    border-color: color-mix(in oklab, var(--accent) 75%, transparent);
-    background: color-mix(in oklab, var(--accent) 16%, var(--color-surface));
-    box-shadow: inset 0 -3px 0 var(--accent);
+    border-color: var(--e); background: color-mix(in oklab, var(--e) 14%, var(--color-surface)); box-shadow: inset 0 -3px 0 var(--e);
   }
-  .egw-tabs b { font-family: var(--font-display); font-size: 1rem; color: var(--color-white); }
-  .egw-tabs span { font-size: var(--text-label); line-height: 1.35; color: var(--color-ink-3); }
-  .egw-tabs button[aria-selected='true'] span { color: var(--color-ink-2); }
+  .egw-tabs button > span:last-child { min-width: 0; }
+  .egw-tabs b { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--color-white); }
+  /* narrow phones: two tabs per row leave ~140px; drop the icon so a long word still fits */
+  @media (max-width: 400px) {
+    .egw-tabs button { padding: 10px; }
+    .egw-tabs .egw-tic { display: none; }
+  }
+  .egw-tabs small { display: block; font-size: var(--text-label); line-height: 1.35; color: var(--color-ink-3); }
+  .egw-tic { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; color: var(--et); background: color-mix(in oklab, var(--e) 18%, transparent); }
+  .egw-tic :global(svg) { width: 18px; height: 18px; }
 
-  .egw-panel { margin-top: 24px; }
+  .egw-panel { margin-top: 28px; }
   .egw-panel:focus-visible { outline-offset: 6px; }
-  .egw-cols { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .egw-intro { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .egw-kicker { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--et); }
+  .egw-intro h3 { margin-top: 12px; font-size: clamp(1.45rem, 2.8vw, 2rem); line-height: 1.15; }
+  .egw-ex { margin-top: 10px; font-size: var(--text-small); color: var(--color-ink-3); }
+  .egw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .egw-chips span { padding: 3px 9px; border-radius: 999px; font-size: var(--text-label); color: var(--et); border: 1px solid color-mix(in oklab, var(--e) 45%, transparent); background: color-mix(in oklab, var(--e) 10%, transparent); }
+  .egw-psr { display: grid; gap: 14px; margin-top: 20px; }
+  .egw-psr > div { padding-left: 14px; border-left: 2px solid color-mix(in oklab, var(--e) 55%, transparent); }
+  .egw-psr dt { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--et); }
+  .egw-psr dd { margin-top: 4px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egw-vis { display: grid; gap: 14px; align-content: start; }
 
-  .egw-kicker { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
-  .egw-side h3 { margin-top: 8px; font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.25; }
-  .egw-sum { margin-top: 10px; font-size: var(--text-small); line-height: 1.65; color: var(--color-ink-2); }
-  .egw-meta { display: grid; gap: 14px; margin-top: 18px; }
-  .egw-meta dt { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); }
-  .egw-meta dd { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .egw-chip {
-    display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; font-size: var(--text-label);
-    border: 1px solid var(--color-line); background: var(--color-surface-2); color: var(--color-ink-2);
+  .egw-roles { display: grid; gap: 10px; margin-top: 28px; grid-template-columns: minmax(0, 1fr); }
+  .egw-roles li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 14px; border-radius: var(--radius-card); border: 1px solid var(--color-line); background: var(--color-surface); }
+  .egw-roles .egw-ric { grid-row: span 2; }
+  .egw-roles b { font-size: 0.9375rem; color: var(--color-white); }
+  .egw-roles span:last-child { font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-2); }
+  .egw-ric { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .egw-ric :global(svg) { width: 18px; height: 18px; }
+
+  .egw-block { margin-top: 32px; }
+  .egw-block h4 { font-size: 1.0625rem; }
+
+  .egw-lane { position: relative; display: grid; gap: 12px; margin-top: 14px; }
+  .egw-lane::before { content: ''; position: absolute; left: 16px; top: 18px; bottom: 18px; width: 2px; background: color-mix(in oklab, var(--e) 35%, var(--color-line)); }
+  .egw-lane > li { position: relative; display: flex; gap: 14px; }
+  .egw-n {
+    position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
+    font-family: var(--font-mono); font-size: var(--text-label); color: var(--et); border: 2px solid var(--e); background: var(--color-bg-alt);
   }
-  .egw-chip--eng { border-color: color-mix(in oklab, var(--e) 55%, transparent); background: color-mix(in oklab, var(--e) 14%, transparent); color: var(--et); font-weight: 600; }
+  .egw-n :global(svg) { width: 16px; height: 16px; }
+  .egw-step { flex: 1; min-width: 0; padding: 14px 16px; border-radius: var(--radius-card); border: 1px solid var(--color-line); border-left: 3px solid var(--e); background: var(--color-surface); }
+  .is-ext .egw-step { border-style: dashed; background: transparent; }
+  .egw-who { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--et); }
+  .egw-step h5 { margin-top: 4px; font-family: var(--font-display); font-size: 1rem; font-weight: 650; color: var(--color-white); }
+  .egw-text { margin-top: 6px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .egw-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+  .egw-sla { padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: var(--text-label); color: var(--color-ink-2); border: 1px solid var(--color-line-strong); }
+  .egw-tags a { font-size: var(--text-label); font-weight: 600; color: var(--et); }
 
-  .egw-out { margin-top: 20px; padding: 16px; border-radius: var(--radius-card); border: 1px dashed var(--color-line-strong); background: var(--color-bg-alt); }
+  .egw-chain { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 14px; }
+  .egw-chain li {
+    position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; font-size: var(--text-small); color: var(--color-white);
+    border: 1px solid color-mix(in oklab, var(--e) 60%, transparent); background: color-mix(in oklab, var(--e) 12%, var(--color-surface));
+  }
+  .egw-chain li[data-m='proposed'] { border-style: dashed; background: transparent; color: var(--color-ink-2); }
+  .egw-chain li + li::before { content: '→'; position: absolute; left: -10px; color: var(--color-ink-3); font-size: 0.75rem; }
+  .egw-chain li { margin-left: 6px; }
+  .egw-cm { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-established); }
+  [data-m='proposed'] .egw-cm { color: var(--color-proposed); }
+  [data-m='integration'] .egw-cm { color: var(--color-integration); }
+
+  .egw-areas { display: grid; gap: 0; margin-top: 12px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+  .egw-areas li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 14px; border-top: 1px solid var(--color-line-soft); }
+  .egw-areas li:first-child { border-top: 0; }
+  .egw-areas b { font-size: var(--text-small); color: var(--color-white); }
+  .egw-areas span { font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-2); }
+  .egw-areas li > :last-child { justify-self: start; }
+
+  .egw-split { display: grid; gap: 12px; margin-top: 12px; grid-template-columns: minmax(0, 1fr); }
+  .egw-split > div { padding: 14px; border-radius: var(--radius-card); border: 1px solid var(--color-line); background: var(--color-surface); }
+  .egw-splh { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; color: var(--color-white); }
+  .egw-split ul { display: grid; gap: 6px; margin-top: 10px; }
+  .egw-split li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); color: var(--color-ink-2); }
+
+  .egw-adapt > p, .egw-coe > p { margin-top: 6px; max-width: 72ch; font-size: var(--text-small); color: var(--color-ink-2); }
+  .egw-adapt > ul { display: grid; gap: 12px; margin-top: 14px; grid-template-columns: minmax(0, 1fr); }
+  .egw-adapt > ul > li { padding: 16px; border-radius: var(--radius-card); border: 1px solid var(--color-line); background: var(--color-surface); }
+  .egw-adapt b { font-family: var(--font-display); color: var(--color-white); }
+  .egw-adapt dl { display: grid; gap: 8px; margin-top: 10px; }
+  .egw-adapt dt { font-size: var(--text-label); color: var(--color-ink-3); }
+  .egw-adapt dd { font-size: var(--text-small); line-height: 1.45; color: var(--color-ink-2); }
+  .egw-coe { padding: 18px; border-radius: var(--radius-card); border: 1px solid color-mix(in oklab, var(--e) 45%, transparent); background: linear-gradient(135deg, color-mix(in oklab, var(--e) 12%, var(--color-surface)), var(--color-surface) 70%); }
+  .egw-coe ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .egw-coe li { padding: 3px 9px; border-radius: 999px; font-size: var(--text-label); color: var(--color-ink-2); border: 1px solid var(--color-line-strong); }
+  .egw-coe a { display: inline-block; margin-top: 12px; font-size: var(--text-small); font-weight: 600; color: var(--et); }
+
+  .egw-foot { display: grid; gap: 14px; margin-top: 32px; grid-template-columns: minmax(0, 1fr); }
+  .egw-out { padding: 16px; border-radius: var(--radius-card); border: 1px dashed var(--color-line-strong); background: var(--color-bg-alt); }
   .egw-out h4 { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; }
   .egw-out h4 :global(svg) { width: 18px; height: 18px; flex: none; color: var(--color-ink-3); }
   .egw-out ul { display: grid; gap: 6px; margin-top: 10px; }
   .egw-out li { position: relative; padding-left: 14px; font-size: var(--text-small); line-height: 1.45; color: var(--color-ink-2); }
   .egw-out li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 1px; background: var(--color-ink-3); }
   .egw-out p { margin-top: 10px; font-size: var(--text-label); line-height: 1.5; color: var(--color-ink-3); }
-  .egw-more { display: inline-block; margin-top: 16px; font-size: var(--text-small); font-weight: 600; color: var(--accent-text); }
-
-  .egw-ex { margin-bottom: 14px; font-size: var(--text-small); color: var(--color-ink-3); }
-  .egw-lane { position: relative; display: grid; gap: 14px; }
-  .egw-lane::before { content: ''; position: absolute; left: 16px; top: 18px; bottom: 18px; width: 2px; background: var(--color-line); }
-  .egw-lane > li { position: relative; display: flex; gap: 14px; }
-  .egw-n {
-    position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
-    font-family: var(--font-mono); font-size: var(--text-label); color: var(--et);
-    border: 2px solid var(--e); background: var(--color-bg-alt);
-  }
-  .egw-n :global(svg) { width: 16px; height: 16px; }
-  .egw-step {
-    flex: 1; min-width: 0; padding: 14px 16px; border-radius: var(--radius-card);
-    border: 1px solid var(--color-line); border-left: 3px solid var(--e); background: var(--color-surface);
-  }
-  .is-ext .egw-step { border-style: dashed; border-left-style: dashed; background: transparent; }
-  .egw-who { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--et); }
-  .egw-step h4 { margin-top: 4px; font-size: 1rem; }
-  .egw-text { margin-top: 6px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
-  .egw-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
-  .egw-sla { padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: var(--text-label); color: var(--color-ink-2); border: 1px solid var(--color-line-strong); }
-  .egw-tags a { font-size: var(--text-label); font-weight: 600; color: var(--et); }
-  .egw-caution { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-card); border: 1px solid color-mix(in oklab, var(--color-warning) 40%, transparent); background: color-mix(in oklab, var(--color-warning) 7%, transparent); font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egw-caution { align-self: start; padding: 14px 16px; border-radius: var(--radius-card); border: 1px solid color-mix(in oklab, var(--color-warning) 40%, transparent); background: color-mix(in oklab, var(--color-warning) 7%, transparent); font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
   .egw-caution b { color: var(--color-warning); }
 
-  .egw-adapt { margin-top: 32px; }
-  .egw-adapt h4 { font-size: 1.0625rem; }
-  .egw-adapt > p { margin-top: 6px; max-width: 72ch; font-size: var(--text-small); color: var(--color-ink-2); }
-  .egw-adapt > ul { display: grid; gap: 12px; margin-top: 16px; grid-template-columns: minmax(0, 1fr); }
-  .egw-adapt > ul > li { padding: 16px; border-radius: var(--radius-card); border: 1px solid var(--color-line); background: var(--color-surface); }
-  .egw-adapt b { font-family: var(--font-display); color: var(--color-white); }
-  .egw-adapt dl { display: grid; gap: 8px; margin-top: 10px; }
-  .egw-adapt dt { font-size: var(--text-label); color: var(--color-ink-3); }
-  .egw-adapt dd { font-size: var(--text-small); line-height: 1.45; color: var(--color-ink-2); }
-
-  .egw-legend { margin-top: 32px; padding: 18px; border-radius: var(--radius-card); border: 1px solid var(--color-line); background: var(--color-bg-alt); font-size: var(--text-small); line-height: 2; color: var(--color-ink-2); }
+  .egw-legend { margin-top: 36px; padding: 18px; border-radius: var(--radius-card); border: 1px solid var(--color-line); background: var(--color-bg-alt); font-size: var(--text-small); line-height: 2; color: var(--color-ink-2); }
   .egw-legend b { color: var(--color-white); }
 
   @media (min-width: 640px) {
-    .egw-adapt > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .egw-roles, .egw-split, .egw-adapt > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .egw-areas li { grid-template-columns: minmax(9rem, 0.6fr) minmax(0, 1.4fr) auto; align-items: center; gap: 12px; }
+    .egw-areas li > :last-child { justify-self: end; }
   }
-  @media (min-width: 768px) {
-    .egw-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
+  @media (min-width: 768px) { .egw-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (min-width: 1024px) {
-    .egw-cols { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: 40px; }
-    .egw-side { position: sticky; top: calc(var(--nav-h) + 20px); align-self: start; }
+    .egw-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .egw-roles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .egw-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .egw-adapt > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>
 
 <script>
-  /* Click, arrow keys, Home/End, and #world-<id> in the URL. Changes are announced politely. */
+  /* Click, arrow keys, Home/End, and #world-<id> (or an old alias) in the URL. Changes are
+     announced politely. The visible panel is marked live so its illustration moves only then. */
   document.querySelectorAll<HTMLElement>('[data-egw]').forEach((root) => {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
     const live = root.querySelector<HTMLElement>('[data-egw-live]');
+    let onScreen = false;
+    const mark = () =>
+      panels.forEach((p) => {
+        const active = !p.hidden;
+        p.classList.toggle('is-live', active && onScreen);
+        if (active && onScreen) requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('is-in')));
+      });
     const select = (t: HTMLButtonElement, focus = false, announce = false) => {
-      tabs.forEach((o) => {
+      tabs.forEach((o, i) => {
         const on = o === t;
         o.setAttribute('aria-selected', String(on));
         o.tabIndex = on ? 0 : -1;
-        const p = document.getElementById(o.getAttribute('aria-controls')!);
-        if (p) p.hidden = !on;
+        panels[i].hidden = !on;
       });
+      mark();
       if (focus) t.focus();
       if (announce && live) live.textContent = `Showing ${t.dataset.label}: ${t.dataset.story}`;
     };
@@ -319,10 +466,17 @@ const who = (s: Step) => (s.engine === 'external' ? (s.who ?? 'Outside EduGenie'
         select(tabs[j % n], true, true);
       });
     });
+    if ('IntersectionObserver' in window) {
+      panels.forEach((p) => (p.dataset.anim = ''));
+      // threshold 0: the section can be many screens tall, so wait for any part to show
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; mark(); }, { threshold: 0 }).observe(root);
+    }
     const fromHash = () => {
       const id = location.hash.slice(1);
       if (!id) return;
-      const t = tabs.find((o) => o.id === id || o.getAttribute('aria-controls') === id);
+      const t = tabs.find(
+        (o) => o.id === id || o.getAttribute('aria-controls') === id || (o.dataset.aliases ?? '').split(' ').includes(id),
+      );
       if (t) {
         select(t);
         root.scrollIntoView({ block: 'start' });

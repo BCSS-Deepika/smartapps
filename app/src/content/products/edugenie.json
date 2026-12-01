@@ -1,7 +1,7 @@
 {
  "slug": "edugenie",
  "title": "EduGenie — SMARTAPPS by Blue Cloud Softech",
- "description": "EduGenie: a workforce and operations platform from Blue Cloud Softech that brings LMS, HRMS, ERP and CRM workflows together for institutions and service-led organisations, with an optional Centre of Excellence.",
+ "description": "EduGenie: an enterprise operations platform from Blue Cloud Softech that connects people, processes, resources, customer relationships and operations through configurable workflows, for healthcare, government, education and enterprises.",
  "accent": "edu",
  "hero": {
   "crumbs": [
@@ -14,45 +14,37 @@
     "href": null
    }
   ],
-  "tag": "Workforce and operations platform",
+  "tag": "Enterprise operations platform",
   "h1": "EduGenie",
-  "tagline": "One platform to run people, learning, operations and customer journeys.",
-  "lede": "EduGenie brings LMS, HRMS, ERP and CRM workflows together for institutions and service-led organisations, with a Centre of Excellence option for academia–industry programmes.",
+  "tagline": "One platform. Multiple industries. Connected operations.",
+  "lede": "An integrated enterprise management ecosystem that connects people, processes, resources, customer relationships and organisational operations through configurable digital workflows.",
   "chips": [
    {
-    "text": "LMS",
+    "text": "Healthcare",
     "division": false
    },
    {
-    "text": "HRMS",
+    "text": "Government",
     "division": false
    },
    {
-    "text": "ERP",
+    "text": "Education",
     "division": false
    },
    {
-    "text": "CRM",
-    "division": false
-   },
-   {
-    "text": "Optional CoE",
-    "division": false
-   },
-   {
-    "text": "White-label",
+    "text": "Enterprise",
     "division": false
    }
   ],
   "actions": [
    {
-    "label": "See how it works",
-    "href": "#how",
+    "label": "Explore industry experiences",
+    "href": "#industries",
     "primary": true
    },
    {
-    "label": "Choose your industry",
-    "href": "#industries",
+    "label": "See it in action",
+    "href": "#in-action",
     "primary": false
    }
   ],
@@ -62,44 +54,44 @@
   "facts": [
    {
     "value": "4",
-    "label": "engines: learning, people, operations, customers"
+    "label": "industry experiences"
+   },
+   {
+    "value": "4",
+    "label": "engines: LMS, HRMS, ERP, CRM"
+   },
+   {
+    "value": "62",
+    "label": "modules, all on this page"
    },
    {
     "value": "1",
     "label": "customer record shared by ERP and CRM"
-   },
-   {
-    "value": "62",
-    "label": "modules, searchable on this page"
-   },
-   {
-    "value": "CoE",
-    "label": "optional programme for institutions"
    }
   ],
   "visual": {
    "kind": "edugenie-map",
-   "caption": "Diagram: the LMS, HRMS, ERP and CRM each read and write one shared record, with role-based views.",
+   "caption": "Diagram: hospitals, government departments, education institutions and enterprises all connected to one EduGenie platform.",
    "center": {
-    "title": "One shared record",
-    "text": "Role-based views"
+    "title": "EduGenie",
+    "text": "One connected platform"
    },
    "nodes": [
     {
-     "engine": "lms",
-     "label": "Courses & skills"
+     "industry": "health",
+     "text": "Patient journeys"
     },
     {
-     "engine": "hrms",
-     "label": "Staff & payroll"
+     "industry": "gov",
+     "text": "Departments & staff"
     },
     {
-     "engine": "erp",
-     "label": "Finance & stock"
+     "industry": "ent",
+     "text": "Multi-site operations"
     },
     {
-     "engine": "crm",
-     "label": "Enquiry to customer"
+     "industry": "edu",
+     "text": "Student lifecycle"
     }
    ]
   }
@@ -631,455 +623,817 @@
  },
  "sections": [
   {
-   "kind": "html",
-   "title": "The problem",
-   "id": null,
-   "tone": "base",
-   "tight": false,
-   "html": "<div class=\"eyebrow\">The problem</div><h2>What it is there to fix.</h2>\n<div class=\"grid g4\">\n<div class=\"card card-top\" data-acc=\"edu\"><h3 class=\"lv4\">Disconnected tools</h3><p>Separate software for learning, admissions, fees, HR, sales and support means departments work in silos and data is keyed in more than once.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>Administrative overload</h4><p>Manual admissions, attendance, billing and payroll waste staff time and introduce costly errors.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>Communication gaps</h4><p>Staff, students, parents and customers hear different things on different channels, and follow-ups slip through the cracks.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>No single view, data at risk</h4><p>Without one source of truth, decisions rest on guesswork, and sensitive records sit outside any central protection.</p></div>\n</div>"
-  },
-  {
    "kind": "component",
-   "title": "How it works",
-   "id": "how",
+   "title": "What is EduGenie?",
+   "id": "what",
    "tone": "base",
    "tight": false,
-   "component": "edugenie-engines",
+   "component": "edugenie-pillars",
    "data": {
-    "eyebrow": "How it works",
-    "title": "Four engines, one shared record.",
-    "lede": "Each engine runs on its own or together. They read and write the same records, so an enquiry, a staff change or a payment shows up wherever it matters, on one login and one dashboard.",
-    "engines": [
+    "eyebrow": "What is EduGenie?",
+    "title": "One platform, multiple business functions.",
+    "lede": "A university, a hospital, a government department and a private company run very different operations, but each has to manage people, processes, resources and performance. EduGenie covers those common needs with configurable workflows on one shared record.",
+    "pillars": [
      {
-      "engine": "lms",
-      "title": "Learning management (LMS)",
-      "outcome": "Train students, staff or customers, and show what they completed.",
-      "examples": [
-       "Courses with video, live classes, text lessons and quizzes",
-       "Adaptive learning paths and card-based microlearning",
-       "Certificates on completion, with learner dashboards",
-       "Mobile-first and multilingual"
+      "key": "people",
+      "title": "People management",
+      "sub": "Employees, workforce, roles and services",
+      "engines": [
+       "hrms",
+       "lms"
       ],
-      "href": "#m-lms-courses",
-      "count": 10
+      "items": [
+       "Staff and employee records with approval workflows",
+       "Attendance, leave, shift rosters and payroll",
+       "Training and certificates through the LMS",
+       "A role-based view for every user"
+      ]
      },
      {
-      "engine": "hrms",
-      "title": "HR management (HRMS)",
-      "outcome": "Keep staff records, attendance, leave and payroll in one place.",
-      "examples": [
-       "Staff and employee profiles with approval workflows",
-       "Attendance by biometric or manual entry, and leave approvals",
-       "Payslips with all deductions and bonuses",
-       "HR documents such as KYC, NDA and background checks"
+      "key": "process",
+      "title": "Process management",
+      "sub": "Workflows, approvals and automation",
+      "engines": [
+       "crm",
+       "erp"
       ],
-      "href": "#m-erp-hr",
-      "count": 3
+      "items": [
+       "Approvals for purchases, leave, contracts and staff profiles",
+       "Enquiry-to-service journeys with time limits on each hand-over",
+       "Tickets with priority and SLA timelines",
+       "Automatic reminders, invoices and payment links"
+      ]
      },
      {
-      "engine": "erp",
-      "title": "Operations (ERP)",
-      "outcome": "Run admissions and fees, or finance, stock and purchasing, from one core.",
-      "examples": [
-       "Admissions, fees, timetables and exams for institutions",
-       "Finance, inventory with batch and expiry, and purchase orders",
-       "Staff and resource scheduling with reminders",
-       "Statutory templates and reports"
+      "key": "resource",
+      "title": "Resource management",
+      "sub": "Finance, assets and administration",
+      "engines": [
+       "erp"
       ],
-      "href": "#m-erp-admissions",
-      "count": 17
+      "items": [
+       "Invoices, estimates, expenses and a real-time P&L",
+       "Inventory with batch and expiry alerts",
+       "Assets tracked by ID, type and warranty",
+       "Suppliers and purchase orders linked to finance"
+      ]
      },
      {
-      "engine": "crm",
-      "title": "Customer relationships (CRM)",
-      "outcome": "Take every enquiry through to a served, supported customer.",
-      "examples": [
-       "Lead capture from social media, calls and walk-ins",
-       "Proposals, contracts, invoices and payment links",
-       "Onboarding SLA checkpoints and support tickets",
-       "A client portal and customer surveys"
+      "key": "bi",
+      "title": "Business intelligence",
+      "sub": "Reporting, monitoring and insights",
+      "engines": [
+       "erp",
+       "crm"
       ],
-      "href": "#m-crm-leads",
-      "count": 22
+      "items": [
+       "Dashboards for each role",
+       "Custom reports, exportable to PDF or Excel",
+       "Sales funnel and conversion analysis",
+       "Insight briefs and an SLA risk radar"
+      ]
      }
     ],
-    "shared": {
-     "title": "One shared record, role-based views",
-     "text": "The ERP and CRM share one customer record across sales, billing and service, and every role, from administrator to parent, sees the view and actions it needs."
-    },
-    "coe": {
-     "text": "Institutions working with industry can add the Centre of Excellence, an optional programme for talent, research and AI labs.",
-     "link": "About the CoE",
-     "href": "#coe"
-    },
-    "cards": [
-     {
-      "title": "One dashboard",
-      "text": "A real-time view across learning and administration, and across income, expenses, appointments and tasks."
-     },
-     {
-      "title": "AI where it helps",
-      "text": "Adaptive learning paths and content recommendations in the LMS, and template-based insight briefs with an SLA risk radar in the CRM. Payslips, invoices and reminders are generated by rules you configure."
-     },
-     {
-      "title": "White-label",
-      "text": "Your logo, colours and theme throughout, from a single team to a multi-institution network."
-     }
-    ]
+    "note": "Across all four: one login, one shared record and role-based views."
    }
   },
   {
    "kind": "component",
-   "title": "Choose your world",
+   "title": "Industry experiences",
    "id": "industries",
    "tone": "base",
    "tight": false,
    "component": "edugenie-worlds",
    "data": {
-    "eyebrow": "Choose your world",
-    "title": "The same four engines, in four kinds of organisation.",
-    "lede": "Pick the one closest to yours. Each workflow shows which engines do the work, which steps depend on another system, and where EduGenie stops.",
+    "eyebrow": "Industry experiences",
+    "title": "Designed around how industries operate.",
+    "lede": "Four industry experiences, each with a business scenario. The platform is the same; what changes is the workflow. Every step says whether it is an EduGenie capability, a connection to another system, or an example workflow.",
     "worlds": [
      {
-      "id": "institution",
-      "label": "Institution",
-      "short": "Schools, colleges, universities",
-      "story": "One student lifecycle across learning and administration.",
-      "summary": "From enquiry to certificate, the student, their fees, their classes and their parents sit on one record, with staff HR and payroll alongside. Universities can add the Centre of Excellence.",
-      "actors": [
-       "Admissions office",
-       "Teachers",
-       "Students and parents",
-       "Accounts",
-       "HR"
+      "id": "healthcare",
+      "industry": "health",
+      "short": "Hospitals and health networks",
+      "headline": "One international patient. One coordinated journey.",
+      "example": "Illustrative scenario: a patient travels from Uganda to India for treatment.",
+      "chips": [
+       "India",
+       "Uganda",
+       "Bangladesh",
+       "UAE",
+       "Kenya"
       ],
-      "engines": [
-       "crm",
-       "erp",
-       "lms",
-       "hrms"
-      ],
-      "steps": [
+      "problem": "A hospital receiving patients from several countries is also a large operational business: enquiries, coordinators, estimates and deposits, staff, supplies and follow-up, often spread across separate tools and inboxes.",
+      "solution": "EduGenie runs the operational side on one record. The CRM manages the patient relationship from first enquiry to follow-up, the ERP handles estimates, payments, procurement and inventory, and the HRMS covers the workforce. Clinical systems stay in charge of clinical care.",
+      "outcome": "Every international enquiry has an owner, a time limit and a payment trail, and operations see the same journey the coordinators do.",
+      "dashboard": {
+       "title": "International patient desk",
+       "kpis": [
+        {
+         "label": "Open enquiries",
+         "value": "48"
+        },
+        {
+         "label": "Coordinators on duty",
+         "value": "12"
+        },
+        {
+         "label": "Deposits received",
+         "value": "31"
+        },
+        {
+         "label": "Follow-ups due today",
+         "value": "9"
+        }
+       ],
+       "chart": {
+        "title": "Enquiries by country, this month",
+        "bars": [
+         {
+          "label": "Uganda",
+          "value": 18
+         },
+         {
+          "label": "Bangladesh",
+          "value": 24
+         },
+         {
+          "label": "UAE",
+          "value": 11
+         },
+         {
+          "label": "Kenya",
+          "value": 15
+         },
+         {
+          "label": "Other",
+          "value": 9
+         }
+        ]
+       },
+       "feed": [
+        {
+         "text": "Enquiry from Kampala assigned to a coordinator",
+         "when": "2 min"
+        },
+        {
+         "text": "Estimate approved, Dhaka",
+         "when": "14 min"
+        },
+        {
+         "text": "Deposit received, Nairobi",
+         "when": "38 min"
+        },
+        {
+         "text": "Follow-up call booked, Dubai",
+         "when": "1 h"
+        }
+       ]
+      },
+      "roles": [
        {
         "engine": "crm",
-        "title": "Admission enquiries handled as leads",
-        "text": "Enquiries from social media, calls and walk-ins are captured and shared across the admissions team, with follow-up status tracked.",
-        "maturity": "proposed",
-        "module": "#m-ops-capture"
+        "title": "CRM",
+        "text": "Enquiry, referral, coordinator and patient communication."
        },
        {
         "engine": "erp",
-        "title": "Paperless admission and a digital ID",
-        "text": "Enrolment without paper, and a digital ID for every student.",
-        "maturity": "established",
-        "module": "#m-erp-admissions"
-       },
-       {
-        "engine": "erp",
-        "title": "Fees, timetables and classes",
-        "text": "Fees collected online or offline and tracked automatically; timetables and class allocation from the same record.",
-        "maturity": "established",
-        "module": "#m-erp-fees"
-       },
-       {
-        "engine": "lms",
-        "title": "Courses, live classes and practice",
-        "text": "Courses mixing video, live classes, text lessons and quizzes, with adaptive learning paths.",
-        "maturity": "established",
-        "module": "#m-lms-courses"
-       },
-       {
-        "engine": "erp",
-        "title": "Attendance, exams and certificates",
-        "text": "Real-time attendance, academic records and exams in the ERP, and a certificate on course completion in the LMS.",
-        "maturity": "established",
-        "module": "#m-erp-academics"
-       },
-       {
-        "engine": "erp",
-        "title": "Parents kept informed",
-        "text": "Messages, announcements and alerts between staff, students and parents.",
-        "maturity": "established",
-        "module": "#m-erp-comms"
+        "title": "ERP",
+        "text": "Estimates, billing, accounts and financial controls."
        },
        {
         "engine": "hrms",
-        "title": "Staff records and payroll",
-        "text": "Records, payroll and performance monitoring for teaching and non-teaching staff.",
-        "maturity": "established",
-        "module": "#m-erp-hr"
+        "title": "HRMS",
+        "text": "Administrative records for doctors, nurses, coordinators and the wider workforce."
+       },
+       {
+        "engine": "erp",
+        "title": "Operations",
+        "text": "Procurement, supplies, inventory and administrative workflows."
        }
       ],
-      "outside": {
-       "title": "Connect, don't replace",
-       "items": [
-        "Student information systems already in use",
-        "National or state education registries",
-        "Government grant and scholarship systems"
-       ],
-       "note": "Each is a scoped integration per deployment."
+      "stepsTitle": "Connected operational journey",
+      "steps": [
+       {
+        "engine": "crm",
+        "title": "International enquiry",
+        "text": "The patient or family contacts the hospital through the website, a referral partner, email or a representative; every channel lands in one enquiry pipeline.",
+        "maturity": "established",
+        "module": "#m-ops-capture"
+       },
+       {
+        "engine": "crm",
+        "title": "Patient relationship management",
+        "text": "An enquiry record is created, communication is tracked, a coordinator is assigned and follow-ups run against a time limit.",
+        "maturity": "established",
+        "sla": "SLA tracked",
+        "module": "#m-ops-sla"
+       },
+       {
+        "engine": "external",
+        "who": "Clinical systems",
+        "title": "Medical coordination",
+        "text": "Medical documents, consultations and clinical review are handled by authorised medical teams in the hospital's clinical systems.",
+        "maturity": "integration"
+       },
+       {
+        "engine": "erp",
+        "title": "Treatment estimate and financial planning",
+        "text": "An estimate is issued, a deposit is collected through a payment link, and payments are tracked against the patient's account.",
+        "maturity": "established",
+        "module": "#m-biz-finance"
+       },
+       {
+        "engine": "erp",
+        "title": "Arrival and administration",
+        "text": "Appointments and registration are coordinated, with interpreters and other international patient services arranged as bookings and tasks.",
+        "maturity": "proposed",
+        "module": "#m-biz-scheduling"
+       },
+       {
+        "engine": "erp",
+        "title": "Hospital operations",
+        "text": "Workforce scheduling, procurement, inventory with expiry alerts, and accounts run from the same records.",
+        "maturity": "established",
+        "module": "#m-biz-inventory"
+       },
+       {
+        "engine": "crm",
+        "title": "Discharge and follow-up",
+        "text": "Discharge communication, follow-up appointment reminders and onward referrals are coordinated; the discharge summary itself comes from the clinical system.",
+        "maturity": "established",
+        "module": "#m-crm-engagement"
+       }
+      ],
+      "split": {
+       "title": "Where the CRM and ERP distinction matters",
+       "cols": [
+        {
+         "title": "CRM",
+         "engine": "crm",
+         "items": [
+          {
+           "text": "Patient enquiries",
+           "maturity": "established"
+          },
+          {
+           "text": "Patient relationships",
+           "maturity": "established"
+          },
+          {
+           "text": "International referrals",
+           "maturity": "established"
+          },
+          {
+           "text": "Communication history",
+           "maturity": "established"
+          },
+          {
+           "text": "Follow-up coordination",
+           "maturity": "established"
+          },
+          {
+           "text": "Patient engagement",
+           "maturity": "established"
+          },
+          {
+           "text": "Service requests",
+           "maturity": "established"
+          }
+         ]
+        },
+        {
+         "title": "ERP",
+         "engine": "erp",
+         "items": [
+          {
+           "text": "Financial accounting",
+           "maturity": "established"
+          },
+          {
+           "text": "Procurement",
+           "maturity": "established"
+          },
+          {
+           "text": "Inventory",
+           "maturity": "established"
+          },
+          {
+           "text": "Workforce management (HRMS)",
+           "maturity": "established"
+          },
+          {
+           "text": "Payroll (HRMS)",
+           "maturity": "established"
+          },
+          {
+           "text": "Assets and administration",
+           "maturity": "established"
+          },
+          {
+           "text": "Budgeting",
+           "maturity": "proposed"
+          },
+          {
+           "text": "Reporting",
+           "maturity": "established"
+          }
+         ]
+        }
+       ]
       },
-      "more": {
-       "text": "Universities: the optional Centre of Excellence",
-       "href": "#coe"
+      "outside": {
+       "title": "Stays in clinical systems",
+       "items": [
+        "Electronic health record / hospital information system",
+        "Diagnostics, laboratory, radiology and pharmacy",
+        "Prescriptions and treatment workflows",
+        "Clinical scheduling and triage",
+        "Insurance claims"
+       ],
+       "note": "EduGenie connects to these by scoped integration; it does not replace them."
+      },
+      "caution": {
+       "title": "An illustrative scenario.",
+       "text": "This journey shows how EduGenie fits a hospital; it is not a claim that every integration already exists. Holding health information in the CRM needs an approved design first: consent, access controls, retention and a lawful basis for any cross-border transfer. No HIPAA or NABH compliance is claimed."
       }
      },
      {
       "id": "government",
-      "label": "Government",
+      "industry": "gov",
       "short": "Departments and agencies",
-      "story": "Coordinate staff, training, purchasing and service requests.",
-      "summary": "A department or agency can run its internal workflows on EduGenie as a configurable pilot. It is not a government ERP or a citizen-services platform: public finance, procurement and identity systems stay where they are and connect by scoped integration.",
-      "actors": [
-       "Department HR",
-       "Training unit",
-       "Purchase section",
-       "Service desk",
-       "Department heads"
-      ],
-      "engines": [
-       "hrms",
-       "lms",
-       "erp",
-       "crm"
-      ],
-      "steps": [
+      "headline": "From recruitment to retirement, on one employee record.",
+      "example": "Illustrative scenario: a state department with several offices and approval levels.",
+      "problem": "Government organisations run complex administrative structures: many departments, approval hierarchies, large workforces and paperwork that moves between offices.",
+      "solution": "EduGenie keeps employee records, attendance, leave and payroll on one record, routes purchases and requests through approvals, and gives department heads live dashboards. It runs as a configurable pilot alongside the government's own finance and procurement systems.",
+      "outcome": "Fewer files moving between desks, approvals that can be traced, and one view of the workforce for leadership.",
+      "dashboard": {
+       "title": "Department overview",
+       "kpis": [
+        {
+         "label": "Employees",
+         "value": "1,240"
+        },
+        {
+         "label": "On leave today",
+         "value": "37"
+        },
+        {
+         "label": "Approvals pending",
+         "value": "18"
+        },
+        {
+         "label": "Open service tickets",
+         "value": "22"
+        }
+       ],
+       "chart": {
+        "title": "Attendance by office, today (%)",
+        "bars": [
+         {
+          "label": "HQ",
+          "value": 96
+         },
+         {
+          "label": "Revenue",
+          "value": 91
+         },
+         {
+          "label": "Works",
+          "value": 88
+         },
+         {
+          "label": "Health",
+          "value": 93
+         },
+         {
+          "label": "IT",
+          "value": 97
+         }
+        ]
+       },
+       "feed": [
+        {
+         "text": "Leave approved, Revenue office",
+         "when": "4 min"
+        },
+        {
+         "text": "Purchase order approved, Public works",
+         "when": "20 min"
+        },
+        {
+         "text": "Service ticket resolved, IT cell",
+         "when": "52 min"
+        },
+        {
+         "text": "Monthly payroll run completed",
+         "when": "2 h"
+        }
+       ]
+      },
+      "chainTitle": "The government employee lifecycle",
+      "chain": [
        {
-        "engine": "hrms",
-        "title": "Staff records, leave and payroll",
-        "text": "Employee records, attendance by biometric or manual entry, leave approvals and payslips.",
-        "maturity": "established",
-        "module": "#m-biz-hr"
+        "label": "Recruitment",
+        "maturity": "proposed"
        },
        {
-        "engine": "lms",
-        "title": "Mandatory training",
-        "text": "Assign courses, track completion and issue certificates.",
-        "maturity": "established",
-        "module": "#m-lms-courses"
+        "label": "Verification",
+        "maturity": "established"
        },
        {
-        "engine": "erp",
-        "title": "Purchase requests and suppliers",
-        "text": "Supplier profiles, and purchase orders created, approved and tracked, with bills linked to finance.",
-        "maturity": "established",
-        "module": "#m-biz-purchase"
+        "label": "Onboarding",
+        "maturity": "proposed"
        },
        {
-        "engine": "external",
-        "who": "Government systems",
-        "title": "Tendering and budget control",
-        "text": "Formal tendering, budget execution and public accounts stay in the government’s own e-procurement and financial management systems.",
-        "maturity": "integration"
+        "label": "Employee records",
+        "maturity": "established"
        },
        {
-        "engine": "crm",
-        "title": "Internal service desk",
-        "text": "Tickets for devices, access and other issues, each with a priority and an SLA timeline.",
-        "maturity": "established",
-        "module": "#m-ops-it"
+        "label": "Attendance",
+        "maturity": "established"
        },
        {
-        "engine": "crm",
-        "title": "Enquiry intake and status updates",
-        "text": "Lead capture and ticket status reused to receive enquiries and keep requesters informed, set up and checked in a pilot.",
-        "maturity": "proposed",
-        "module": "#m-crm-support"
+        "label": "Leave",
+        "maturity": "established"
        },
        {
-        "engine": "erp",
-        "title": "Reports for oversight",
-        "text": "Dashboards and custom reports on staff, resources and requests.",
-        "maturity": "established",
-        "module": "#m-erp-analytics"
+        "label": "Payroll",
+        "maturity": "established"
+       },
+       {
+        "label": "Performance",
+        "maturity": "established"
+       },
+       {
+        "label": "Transfer",
+        "maturity": "proposed"
+       },
+       {
+        "label": "Retirement",
+        "maturity": "proposed"
        }
       ],
+      "areas": {
+       "title": "Where EduGenie applies",
+       "rows": [
+        {
+         "area": "HR administration",
+         "text": "Employee records with documents such as KYC and background checks",
+         "maturity": "established"
+        },
+        {
+         "area": "Workforce",
+         "text": "Attendance, leave, shift rosters and payroll",
+         "maturity": "established"
+        },
+        {
+         "area": "Department operations",
+         "text": "Tasks, responsibilities and deadlines against any record",
+         "maturity": "established"
+        },
+        {
+         "area": "Finance",
+         "text": "Expenditure tracking and purchase approvals",
+         "maturity": "established"
+        },
+        {
+         "area": "Budgeting",
+         "text": "Departmental budgets and spend against them",
+         "maturity": "proposed"
+        },
+        {
+         "area": "Administration",
+         "text": "Files and correspondence moving between offices",
+         "maturity": "proposed"
+        },
+        {
+         "area": "Procurement",
+         "text": "Purchase requests, approvals and supplier records",
+         "maturity": "established"
+        },
+        {
+         "area": "Leadership",
+         "text": "Department dashboards and custom reports",
+         "maturity": "established"
+        },
+        {
+         "area": "Employee services",
+         "text": "Requests and grievances handled as tickets with time limits",
+         "maturity": "proposed"
+        }
+       ]
+      },
       "outside": {
-       "title": "Not EduGenie modules",
+       "title": "Stays in government systems",
        "items": [
         "Public financial management (IFMIS) and budget execution",
         "e-procurement and tendering",
-        "Tax and customs",
+        "Treasury, tax and customs",
         "Citizen identity and service portals",
-        "Jurisdiction-specific statutory compliance"
+        "Jurisdiction-specific service rules"
        ],
        "note": "Government deployments need procurement, audit, security and data-governance work specific to the jurisdiction before go-live."
       }
      },
      {
-      "id": "healthcare",
-      "label": "Healthcare",
-      "short": "Hospitals and health networks",
-      "story": "Coordinate international patient enquiries and the operations around a visit.",
-      "summary": "EduGenie runs the administrative and service side around a hospital: enquiries, coordination, payments, staff, supplies and follow-up. Clinical care stays in the hospital's own systems, shown here as external endpoints, not EduGenie modules.",
-      "actors": [
-       "International patient desk",
-       "Coordinators",
-       "Accounts",
-       "Operations",
-       "Clinical teams, in hospital systems"
+      "id": "education",
+      "aliases": [
+       "world-institution"
       ],
-      "engines": [
-       "crm",
-       "erp",
-       "hrms"
-      ],
-      "example": "Example journey: a patient abroad enquires about treatment.",
-      "steps": [
-       {
-        "engine": "crm",
-        "title": "Enquiry from abroad",
-        "text": "A patient or family member enquires. The coordinator records country, preferred language, contact preference and the service requested; country routes the lead.",
-        "maturity": "established",
-        "module": "#m-ops-capture"
-       },
-       {
-        "engine": "crm",
-        "title": "Owner and follow-up time set",
-        "text": "The enquiry is assigned to a coordinator, with a follow-up time limit and an alert if it slips.",
-        "maturity": "established",
-        "sla": "SLA tracked",
-        "module": "#m-ops-sla"
-       },
-       {
-        "engine": "crm",
-        "title": "Information pack and quotation",
-        "text": "A non-clinical information checklist and a quotation are sent for the family to review.",
-        "maturity": "established",
-        "module": "#m-crm-proposals"
-       },
-       {
-        "engine": "external",
-        "who": "Hospital systems",
-        "title": "Clinical appointment",
-        "text": "The appointment is booked in the hospital's own clinical scheduling. EduGenie tracks the request and its status.",
-        "maturity": "integration"
-       },
-       {
-        "engine": "crm",
-        "title": "Deposit and invoice",
-        "text": "A payment link collects the deposit in the patient's currency, and the invoice is issued automatically.",
-        "maturity": "established",
-        "module": "#m-ops-paylinks"
-       },
-       {
-        "engine": "erp",
-        "title": "Visit logistics",
-        "text": "Staff availability, interpreter, transport and supplier requests coordinated as bookings and tasks.",
-        "maturity": "proposed",
-        "module": "#m-biz-scheduling"
-       },
-       {
-        "engine": "external",
-        "who": "Hospital systems",
-        "title": "Clinical care",
-        "text": "Diagnosis, treatment, lab, radiology, pharmacy and insurance claims stay in the hospital's EHR or HIS. They are not EduGenie modules.",
-        "maturity": "integration"
-       },
-       {
-        "engine": "crm",
-        "title": "Feedback and follow-up",
-        "text": "After the visit, a feedback survey and follow-up tasks, with reminders before the next appointment.",
-        "maturity": "established",
-        "module": "#m-crm-engagement"
-       }
-      ],
-      "outside": {
-       "title": "Stays in hospital systems",
-       "items": [
-        "EHR / EMR and hospital information system",
-        "Laboratory, radiology (PACS) and pharmacy",
-        "Clinical scheduling and triage",
-        "Insurance claims and adjudication",
-        "Interpreter, transport and visa providers"
+      "industry": "edu",
+      "short": "Schools, colleges, universities",
+      "headline": "One student lifecycle, from admission to alumni.",
+      "example": "Illustrative scenario: a multi-campus college with hostels and transport.",
+      "problem": "Admissions, classes, exams, fees, staff and parents each sit in a different system or spreadsheet, so the same student is keyed in again and again.",
+      "solution": "EduGenie runs admissions, academics, fees, timetables, attendance, exams and parent communication on one student record, with courses in the LMS and staff HR and payroll alongside.",
+      "outcome": "One record per student and per staff member, and parents, teachers and administrators working from the same information.",
+      "dashboard": {
+       "title": "Campus overview",
+       "kpis": [
+        {
+         "label": "Students enrolled",
+         "value": "4,820"
+        },
+        {
+         "label": "Admissions in progress",
+         "value": "214"
+        },
+        {
+         "label": "Fee reminders due",
+         "value": "126"
+        },
+        {
+         "label": "Classes today",
+         "value": "88"
+        }
        ],
-       "note": "Connected by scoped integration where needed."
+       "chart": {
+        "title": "Attendance by year, today (%)",
+        "bars": [
+         {
+          "label": "Year 1",
+          "value": 94
+         },
+         {
+          "label": "Year 2",
+          "value": 91
+         },
+         {
+          "label": "Year 3",
+          "value": 89
+         },
+         {
+          "label": "Year 4",
+          "value": 92
+         }
+        ]
+       },
+       "feed": [
+        {
+         "text": "Admission approved, Year 1 science",
+         "when": "3 min"
+        },
+        {
+         "text": "Fee reminders sent to 42 parents",
+         "when": "18 min"
+        },
+        {
+         "text": "Term 2 exam timetable published",
+         "when": "1 h"
+        },
+        {
+         "text": "Certificate issued, Python basics",
+         "when": "2 h"
+        }
+       ]
       },
-      "caution": {
-       "title": "Clinical data needs an approved design.",
-       "text": "Holding health information in the CRM requires consent, access controls, a retention policy and a lawful basis for any cross-border transfer, agreed before go-live. This page makes no HIPAA or NABH compliance claim."
+      "areas": {
+       "title": "Across the student lifecycle",
+       "rows": [
+        {
+         "area": "Admissions",
+         "text": "Paperless admissions and a digital ID for every student",
+         "maturity": "established"
+        },
+        {
+         "area": "Academic administration",
+         "text": "Academic records, timetables and class allocation",
+         "maturity": "established"
+        },
+        {
+         "area": "Teaching",
+         "text": "Courses, live classes, practice and certificates in the LMS",
+         "maturity": "established"
+        },
+        {
+         "area": "Faculty and staff",
+         "text": "Staff records, payroll and performance monitoring",
+         "maturity": "established"
+        },
+        {
+         "area": "Fees",
+         "text": "Online and offline fee collection, tracked automatically",
+         "maturity": "established"
+        },
+        {
+         "area": "Attendance",
+         "text": "Real-time attendance with leave tracking",
+         "maturity": "established"
+        },
+        {
+         "area": "Examinations and results",
+         "text": "Exams managed in the same system as admissions and fees",
+         "maturity": "established"
+        },
+        {
+         "area": "Transport",
+         "text": "Transport, as part of the ERP module set",
+         "maturity": "established"
+        },
+        {
+         "area": "Communication",
+         "text": "Messages, announcements and alerts for students and parents",
+         "maturity": "established"
+        },
+        {
+         "area": "Hostel and campus operations",
+         "text": "Rooms, mess and campus facilities",
+         "maturity": "proposed"
+        },
+        {
+         "area": "Alumni and student services",
+         "text": "Alumni records and service requests after graduation",
+         "maturity": "proposed"
+        }
+       ]
+      },
+      "coe": {
+       "title": "Optional · Centre of Excellence for universities",
+       "text": "Universities working with industry can add the Centre of Excellence: a Data, AI and IoT innovation programme connecting academia, industry and government, with AI labs, research and live projects.",
+       "items": [
+        "Talent development",
+        "Research & innovation",
+        "Industry collaboration",
+        "AI labs",
+        "Startup ecosystem",
+        "Lifetime student access"
+       ],
+       "href": "#m-talent",
+       "link": "See the ten CoE modules"
+      },
+      "outside": {
+       "title": "Connect, don't replace",
+       "items": [
+        "Student information systems already in use",
+        "National or state education registries",
+        "Scholarship and grant systems"
+       ],
+       "note": "Each is a scoped integration per deployment."
       }
      },
      {
-      "id": "business",
-      "label": "Business",
-      "short": "Service and multi-site companies",
-      "story": "Turn enquiries into delivered, supported work.",
-      "summary": "Service companies run the whole journey on EduGenie: capture the enquiry, convert it, collect payment, assign people, deliver and follow up. The ERP adds finance, stock and purchasing for product and multi-site businesses.",
-      "actors": [
-       "Sales",
-       "Accounts",
-       "Service team",
-       "Team leads",
-       "Customers"
+      "id": "enterprise",
+      "aliases": [
+       "world-business"
       ],
-      "engines": [
-       "crm",
-       "erp",
-       "hrms"
+      "industry": "ent",
+      "short": "Companies and multi-site groups",
+      "headline": "One view across every office, with local rules where they matter.",
+      "example": "Illustrative scenario: a company with offices in India, the UAE, the UK and Africa.",
+      "chips": [
+       "India",
+       "UAE",
+       "UK",
+       "Africa"
       ],
-      "example": "Example: a diet and nutrition service, from Blue Cloud's CRM workflow material.",
-      "steps": [
-       {
-        "engine": "crm",
-        "title": "Capture",
-        "text": "Leads arrive automatically from social media, referrals, calls and walk-ins.",
-        "maturity": "established",
-        "module": "#m-ops-capture"
+      "problem": "Each office runs its own sales, finance, people and purchasing tools, so leadership has no consolidated view and every approval policy lives somewhere different.",
+      "solution": "EduGenie connects sales, customer service, finance, purchasing, assets and people on one platform, with role-based access, approval workflows and multi-currency invoicing.",
+      "outcome": "Consolidated visibility for leadership, and every office working the same way while keeping the controls it needs.",
+      "dashboard": {
+       "title": "Group operations",
+       "kpis": [
+        {
+         "label": "Offices",
+         "value": "4"
+        },
+        {
+         "label": "Open opportunities",
+         "value": "63"
+        },
+        {
+         "label": "Invoices pending",
+         "value": "27"
+        },
+        {
+         "label": "Approvals waiting",
+         "value": "11"
+        }
+       ],
+       "chart": {
+        "title": "Open service tickets by office",
+        "bars": [
+         {
+          "label": "India",
+          "value": 21
+         },
+         {
+          "label": "UAE",
+          "value": 12
+         },
+         {
+          "label": "UK",
+          "value": 9
+         },
+         {
+          "label": "Africa",
+          "value": 14
+         }
+        ]
        },
-       {
-        "engine": "crm",
-        "title": "Distribute",
-        "text": "The team lead shares leads equally across sales executives, filtered by date and country.",
-        "maturity": "established",
-        "module": "#m-ops-distribution"
-       },
-       {
-        "engine": "crm",
-        "title": "Convert",
-        "text": "The executive records plan, quoted and closed amounts, and sends a payment link by WhatsApp or email.",
-        "maturity": "established",
-        "module": "#m-ops-paylinks"
-       },
-       {
-        "engine": "crm",
-        "title": "Reconcile",
-        "text": "Accounts is alerted instantly, matches the payment to the sale, and the invoice goes out automatically.",
-        "maturity": "established",
-        "module": "#m-crm-invoicing"
-       },
-       {
-        "engine": "crm",
-        "title": "Assign",
-        "text": "A dedicated dietitian is assigned to the new client.",
-        "maturity": "established",
-        "sla": "within 1 hour",
-        "module": "#m-ops-sla"
-       },
-       {
-        "engine": "crm",
-        "title": "Connect",
-        "text": "A WhatsApp group is created for the client, followed by an intro call and intake forms.",
-        "maturity": "established",
-        "sla": "within 2 hours"
-       },
-       {
-        "engine": "erp",
-        "title": "Deliver",
-        "text": "A customised diet plan reaches the client, with the next cycle reminded a day in advance.",
-        "maturity": "established",
-        "sla": "within 24 hours",
-        "module": "#m-biz-scheduling"
-       },
-       {
-        "engine": "crm",
-        "title": "Follow up",
-        "text": "Staff check progress on day 4 (India) or day 5 (international), and team leads get delay alerts.",
-        "maturity": "established",
-        "sla": "SLA tracked",
-        "module": "#m-ops-insight"
-       }
-      ],
+       "feed": [
+        {
+         "text": "Invoice issued in AED, Dubai office",
+         "when": "6 min"
+        },
+        {
+         "text": "Purchase order approved, London",
+         "when": "25 min"
+        },
+        {
+         "text": "New lead assigned, Nairobi",
+         "when": "48 min"
+        },
+        {
+         "text": "Payroll processed, Hyderabad",
+         "when": "3 h"
+        }
+       ]
+      },
+      "areas": {
+       "title": "Business areas",
+       "rows": [
+        {
+         "area": "Human resources",
+         "text": "Employee records, attendance, leave and payroll",
+         "maturity": "established"
+        },
+        {
+         "area": "Recruitment and onboarding",
+         "text": "Hiring pipeline and new-joiner onboarding",
+         "maturity": "proposed"
+        },
+        {
+         "area": "Customer management",
+         "text": "Leads, customer lifecycle and a client portal",
+         "maturity": "established"
+        },
+        {
+         "area": "Sales operations",
+         "text": "Pipeline, proposals, contracts and follow-ups",
+         "maturity": "established"
+        },
+        {
+         "area": "Finance",
+         "text": "Accounts, invoices, expenses and multi-currency payments",
+         "maturity": "established"
+        },
+        {
+         "area": "Budgets",
+         "text": "Budget planning and control",
+         "maturity": "proposed"
+        },
+        {
+         "area": "Operations",
+         "text": "Tasks, workflows and approvals",
+         "maturity": "established"
+        },
+        {
+         "area": "Procurement",
+         "text": "Suppliers and purchase orders",
+         "maturity": "established"
+        },
+        {
+         "area": "Assets",
+         "text": "Assets tracked by ID, type, warranty, issue and return",
+         "maturity": "established"
+        },
+        {
+         "area": "Asset maintenance",
+         "text": "Maintenance schedules and service history",
+         "maturity": "proposed"
+        },
+        {
+         "area": "Analytics",
+         "text": "Management dashboards and exportable reports",
+         "maturity": "established"
+        },
+        {
+         "area": "Multi-country set-up",
+         "text": "Country-specific tax, localisation and language beyond India",
+         "maturity": "proposed"
+        }
+       ]
+      },
       "adapt": {
        "title": "The same ERP, adapted by industry",
        "intro": "One flexible core; the modules change their terms and fields for each industry.",
@@ -1205,23 +1559,257 @@
       "outside": {
        "title": "Connect as needed",
        "items": [
-        "Accounting and tax systems",
+        "Country accounting and tax systems",
         "Vertical-specific compliance",
         "Industry-certified workflows"
        ],
-       "note": "Each vertical's templates, statutory rules and integrations are tested per market before go-live."
+       "note": "Multi-country localisation, tax and language support are verified per market before they are offered."
       }
      }
     ]
    }
   },
   {
-   "kind": "html",
-   "title": "Institutions and the Centre of Excellence",
-   "id": "coe",
+   "kind": "component",
+   "title": "The ecosystem",
+   "id": "ecosystem",
    "tone": "base",
    "tight": false,
-   "html": "<div class=\"sec-head\"><div class=\"eyebrow\">For institutions</div><h2>One student lifecycle, plus an optional Centre of Excellence.</h2><p class=\"lede\">Schools, colleges and education networks run admissions, fees, timetables, exams, courses and parent communication on EduGenie, with staff HR and payroll alongside. Universities working with industry can add the Centre of Excellence.</p></div>\n<div class=\"eg-aud\">\n<div class=\"card card-top\" data-acc=\"edu\"><h4>K-12 schools</h4><p>Digital school management, online course delivery, and academic and administrative automation.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>Coaching institutes</h4><p>Robust online course delivery, student data tracking and efficient management tools.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>Public and private education networks</h4><p>Standardised delivery and management across multiple institutions on one platform.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>Government education departments</h4><p>A scalable platform for widespread digital learning, administration and student data tracking.</p></div>\n</div>\n<p class=\"eg-src\"><a href=\"#world-institution\">Follow the institution workflow →</a></p>\n<div class=\"eyebrow\">Optional · Centre of Excellence (CoE)</div><h3>Learn, innovate, build, deploy, impact.</h3>\n<p>For universities and colleges working with industry, EduGenie's Centre of Excellence runs as a Data, AI and IoT innovation ecosystem connecting academia, industry and government. The host institution owns AI labs with GPU infrastructure, which Blue Cloud uses for training and inferencing and pays rent for by compute hours.</p>\n<p>The CoE is an optional programme, not part of every EduGenie deployment.</p>\n<div class=\"grid g3\">\n<div class=\"card card-top\" data-acc=\"edu\"><h3 class=\"lv4\">Who takes part</h3><p>Universities, students, industry partners, government and alumni, with Blue Cloud supplying technology, platform and expertise.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>From classroom to customer projects</h4><p>Train, assess, intern, then deploy on live Blue Cloud customer projects in law enforcement, airports, railways, data centres and retail, with impact measured.</p></div>\n<div class=\"card card-top\" data-acc=\"edu\"><h4>How it sustains itself</h4><p>Compute rent, paid domain programmes, research grants, IP licensing and royalty, consulting and placements.</p></div>\n</div>\n<p class=\"eg-src\"><a href=\"#m-talent\">See the ten CoE modules →</a></p>"
+   "component": "edugenie-engines",
+   "data": {
+    "eyebrow": "The ecosystem",
+    "title": "Four engines. 62 modules. One connected experience.",
+    "lede": "Open any engine to see its capability groups and the modules inside them. Each module links to its full description in the catalogue below.",
+    "engines": [
+     {
+      "engine": "lms",
+      "title": "Learning management (LMS)",
+      "outcome": "Train students, staff or customers, and show what they completed.",
+      "clusters": [
+       {
+        "name": "Course delivery",
+        "ids": [
+         "m-lms-courses",
+         "m-lms-live",
+         "m-lms-practice",
+         "m-lms-blura"
+        ]
+       },
+       {
+        "name": "Personalised learning",
+        "ids": [
+         "m-lms-adaptive",
+         "m-lms-mobile"
+        ]
+       },
+       {
+        "name": "Progress and certificates",
+        "ids": [
+         "m-lms-gamification",
+         "m-lms-dashboards"
+        ]
+       },
+       {
+        "name": "Security and revenue",
+        "ids": [
+         "m-lms-secure",
+         "m-lms-monetise"
+        ]
+       }
+      ]
+     },
+     {
+      "engine": "hrms",
+      "title": "HR management (HRMS)",
+      "outcome": "Keep staff records, attendance, leave and payroll in one place.",
+      "clusters": [
+       {
+        "name": "Records and documents",
+        "ids": [
+         "m-ops-hrdocs"
+        ]
+       },
+       {
+        "name": "Payroll and attendance",
+        "ids": [
+         "m-biz-hr",
+         "m-erp-hr"
+        ]
+       }
+      ]
+     },
+     {
+      "engine": "erp",
+      "title": "Operations (ERP)",
+      "outcome": "Run institutions and businesses, from admissions and fees to finance, stock and purchasing.",
+      "clusters": [
+       {
+        "name": "Institution operations",
+        "ids": [
+         "m-erp-admissions",
+         "m-erp-attendance",
+         "m-erp-fees",
+         "m-erp-timetable",
+         "m-erp-academics",
+         "m-erp-comms",
+         "m-erp-transport"
+        ]
+       },
+       {
+        "name": "Finance and supply",
+        "ids": [
+         "m-biz-finance",
+         "m-biz-inventory",
+         "m-biz-purchase",
+         "m-biz-supply",
+         "m-biz-statutory"
+        ]
+       },
+       {
+        "name": "Clients, scheduling and field",
+        "ids": [
+         "m-biz-clients",
+         "m-biz-scheduling",
+         "m-biz-field"
+        ]
+       },
+       {
+        "name": "Dashboards and reports",
+        "ids": [
+         "m-erp-dashboards",
+         "m-erp-analytics"
+        ]
+       }
+      ]
+     },
+     {
+      "engine": "crm",
+      "title": "Customer relationships (CRM)",
+      "outcome": "Take every enquiry through to a served, supported customer.",
+      "clusters": [
+       {
+        "name": "Acquire",
+        "ids": [
+         "m-crm-leads",
+         "m-ops-capture",
+         "m-ops-distribution",
+         "m-crm-proposals",
+         "m-crm-contracts"
+        ]
+       },
+       {
+        "name": "Bill and collect",
+        "ids": [
+         "m-crm-invoicing",
+         "m-ops-paylinks",
+         "m-crm-expenses"
+        ]
+       },
+       {
+        "name": "Serve and support",
+        "ids": [
+         "m-crm-support",
+         "m-crm-engagement",
+         "m-crm-portal",
+         "m-ops-sla",
+         "m-ops-it",
+         "m-ops-calls",
+         "m-ops-assets",
+         "m-crm-vendors"
+        ]
+       },
+       {
+        "name": "Manage and measure",
+        "ids": [
+         "m-crm-sales",
+         "m-crm-tasks",
+         "m-crm-collab",
+         "m-crm-goals",
+         "m-crm-reports",
+         "m-ops-insight"
+        ]
+       }
+      ]
+     }
+    ],
+    "shared": {
+     "title": "One shared record, role-based views",
+     "text": "Every engine reads and writes the same records. The ERP and CRM share one customer record across sales, billing and service, and each role sees the view and actions it needs."
+    },
+    "coe": {
+     "title": "Centre of Excellence (CoE)",
+     "text": "For universities working with industry: talent, research, AI labs and live projects.",
+     "ids": [
+      "m-talent",
+      "m-research",
+      "m-industry",
+      "m-labs",
+      "m-startups",
+      "m-impact",
+      "m-joint-ip",
+      "m-sustain",
+      "m-programmes",
+      "m-lifetime"
+     ],
+     "link": "10 CoE modules"
+    },
+    "catalogue": "Search and filter all 62 modules"
+   }
+  },
+  {
+   "kind": "component",
+   "title": "See it in action",
+   "id": "in-action",
+   "tone": "base",
+   "tight": false,
+   "component": "edugenie-in-action",
+   "data": {
+    "eyebrow": "See it in action",
+    "title": "From disconnected processes to connected operations.",
+    "lede": "The same service business, before and after. Scroll to follow one enquiry from first contact to the numbers leadership sees.",
+    "before": {
+     "title": "Before",
+     "items": [
+      "Leads kept in personal phones and spreadsheets",
+      "Quotes and payments confirmed by screenshot",
+      "Invoices typed up by hand",
+      "Assignments passed on by message",
+      "Follow-ups remembered, or missed"
+     ]
+    },
+    "after": {
+     "title": "With EduGenie",
+     "note": "Every stage here is an EduGenie capability, taken from a real workflow."
+    },
+    "stages": [
+     {
+      "label": "Enquiry",
+      "engine": "crm",
+      "text": "Leads arrive from social media, referrals, calls and walk-ins and are shared fairly across the sales team."
+     },
+     {
+      "label": "Approval",
+      "engine": "crm",
+      "text": "The client accepts the quote and pays through a link sent by WhatsApp or email."
+     },
+     {
+      "label": "Processing",
+      "engine": "crm",
+      "text": "Accounts matches the payment, the invoice goes out automatically, and a specialist is assigned within the hour."
+     },
+     {
+      "label": "Completion",
+      "engine": "erp",
+      "text": "The service is delivered on schedule, and the next cycle is reminded a day in advance."
+     },
+     {
+      "label": "Analytics",
+      "engine": "crm",
+      "text": "Delays raise alerts to team leads, and conversion and SLA performance show on one dashboard."
+     }
+    ],
+    "example": "Example: a diet and nutrition service, from Blue Cloud's CRM workflow material."
+   }
   },
   {
    "kind": "html",
@@ -1287,9 +1875,9 @@
  },
  "pager": [],
  "cta": {
-  "title": "Map one real workflow with us.",
-  "text": "Tell us your industry, the systems you use today, the first workflow you want to fix and your deployment requirements. We will come back with a scoped demo or pilot.",
-  "subject": "EduGenie: map a workflow",
-  "body": "Industry:\nSystems we use today:\nFirst workflow to fix:\nDeployment requirements:\n"
+  "title": "Your operations. One connected platform.",
+  "text": "Explore EduGenie with one of your own workflows, or schedule an enterprise demonstration. Tell us your industry, the systems you use today and the first workflow to connect.",
+  "subject": "EduGenie: enterprise demonstration",
+  "body": "Industry:\nSystems we use today:\nFirst workflow to connect:\nDeployment requirements:\n"
  }
 }
