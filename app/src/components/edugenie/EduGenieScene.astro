@@ -1,0 +1,145 @@
+---
+/* Original, schematic illustration for one industry experience (no photography, no real
+   organisations). Decorative: the panel text carries the meaning. Colour comes from --e/--et. */
+import type { IndustryKey } from './engines';
+
+interface Props { industry: IndustryKey }
+const { industry } = Astro.props;
+
+const origins = [
+  { y: 34, name: 'Uganda' },
+  { y: 78, name: 'Bangladesh' },
+  { y: 122, name: 'UAE' },
+  { y: 166, name: 'Kenya' },
+];
+const depts = ['HR', 'Finance', 'Procurement', 'Services'];
+const life = ['Admissions', 'Classes', 'Exams', 'Fees', 'Parents'];
+const offices = [
+  { x: 52, y: 44, name: 'India' },
+  { x: 308, y: 44, name: 'UAE' },
+  { x: 308, y: 158, name: 'UK' },
+  { x: 52, y: 158, name: 'Africa' },
+];
+---
+
+<div class="egs" aria-hidden="true">
+  <svg viewBox="0 0 360 200" role="presentation">
+    <defs>
+      <pattern id={`egs-dots-${industry}`} width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="1" class="egs-dot"></circle>
+      </pattern>
+    </defs>
+    <rect width="360" height="200" fill={`url(#egs-dots-${industry})`}></rect>
+
+    {
+      industry === 'health' && (
+        <g>
+          {origins.map((o) => (
+            <g>
+              <path class="egs-flow" d={`M88 ${o.y} C 160 ${o.y}, 176 150, 248 150`} />
+              <circle class="egs-pin" cx="80" cy={o.y} r="6" />
+              <text class="egs-t" x="68" y={o.y + 4} text-anchor="end">{o.name}</text>
+            </g>
+          ))}
+          <rect class="egs-bld" x="240" y="62" width="96" height="112" rx="6" />
+          <rect class="egs-sign" x="276" y="76" width="24" height="24" rx="5" />
+          <path class="egs-cross" d="M288 81v14M281 88h14" />
+          {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <rect class="egs-win" x={250 + c * 21} y={112 + r * 16} width="12" height="9" rx="1.5" />))}
+          <rect class="egs-door" x="276" y="150" width="24" height="24" rx="2" />
+          <text class="egs-t egs-t--k" x="288" y="192" text-anchor="middle">Hospital · India</text>
+        </g>
+      )
+    }
+
+    {
+      industry === 'gov' && (
+        <g>
+          <path class="egs-bld" d="M140 70h80v-6l-40-22-40 22z" />
+          {[0, 1, 2, 3].map((c) => <rect class="egs-win" x={148 + c * 19} y="72" width="8" height="34" rx="1.5" />)}
+          <rect class="egs-bld" x="134" y="106" width="92" height="8" rx="2" />
+          {depts.map((d, i) => {
+            const x = 18 + i * 86;
+            return (
+              <g>
+                <path class="egs-flow" d={`M180 114 C 180 136, ${x + 36} 128, ${x + 36} 148`} />
+                <rect class="egs-card" x={x} y="148" width="72" height="34" rx="7" />
+                <text class="egs-t" x={x + 36} y="169" text-anchor="middle">{d}</text>
+                <circle class="egs-ok" cx={x + 66} cy="150" r="7" />
+                <path class="egs-tick" d={`M${x + 62.5} 150l2.5 2.5 4.5-4.5`} />
+              </g>
+            );
+          })}
+          <text class="egs-t egs-t--k" x="180" y="30" text-anchor="middle">Department · approvals</text>
+        </g>
+      )
+    }
+
+    {
+      industry === 'edu' && (
+        <g>
+          <ellipse class="egs-flow" cx="180" cy="104" rx="150" ry="74" />
+          <rect class="egs-bld" x="140" y="78" width="80" height="58" rx="5" />
+          <path class="egs-bld" d="M132 80h96l-48-26z" />
+          {[0, 1, 2].map((c) => <rect class="egs-win" x={150 + c * 22} y="92" width="14" height="10" rx="1.5" />)}
+          <rect class="egs-door" x="170" y="114" width="20" height="22" rx="2" />
+          {life.map((l, i) => {
+            const a = (-90 + i * 72) * (Math.PI / 180);
+            const x = 180 + 150 * Math.cos(a);
+            const y = 104 + 74 * Math.sin(a);
+            return (
+              <g>
+                <rect class="egs-card" x={x - 38} y={y - 13} width="76" height="26" rx="13" />
+                <text class="egs-t" x={x} y={y + 4} text-anchor="middle">{l}</text>
+              </g>
+            );
+          })}
+        </g>
+      )
+    }
+
+    {
+      industry === 'ent' && (
+        <g>
+          {offices.map((o) => (
+            <path class="egs-flow" d={`M${o.x} ${o.y} L180 100`} />
+          ))}
+          <rect class="egs-sign" x="132" y="76" width="96" height="48" rx="10" />
+          <text class="egs-t egs-t--k" x="180" y="97" text-anchor="middle">Group view</text>
+          <text class="egs-t" x="180" y="112" text-anchor="middle">one dashboard</text>
+          {offices.map((o) => (
+            <g>
+              <rect class="egs-bld" x={o.x - 16} y={o.y - 26} width="32" height="42" rx="3" />
+              {[0, 1, 2].map((r) => <rect class="egs-win" x={o.x - 10} y={o.y - 20 + r * 11} width="20" height="5" rx="1" />)}
+              <text class="egs-t" x={o.x} y={o.y + 30} text-anchor="middle">{o.name}</text>
+            </g>
+          ))}
+        </g>
+      )
+    }
+  </svg>
+  <span class="egs-cap">Illustration</span>
+</div>
+
+<style>
+  .egs { position: relative; border-radius: var(--radius-card); overflow: hidden; border: 1px solid color-mix(in oklab, var(--e) 35%, var(--color-line)); background: radial-gradient(120% 120% at 80% 0%, color-mix(in oklab, var(--e) 16%, var(--color-surface)), var(--color-bg-alt) 70%); }
+  .egs svg { display: block; width: 100%; height: auto; }
+  .egs-cap { position: absolute; right: 10px; bottom: 8px; font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); }
+  .egs-dot { fill: color-mix(in oklab, var(--e) 22%, transparent); }
+  .egs-flow { fill: none; stroke: var(--e); stroke-width: 1.6; stroke-dasharray: 4 5; opacity: 0.85; }
+  .egs-pin { fill: var(--et); stroke: color-mix(in oklab, var(--e) 40%, transparent); stroke-width: 5; }
+  .egs-bld { fill: color-mix(in oklab, var(--e) 14%, var(--color-surface-2)); stroke: color-mix(in oklab, var(--e) 55%, transparent); stroke-width: 1.2; }
+  .egs-win { fill: color-mix(in oklab, var(--et) 40%, transparent); }
+  .egs-door { fill: color-mix(in oklab, var(--e) 35%, var(--color-bg)); }
+  .egs-sign { fill: color-mix(in oklab, var(--e) 30%, var(--color-surface)); stroke: var(--e); stroke-width: 1.2; }
+  .egs-cross { stroke: var(--color-white); stroke-width: 3; stroke-linecap: round; }
+  .egs-card { fill: var(--color-surface); stroke: color-mix(in oklab, var(--e) 50%, transparent); stroke-width: 1.2; }
+  .egs-ok { fill: var(--e); }
+  .egs-tick { fill: none; stroke: var(--color-bg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .egs-t { font-family: var(--font-sans); font-size: 10.5px; fill: var(--color-ink-2); }
+  .egs-t--k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--et); }
+
+  @keyframes egs-dash { to { stroke-dashoffset: -18; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.is-live) .egs-flow { animation: egs-dash 1.2s linear infinite; }
+  }
+</style>

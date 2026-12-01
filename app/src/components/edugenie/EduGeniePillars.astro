@@ -1,0 +1,114 @@
+---
+/* "What is EduGenie?": four capability pillars, each with module-backed examples and the
+   engines that power it. Plain language first; engines are named, not explained, here. */
+import { ENGINES, PILLAR_ICONS, RECORD_ICON, SVG_ATTRS, type EngineKey, type PillarKey } from './engines';
+
+interface Props {
+  data: {
+    eyebrow: string;
+    title: string;
+    lede: string;
+    pillars: { key: PillarKey; title: string; sub: string; items: string[]; engines: EngineKey[] }[];
+    note: string;
+  };
+}
+const { data } = Astro.props;
+---
+
+<div class="egp" data-egp>
+  <header class="mb-8 max-w-3xl md:mb-10">
+    <p class="eyebrow mb-3 !text-[var(--accent-text)]">{data.eyebrow}</p>
+    <h2 class="text-section">{data.title}</h2>
+    <p class="mt-4 text-lede text-ink-2">{data.lede}</p>
+  </header>
+
+  <ul class="egp-grid">
+    {
+      data.pillars.map((p, i) => (
+        <li class="egp-card" style={`--i: ${i}`}>
+          <span class="egp-ic">
+            <svg {...SVG_ATTRS} set:html={PILLAR_ICONS[p.key]} />
+          </span>
+          <h3>{p.title}</h3>
+          <p class="egp-sub">{p.sub}</p>
+          <ul class="egp-items">
+            {p.items.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+          <p class="egp-by">
+            <span>Powered by</span>
+            {p.engines.map((e) => (
+              <b>{ENGINES[e].name}</b>
+            ))}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="egp-note">
+    <span class="egp-rec"><svg {...SVG_ATTRS} set:html={RECORD_ICON} /></span>
+    {data.note}
+  </p>
+</div>
+
+<style>
+  .egp-grid { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: minmax(0, 1fr); }
+  .egp-card {
+    display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2.2vw, 24px); border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+    background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 10%, var(--color-surface)), var(--color-surface) 55%);
+  }
+  .egp-ic {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--accent-text);
+    background: color-mix(in oklab, var(--accent) 18%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+  }
+  .egp-ic :global(svg) { width: 22px; height: 22px; }
+  .egp-card h3 { font-size: 1.2rem; }
+  .egp-sub { margin-top: -4px; font-size: var(--text-small); color: var(--color-ink-3); }
+  .egp-items { display: grid; gap: 7px; padding-top: 12px; border-top: 1px solid var(--color-line-soft); }
+  .egp-items li { position: relative; padding-left: 20px; font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-2); }
+  .egp-items li::before {
+    content: ''; position: absolute; left: 1px; top: 0.35em; width: 10px; height: 6px;
+    border-left: 2px solid var(--accent-text); border-bottom: 2px solid var(--accent-text); transform: rotate(-45deg);
+  }
+  .egp-by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .egp-by span { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); }
+  .egp-by b {
+    padding: 2px 8px; border-radius: 999px; font-size: var(--text-label); font-weight: 600; color: var(--accent-text);
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  .egp-note {
+    display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 14px 18px; border-radius: var(--radius-card);
+    border: 1px dashed color-mix(in oklab, var(--accent) 45%, transparent); font-size: var(--text-small); color: var(--color-ink-2);
+  }
+  .egp-rec { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .egp-rec :global(svg) { width: 17px; height: 17px; }
+
+  @media (min-width: 640px) { .egp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .egp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .egp[data-anim] .egp-card {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.5s var(--ease-out) calc(var(--i) * 0.09s), transform 0.5s var(--ease-out) calc(var(--i) * 0.09s);
+  }
+  .egp.is-in .egp-card { opacity: 1; transform: none; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-egp]').forEach((el) => {
+    if (!('IntersectionObserver' in window)) return;
+    el.dataset.anim = '';
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+        io.disconnect();
+      },
+      // any part entering the lower viewport triggers it, however tall the section is
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' },
+    );
+    io.observe(el);
+  });
+</script>

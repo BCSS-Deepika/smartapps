@@ -14,6 +14,8 @@ import ModuleExplorer from '@/components/module/ModuleExplorer';
 import EduGenieMap from '@/components/edugenie/EduGenieMap.astro';
 import EduGenieEngines from '@/components/edugenie/EduGenieEngines.astro';
 import EduGenieWorlds from '@/components/edugenie/EduGenieWorlds.astro';
+import EduGeniePillars from '@/components/edugenie/EduGeniePillars.astro';
+import EduGenieInAction from '@/components/edugenie/EduGenieInAction.astro';
 import { accentStyle } from '@/lib/accent';
 import { bySlug, productUrl } from '@/data/products';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
@@ -72,7 +74,12 @@ interface Content {
 }
 
 /* Typed sections a product can select by name, for content too structured for an HTML string. */
-const COMPONENTS = { 'edugenie-engines': EduGenieEngines, 'edugenie-worlds': EduGenieWorlds };
+const COMPONENTS = {
+  'edugenie-pillars': EduGeniePillars,
+  'edugenie-worlds': EduGenieWorlds,
+  'edugenie-engines': EduGenieEngines,
+  'edugenie-in-action': EduGenieInAction,
+};
 
 export function getStaticPaths() {
   const files = import.meta.glob<{ default: Content }>('../../content/products/*.json', {
@@ -197,10 +204,10 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
         </Section>
       ) : s.kind === 'component' && s.component && COMPONENTS[s.component] ? (
         (() => {
-          const C = COMPONENTS[s.component!];
+          const C = COMPONENTS[s.component!] as any;
           return (
             <Section id={s.id ?? undefined} tone={tones[i]} rule title={s.title || undefined}>
-              <C data={s.data} />
+              <C data={s.data} modules={c.modules.items} />
             </Section>
           );
         })()

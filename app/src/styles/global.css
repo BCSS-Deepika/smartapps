@@ -70,12 +70,13 @@
   --color-draft: #5b3fa8;  --color-draft-text: #c7b6f5;
   --color-field: #1e7f4f;  --color-field-text: #7fe0b0;
 
-  /* EduGenie engines: hue for nodes, rules and icons; -text tint for words on dark.
-     Checked: tints >= 8.5:1 and hues >= 4:1 on bg, surface and surface-2. */
-  --color-eng-lms: #2bb5c9;  --color-eng-lms-text: #86e0ec;
-  --color-eng-hrms: #8b6cf0; --color-eng-hrms-text: #c9b8ff;
-  --color-eng-erp: #19a99a;  --color-eng-erp-text: #74ddd0;
-  --color-eng-crm: #6a8cff;  --color-eng-crm-text: #b3c6ff;
+  /* EduGenie industries: hue for markers, rules and icons; -text tint for words on dark.
+     One colour per industry, used only to identify it. Checked: tints >= 8.8:1 and
+     hues >= 4.7:1 on bg, surface and surface-2. */
+  --color-ind-health: #19b8a6; --color-ind-health-text: #7fe0d4;
+  --color-ind-gov: #4b91e8;    --color-ind-gov-text: #a3c8f7;
+  --color-ind-edu: #9c83e8;    --color-ind-edu-text: #cdbff6;
+  --color-ind-ent: #e7b75a;    --color-ind-ent-text: #f2d49a;
 
   /* integration maturity, so a proposed link never reads as live */
   --color-established: #8fe6bc;

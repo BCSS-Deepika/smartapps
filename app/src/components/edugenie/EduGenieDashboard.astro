@@ -1,0 +1,95 @@
+---
+/* A live-looking, illustrative dashboard for one industry experience. Sample data only, and
+   labelled so; it shows the kind of view EduGenie gives, not a customer's figures. */
+interface Props {
+  dash: {
+    title: string;
+    kpis: { label: string; value: string }[];
+    chart: { title: string; bars: { label: string; value: number }[] };
+    feed: { text: string; when: string }[];
+  };
+}
+const { dash } = Astro.props;
+const max = Math.max(...dash.chart.bars.map((b) => b.value));
+---
+
+<div class="egd" aria-label={`Illustrative screen with sample data: ${dash.title}`} role="img">
+  <div class="egd-top">
+    <span class="egd-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <b>{dash.title}</b>
+    <span class="egd-tag">Illustrative · sample data</span>
+  </div>
+  <div class="egd-body" aria-hidden="true">
+    <ul class="egd-kpis">
+      {
+        dash.kpis.map((k) => (
+          <li>
+            <b>{k.value}</b>
+            <span>{k.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="egd-chart">
+      <p>{dash.chart.title}</p>
+      <div class="egd-bars">
+        {
+          dash.chart.bars.map((b, i) => (
+            <div style={`--h: ${Math.round((b.value / max) * 100)}%; --i: ${i}`}>
+              <i />
+              <span>{b.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="egd-feed">
+      <p><span class="egd-live"></span>Activity</p>
+      <ul>
+        {
+          dash.feed.map((f) => (
+            <li>
+              <span>{f.text}</span>
+              <em>{f.when}</em>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .egd {
+    border-radius: var(--radius-card); overflow: hidden; border: 1px solid color-mix(in oklab, var(--e) 30%, var(--color-line));
+    background: linear-gradient(160deg, color-mix(in oklab, var(--color-surface-2) 92%, transparent), color-mix(in oklab, var(--color-surface) 96%, transparent));
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); backdrop-filter: blur(6px);
+  }
+  .egd-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--color-line-soft); }
+  .egd-top b { flex: 1; min-width: 0; font-size: 0.8125rem; color: var(--color-white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .egd-dots { display: flex; gap: 5px; }
+  .egd-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-line-strong); }
+  .egd-tag { flex: none; padding: 2px 7px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-2); border: 1px solid var(--color-line-strong); }
+  .egd-body { display: grid; gap: 12px; padding: 14px; }
+  .egd-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .egd-kpis li { padding: 10px; border-radius: 10px; background: color-mix(in oklab, var(--e) 8%, var(--color-bg-alt)); border: 1px solid var(--color-line-soft); }
+  .egd-kpis b { display: block; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.1; color: var(--et); }
+  .egd-kpis span { display: block; margin-top: 3px; font-size: 0.6875rem; line-height: 1.3; color: var(--color-ink-3); }
+  .egd-chart p, .egd-feed p { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); }
+  .egd-bars { display: flex; align-items: flex-end; gap: 8px; height: 84px; margin-top: 8px; }
+  .egd-bars > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; min-width: 0; }
+  .egd-bars i { display: block; width: 100%; height: var(--h); border-radius: 4px 4px 1px 1px; background: linear-gradient(var(--et), color-mix(in oklab, var(--e) 55%, transparent)); }
+  .egd-bars span { max-width: 100%; font-size: 0.625rem; color: var(--color-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .egd-feed ul { display: grid; gap: 6px; margin-top: 8px; }
+  .egd-feed li { display: flex; justify-content: space-between; gap: 10px; font-size: 0.75rem; line-height: 1.35; color: var(--color-ink-2); }
+  .egd-feed em { flex: none; font-style: normal; font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-3); }
+  .egd-live { width: 7px; height: 7px; border-radius: 50%; background: var(--et); box-shadow: 0 0 0 3px color-mix(in oklab, var(--e) 25%, transparent); }
+
+  /* bars grow the first time the panel is shown; still by default */
+  :global(.egw-panel[data-anim]) .egd-bars i { transform: scaleY(0.08); transform-origin: bottom; transition: transform 0.7s var(--ease-out) calc(var(--i) * 0.07s); }
+  :global(.egw-panel.is-in) .egd-bars i { transform: none; }
+  @keyframes egd-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in oklab, var(--e) 0%, transparent); } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.is-live) .egd-live { animation: egd-pulse 1.8s ease-in-out infinite; }
+  }
+</style>
