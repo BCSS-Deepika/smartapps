@@ -123,7 +123,8 @@ const offices = [
 <style>
   .egs { position: relative; border-radius: var(--radius-card); overflow: hidden; border: 1px solid color-mix(in oklab, var(--e) 35%, var(--color-line)); background: radial-gradient(120% 120% at 80% 0%, color-mix(in oklab, var(--e) 16%, var(--color-surface)), var(--color-bg-alt) 70%); }
   .egs svg { display: block; width: 100%; height: auto; }
-  .egs-cap { position: absolute; right: 10px; bottom: 8px; font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); }
+  /* below the drawing, never over it: every scene uses a different corner for its own labels */
+  .egs-cap { display: block; padding: 6px 10px 7px; text-align: right; border-top: 1px solid color-mix(in oklab, var(--e) 20%, var(--color-line)); font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); }
   .egs-dot { fill: color-mix(in oklab, var(--e) 22%, transparent); }
   .egs-flow { fill: none; stroke: var(--e); stroke-width: 1.6; stroke-dasharray: 4 5; opacity: 0.85; }
   .egs-pin { fill: var(--et); stroke: color-mix(in oklab, var(--e) 40%, transparent); stroke-width: 5; }

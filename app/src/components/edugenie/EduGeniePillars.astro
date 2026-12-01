@@ -1,99 +1,118 @@
 ---
-/* "What is EduGenie?": four capability pillars, each with module-backed examples and the
-   engines that power it. Plain language first; engines are named, not explained, here. */
-import { ENGINES, PILLAR_ICONS, RECORD_ICON, SVG_ATTRS, type EngineKey, type PillarKey } from './engines';
+/* "What it actually does": four capabilities, each a large illustration, a title, one sentence
+   and the engines behind it. No bullet lists, no bordered cards. */
+import { ENGINES, type EngineKey, type PillarKey } from './engines';
 
 interface Props {
   data: {
     eyebrow: string;
     title: string;
     lede: string;
-    pillars: { key: PillarKey; title: string; sub: string; items: string[]; engines: EngineKey[] }[];
-    note: string;
+    pillars: { key: PillarKey; title: string; text: string; engines: EngineKey[] }[];
   };
 }
 const { data } = Astro.props;
 ---
 
 <div class="egp" data-egp>
-  <header class="mb-8 max-w-3xl md:mb-10">
-    <p class="eyebrow mb-3 !text-[var(--accent-text)]">{data.eyebrow}</p>
-    <h2 class="text-section">{data.title}</h2>
-    <p class="mt-4 text-lede text-ink-2">{data.lede}</p>
+  <header class="egp-head">
+    <p class="egp-eyebrow">{data.eyebrow}</p>
+    <h2>{data.title}</h2>
+    <p class="egp-lede">{data.lede}</p>
   </header>
 
   <ul class="egp-grid">
     {
       data.pillars.map((p, i) => (
-        <li class="egp-card" style={`--i: ${i}`}>
-          <span class="egp-ic">
-            <svg {...SVG_ATTRS} set:html={PILLAR_ICONS[p.key]} />
-          </span>
+        <li style={`--i: ${i}`}>
+          <div class="egp-art" aria-hidden="true">
+            <svg viewBox="0 0 200 120">
+              {p.key === 'people' && (
+                <g>
+                  <circle class="a-soft" cx="62" cy="52" r="18" /><path class="a-soft" d="M34 100a28 24 0 0 1 56 0z" />
+                  <circle class="a-mid" cx="138" cy="52" r="18" /><path class="a-mid" d="M110 100a28 24 0 0 1 56 0z" />
+                  <circle class="a-main" cx="100" cy="44" r="22" /><path class="a-main" d="M64 104a36 30 0 0 1 72 0z" />
+                  <rect class="a-card" x="140" y="14" width="44" height="28" rx="5" /><rect class="a-line" x="148" y="22" width="20" height="4" rx="2" /><rect class="a-line" x="148" y="30" width="28" height="4" rx="2" />
+                </g>
+              )}
+              {p.key === 'process' && (
+                <g>
+                  <path class="a-path" d="M44 60h44M112 60h44" />
+                  <rect class="a-soft" x="14" y="40" width="40" height="40" rx="10" />
+                  <rect class="a-mid" x="80" y="40" width="40" height="40" rx="10" />
+                  <rect class="a-main" x="146" y="40" width="40" height="40" rx="10" />
+                  <path class="a-tick" d="M156 60l7 7 13-14" />
+                  <circle class="a-dot" cx="100" cy="60" r="6" />
+                  <path class="a-path a-path--soft" d="M34 86c0 18 132 18 132 0" />
+                </g>
+              )}
+              {p.key === 'resource' && (
+                <g>
+                  <rect class="a-soft" x="20" y="64" width="44" height="40" rx="6" /><rect class="a-mid" x="34" y="28" width="44" height="38" rx="6" />
+                  <ellipse class="a-main" cx="128" cy="98" rx="24" ry="7" /><rect class="a-main" x="104" y="74" width="48" height="24" />
+                  <ellipse class="a-mid" cx="128" cy="74" rx="24" ry="7" /><rect class="a-mid" x="104" y="56" width="48" height="18" />
+                  <ellipse class="a-soft" cx="128" cy="56" rx="24" ry="7" />
+                  <rect class="a-card" x="160" y="20" width="28" height="40" rx="5" /><rect class="a-line" x="166" y="28" width="16" height="4" rx="2" /><rect class="a-line" x="166" y="36" width="12" height="4" rx="2" />
+                </g>
+              )}
+              {p.key === 'bi' && (
+                <g>
+                  <rect class="a-card" x="16" y="14" width="168" height="94" rx="10" />
+                  <rect class="a-soft" x="34" y="66" width="18" height="30" rx="3" /><rect class="a-mid" x="62" y="54" width="18" height="42" rx="3" />
+                  <rect class="a-soft" x="90" y="60" width="18" height="36" rx="3" /><rect class="a-main" x="118" y="40" width="18" height="56" rx="3" />
+                  <rect class="a-mid" x="146" y="48" width="18" height="48" rx="3" />
+                  <path class="a-path" d="M34 58 72 44l34 8 36-26 26 6" /><circle class="a-dot" cx="168" cy="32" r="5" />
+                </g>
+              )}
+            </svg>
+          </div>
           <h3>{p.title}</h3>
-          <p class="egp-sub">{p.sub}</p>
-          <ul class="egp-items">
-            {p.items.map((x) => (
-              <li>{x}</li>
-            ))}
-          </ul>
+          <p>{p.text}</p>
           <p class="egp-by">
-            <span>Powered by</span>
             {p.engines.map((e) => (
-              <b>{ENGINES[e].name}</b>
+              <span>{ENGINES[e].name}</span>
             ))}
           </p>
         </li>
       ))
     }
   </ul>
-
-  <p class="egp-note">
-    <span class="egp-rec"><svg {...SVG_ATTRS} set:html={RECORD_ICON} /></span>
-    {data.note}
-  </p>
 </div>
 
 <style>
-  .egp-grid { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: minmax(0, 1fr); }
-  .egp-card {
-    display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2.2vw, 24px); border-radius: var(--radius-card);
-    border: 1px solid var(--color-line);
-    background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 10%, var(--color-surface)), var(--color-surface) 55%);
+  .egp-head { max-width: 46rem; margin-bottom: clamp(32px, 5vw, 56px); }
+  .egp-eyebrow { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+  .egp-head h2 { margin-top: 12px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.03em; }
+  .egp-lede { margin-top: 16px; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+
+  .egp-grid { display: grid; gap: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 32px); grid-template-columns: minmax(0, 1fr); }
+  .egp-grid > li { display: flex; flex-direction: column; gap: 10px; }
+  .egp-art {
+    display: grid; place-items: center; aspect-ratio: 5 / 3; margin-bottom: 8px; border-radius: 22px;
+    background: radial-gradient(120% 120% at 20% 0%, color-mix(in oklab, var(--accent) 14%, var(--color-surface)), var(--color-bg-alt) 70%);
   }
-  .egp-ic {
-    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--accent-text);
-    background: color-mix(in oklab, var(--accent) 18%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
-  }
-  .egp-ic :global(svg) { width: 22px; height: 22px; }
-  .egp-card h3 { font-size: 1.2rem; }
-  .egp-sub { margin-top: -4px; font-size: var(--text-small); color: var(--color-ink-3); }
-  .egp-items { display: grid; gap: 7px; padding-top: 12px; border-top: 1px solid var(--color-line-soft); }
-  .egp-items li { position: relative; padding-left: 20px; font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-2); }
-  .egp-items li::before {
-    content: ''; position: absolute; left: 1px; top: 0.35em; width: 10px; height: 6px;
-    border-left: 2px solid var(--accent-text); border-bottom: 2px solid var(--accent-text); transform: rotate(-45deg);
-  }
-  .egp-by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; }
-  .egp-by span { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); }
-  .egp-by b {
-    padding: 2px 8px; border-radius: 999px; font-size: var(--text-label); font-weight: 600; color: var(--accent-text);
-    border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
-  }
-  .egp-note {
-    display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 14px 18px; border-radius: var(--radius-card);
-    border: 1px dashed color-mix(in oklab, var(--accent) 45%, transparent); font-size: var(--text-small); color: var(--color-ink-2);
-  }
-  .egp-rec { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 16%, transparent); }
-  .egp-rec :global(svg) { width: 17px; height: 17px; }
+  .egp-art svg { width: 78%; height: auto; }
+  .egp-grid h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); letter-spacing: -0.02em; }
+  .egp-grid p { font-size: var(--text-body); line-height: 1.6; color: var(--color-ink-2); }
+  .egp-by { display: flex; flex-wrap: wrap; gap: 6px; }
+  .egp-by span { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.08em; color: var(--accent-text); }
+  .egp-by span + span::before { content: '·'; margin-right: 6px; color: var(--color-ink-3); }
+
+  .a-main { fill: var(--accent); }
+  .a-mid { fill: color-mix(in oklab, var(--accent) 55%, var(--color-surface)); }
+  .a-soft { fill: color-mix(in oklab, var(--accent) 25%, var(--color-surface)); }
+  .a-card { fill: var(--color-surface); stroke: color-mix(in oklab, var(--accent) 35%, var(--color-line)); stroke-width: 1.5; }
+  .a-line { fill: color-mix(in oklab, var(--accent) 35%, var(--color-surface)); }
+  .a-path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .a-path--soft { stroke: color-mix(in oklab, var(--accent) 35%, transparent); stroke-dasharray: 4 6; }
+  .a-tick { fill: none; stroke: var(--color-surface); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .a-dot { fill: var(--accent-text); }
 
   @media (min-width: 640px) { .egp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1200px) { .egp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .egp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-  .egp[data-anim] .egp-card {
-    opacity: 0; transform: translateY(14px);
-    transition: opacity 0.5s var(--ease-out) calc(var(--i) * 0.09s), transform 0.5s var(--ease-out) calc(var(--i) * 0.09s);
-  }
-  .egp.is-in .egp-card { opacity: 1; transform: none; }
+  .egp[data-anim] .egp-grid > li { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease-out) calc(var(--i) * 0.1s), transform 0.6s var(--ease-out) calc(var(--i) * 0.1s); }
+  .egp.is-in .egp-grid > li { opacity: 1; transform: none; }
 </style>
 
 <script>
@@ -106,7 +125,6 @@ const { data } = Astro.props;
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
         io.disconnect();
       },
-      // any part entering the lower viewport triggers it, however tall the section is
       { threshold: 0, rootMargin: '0px 0px -12% 0px' },
     );
     io.observe(el);

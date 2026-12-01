@@ -1,7 +1,9 @@
 ---
-/* "The ecosystem": four engines, 62 modules, one shared record. Each engine opens into
-   capability clusters; every module name comes from the module data, and the build fails if a
-   module is missing or listed twice, so this view cannot drift from the catalogue below. */
+/* "How the platform works": four operational engines (52 core modules) on one shared record,
+   plus the optional 10-module Centre of Excellence. Each engine leads with its count; its
+   capability groups and modules sit behind one disclosure. Trust and reference figures are folded
+   into two disclosures at the end. Every module name comes from the module data, and the build
+   fails if a module is missing or listed twice, so this view cannot drift from the catalogue. */
 import { ENGINES, RECORD_ICON, SVG_ATTRS, type EngineKey } from './engines';
 
 interface Mod { id: string; name: string }
@@ -10,9 +12,17 @@ interface Props {
     eyebrow: string;
     title: string;
     lede: string;
+    stats: { value: string; label: string }[];
     engines: { engine: EngineKey; title: string; outcome: string; clusters: { name: string; ids: string[] }[] }[];
     shared: { title: string; text: string };
     coe: { title: string; text: string; ids: string[]; link: string };
+    trust: {
+      title: string;
+      integrations: { title: string; status: string; items: { name: string; use: string }[] };
+      boundaries: { title: string; items: { title: string; text: string }[] };
+      security: { title: string; items: string[]; note: string };
+    };
+    figures: { title: string; note: string; items: { value: string; label: string }[] };
     catalogue: string;
   };
   modules: Mod[];
@@ -24,80 +34,146 @@ const missing = modules.filter((m) => !used.includes(m.id)).map((m) => m.id);
 const unknown = used.filter((id) => !byId.has(id));
 const twice = used.filter((id, i) => used.indexOf(id) !== i);
 if (missing.length || unknown.length || twice.length)
-  throw new Error(`EduGenie ecosystem out of sync with modules: missing ${missing}; unknown ${unknown}; duplicated ${twice}`);
+  throw new Error(`EduGenie architecture out of sync with modules: missing ${missing}; unknown ${unknown}; duplicated ${twice}`);
 const count = (e: (typeof data.engines)[number]) => e.clusters.reduce((n, c) => n + c.ids.length, 0);
 let dot = 0;
 ---
 
 <div class="ege" data-ege>
-  <header class="mb-8 max-w-3xl md:mb-10">
-    <p class="eyebrow mb-3 !text-[var(--accent-text)]">{data.eyebrow}</p>
-    <h2 class="text-section">{data.title}</h2>
-    <p class="mt-4 text-lede text-ink-2">{data.lede}</p>
+  <header class="ege-head">
+    <p class="ege-eyebrow">{data.eyebrow}</p>
+    <h2>{data.title}</h2>
+    <p class="ege-lede">{data.lede}</p>
   </header>
 
-  <ul class="ege-grid">
+  <dl class="ege-stats">
     {
-      data.engines.map((e, i) => (
-        <li class="ege-card" style={`--i: ${i}`}>
-          <div class="ege-head">
-            <span class="ege-ic">
-              <svg {...SVG_ATTRS} set:html={ENGINES[e.engine].icon} />
-            </span>
-            <span class="ege-k">
-              {String(i + 1).padStart(2, '0')} · {ENGINES[e.engine].verb}
-            </span>
-            <span class="ege-count">{count(e)} modules</span>
-          </div>
-          <h3>{e.title}</h3>
-          <p class="ege-out">{e.outcome}</p>
-          <div class="ege-clusters">
-            {e.clusters.map((c) => (
-              <details>
-                <summary>
-                  <span class="ege-cn">{c.name}</span>
-                  <span class="ege-dots" aria-hidden="true">
-                    {c.ids.map(() => (
-                      <i style={`--d: ${dot++}`} />
-                    ))}
-                  </span>
-                  <span class="ege-num">{c.ids.length}</span>
-                </summary>
-                <ul>
-                  {c.ids.map((id) => (
-                    <li>
-                      <a href={`#${id}`}>{byId.get(id)!.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-        </li>
+      data.stats.map((s) => (
+        <div>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
       ))
     }
-  </ul>
+  </dl>
 
-  <div class="ege-shared">
-    <span class="ege-ic"><svg {...SVG_ATTRS} set:html={RECORD_ICON} /></span>
-    <div>
-      <b>{data.shared.title}</b>
-      <p>{data.shared.text}</p>
+  <div class="ege-arch">
+    <ul class="ege-grid">
+      {
+        data.engines.map((e, i) => (
+          <li class="ege-card" style={`--i: ${i}`}>
+            <div class="ege-top">
+              <span class="ege-ic">
+                <svg {...SVG_ATTRS} set:html={ENGINES[e.engine].icon} />
+              </span>
+              <span class="ege-k">{ENGINES[e.engine].verb}</span>
+            </div>
+            <h3>{e.title}</h3>
+            <p class="ege-n">
+              <b>{count(e)}</b> modules
+            </p>
+            <p class="ege-out">{e.outcome}</p>
+            <details>
+              <summary>
+                <span>Capability groups</span>
+                <span class="ege-dots" aria-hidden="true">
+                  {e.clusters.flatMap((c) => c.ids).map(() => (
+                    <i style={`--d: ${dot++}`} />
+                  ))}
+                </span>
+              </summary>
+              <div class="ege-groups">
+                {e.clusters.map((c) => (
+                  <div>
+                    <b>{c.name}</b>
+                    <ul>
+                      {c.ids.map((id) => (
+                        <li>
+                          <a href={`#${id}`}>{byId.get(id)!.name}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="ege-shared">
+      <span class="ege-ic"><svg {...SVG_ATTRS} set:html={RECORD_ICON} /></span>
+      <div>
+        <b>{data.shared.title}</b>
+        <p>{data.shared.text}</p>
+      </div>
+    </div>
+
+    <div class="ege-coe">
+      <div>
+        <p class="ege-k">Optional programme</p>
+        <b>{data.coe.title}</b>
+        <p>{data.coe.text}</p>
+      </div>
+      <span class="ege-dots ege-dots--coe" aria-hidden="true">
+        {data.coe.ids.map(() => <i style={`--d: ${dot++}`} />)}
+      </span>
+      <a href={`#${data.coe.ids[0]}`}>
+        {data.coe.link} <span aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 
-  <div class="ege-coe">
-    <div>
-      <p class="ege-k">Optional</p>
-      <b>{data.coe.title}</b>
-      <p>{data.coe.text}</p>
-    </div>
-    <span class="ege-dots ege-dots--coe" aria-hidden="true">
-      {data.coe.ids.map(() => <i style={`--d: ${dot++}`} />)}
-    </span>
-    <a href={`#${data.coe.ids[0]}`}>
-      {data.coe.link} <span aria-hidden="true">→</span>
-    </a>
+  <div class="ege-more">
+    <details>
+      <summary>{data.trust.title}</summary>
+      <div class="ege-trust">
+        <div>
+          <h4>{data.trust.integrations.title}</h4>
+          <ul class="ege-ints">
+            {data.trust.integrations.items.map((x) => (
+              <li>
+                <b>{x.name}</b>
+                <span>{x.use}</span>
+                <em>{data.trust.integrations.status}</em>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4>{data.trust.boundaries.title}</h4>
+          <ul class="ege-bounds">
+            {data.trust.boundaries.items.map((x) => (
+              <li>
+                <b>{x.title}</b> {x.text}
+              </li>
+            ))}
+          </ul>
+          <h4>{data.trust.security.title}</h4>
+          <ul class="ege-sec">
+            {data.trust.security.items.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+          <p class="ege-note">{data.trust.security.note}</p>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>{data.figures.title}</summary>
+      <div class="ege-figs">
+        <p class="ege-note">{data.figures.note}</p>
+        <ul>
+          {data.figures.items.map((f) => (
+            <li>
+              <b>{f.value}</b>
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   </div>
 
   <p class="ege-all">
@@ -108,83 +184,95 @@ let dot = 0;
 </div>
 
 <style>
+  .ege-head { max-width: 46rem; }
+  .ege-eyebrow, .ege-k { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+  .ege-head h2 { margin-top: 12px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.03em; }
+  .ege-lede { margin-top: 16px; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+
+  .ege-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: clamp(28px, 4vw, 40px); border-radius: 18px; overflow: hidden; background: var(--color-line); border: 1px solid var(--color-line); }
+  .ege-stats > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 18px 20px; background: var(--color-surface); }
+  .ege-stats dd { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 650; line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
+  .ege-stats dt { font-size: var(--text-small); color: var(--color-ink-2); }
+  .ege-stats > div:last-child dd { color: var(--color-white); }
+
+  .ege-arch { margin-top: clamp(28px, 4vw, 40px); }
   .ege-grid { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: minmax(0, 1fr); }
-  .ege-card {
-    position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2.2vw, 22px);
-    border: 1px solid var(--color-line); border-top: 3px solid var(--accent); border-radius: var(--radius-card);
-    background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 9%, var(--color-surface)), var(--color-surface) 45%);
-  }
-  .ege-head { display: flex; align-items: center; gap: 10px; }
-  .ege-ic {
-    display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 11px; color: var(--accent-text);
-    background: color-mix(in oklab, var(--accent) 18%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
-  }
-  .ege-ic :global(svg) { width: 20px; height: 20px; }
-  .ege-k { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
-  .ege-count { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-label); color: var(--color-ink-3); }
-  .ege-card h3 { font-size: 1.2rem; }
+  .ege-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: clamp(18px, 2.2vw, 24px); border-radius: 20px; background: var(--color-surface); box-shadow: var(--eg-shadow, none); border-top: 3px solid var(--accent); }
+  .ege-top { display: flex; align-items: center; gap: 10px; }
+  .ege-ic { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 13%, transparent); }
+  .ege-ic :global(svg) { width: 21px; height: 21px; }
+  .ege-card h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+  .ege-n { font-size: var(--text-small); color: var(--color-ink-3); }
+  .ege-n b { margin-right: 4px; font-family: var(--font-display); font-size: 2.2rem; font-weight: 650; line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
   .ege-out { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .ege-card details { margin-top: auto; border-top: 1px solid var(--color-line-soft); }
+  .ege-card summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 8px; cursor: pointer; list-style: none; font-size: var(--text-small); font-weight: 600; color: var(--color-white); }
+  .ege-card summary { flex-wrap: wrap; row-gap: 8px; }
+  .ege-card summary .ege-dots { order: 3; flex-basis: 100%; max-width: none; padding-bottom: 4px; }
+  .ege-card summary::-webkit-details-marker { display: none; }
+  .ege-card summary::after { content: '+'; margin-left: auto; color: var(--color-ink-3); }
+  .ege-card details[open] summary::after { content: '−'; }
+  .ege-groups { display: grid; gap: 12px; padding: 6px 0 4px; }
+  .ege-groups b { font-size: var(--text-label); font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); }
+  .ege-groups ul { display: grid; gap: 2px; margin-top: 4px; }
+  .ege-groups a { font-size: var(--text-small); color: var(--color-ink-2); text-decoration: none; }
+  .ege-groups a:hover { color: var(--accent-text); text-decoration: underline; }
+  .ege-dots { display: flex; flex-wrap: wrap; gap: 3px; max-width: 96px; }
+  .ege-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-  .ege-clusters { display: grid; gap: 6px; margin-top: 4px; }
-  .ege-clusters details { border-radius: 10px; border: 1px solid var(--color-line-soft); background: var(--color-bg-alt); }
-  .ege-clusters details[open] { border-color: color-mix(in oklab, var(--accent) 45%, transparent); }
-  .ege-clusters summary {
-    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; cursor: pointer; list-style: none;
-    font-size: var(--text-small); color: var(--color-white);
-  }
-  .ege-clusters summary::-webkit-details-marker { display: none; }
-  .ege-clusters summary::after { content: '+'; flex: none; width: 14px; text-align: center; color: var(--color-ink-3); }
-  .ege-clusters details[open] summary::after { content: '−'; }
-  .ege-cn { flex: 1; min-width: 0; }
-  .ege-num { font-family: var(--font-mono); font-size: var(--text-label); color: var(--color-ink-3); }
-  .ege-clusters ul { display: grid; gap: 4px; padding: 0 10px 10px; }
-  .ege-clusters li a { display: block; padding: 4px 0; font-size: var(--text-small); color: var(--color-ink-2); text-decoration: none; }
-  .ege-clusters li a:hover { color: var(--accent-text); text-decoration: underline; }
-
-  .ege-dots { display: flex; flex-wrap: wrap; gap: 3px; max-width: 64px; justify-content: flex-end; }
-  .ege-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); box-shadow: 0 0 6px color-mix(in oklab, var(--accent) 60%, transparent); }
-
-  .ege-shared {
-    display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 16px 20px; border-radius: var(--radius-card);
-    border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent);
-    background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 16%, var(--color-surface)), var(--color-surface));
-  }
-  .ege-shared b { font-family: var(--font-display); font-size: 1.0625rem; color: var(--color-white); }
-  .ege-shared p { margin-top: 2px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
-
-  .ege-coe {
-    display: grid; gap: 10px 18px; margin-top: 14px; padding: 16px 20px; border-radius: var(--radius-card);
-    border: 1px dashed color-mix(in oklab, var(--accent) 45%, transparent); grid-template-columns: minmax(0, 1fr);
-  }
-  .ege-coe b { display: block; margin-top: 2px; font-family: var(--font-display); color: var(--color-white); }
-  .ege-coe p:not(.ege-k) { margin-top: 2px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
-  .ege-dots--coe { max-width: none; justify-content: flex-start; }
+  .ege-shared { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 16px 20px; border-radius: 18px; background: color-mix(in oklab, var(--accent) 10%, var(--color-surface)); border: 1px solid color-mix(in oklab, var(--accent) 35%, var(--color-line)); }
+  .ege-shared b, .ege-coe b { font-family: var(--font-display); font-size: 1.0625rem; color: var(--color-white); }
+  .ege-shared p, .ege-coe p:not(.ege-k) { margin-top: 2px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .ege-coe { display: grid; gap: 10px 20px; margin-top: 12px; padding: 16px 20px; border-radius: 18px; border: 1.5px dashed color-mix(in oklab, var(--accent) 55%, var(--color-line)); grid-template-columns: minmax(0, 1fr); }
+  .ege-coe b { display: block; margin-top: 2px; }
+  .ege-dots--coe { max-width: none; }
   .ege-coe a, .ege-all a { font-size: var(--text-small); font-weight: 600; color: var(--accent-text); }
-  .ege-all { margin-top: 18px; }
 
-  @media (min-width: 640px) { .ege-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ege-more { display: grid; gap: 10px; margin-top: 28px; }
+  .ege-more > details { border-radius: 16px; background: var(--color-surface); border: 1px solid var(--color-line); }
+  .ege-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 12px 18px; cursor: pointer; list-style: none; font-weight: 600; color: var(--color-white); }
+  .ege-more summary::-webkit-details-marker { display: none; }
+  .ege-more summary::after { content: '+'; font-size: 1.25rem; color: var(--color-ink-3); }
+  .ege-more details[open] summary::after { content: '−'; }
+  .ege-trust { display: grid; gap: 22px; padding: 0 18px 18px; grid-template-columns: minmax(0, 1fr); }
+  .ege-trust h4 { font-size: 0.9375rem; }
+  .ege-trust h4 + ul { margin-top: 8px; }
+  .ege-trust ul + h4 { margin-top: 18px; }
+  .ege-ints li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-top: 1px solid var(--color-line-soft); }
+  .ege-ints b { font-size: var(--text-small); color: var(--color-white); }
+  .ege-ints span { grid-column: 1; font-size: var(--text-small); line-height: 1.45; color: var(--color-ink-2); }
+  .ege-ints em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-established); }
+  .ege-bounds li, .ege-sec li { padding: 8px 0; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .ege-bounds b { color: var(--color-white); }
+  .ege-note { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-3); }
+  .ege-trust .ege-note { margin-top: 10px; }
+  .ege-figs { padding: 0 18px 18px; }
+  .ege-figs ul { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ege-figs li { padding: 12px; border-radius: 12px; background: var(--color-bg-alt); }
+  .ege-figs b { display: block; font-family: var(--font-display); font-size: 1.3rem; color: var(--color-ink-2); }
+  .ege-figs span { font-size: var(--text-small); color: var(--color-ink-3); }
+  .ege-all { margin-top: 22px; }
+
+  @media (min-width: 640px) {
+    .ege-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ege-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (min-width: 1024px) {
-    /* equal-height cards, so every connector meets the shared record below */
     .ege-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .ege-shared { margin-top: 30px; }
-    .ege-card::after {
-      content: ''; position: absolute; left: 50%; bottom: -31px; width: 2px; height: 30px;
-      transform: translateX(-50%); transform-origin: top; background: color-mix(in oklab, var(--accent) 70%, transparent);
-    }
+    .ege-card::after { content: ''; position: absolute; left: 50%; bottom: -31px; width: 2px; height: 30px; transform: translateX(-50%); transform-origin: top; background: color-mix(in oklab, var(--accent) 60%, transparent); }
     .ege-coe { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+    .ege-trust { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+    .ege-figs ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
 
-  /* Engines appear in turn, their modules light up, then the shared record connects them.
-     The still, fully lit layout is the default. */
-  .ege[data-anim] .ege-card {
-    opacity: 0; transform: translateY(14px);
-    transition: opacity 0.5s var(--ease-out) calc(var(--i) * 0.16s), transform 0.5s var(--ease-out) calc(var(--i) * 0.16s);
-  }
-  .ege[data-anim] .ege-dots i { opacity: 0.15; box-shadow: none; transition: opacity 0.3s ease calc(0.5s + var(--d) * 0.018s), box-shadow 0.3s ease calc(0.5s + var(--d) * 0.018s); }
-  .ege[data-anim] .ege-card::after { scale: 1 0; transition: scale 0.4s var(--ease-out) 1.4s; }
-  .ege[data-anim] .ege-shared, .ege[data-anim] .ege-coe { opacity: 0; transition: opacity 0.5s var(--ease-out) 1.6s; }
+  /* engines appear in turn and their modules light up; still, complete layout by default */
+  .ege[data-anim] .ege-card { opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease-out) calc(var(--i) * 0.14s), transform 0.5s var(--ease-out) calc(var(--i) * 0.14s); }
+  .ege[data-anim] .ege-dots i { opacity: 0.2; transition: opacity 0.3s ease calc(0.5s + var(--d) * 0.016s); }
+  .ege[data-anim] .ege-card::after { scale: 1 0; transition: scale 0.4s var(--ease-out) 1.2s; }
+  .ege[data-anim] .ege-shared, .ege[data-anim] .ege-coe { opacity: 0; transition: opacity 0.5s var(--ease-out) 1.3s; }
   .ege.is-in .ege-card { opacity: 1; transform: none; }
-  .ege.is-in .ege-dots i { opacity: 1; box-shadow: 0 0 6px color-mix(in oklab, var(--accent) 60%, transparent); }
+  .ege.is-in .ege-dots i { opacity: 1; }
   .ege.is-in .ege-card::after { scale: 1 1; }
   .ege.is-in .ege-shared, .ege.is-in .ege-coe { opacity: 1; }
 </style>
@@ -199,7 +287,6 @@ let dot = 0;
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
         io.disconnect();
       },
-      // any part entering the lower viewport triggers it, however tall the section is
       { threshold: 0, rootMargin: '0px 0px -12% 0px' },
     );
     io.observe(el);
