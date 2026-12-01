@@ -42,7 +42,7 @@
   "facts": [
    {
     "value": "33",
-    "label": "modules"
+    "label": "workspace modules"
    },
    {
     "value": "4",
@@ -60,7 +60,7 @@
  },
  "modules": {
   "eyebrow": "Module explorer",
-  "title": "33 modules in four workspaces, on one shared engine",
+  "title": "43 modules: 33 across four workspaces, 10 on one shared engine",
   "lede": "Each vertical has its own dashboard, terminology, scoring and permissions. The engine beneath them is shared.",
   "groups": [
    {

@@ -15,7 +15,6 @@
 @font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Roboto Mono'; font-weight: 400; font-display: swap; src: url('/fonts/roboto-mono-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Roboto Mono'; font-weight: 500; font-display: swap; src: url('/fonts/roboto-mono-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Outfit'; font-weight: 300 700; font-display: swap; src: url('/fonts/outfit-latin-variable.woff2') format('woff2'); }
 
 @theme static {
   /* reset Tailwind's default palette so only these colours exist */
@@ -30,6 +29,7 @@
   --color-surface-2: #13263d; /* raised, table header */
   --color-line: #213751;
   --color-line-soft: #1a2e46;
+  --color-line-strong: #466c97; /* 3:1 non-text contrast (WCAG 1.4.11) for form fields and bordered controls */
 
   /* text */
   --color-ink: #eaf1f9;
