@@ -237,3 +237,62 @@
 .pc a.card, .pc a.ag-v { display: block; text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s; }
 .pc a.card:hover { border-color: var(--c); transform: translateY(-2px); }
 .pc a.card :is(h2, h3, h4) { color: var(--color-white); }
+
+/* ---------- EduGenie architecture: Centre of Excellence + four engines ----------
+   Kept after the rhythm rules so its own spacing wins. One accent (EduGenie): the CoE
+   is set apart by position and weight, not by a second hue. */
+.pc .eg-arch { display: flex; flex-direction: column; margin-top: clamp(8px, 1.5vw, 16px); }
+.pc .eg-arch > * { margin-top: 0; }
+.pc .eg-arch :is(.eg-e, .eg-coe-b) > * { margin-top: 0; }
+.pc .eg-arch h3 { margin: 0; }
+.pc .eg-arch p { margin-top: 0; }
+.pc .eg-arch .eg-e > a { margin-top: auto; }
+.pc .eg-hub {
+  align-self: center; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  padding: 14px clamp(22px, 4vw, 36px); border: 1px solid color-mix(in oklab, var(--c) 55%, transparent); border-radius: 999px;
+  background: radial-gradient(120% 160% at 50% 0%, color-mix(in oklab, var(--c) 24%, var(--color-surface)), var(--color-surface));
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--c) 8%, transparent), 0 12px 40px color-mix(in oklab, var(--c) 16%, transparent);
+}
+.pc .eg-hub b { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.1; color: var(--color-white); }
+.pc .eg-hub span { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ct); }
+.pc .eg-link { position: relative; align-self: center; width: 2px; height: 28px; background: linear-gradient(var(--color-line-strong), color-mix(in oklab, var(--c) 75%, transparent)); }
+.pc .eg-link::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: var(--ct); }
+.pc .eg-ic {
+  display: inline-grid; place-items: center; flex: none; align-self: flex-start; width: 44px; height: 44px; border-radius: 12px;
+  color: var(--ct); background: color-mix(in oklab, var(--c) 16%, transparent); border: 1px solid color-mix(in oklab, var(--c) 35%, transparent);
+}
+.pc .eg-ic svg { width: 22px; height: 22px; }
+.pc .eg-coe {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 18px; align-items: start;
+  border: 1px solid color-mix(in oklab, var(--c) 50%, transparent); border-radius: var(--radius-card); padding: clamp(18px, 2.4vw, 26px);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--c) 18%, var(--color-surface)), var(--color-surface) 72%);
+}
+.pc .eg-coe-b { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pc .eg-coe .k { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct); }
+.pc .eg-coe h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.pc .eg-coe p { font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); max-width: 80ch; }
+.pc .eg-coe .eds span { border-radius: 999px; }
+.pc .eg-coe > a { grid-column: 2; font-size: var(--text-small); font-weight: 600; text-decoration: none; }
+.pc .eg-eng.eg-eng4 { --g: clamp(12px, 1.6vw, 18px); position: relative; gap: var(--g); }
+.pc .eg-uni {
+  display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 20px; border-radius: var(--radius-card);
+  border: 1px dashed color-mix(in oklab, var(--c) 45%, transparent); background: color-mix(in oklab, var(--c) 6%, transparent);
+}
+.pc .eg-uni .eg-ic { align-self: center; }
+.pc .eg-uni p { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+.pc .eg-uni b { color: var(--color-white); }
+.pc .eg-arch + .grid { margin-top: clamp(24px, 3vw, 32px); }
+@media (min-width: 640px) {
+  .pc .eg-eng.eg-eng4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .pc .eg-eng.eg-eng4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
+  /* a bus line joins the four engines to the CoE above it */
+  .pc .eg-eng.eg-eng4::before {
+    content: ''; position: absolute; top: -16px; height: 2px; left: calc((100% - 3 * var(--g)) / 8); right: calc((100% - 3 * var(--g)) / 8);
+    background: color-mix(in oklab, var(--c) 60%, transparent);
+  }
+  .pc .eg-eng4 > .eg-e::after { content: ''; position: absolute; top: -15px; left: 50%; width: 2px; height: 15px; transform: translateX(-50%); background: color-mix(in oklab, var(--c) 60%, transparent); }
+  .pc .eg-coe { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .pc .eg-coe > a { grid-column: auto; white-space: nowrap; }
+}

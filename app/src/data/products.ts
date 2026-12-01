@@ -47,7 +47,7 @@ export const products: ProductSummary[] = [
   {
     slug: 'edugenie',
     name: 'EduGenie',
-    line: 'Workforce management · ERP, CRM, LMS',
+    line: 'Workforce management · CoE, LMS, HRMS, ERP, CRM',
     family: 'edugenie',
     flagship: true,
     accent: 'edu',

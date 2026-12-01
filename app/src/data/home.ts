@@ -32,7 +32,7 @@ export const heroPlatforms = [
     logo: '/logos/edugenie.webp',
     alt: 'EduGenie',
     title: 'Workforce management',
-    sub: 'ERP · CRM · LMS',
+    sub: 'CoE · LMS · HRMS · ERP · CRM',
   },
 ];
 
@@ -126,15 +126,15 @@ export const directory = [
     go: 'Open Blura SAGA',
   },
   {
-    // CHANGED: the live card still described the old Centre of Excellence and said "EduGenie COE".
-    // Kind, text and chips now come from the EduGenie page rebuilt in PR 6.
+    // Kind, text and chips follow the EduGenie page: a Centre of Excellence first, then four
+    // engines (LMS, HRMS, ERP, CRM). The CoE was dropped in PR 6 and restored afterwards.
     slug: 'edugenie',
     kind: 'Platform 03 · Workforce management',
     name: 'EduGenie',
     logo: '/logos/edugenie.webp',
     accent: 'edu' as Accent,
-    text: 'Learning, operations and customers, on one platform. EduGenie brings a learning management system, an ERP and a CRM together, so an institution or a business can train its people, run its operations and manage its customers from one system instead of several.',
-    chips: ['LMS', 'ERP', 'CRM', 'White-label'],
+    text: 'Talent, learning, people, operations and customers, on one platform. EduGenie brings a Centre of Excellence and four engines together (an LMS, an HRMS, an ERP and a CRM), so an institution or a business can develop talent, train and manage its people, run its operations and serve its customers from one system instead of several.',
+    chips: ['CoE', 'LMS', 'HRMS', 'ERP', 'CRM', 'White-label'],
     go: 'Open EduGenie',
   },
 ];
@@ -278,7 +278,7 @@ export const pages: {
   {
     slug: 'edugenie',
     kind: 'Workforce management',
-    line: 'Learning, operations and customers, on one platform.',
+    line: 'Talent, learning, people, operations and customers, on one platform.',
     count: '62 modules',
     logo: '/logos/edugenie.webp',
     accent: 'edu',
