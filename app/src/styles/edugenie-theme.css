@@ -1,0 +1,78 @@
+/* =====================================================================
+   EduGenie 2.1 theme: a light, editorial page with deep showcase bands.
+   Scoped to the EduGenie page only. Redefining the site's colour tokens
+   inside a wrapper re-themes every component on the page; the header,
+   footer and every other SmartApps product keep the Deep Ocean dark theme.
+   Every text pair is >= 4.5:1 and every UI line/icon >= 3:1 on the
+   backgrounds it is used on (checked).
+   ===================================================================== */
+
+.eg-light {
+  color-scheme: light;
+  --accent: #087f83;               /* primary teal */
+  --accent-text: #07545a;          /* deep teal, for words */
+  --color-deep: #142c35;
+  --color-bg: #f7f8f6;
+  --color-band: #eef2ef;
+  --color-bg-alt: #eef2ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f5f3;
+  --color-line: #d5ded9;
+  --color-line-soft: #e3e9e5;
+  --color-line-strong: #72867e;
+  --color-ink: #182a32;
+  --color-ink-2: #3a4d55;
+  --color-ink-3: #56686f;
+  --color-white: #0e2028;          /* the "strongest text" token: dark ink on this theme */
+  --color-sky: #1f5a94;
+  --color-brand-soft: #a4500e;     /* eyebrows and focus ring */
+  --color-established: #1b6a47;
+  --color-integration: #2d5893;
+  --color-proposed: #8f4c0e;
+  --color-success: #1b6a47;
+  --color-warning: #7a5200;
+  --color-error: #b0233a;
+  --color-ind-health: #087f83; --color-ind-health-text: #07545a;
+  --color-ind-gov: #4a6fb0;    --color-ind-gov-text: #2f4f8a;
+  --color-ind-edu: #7e68ae;    --color-ind-edu-text: #56428a;
+  --color-ind-ent: #b07a22;    --color-ind-ent-text: #7a4e0c;
+  --eg-shadow: 0 1px 2px rgb(14 32 40 / 0.06), 0 12px 32px rgb(14 32 40 / 0.08);
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+/* Logo plates must stay white, not take the dark "white" token. */
+.eg-light .bg-white { background-color: #ffffff; }
+
+/* Deep showcase bands inside the light page: industry stories, catalogue, closing. */
+.eg-light .eg-dark {
+  color-scheme: dark;
+  --accent: #2fb0b3;
+  --accent-text: #8edcde;
+  --color-deep: #0f242c;
+  --color-bg: #142c35;
+  --color-band: #142c35;
+  --color-bg-alt: #183440;
+  --color-surface: #1c3a46;
+  --color-surface-2: #224452;
+  --color-line: #2d5060;
+  --color-line-soft: #24434f;
+  --color-line-strong: #6a909d;
+  --color-ink: #eaf2f3;
+  --color-ink-2: #c3d3d7;
+  --color-ink-3: #9fb6bc;
+  --color-white: #ffffff;
+  --color-sky: #9ad7da;
+  --color-brand-soft: #ffb27a;
+  --color-established: #8fe6bc;
+  --color-integration: #9cc4f2;
+  --color-proposed: #ffb27a;
+  --color-success: #7fe0b0;
+  --color-warning: #ffd27a;
+  --color-error: #ff9aae;
+  --color-ind-health: #2fb0b3; --color-ind-health-text: #8edcde;
+  --color-ind-gov: #6f95d6;    --color-ind-gov-text: #b5c9ee;
+  --color-ind-edu: #a08dd4;    --color-ind-edu-text: #d2c7f0;
+  --color-ind-ent: #dda94e;    --color-ind-ent-text: #f2d49a;
+  --eg-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+  color: var(--color-ink);
+}

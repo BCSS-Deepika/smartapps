@@ -1,0 +1,72 @@
+---
+/* EduGenie hero: the product's own logo, one large statement, one line of explanation, one call
+   to action, and the signature ecosystem. Light and editorial; replaces the generic product hero. */
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import EduGenieSignature from './EduGenieSignature.astro';
+
+interface Props {
+  hero: {
+    crumbs: { label: string; href: string | null }[];
+    h1: string;
+    tag: string;
+    statement: string[];
+    lede: string;
+    actions: { label: string; href: string; primary: boolean }[];
+    logo: string | null;
+    signature: any;
+  };
+}
+const { hero } = Astro.props;
+const cta = hero.actions[0];
+const crumbs = hero.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
+---
+
+<section data-title={hero.h1} class="egh">
+  <span class="egh-field egh-field--a" aria-hidden="true"></span>
+  <span class="egh-field egh-field--b" aria-hidden="true"></span>
+  <div class="wrap egh-grid">
+    <div class="egh-copy">
+      <Breadcrumbs items={crumbs} />
+      {hero.logo && <img class="egh-logo" src={hero.logo} alt={hero.h1} width="386" height="150" />}
+      <p class="egh-tag">{hero.tag}</p>
+      <h1>
+        <span class="sr-only">{hero.h1}: </span>
+        {hero.statement.map((line, i) => <span class={i === 1 ? 'egh-em' : ''}>{line}</span>)}
+      </h1>
+      <p class="egh-lede">{hero.lede}</p>
+      {cta && (
+        <div class="egh-cta">
+          <Button href={cta.href} icon={cta.href.startsWith('#') ? 'chevron-down' : 'arrow-right'}>{cta.label}</Button>
+        </div>
+      )}
+    </div>
+    <EduGenieSignature data={hero.signature} />
+  </div>
+</section>
+
+<style>
+  .egh {
+    position: relative; overflow: hidden; background: var(--color-bg);
+    background-image: linear-gradient(var(--color-line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--color-line-soft) 1px, transparent 1px);
+    background-size: 56px 56px; background-position: -1px -1px;
+  }
+  .egh::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 90% at 30% 40%, transparent, var(--color-bg) 75%); }
+  .egh-field { position: absolute; z-index: 1; border-radius: 50%; filter: blur(70px); opacity: 0.55; pointer-events: none; }
+  .egh-field--a { width: 520px; height: 520px; right: -120px; top: -140px; background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  .egh-field--b { width: 420px; height: 420px; right: 18%; bottom: -220px; background: color-mix(in oklab, var(--color-ind-edu) 26%, transparent); }
+  .egh-grid {
+    position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 56px); align-items: center;
+    padding-block: clamp(32px, 6vw, 88px);
+  }
+  .egh-logo { display: block; width: clamp(180px, 22vw, 260px); height: auto; margin-top: 28px; }
+  .egh-tag { margin-top: 22px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+  .egh h1 { margin-top: 10px; font-size: clamp(2.3rem, 5.2vw, 4.1rem); line-height: 1.03; letter-spacing: -0.035em; color: var(--color-white); }
+  .egh h1 > span:not(.sr-only) { display: block; }
+  .egh-em { color: var(--accent); }
+  .egh-lede { margin-top: 20px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+  .egh-cta { margin-top: 30px; }
+  @media (min-width: 1024px) {
+    .egh-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+  }
+</style>

@@ -11,15 +11,15 @@ import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import ProductMark from '@/components/product/ProductMark.astro';
 import ModuleExplorer from '@/components/module/ModuleExplorer';
-import EduGenieMap from '@/components/edugenie/EduGenieMap.astro';
+import EduGenieHero from '@/components/edugenie/EduGenieHero.astro';
 import EduGenieEngines from '@/components/edugenie/EduGenieEngines.astro';
 import EduGenieWorlds from '@/components/edugenie/EduGenieWorlds.astro';
 import EduGeniePillars from '@/components/edugenie/EduGeniePillars.astro';
-import EduGenieInAction from '@/components/edugenie/EduGenieInAction.astro';
 import { accentStyle } from '@/lib/accent';
 import { bySlug, productUrl } from '@/data/products';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
 import '@/styles/product-content.css';
+import '@/styles/edugenie-theme.css';
 
 interface Section_ {
   kind: 'html' | 'modules' | 'component';
@@ -31,12 +31,16 @@ interface Section_ {
   /** For kind "component": which typed section to render, and its structured data. */
   component?: keyof typeof COMPONENTS;
   data?: any;
+  /** On a light-themed page, "dark" makes this a deep showcase band. */
+  theme?: 'dark';
 }
 interface Content {
   slug: string;
   title: string;
   description: string;
   accent: Accent;
+  /** Optional page theme. "edugenie": light editorial page with deep showcase sections. */
+  theme?: 'edugenie';
   hero: {
     crumbs: { label: string; href: string | null }[];
     tag: string;
@@ -49,8 +53,10 @@ interface Content {
     icon: string | null;
     round: boolean;
     facts: { value: string; label: string }[];
-    /** Optional product-specific hero visual, shown instead of the logo mark. */
-    visual?: { kind: 'edugenie-map' } & Record<string, any>;
+    /** "edugenie": the product's own hero (logo, statement, one CTA, signature ecosystem). */
+    variant?: 'edugenie';
+    statement?: string[];
+    signature?: any;
   };
   modules: {
     eyebrow: string;
@@ -78,7 +84,6 @@ const COMPONENTS = {
   'edugenie-pillars': EduGeniePillars,
   'edugenie-worlds': EduGenieWorlds,
   'edugenie-engines': EduGenieEngines,
-  'edugenie-in-action': EduGenieInAction,
 };
 
 export function getStaticPaths() {
@@ -101,18 +106,24 @@ const tones = c.sections.map(
   (s) => (s.tone === 'deep' ? 'band' : k++ % 2 ? 'base' : 'alt') as 'base' | 'alt' | 'band',
 );
 const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
+// On a themed page, deep showcase bands (and the closing call to action) take the dark tokens.
+const themed = c.theme === 'edugenie';
+const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
 ---
 
 <MainLayout title={c.title} description={c.description}>
   <div style={accentStyle(accent)}>
-    <!-- Hero -->
+  <div class={themed ? 'eg-light' : undefined}>
+    {h.variant === 'edugenie' ? (
+      <EduGenieHero hero={h as any} />
+    ) : (
     <section data-title={h.h1} class="relative overflow-hidden bg-deep">
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_88%_15%,color-mix(in_oklab,var(--accent)_26%,transparent),transparent_70%)]"
       ></div>
       <div
-        class={`wrap relative grid grid-cols-[minmax(0,1fr)] items-center gap-10 py-[clamp(40px,7vw,96px)] ${h.visual ? 'lg:grid-cols-[1.1fr_0.9fr]' : 'lg:grid-cols-[1.4fr_0.6fr]'}`}
+        class="wrap relative grid grid-cols-[minmax(0,1fr)] items-center gap-10 py-[clamp(40px,7vw,96px)] lg:grid-cols-[1.4fr_0.6fr]"
       >
         <div>
           <Breadcrumbs items={crumbs} />
@@ -148,11 +159,6 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
             ))}
           </div>
         </div>
-        {h.visual?.kind === 'edugenie-map' ? (
-          <div class="mx-auto w-full max-w-[340px] lg:max-w-[440px]">
-            <EduGenieMap visual={h.visual as any} />
-          </div>
-        ) : (
         <div class="hidden justify-center lg:flex">
           {h.logo ? (
             <ProductMark slug={c.slug} size={h.round || c.slug === 'smartcop' ? 150 : 72} />
@@ -163,11 +169,11 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
             />
           )}
         </div>
-        )}
       </div>
     </section>
+    )}
 
-    {h.facts.length > 0 && (
+    {!h.variant && h.facts.length > 0 && (
       <div class="border-y border-line bg-surface">
         <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-6 md:grid-cols-4">
           {h.facts.map((f) => (
@@ -184,7 +190,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
 
     {c.sections.map((s, i) =>
       s.kind === 'modules' ? (
-        <Section id="modules" tone={tones[i]} rule title="Modules">
+        <Section id="modules" tone={tones[i]} rule title="Modules" class={dark(s.theme === 'dark')}>
           <header class="mb-8 max-w-3xl md:mb-10">
             {c.modules.eyebrow && (
               <p class="eyebrow mb-3 !text-[var(--accent-text)]">{c.modules.eyebrow}</p>
@@ -206,7 +212,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
         (() => {
           const C = COMPONENTS[s.component!] as any;
           return (
-            <Section id={s.id ?? undefined} tone={tones[i]} rule title={s.title || undefined}>
+            <Section id={s.id ?? undefined} tone={tones[i]} rule title={s.title || undefined} class={dark(s.theme === 'dark')}>
               <C data={s.data} modules={c.modules.items} />
             </Section>
           );
@@ -217,7 +223,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
           tone={tones[i]}
           rule
           title={s.title || undefined}
-          class={s.tight ? '!py-[clamp(32px,5vw,64px)]' : ''}
+          class={`${s.tight ? '!py-[clamp(32px,5vw,64px)]' : ''} ${dark(s.theme === 'dark')}`}
         >
           <div class="pc" set:html={s.html} />
         </Section>
@@ -301,7 +307,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
     )}
 
     {c.cta && (
-      <Section tone="deep" title="Request a demonstration" class="!py-[clamp(32px,5vw,64px)]">
+      <Section tone="deep" title="Request a demonstration" class={`!py-[clamp(32px,5vw,64px)] ${dark(true)}`}>
         <div class="flex flex-col gap-6 rounded-panel border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <div class="max-w-2xl">
             <h2 class="text-[clamp(1.25rem,2.4vw,1.6rem)]">{c.cta.title}</h2>
@@ -321,6 +327,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
         </div>
       </Section>
     )}
+  </div>
   </div>
 </MainLayout>
 

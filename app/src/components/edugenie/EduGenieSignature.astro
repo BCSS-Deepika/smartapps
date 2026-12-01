@@ -1,0 +1,215 @@
+---
+/* The signature interaction: one EduGenie platform, four engines, one shared record. Choosing an
+   industry transforms the scene (colour, backdrop, what each engine does there, caption) while the
+   platform itself stays put; that is the point of the product. It cycles on its own until a visitor
+   interacts, pauses on hover or focus, and never auto-advances with reduced motion. Text is HTML. */
+import { ENGINES, INDUSTRIES, RECORD_ICON, SVG_ATTRS, industryVars, type EngineKey, type IndustryKey } from './engines';
+
+interface Props {
+  data: {
+    label: string;
+    industries: { key: IndustryKey; caption: string; apps: Record<EngineKey, string> }[];
+  };
+}
+const { data } = Astro.props;
+const first = data.industries[0].key;
+const SLOTS: { engine: EngineKey; x: number; y: number }[] = [
+  { engine: 'lms', x: 20, y: 17 },
+  { engine: 'hrms', x: 80, y: 17 },
+  { engine: 'erp', x: 80, y: 83 },
+  { engine: 'crm', x: 20, y: 83 },
+];
+---
+
+<div class="egsig" data-egsig data-active={first}>
+  <div class="egsig-pick" role="group" aria-label={data.label}>
+    {
+      data.industries.map((ind, i) => (
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-k={ind.key} style={industryVars(ind.key)}>
+          <svg {...SVG_ATTRS} set:html={INDUSTRIES[ind.key].icon} />
+          {INDUSTRIES[ind.key].label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="egsig-stage">
+    <span class="egsig-glow" aria-hidden="true"></span>
+    {
+      data.industries.map((ind) => (
+        <span class="egsig-bd" data-for={ind.key} aria-hidden="true">
+          <svg {...SVG_ATTRS} stroke-width="0.6" set:html={INDUSTRIES[ind.key].icon} />
+        </span>
+      ))
+    }
+    <svg class="egsig-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="50" cy="50" r="40" pathLength="1"></circle>
+      {SLOTS.map((s) => <line x1={s.x} y1={s.y} x2="50" y2="50" />)}
+    </svg>
+    {SLOTS.map((s, i) => <span class="egsig-pk" aria-hidden="true" style={`--x: ${s.x}%; --y: ${s.y}%; --d: ${i * 0.55}s`} />)}
+
+    <div class="egsig-core">
+      <span class="egsig-ic egsig-ic--core"><svg {...SVG_ATTRS} set:html={RECORD_ICON} /></span>
+      <b>EduGenie</b>
+      <span>One shared record</span>
+      <span class="egsig-bars" aria-hidden="true">{[45, 70, 55, 85, 64].map((h) => <i style={`--h: ${h}%`} />)}</span>
+    </div>
+
+    {
+      SLOTS.map((s) => (
+        <div class="egsig-node" style={`--x: ${s.x}%; --y: ${s.y}%`}>
+          <span class="egsig-ic">
+            <svg {...SVG_ATTRS} set:html={ENGINES[s.engine].icon} />
+          </span>
+          <b>{ENGINES[s.engine].name}</b>
+          <span class="egsig-apps">
+            {data.industries.map((ind) => (
+              <span data-for={ind.key}>{ind.apps[s.engine]}</span>
+            ))}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="egsig-cap">
+    {data.industries.map((ind) => <span data-for={ind.key}>{ind.caption}</span>)}
+  </p>
+  <p class="sr-only" aria-live="polite" data-egsig-live></p>
+</div>
+
+<noscript>
+  <style is:inline>.egsig-pick { display: none !important; }</style>
+</noscript>
+
+<style>
+  .egsig { --e: var(--color-ind-health); --et: var(--color-ind-health-text); width: 100%; max-width: 480px; margin-inline: auto; }
+  .egsig[data-active='health'] { --e: var(--color-ind-health); --et: var(--color-ind-health-text); }
+  .egsig[data-active='gov'] { --e: var(--color-ind-gov); --et: var(--color-ind-gov-text); }
+  .egsig[data-active='edu'] { --e: var(--color-ind-edu); --et: var(--color-ind-edu-text); }
+  .egsig[data-active='ent'] { --e: var(--color-ind-ent); --et: var(--color-ind-ent-text); }
+
+  .egsig-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .egsig-pick button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px 10px; cursor: pointer;
+    border-radius: 999px; font-size: var(--text-small); font-weight: 600; color: var(--color-ink-2);
+    border: 1px solid var(--color-line); background: var(--color-surface); transition: background 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .egsig-pick button :global(svg) { width: 16px; height: 16px; color: var(--et); }
+  .egsig-pick button:hover { border-color: var(--e); }
+  .egsig-pick button[aria-pressed='true'] { color: var(--color-white); border-color: var(--e); background: color-mix(in oklab, var(--e) 14%, var(--color-surface)); box-shadow: inset 0 -2px 0 var(--e); }
+
+  .egsig-stage { position: relative; aspect-ratio: 1; container-type: inline-size; }
+  .egsig-glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--e) 22%, transparent), transparent); transition: background 0.6s; }
+  .egsig-bd { position: absolute; inset: 22%; display: grid; place-items: center; color: var(--e); opacity: 0; transition: opacity 0.6s, color 0.6s; }
+  .egsig-bd :global(svg) { width: 100%; height: 100%; }
+  .egsig-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .egsig-lines circle { fill: none; stroke: color-mix(in oklab, var(--e) 45%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 0.006 0.016; transform-origin: 50% 50%; transform-box: view-box; transition: stroke 0.6s; }
+  .egsig-lines line { stroke: var(--e); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0.75; transition: stroke 0.6s; }
+  .egsig-pk { position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; opacity: 0; background: var(--e); box-shadow: 0 0 10px var(--e); }
+
+  .egsig-core {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
+    width: clamp(120px, 40%, 190px); padding: 14px 12px 12px; border-radius: 20px;
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--color-line));
+    background: color-mix(in oklab, var(--color-surface) 92%, transparent); backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--accent) 8%, transparent), var(--eg-shadow);
+  }
+  .egsig-core b { font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--color-white); }
+  .egsig-core > span:not(.egsig-ic):not(.egsig-bars) { font-size: 0.75rem; color: var(--color-ink-3); }
+  .egsig-bars { display: flex; align-items: flex-end; gap: 4px; width: 78%; height: 26px; margin-top: 6px; }
+  .egsig-bars i { flex: 1; height: var(--h); border-radius: 3px 3px 1px 1px; background: linear-gradient(var(--accent), color-mix(in oklab, var(--accent) 35%, transparent)); }
+
+  .egsig-node {
+    position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
+    width: clamp(104px, 36%, 168px); padding: 10px 8px; border-radius: 16px;
+    border: 1px solid color-mix(in oklab, var(--e) 45%, var(--color-line)); background: var(--color-surface);
+    box-shadow: var(--eg-shadow); transition: border-color 0.6s;
+  }
+  .egsig-node b { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.1em; color: var(--accent-text); }
+  .egsig-apps { display: grid; }
+  .egsig-apps > span { grid-area: 1 / 1; font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; line-height: 1.25; color: var(--color-white); opacity: 0; transition: opacity 0.45s; }
+  .egsig-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+  .egsig-ic--core { color: var(--accent-text); }
+  .egsig-ic :global(svg) { width: 18px; height: 18px; }
+
+  .egsig-cap { display: grid; margin-top: 12px; min-height: 3em; }
+  .egsig-cap > span { grid-area: 1 / 1; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); opacity: 0; transition: opacity 0.45s; }
+
+  /* the active industry's words, backdrop and caption */
+  .egsig[data-active='health'] [data-for='health'],
+  .egsig[data-active='gov'] [data-for='gov'],
+  .egsig[data-active='edu'] [data-for='edu'],
+  .egsig[data-active='ent'] [data-for='ent'] { opacity: 1; }
+  /* stagger the swap: the old words leave before the new ones arrive, so they never overlap */
+  .egsig-apps > span, .egsig-cap > span { transition: opacity 0.22s ease; }
+  .egsig[data-active='health'] :is(.egsig-apps, .egsig-cap) > [data-for='health'],
+  .egsig[data-active='gov'] :is(.egsig-apps, .egsig-cap) > [data-for='gov'],
+  .egsig[data-active='edu'] :is(.egsig-apps, .egsig-cap) > [data-for='edu'],
+  .egsig[data-active='ent'] :is(.egsig-apps, .egsig-cap) > [data-for='ent'] { transition: opacity 0.32s ease 0.22s; }
+  .egsig[data-active='health'] .egsig-bd[data-for='health'],
+  .egsig[data-active='gov'] .egsig-bd[data-for='gov'],
+  .egsig[data-active='edu'] .egsig-bd[data-for='edu'],
+  .egsig[data-active='ent'] .egsig-bd[data-for='ent'] { opacity: 0.09; }
+
+  @container (max-width: 380px) {
+    .egsig-node { padding: 7px 6px; gap: 2px; }
+    .egsig-apps > span { font-size: 0.75rem; }
+    .egsig-ic { width: 26px; height: 26px; border-radius: 8px; }
+    .egsig-ic :global(svg) { width: 15px; height: 15px; }
+    .egsig-core { padding: 10px 8px; }
+    .egsig-bars { height: 18px; }
+  }
+  @container (max-width: 300px) {
+    .egsig-bars, .egsig-ic--core { display: none; }
+  }
+  @media (min-width: 480px) { .egsig-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  @keyframes egsig-flow {
+    0% { left: var(--x); top: var(--y); opacity: 0; }
+    12% { opacity: 1; }
+    55%, 100% { left: 50%; top: 50%; opacity: 0; }
+  }
+  @keyframes egsig-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .egsig.is-live .egsig-pk { animation: egsig-flow 3.2s ease-in-out var(--d) infinite both; }
+    .egsig.is-live .egsig-lines circle { animation: egsig-spin 70s linear infinite; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-egsig]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.egsig-pick button'));
+    const live = root.querySelector<HTMLElement>('[data-egsig-live]');
+    const captionFor = (k: string) => root.querySelector<HTMLElement>(`.egsig-cap [data-for="${k}"]`)?.textContent ?? '';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false, paused = false, stopped = reduce, timer = 0;
+
+    const show = (k: string, fromUser: boolean) => {
+      root.dataset.active = k;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+      if (fromUser && live) live.textContent = captionFor(k);
+    };
+    const next = () => {
+      const i = buttons.findIndex((b) => b.dataset.k === root.dataset.active);
+      show(buttons[(i + 1) % buttons.length].dataset.k!, false);
+    };
+    const tick = () => {
+      clearInterval(timer);
+      if (visible && !paused && !stopped) timer = window.setInterval(next, 4500);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => { stopped = true; tick(); show(b.dataset.k!, true); }));
+    root.addEventListener('pointerenter', () => { paused = true; tick(); });
+    root.addEventListener('pointerleave', () => { paused = false; tick(); });
+    root.addEventListener('focusin', () => { paused = true; tick(); });
+    root.addEventListener('focusout', () => { paused = false; tick(); });
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        root.classList.toggle('is-live', visible);
+        tick();
+      }, { threshold: 0.3 }).observe(root);
+  });
+</script>
