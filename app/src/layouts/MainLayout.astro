@@ -3,9 +3,10 @@ import '@/styles/global.css';
 import SiteHeader from '@/components/navigation/SiteHeader.astro';
 import SiteFooter from '@/components/footer/SiteFooter.astro';
 import PresentationMode from '@/components/navigation/PresentationMode.astro';
-interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; image?: string }
+const { title, description, noindex = false, image = '/logos/blue-cloud.webp' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +18,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="SMARTAPPS by Blue Cloud Softech Solutions" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#06101C" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/logos/blue-cloud-mark.webp" type="image/webp" />

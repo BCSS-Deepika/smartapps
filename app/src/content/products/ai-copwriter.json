@@ -69,7 +69,7 @@
  "modules": {
   "eyebrow": "Module explorer",
   "title": "What the station gets",
-  "lede": "Six capabilities, used together at the station desk or on a citizen kiosk.",
+  "lede": "Six station capabilities plus eleven-language support — seven modules, used together at the station desk or on a citizen kiosk.",
   "groups": [
    {
     "name": "Record",
