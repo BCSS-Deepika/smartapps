@@ -1,12 +1,14 @@
 // Builds the GARUDA logo files from the GARUDA Ecosystem artwork (1672x941, drawn on navy).
 // The artwork is kept losslessly beside this script. Run from app/:
-//   node scripts/logos/garuda.cjs scripts/logos/garuda-artwork.webp public/logos
+//   node scripts/logos/garuda.cjs scripts/logos/garuda-artwork.webp public/logos public/demos/garuda/index.html
 //   garuda.webp           the lockup (wings, eagle, globe, wordmark), its navy fading to transparent at
 //                         the edges so it sits on any dark surface without a box; the icon row is left out
 //   garuda-ecosystem.webp the full artwork, for the GARUDA page
+//   the GARUDA demo's emblem: a square of the globe and eagle (no wordmark, which a circle would
+//                         cut), embedded in the demo page as its LOGO data URL, shown in circles there
 const fs = require('fs');
 const s = require('sharp');
-const [src, outDir] = process.argv.slice(2);
+const [src, outDir, demo] = process.argv.slice(2);
 
 (async () => {
   // The lockup, down to just below the ECOSYSTEM rule (the icon row starts at about y = 685).
@@ -37,5 +39,15 @@ const [src, outDir] = process.argv.slice(2);
   for (const f of ['garuda.webp', 'garuda-ecosystem.webp']) {
     const m = await s(`${outDir}/${f}`).metadata();
     console.log(f, m.width, m.height, m.hasAlpha ? 'alpha' : '', Math.round(fs.statSync(`${outDir}/${f}`).size / 1024) + ' KB');
+  }
+
+  if (demo) {
+    // The emblem ends above the GARUDA wordmark (which starts at about y = 535).
+    const emblem = await s(src).extract({ left: 621, top: 90, width: 430, height: 430 }).resize(330, 330).webp({ quality: 86 }).toBuffer();
+    const html = fs.readFileSync(demo, 'utf8');
+    const re = /const LOGO='data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+';/;
+    if (!re.test(html)) throw new Error(`${demo}: no LOGO data URL to replace`);
+    fs.writeFileSync(demo, html.replace(re, `const LOGO='data:image/webp;base64,${emblem.toString('base64')}';`));
+    console.log('demo emblem 330x330', Math.round(emblem.length / 1024) + ' KB ->', demo);
   }
 })();
