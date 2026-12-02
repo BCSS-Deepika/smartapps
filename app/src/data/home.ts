@@ -7,16 +7,14 @@ import type { Accent, Maturity } from '@/types/product';
 
 // The homepage copy below is the approved wording from the homepage redesign brief.
 
-/** Our platforms: each with its logo drawn for the navy band, a photograph and the brief's line.
-    Photographs: free Pexels photos (scripts/photos/CREDITS.md). */
+/** Our platforms: each with its logo drawn for the navy band, its illustration
+    (src/components/illustrations) and the brief's line. */
 export const platforms: {
   slug: string;
   logo: string;
   alt: string;
   /** Logo height in px: GARUDA's edges fade out, so it is drawn taller to match the others. */
   logoH: number;
-  photo: string;
-  photoAlt: string;
   text: string;
   accent: 'orange' | 'blue';
 }[] = [
@@ -25,8 +23,6 @@ export const platforms: {
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
     logoH: 44,
-    photo: '/images/photos/access-genie.webp',
-    photoAlt: 'A security camera mounted on a building',
     text: 'Connected AIoT and enterprise intelligence for safer, smarter operations.',
     accent: 'orange',
   },
@@ -35,8 +31,6 @@ export const platforms: {
     logo: '/logos/blura-saga-on-dark.webp',
     alt: 'Blura SAGA',
     logoH: 52,
-    photo: '/images/photos/blura-saga.webp',
-    photoAlt: 'Analytics screens in a dark operations room',
     text: 'OSINT and digital intelligence for real-time insights, sentiment and risk monitoring.',
     accent: 'blue',
   },
@@ -45,8 +39,6 @@ export const platforms: {
     logo: '/logos/edugenie-on-dark.webp',
     alt: 'EduGenie',
     logoH: 52,
-    photo: '/images/photos/edugenie.webp',
-    photoAlt: 'A modern academic building on a university campus',
     text: 'Comprehensive education management and automation for institutions and learning ecosystems.',
     accent: 'orange',
   },
@@ -55,18 +47,16 @@ export const platforms: {
     logo: '/logos/garuda.webp',
     alt: 'GARUDA',
     logoH: 66,
-    photo: '/images/photos/garuda.webp',
-    photoAlt: 'Vidhana Soudha, Bengaluru, at sunset',
     text: 'An integrated digital governance ecosystem for public services and operational workflows.',
     accent: 'blue',
   },
 ];
 
 /** Solutions: the four sectors. */
-export const solutions: { id: string; icon: 'shield' | 'landmark' | 'building' | 'book'; title: string; text: string }[] = [
+export const solutions: { id: string; icon: 'shield' | 'file-check' | 'chart' | 'book'; title: string; text: string }[] = [
   { id: 'public-safety', icon: 'shield', title: 'Public Safety', text: 'Investigation, prevention and operational intelligence.' },
-  { id: 'government', icon: 'landmark', title: 'Government', text: 'Digital services, governance and inter-departmental integration.' },
-  { id: 'enterprise', icon: 'building', title: 'Enterprise', text: 'Operational intelligence, analytics and automation.' },
+  { id: 'government', icon: 'file-check', title: 'Government', text: 'Digital services, governance and inter-departmental integration.' },
+  { id: 'enterprise', icon: 'chart', title: 'Enterprise', text: 'Operational intelligence, analytics and automation.' },
   { id: 'education', icon: 'book', title: 'Education', text: 'Campus management, academic operations and digital learning.' },
 ];
 

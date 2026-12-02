@@ -267,3 +267,39 @@
   .rich a:hover { color: var(--color-white); }
   .rich b, .rich strong { color: var(--color-white); font-weight: 600; }
 }
+
+/* Homepage illustrations (src/components/illustrations): inline SVG drawn only from the palette
+   tokens. Fills and strokes are classes because SVG attributes cannot read CSS variables. */
+@layer components {
+  .ill { display: block; width: 100%; height: 100%; font-family: var(--font-mono); }
+  .ill .bg { fill: var(--color-navy-deep); }
+  .ill .pn { fill: var(--color-navy); stroke: rgb(255 255 255 / 0.1); }
+  .ill .o { fill: var(--color-orange); }
+  .ill .b { fill: var(--color-blue); }
+  .ill .lb { fill: color-mix(in oklab, var(--color-blue) 55%, #fff); }
+  .ill .p { fill: var(--color-paper); }
+  .ill .w05 { fill: rgb(255 255 255 / 0.05); }
+  .ill .w10 { fill: rgb(255 255 255 / 0.1); }
+  .ill .w20 { fill: rgb(255 255 255 / 0.2); }
+  .ill .so { fill: none; stroke: var(--color-orange); }
+  .ill .sb { fill: none; stroke: var(--color-blue); }
+  .ill .slb { fill: none; stroke: color-mix(in oklab, var(--color-blue) 55%, #fff); }
+  .ill .sw { fill: none; stroke: rgb(255 255 255 / 0.12); }
+  .ill .sw2 { fill: none; stroke: rgb(255 255 255 / 0.28); }
+  .ill .tx { fill: var(--color-paper); }
+  .ill .td { fill: rgb(244 241 236 / 0.62); }
+  .ill .tn { fill: var(--color-navy-deep); font-weight: 600; }
+  .ill .th { font-family: var(--font-sans); font-weight: 600; }
+  .ill .pulse { transform-box: fill-box; transform-origin: center; animation: ill-pulse 2.6s ease-in-out infinite; }
+  .ill .pulse.d1 { animation-delay: 0.6s; }
+  .ill .pulse.d2 { animation-delay: 1.2s; }
+  .ill .pulse.d3 { animation-delay: 1.8s; }
+  .ill .scan { animation: ill-scan 4.5s linear infinite; }
+  .ill .flow { stroke-dasharray: 4 6; animation: ill-flow 1.6s linear infinite; }
+}
+@keyframes ill-pulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
+@keyframes ill-scan { from { transform: translateY(0); } to { transform: translateY(var(--scan, 100px)); } }
+@keyframes ill-flow { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) {
+  .ill .pulse, .ill .scan, .ill .flow { animation: none; }
+}
