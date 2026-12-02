@@ -5,177 +5,79 @@
  */
 import type { Accent, Maturity } from '@/types/product';
 
-// CHANGED: the hero's ecosystem shows the three platforms and GARUDA around the SmartApps hub, each
-// with its logo drawn for the dark site, one line (from its directory and GARUDA text) and its tags.
-// `side` places the card left or right of the hub on wide screens, as in the approved concept.
-export const heroPlatforms: {
+// The homepage copy below is the approved wording from the homepage redesign brief.
+
+/** Our platforms: each with its logo drawn for the navy band, a photograph and the brief's line.
+    Photographs: free Pexels photos (scripts/photos/CREDITS.md). */
+export const platforms: {
   slug: string;
   logo: string;
   alt: string;
   /** Logo height in px: GARUDA's edges fade out, so it is drawn taller to match the others. */
   logoH: number;
+  photo: string;
+  photoAlt: string;
   text: string;
-  tags: string[];
-  side: 'left' | 'right';
+  accent: 'orange' | 'blue';
 }[] = [
   {
     slug: 'access-genie',
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
-    logoH: 38,
-    text: 'AI video and operational intelligence on the cameras, records and workflows you already run.',
-    tags: ['Video AI', 'AIoT', 'Enterprise'],
-    side: 'left',
+    logoH: 44,
+    photo: '/images/photos/access-genie.webp',
+    photoAlt: 'A security camera mounted on a building',
+    text: 'Connected AIoT and enterprise intelligence for safer, smarter operations.',
+    accent: 'orange',
   },
   {
     slug: 'blura-saga',
     logo: '/logos/blura-saga-on-dark.webp',
     alt: 'Blura SAGA',
-    logoH: 44,
-    text: 'Digital intelligence across public conversation on the surface, deep and dark web.',
-    tags: ['OSINT', 'Social media', 'Digital intelligence'],
-    side: 'right',
+    logoH: 52,
+    photo: '/images/photos/blura-saga.webp',
+    photoAlt: 'Analytics screens in a dark operations room',
+    text: 'OSINT and digital intelligence for real-time insights, sentiment and risk monitoring.',
+    accent: 'blue',
   },
   {
     slug: 'edugenie',
     logo: '/logos/edugenie-on-dark.webp',
     alt: 'EduGenie',
-    logoH: 44,
-    text: 'People, processes, finance and customers on one shared record.',
-    tags: ['Education', 'Healthcare', 'Enterprise'],
-    side: 'left',
+    logoH: 52,
+    photo: '/images/photos/edugenie.webp',
+    photoAlt: 'A modern academic building on a university campus',
+    text: 'Comprehensive education management and automation for institutions and learning ecosystems.',
+    accent: 'orange',
   },
   {
     slug: 'garuda',
     logo: '/logos/garuda.webp',
     alt: 'GARUDA',
-    logoH: 60,
-    text: 'Thirteen policing products behind one front door: one login, one alert feed, one search box.',
-    tags: ['Public safety', 'Policing', 'Governance'],
-    side: 'right',
+    logoH: 66,
+    photo: '/images/photos/garuda.webp',
+    photoAlt: 'Vidhana Soudha, Bengaluru, at sunset',
+    text: 'An integrated digital governance ecosystem for public services and operational workflows.',
+    accent: 'blue',
   },
 ];
 
-// NEW: the homepage's platform showcase. Each picture is a screen from that platform's own interactive
-// demonstration (EduGenie's from its overview film), so the page shows the products rather than stock art.
-export const showcase: {
-  slug: string;
-  kicker: string;
-  text: string;
-  shot: string;
-  size: [number, number];
-  shotAlt: string;
-  more: { label: string; href: string };
-}[] = [
-  {
-    slug: 'access-genie',
-    kicker: 'AI video & AIoT intelligence',
-    text: 'Turns the cameras, records and workflows you already run into alerts, evidence and decisions, across policing, retail, logistics and campuses.',
-    shot: '/images/home/access-genie.webp',
-    size: [1140, 600],
-    shotAlt: 'Traffic AI Analytics: a camera wall of twelve city junctions with live vehicle counts',
-    more: { label: 'Try the traffic demo', href: '/demos/traffic-analytics/' },
-  },
-  {
-    slug: 'blura-saga',
-    kicker: 'OSINT & digital intelligence',
-    text: 'One intelligence engine across four workspaces, reading public conversation on the surface, deep and dark web.',
-    shot: '/images/home/blura-saga.webp',
-    size: [660, 420],
-    shotAlt: 'The Blura SAGA workspace: mentions, threat indicators, conversation volume and sentiment',
-    more: { label: 'Try the SAGA demo', href: '/demos/blura-saga/' },
-  },
-  {
-    slug: 'edugenie',
-    kicker: 'Enterprise operations',
-    text: 'Four engines, LMS, HRMS, ERP and CRM, on one shared record for education, healthcare, government and enterprise.',
-    shot: '/images/home/edugenie.webp',
-    size: [1100, 492],
-    shotAlt: 'EduGenie: the LMS, HRMS, ERP and CRM engines around one shared record',
-    more: { label: 'Watch the 40-second overview', href: '/products/edugenie/#overview' },
-  },
-  {
-    slug: 'garuda',
-    kicker: 'Policing ecosystem',
-    text: 'Thirteen policing products behind one front door: one login, one alert feed, one search box.',
-    shot: '/images/home/garuda.webp',
-    size: [800, 690],
-    shotAlt: 'The GARUDA ecosystem: thirteen products in four groups around the GARUDA emblem',
-    more: { label: 'Try the GARUDA demo', href: '/demos/garuda/' },
-  },
+/** Solutions: the four sectors. */
+export const solutions: { id: string; icon: 'shield' | 'landmark' | 'building' | 'book'; title: string; text: string }[] = [
+  { id: 'public-safety', icon: 'shield', title: 'Public Safety', text: 'Investigation, prevention and operational intelligence.' },
+  { id: 'government', icon: 'landmark', title: 'Government', text: 'Digital services, governance and inter-departmental integration.' },
+  { id: 'enterprise', icon: 'building', title: 'Enterprise', text: 'Operational intelligence, analytics and automation.' },
+  { id: 'education', icon: 'book', title: 'Education', text: 'Campus management, academic operations and digital learning.' },
 ];
 
-// NEW: the sectors the portfolio serves, from the hero's row and the "Where it matters" section.
-// Each line restates what the linked platform pages already say.
-export const sectors: {
-  id: string;
-  icon: 'shield' | 'landmark' | 'building' | 'book';
-  title: string;
-  text: string;
-  platforms: string[];
-}[] = [
-  {
-    id: 'public-safety',
-    icon: 'shield',
-    title: 'Public Safety',
-    text: 'Policing, investigation and traffic enforcement: cameras, records and calls turned into alerts and evidence that hold up in court.',
-    platforms: ['garuda', 'access-genie', 'blura-saga'],
-  },
-  {
-    id: 'government',
-    icon: 'landmark',
-    title: 'Government',
-    text: 'Citizen services and digital governance: grievances to closure, an AI helpline agent, and data kept on infrastructure the department owns.',
-    platforms: ['garuda', 'edugenie'],
-  },
-  {
-    id: 'enterprise',
-    icon: 'building',
-    title: 'Enterprise',
-    text: 'Retail estates, logistics, healthcare and critical infrastructure: measured KPIs from video, and operations on one shared record.',
-    platforms: ['access-genie', 'edugenie'],
-  },
-  {
-    id: 'education',
-    icon: 'book',
-    title: 'Education',
-    text: "Campus safety and operations, and the institution's people, processes and finance in one place.",
-    platforms: ['edugenie', 'access-genie'],
-  },
-];
-
-// NEW: the capabilities underneath the platforms, each restating the Technology and product pages.
+/** Our technology: the six capabilities. */
 export const capabilities: { icon: 'cpu' | 'globe' | 'radio' | 'database' | 'workflow' | 'network'; title: string; text: string }[] = [
-  {
-    icon: 'cpu',
-    title: 'Artificial intelligence & machine learning',
-    text: 'Language, faces, documents, plates and behaviour, read in the languages people actually use.',
-  },
-  {
-    icon: 'globe',
-    title: 'OSINT & digital intelligence',
-    text: 'One engine reading public conversation across the surface, deep and dark web.',
-  },
-  {
-    icon: 'radio',
-    title: 'AIoT & connected systems',
-    text: 'The cameras and sensors already installed become live signals, at the edge or centrally.',
-  },
-  {
-    icon: 'database',
-    title: 'Data engineering & analytics',
-    text: 'Records, calls and video correlated into one search, one map and measured KPIs.',
-  },
-  {
-    icon: 'workflow',
-    title: 'Workflow automation',
-    text: 'FIRs, memos and reports drafted by AI, then reviewed and approved by a person.',
-  },
-  {
-    icon: 'network',
-    title: 'Enterprise integration & deployment',
-    text: 'On-premise, private cloud or hybrid, with one identity model across the products.',
-  },
+  { icon: 'cpu', title: 'Artificial Intelligence & Machine Learning', text: 'Build, train and deploy AI for real-world impact.' },
+  { icon: 'globe', title: 'OSINT & Digital Intelligence', text: 'Monitor, analyse and act on open-source and social data.' },
+  { icon: 'radio', title: 'AIoT & Connected Systems', text: 'Unify devices, data and operations across the field.' },
+  { icon: 'database', title: 'Data Engineering & Analytics', text: 'Turn multi-source data into actionable intelligence.' },
+  { icon: 'workflow', title: 'Workflow Automation', text: 'Digitise, orchestrate and scale operational processes.' },
+  { icon: 'network', title: 'Enterprise Integration & Deployment', text: 'Secure, scalable and adaptable for complex environments.' },
 ];
 
 export const pillars: { title: string; text: string; accent: Accent }[] = [
@@ -462,14 +364,6 @@ export const proof = [
   ['1,000+', 'camera endpoints continuously monitored'],
   ['24', 'districts covered by statewide traffic enforcement on existing CCTV'],
 ];
-
-/** The homepage's proof strip: the three strongest figures, each with its context in the label.
-    CHANGED: the homepage shows three; About shows all of them with the before-and-after table. */
-export const proofHighlights = ['2', '56', '1,000+'].map((v) => {
-  const f = proof.find(([value]) => value === v);
-  if (!f) throw new Error(`proofHighlights: no proof figure "${v}"`);
-  return f;
-});
 
 export const beforeAfter = [
   [

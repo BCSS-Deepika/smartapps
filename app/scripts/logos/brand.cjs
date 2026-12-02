@@ -1,14 +1,25 @@
-// Builds the logo files drawn for the dark site. Run from app/:
-//   node scripts/logos/on-dark.cjs
-//   blue-cloud-header.webp   the white Blue Cloud logo (scripts/logos/blue-cloud-artwork.webp: the mark above
-//                            the name and the tagline) laid out in a row for the header: the mark, then the
-//                            name with the tagline beneath it
-//   blue-cloud-white.webp    the same logo as drawn (mark, name, tagline stacked), trimmed, for the footer
+// Builds the Blue Cloud and Blura SAGA logo files the site needs. Run from app/:
+//   node scripts/logos/brand.cjs
+//   blue-cloud-header.webp   the Blue Cloud logo (scripts/logos/blue-cloud-artwork.webp: the mark above the
+//                            name and the tagline, drawn in white) laid out in a row for the white header: the
+//                            mark, then the name with the tagline beneath it, in the official colour logo's
+//                            colours (public/logos/blue-cloud.webp): the mark orange and blue, the name dark
+//                            grey, the tagline blue
+//   blue-cloud-white.webp    the white logo as drawn (mark, name, tagline stacked), trimmed, for the footer
 //   blura-saga-on-dark.webp  the Blura SAGA logo with its navy (the SAGA wordmark and the microphone
 //                            handle) turned near-white, so it reads on the dark surface
 const fs = require('fs');
 const s = require('sharp');
 const out = 'public/logos';
+const ORANGE = [228, 98, 43], BLUE = [27, 106, 170], NAME = [34, 34, 34];
+
+// Recolours a white-on-transparent cut: every pixel keeps its alpha and takes colourAt(x, y).
+const tint = async (buf, colourAt) => {
+  const { data, info } = await s(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let y = 0, i = 0; y < info.height; y++)
+    for (let x = 0; x < info.width; x++, i += 4) [data[i], data[i + 1], data[i + 2]] = colourAt(x, y);
+  return s(data, { raw: info }).png().toBuffer();
+};
 
 (async () => {
   // Header lockup. The bands of the source (1948x600): the mark, the name, the tagline.
@@ -23,11 +34,20 @@ const out = 'public/logos';
   const pad = 44; // between the mark and the text
   const W = markW + pad + name.width, H = markH;
   const top = Math.round((H - textH) / 2);
+
+  // The mark's two loops: which is orange and which blue is read from the official colour mark, scaled
+  // to the same size; the crisp edges come from the high-resolution artwork.
+  const ref = await s('public/logos/blue-cloud-mark.webp').resize(markW, markH, { fit: 'fill' }).ensureAlpha().raw().toBuffer();
+  const markCut = await tint(await s(src).extract(mark).resize(markW, markH).toBuffer(), (x, y) => {
+    const i = (y * markW + x) * 4;
+    return ref[i] > ref[i + 2] ? ORANGE : BLUE;
+  });
+
   await s({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([
-      { input: await s(src).extract(mark).resize(markW, markH).toBuffer(), left: 0, top: 0 },
-      { input: await s(src).extract(name).toBuffer(), left: markW + pad, top },
-      { input: await s(src).extract(tag).toBuffer(), left: markW + pad + 4, top: top + name.height + gap },
+      { input: markCut, left: 0, top: 0 },
+      { input: await tint(await s(src).extract(name).toBuffer(), () => NAME), left: markW + pad, top },
+      { input: await tint(await s(src).extract(tag).toBuffer(), () => BLUE), left: markW + pad + 4, top: top + name.height + gap },
     ])
     .png()
     .toBuffer()

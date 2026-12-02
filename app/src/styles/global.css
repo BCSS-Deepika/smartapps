@@ -40,14 +40,19 @@
   --color-ink: #f2f3f7;
   --color-ink-2: #c2c4d0;
   --color-ink-3: #a7aabb;     /* Blue Cloud body text */
-  /* Editorial bands on the homepage: warm paper and deep navy alternate with the black. */
-  --color-paper: #f4f1eb;
-  --color-paper-ink: #14161c;
-  --color-paper-ink-2: #474b56;
-  --color-paper-ink-3: #5d616c;
-  --color-paper-line: #d9d1c3;
-  --color-navy: #0a1326;
-  --color-navy-2: #111d38;
+  /* The editorial system: warm off-white and deep navy bands, orange as the signature accent. */
+  --color-paper: #f4f1ec;
+  --color-paper-ink: #202936;   /* body text on paper and white: 13:1 */
+  --color-paper-ink-2: #424b59;
+  --color-paper-ink-3: #5a6271; /* 5.4:1 on paper */
+  --color-paper-line: #dcd5ca;
+  --color-navy: #101d2c;
+  --color-navy-deep: #0b1725;
+  --color-orange: #f36b32;      /* accents, icons and words on navy (5.6:1) */
+  --color-orange-ink: #d9531f;  /* large orange words on paper (3.4:1, large text) */
+  --color-cta: #c94b17;         /* button fill: white text 4.7:1 */
+  --color-cta-hover: #b3410f;
+  --color-blue: #2868d8;
   --color-white: #ffffff;
 
   /* brand: Blue Cloud rust is the call-to-action colour, with its royal blue in the brand gradient */
@@ -209,6 +214,31 @@
   --color-ink-2: var(--color-paper-ink-2);
   --color-ink-3: var(--color-paper-ink-3);
   --color-line: var(--color-paper-line);
+  --color-line-soft: var(--color-paper-line);
+  --color-line-strong: #8a8f9a;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1ede6;
+  --color-bg: var(--color-paper);
+  --color-bg-alt: #faf8f4;
+  --color-brand-soft: var(--color-brand);
+  --color-sky: var(--color-brand);
+}
+/* The white header, menus and drawer: the same flip, on white. */
+@utility light {
+  background: #ffffff;
+  color: var(--color-paper-ink);
+  --color-white: var(--color-paper-ink);
+  --color-ink: var(--color-paper-ink);
+  --color-ink-2: var(--color-paper-ink-2);
+  --color-ink-3: var(--color-paper-ink-3);
+  --color-line: #e6e1d8;
+  --color-line-soft: #ece8e0;
+  --color-line-strong: #8a8f9a;
+  --color-surface: #ffffff;
+  --color-surface-2: #f6f3ee;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f4ef;
+  --color-deep: #0b1725;
   --color-brand-soft: var(--color-brand);
   --color-sky: var(--color-brand);
 }
