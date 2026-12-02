@@ -1,18 +1,27 @@
 ---
-/* The homepage answers four questions and links on: who we are and what we build (the hero, with the
-   four platforms around the SmartApps hub), where it matters (industries), what is underneath (the
-   technology), and why trust it (proof from live deployments), then contact. The depth lives on the
-   product pages and on About, Workflows, Technology, Industries and Demonstrations. */
+/* The homepage: the hero (SMARTAPPS and the four platforms around its hub), then editorial bands that
+   alternate black, navy and warm paper: the platforms shown through their own screens, the sectors,
+   the technology, the work in action with its proof, and contact. The depth lives on the product
+   pages and on About, Workflows, Technology, Industries and Demonstrations. */
 import MainLayout from '@/layouts/MainLayout.astro';
 import Section from '@/components/ui/Section.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import Stat from '@/components/ui/Stat.astro';
 import { accentStyle } from '@/lib/accent';
 import { logoSize } from '@/lib/logos';
 import { bySlug, productUrl } from '@/data/products';
 import * as h from '@/data/home';
+
+// Flowing lines behind the technology band: each a sine, phase-shifted from the one before.
+const waves = Array.from({ length: 26 }, (_, i) => {
+  const pts: string[] = [];
+  for (let x = 0; x <= 640; x += 16) {
+    const y = 210 + i * 3.4 - x * 0.16 + Math.sin(x / 95 + i * 0.16) * (26 + i * 1.2);
+    pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+});
 
 const logoWidth = (src: string, height: number) => {
   const [w, hh] = logoSize[src] ?? [height, height];
@@ -148,119 +157,184 @@ const logoWidth = (src: string, height: number) => {
     </div>
   </section>
 
-  <!-- ========== 01 Industries ========== -->
-  <Section id="industries" tone="alt" title="Industries we serve">
-    <SectionHeading eyebrow="01 — Industries we serve" title="Technology built for real-world deployment.">
-      One portfolio across four sectors, each served by the platforms below it.
-    </SectionHeading>
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {h.sectors.map((s) => (
-        <li id={s.id} class="flex scroll-mt-24 flex-col rounded-panel border border-line bg-surface p-6">
-          <span class="grid size-11 place-items-center rounded-full bg-brand/15 text-brand-soft">
-            <Icon name={s.icon} size={22} />
-          </span>
-          <h3 class="mt-4 text-card">{s.title}</h3>
-          <p class="mt-2 text-small text-ink-2">{s.text}</p>
-          <ul class="mt-auto flex flex-wrap gap-1.5 pt-5" aria-label={`Platforms for ${s.title}`}>
-            {s.platforms.map((slug) => {
-              const pr = bySlug(slug);
-              return (
-                <li>
-                  <a href={productUrl(slug)} style={accentStyle(pr.accent)} class="inline-flex items-center gap-1.5 rounded-chip border border-line bg-bg-alt px-2.5 py-1 text-label font-medium text-ink-2 no-underline hover:border-[var(--accent)] hover:text-white">
-                    <span aria-hidden="true" class="size-1.5 rounded-full bg-[var(--accent)]"></span>
-                    {pr.name}
+  <!-- ========== Platforms: each shown through its own screen (navy) ========== -->
+  <section id="showcase" data-title="Our platforms" class="section-y relative overflow-hidden bg-navy">
+    <div class="wrap">
+      <div class="ed-head">
+        <div>
+          <p class="ed-eyebrow">Our platforms</p>
+          <h2 class="ed-title">Four platforms. Distinct missions. <span class="text-brand-soft">One technology partner.</span></h2>
+        </div>
+        <p class="ed-aside">
+          A unified portfolio of AI platforms, each solving a critical part of today’s operational and
+          governance challenges.
+        </p>
+      </div>
+      <ul class="mt-[clamp(36px,5vw,64px)] grid gap-x-14 gap-y-14 lg:grid-cols-2">
+        {h.showcase.map((sc) => {
+          const p = h.heroPlatforms.find((x) => x.slug === sc.slug)!;
+          return (
+            <li style={accentStyle(bySlug(sc.slug).accent)} class="grid items-center gap-6 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+              <a href={productUrl(sc.slug)} class="ed-shot" tabindex="-1" aria-hidden="true">
+                <img src={sc.shot} alt="" width={sc.size[0]} height={sc.size[1]} loading="lazy" decoding="async" />
+              </a>
+              <div>
+                <p class="flex items-center gap-2 font-mono text-label uppercase tracking-[0.12em] text-[var(--accent-text)]">
+                  <span aria-hidden="true" class="text-[1.25rem] font-bold leading-none">/</span>{sc.kicker}
+                </p>
+                <h3 class="mt-3">
+                  <a href={productUrl(sc.slug)} class="inline-flex no-underline">
+                    <img
+                      src={p.logo}
+                      alt={p.alt}
+                      width={logoWidth(p.logo, p.logoH)}
+                      height={p.logoH}
+                      style={`height:${p.logoH}px; width:${logoWidth(p.logo, p.logoH)}px`}
+                      class={`max-w-full object-contain object-left ${p.slug === 'garuda' ? '-ml-3 mix-blend-lighten' : ''}`}
+                      loading="lazy"
+                    />
                   </a>
-                </li>
-              );
-            })}
-          </ul>
-        </li>
-      ))}
-    </ul>
-  </Section>
+                </h3>
+                <p class="mt-3 text-small text-ink-2">{sc.text}</p>
+                <p class="sr-only">{sc.shotAlt}</p>
+                <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-small font-semibold">
+                  <a href={productUrl(sc.slug)} class="inline-flex items-center gap-1.5 text-white no-underline hover:text-[var(--accent-text)]">
+                    Explore {p.alt} <Icon name="arrow-right" size={16} />
+                  </a>
+                  <a href={sc.more.href} class="inline-flex items-center gap-1.5 text-ink-3 no-underline hover:text-white">
+                    {sc.more.label} <Icon name="arrow-up-right" size={15} />
+                  </a>
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
 
-  <!-- ========== 02 Technology ========== -->
-  <Section id="capabilities" title="Our technology">
-    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-      <div>
-        <SectionHeading eyebrow="02 — Our technology" title="One technology ecosystem. Multiple possibilities.">
+  <!-- ========== Solutions: the four sectors, no boxes (paper) ========== -->
+  <section id="industries" data-title="Industries we serve" class="paper section-y">
+    <div class="wrap">
+      <div class="ed-head">
+        <div>
+          <p class="ed-eyebrow">Solutions</p>
+          <h2 class="ed-title">Technology built around real-world challenges.</h2>
+        </div>
+        <p class="ed-aside">
+          Purpose-built solutions for the sectors that keep people, institutions and businesses moving
+          forward.
+        </p>
+      </div>
+      <ul class="mt-[clamp(36px,5vw,56px)] grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {h.sectors.map((sec, i) => (
+          <li id={sec.id} class={`flex scroll-mt-24 flex-col lg:px-7 ${i === 0 ? 'lg:pl-0' : 'lg:border-l lg:border-line'} ${i % 2 ? 'sm:pl-7 lg:pl-7' : 'sm:pr-7'}`}>
+            <Icon name={sec.icon} size={40} class="text-brand [stroke-width:1.5]" />
+            <h3 class="mt-5 text-[1.5rem] leading-tight">{sec.title}</h3>
+            <p class="mt-2 text-small text-ink-2">{sec.text}</p>
+            <p class="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-small font-semibold">
+              {sec.platforms.map((slug) => (
+                <a href={productUrl(slug)} class="text-brand no-underline hover:underline">{bySlug(slug).name}</a>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Technology: the capabilities underneath, with line graphics (black) ========== -->
+  <section id="capabilities" data-title="Our technology" class="section-y relative overflow-hidden bg-deep">
+    <svg aria-hidden="true" class="ed-waves" viewBox="0 0 640 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveGrad" x1="0" x2="1">
+          <stop offset="0" stop-color="var(--color-sky)" stop-opacity="0.05" />
+          <stop offset="0.55" stop-color="var(--color-sky)" stop-opacity="0.5" />
+          <stop offset="1" stop-color="var(--color-ag)" stop-opacity="0.7" />
+        </linearGradient>
+      </defs>
+      {waves.map((d) => <path d={d} />)}
+    </svg>
+    <div class="wrap relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="lg:border-r lg:border-line lg:pr-12">
+        <p class="ed-eyebrow">Our technology</p>
+        <h2 class="ed-title">The engineering beneath the intelligence.</h2>
+        <p class="mt-5 max-w-md text-ink-2">
           The four platforms share the engineering underneath them, so a camera alert, a call and a
           record can reach the same person, in the same place, with the evidence attached.
-        </SectionHeading>
-        <div class="-mt-4 flex flex-wrap gap-x-6 gap-y-2 md:-mt-8">
-          <a href="/technology/" class="inline-flex items-center gap-1.5 font-semibold text-sky no-underline hover:text-white">
+        </p>
+        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          <a href="/technology/" class="inline-flex items-center gap-1.5 text-white no-underline hover:text-brand-soft">
             Technology and deployment <Icon name="arrow-right" size={16} />
           </a>
-          <a href="/workflows/" class="inline-flex items-center gap-1.5 font-semibold text-sky no-underline hover:text-white">
+          <a href="/workflows/" class="inline-flex items-center gap-1.5 text-ink-2 no-underline hover:text-white">
             Connected workflows <Icon name="arrow-right" size={16} />
           </a>
-        </div>
+        </p>
       </div>
-      <ul class="grid gap-3 sm:grid-cols-2">
+      <ul class="grid content-start gap-x-10 sm:grid-cols-2">
         {h.capabilities.map((c) => (
-          <li class="flex gap-4 rounded-card border border-line bg-surface p-5">
-            <span class="grid size-10 flex-none place-items-center rounded-[10px] border border-line bg-bg-alt text-sky">
-              <Icon name={c.icon} size={20} />
-            </span>
+          <li class="flex gap-4 border-b border-line py-5">
+            <Icon name={c.icon} size={26} class="mt-0.5 flex-none text-ag [stroke-width:1.6]" />
             <span>
-              <b class="block font-display text-[1rem] font-semibold text-white">{c.title}</b>
-              <span class="mt-1 block text-small text-ink-2">{c.text}</span>
+              <b class="block font-display text-[1.0625rem] font-semibold text-white">{c.title}</b>
+              <span class="mt-1 block text-small text-ink-3">{c.text}</span>
             </span>
           </li>
         ))}
       </ul>
     </div>
-  </Section>
+  </section>
 
-  <!-- ========== 03 Proven in deployment ========== -->
-  <Section id="proof" tone="alt" title="Proof from live deployments">
-    <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1.5fr_1fr]">
+  <!-- ========== In action: proof from live deployments, beside the work itself (paper) ========== -->
+  <section id="proof" data-title="Proof from live deployments" class="paper section-y">
+    <div class="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
-        <SectionHeading eyebrow="03 — Proven in deployment" title="Live deployments. Measured outcomes." />
-        <dl class="grid gap-6 rounded-panel border border-line bg-surface p-6 sm:grid-cols-3 md:p-7">
+        <p class="ed-eyebrow">In action</p>
+        <h2 class="ed-title">Built to work where it matters.</h2>
+        <p class="mt-5 max-w-md text-ink-2">
+          Running in live deployments for police forces, a statewide traffic network and a retail estate,
+          on the cameras and records they already had.
+        </p>
+        <dl class="mt-8 grid grid-cols-3 gap-5 border-t border-line pt-6">
           {h.proofHighlights.map(([v, l]) => (
-            <Stat value={v} label={l} />
+            <div class="flex flex-col-reverse justify-end">
+              <dt class="mt-1.5 text-[0.8125rem] leading-snug text-ink-3">{l}</dt>
+              <dd class="font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold leading-none text-brand">{v}</dd>
+            </div>
           ))}
         </dl>
-        <p class="mt-4 text-small text-ink-3">
-          <b class="text-ink-2">Reference deployment figures, not guarantees.</b> What any other customer
-          sees depends on their cameras, records, network and scope.{' '}
-          <a href="/about/#proof" class="font-semibold">See every figure and the before-and-after →</a>
+        <p class="mt-5 text-[0.8125rem] text-ink-3">
+          Reference deployment figures, not guarantees.{' '}
+          <a href="/about/#proof" class="font-semibold">Every figure, and the before-and-after →</a>
         </p>
       </div>
-      <div class="flex flex-col rounded-panel border border-line bg-surface p-6 md:p-7">
-        <p class="eyebrow">Where it runs</p>
-        <h2 class="mt-3 text-[clamp(1.375rem,2.6vw,1.75rem)]">Deploy where your organisation needs it.</h2>
-        <p class="mt-3 text-ink-2">
-          Most government deployments keep video, records and evidence on infrastructure the department
-          owns. Where data lives is agreed for each deployment.
-        </p>
-        <ul class="mt-5 flex flex-wrap gap-2">
-          {h.deployOptions.map((o) => (
-            <li class="rounded-chip border border-line bg-bg-alt px-2.5 py-1 text-label font-medium text-ink-2">{o.title}</li>
-          ))}
-        </ul>
-        <a href="/technology/" class="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-sky no-underline hover:text-white">
-          Security and deployment
-          <Icon name="arrow-right" size={16} />
+      <figure>
+        <a href="/demos/traffic-analytics/" class="block overflow-hidden rounded-panel shadow-[0_30px_80px_-30px_rgba(10,19,38,0.55)] ring-1 ring-black/10">
+          <img src="/images/home/in-action.webp" alt="Traffic AI Analytics command dashboard: forty cameras, vehicle counts and analytics coverage" width="1400" height="836" loading="lazy" decoding="async" class="block w-full" />
         </a>
-      </div>
+        <figcaption class="mt-3 text-[0.8125rem] text-ink-3">
+          Access Genie’s Traffic AI Analytics dashboard, from the interactive demonstration.
+        </figcaption>
+      </figure>
     </div>
-    <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-line bg-line md:grid-cols-4">
-      {h.companyFacts.map(([v, l]) => (
-        <div class="flex flex-col-reverse justify-end bg-surface p-5">
-          <dt class="mt-1 text-small text-ink-3">{l}</dt>
-          <dd class="font-display text-[1.375rem] font-semibold text-white">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  </Section>
+    <div class="wrap">
+      <dl class="mt-14 grid grid-cols-2 gap-y-6 border-t border-line pt-8 md:grid-cols-4">
+        {h.companyFacts.map(([v, l], i) => (
+          <div class={`flex flex-col-reverse justify-end ${i % 2 ? 'pl-6 border-l border-line' : ''} ${i === 2 ? 'md:pl-6 md:border-l md:border-line' : ''}`}>
+            <dt class="mt-1 text-small text-ink-3">{l}</dt>
+            <dd class="font-display text-[1.5rem] font-semibold text-ink">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
 
   <!-- ========== Contact ========== -->
   <Section id="contact" tone="deep" title="Request a demonstration">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <SectionHeading eyebrow="Next step" title="Let’s build what’s next.">
+        <SectionHeading eyebrow="Next step" title="Let’s build what matters.">
           Tell us which platform you want to see and what you are trying to change. We will come
           back with a scoped demonstration on your own cameras, records or sources — not a generic
           slide walkthrough.
@@ -388,6 +462,85 @@ const logoWidth = (src: string, height: number) => {
 </MainLayout>
 
 <style>
+  /* ---------- Editorial bands ---------- */
+  .ed-head {
+    display: grid;
+    gap: 20px 56px;
+  }
+  @media (min-width: 1024px) {
+    .ed-head {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+      align-items: end;
+    }
+  }
+  .ed-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+  .ed-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: var(--color-ag);
+  }
+  .ed-title {
+    margin-top: 14px;
+    max-width: 18ch;
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .ed-head .ed-title {
+    max-width: 22ch;
+  }
+  .ed-aside {
+    border-left: 1px solid var(--color-line);
+    padding-left: 20px;
+    color: var(--color-ink-2);
+  }
+  /* A product screen in a slanted frame; the frame's accent shows as a stripe along the left edge. */
+  .ed-shot {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: var(--accent);
+    padding-left: 5px;
+    clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+  }
+  .ed-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+    transition: transform 0.5s ease;
+  }
+  .ed-shot:hover img {
+    transform: scale(1.04);
+  }
+  .ed-waves {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(600px, 44%);
+    height: 34%;
+    opacity: 0.85;
+    fill: none;
+    stroke: url(#waveGrad);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+  .ed-waves path {
+    vector-effect: non-scaling-stroke;
+  }
+
   /* ---------- Hero: the glow, and the ecosystem around the SmartApps hub ---------- */
   .hero-glow {
     background:
