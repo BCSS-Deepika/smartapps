@@ -1,0 +1,140 @@
+---
+/* Connected workflows: one operational case followed across several products, each step labelled with
+   how mature that connection is. Moved from the homepage, which now links here. */
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import Section from '@/components/ui/Section.astro';
+import Maturity from '@/components/ui/Maturity.astro';
+import * as h from '@/data/home';
+
+const title = 'Connected workflows · SmartApps';
+const description =
+  'Follow one operational case across the SmartApps portfolio, with every connection labelled by how mature it is.';
+---
+
+<MainLayout title={title} description={description}>
+  <PageHero
+    eyebrow="Connected workflows"
+    title="Follow one case across the portfolio."
+    crumb="Connected workflows"
+  >
+    The point of a portfolio is what happens between the products. Each workflow below follows one
+    real operational situation through several platforms — and each step is labelled with how mature
+    that connection actually is, so a proposed integration is never presented as a live one.
+  </PageHero>
+
+  <Section id="scenarios" title="Connected workflows">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,20rem)_1fr]">
+      <div
+        role="tablist"
+        aria-label="Connected workflows"
+        aria-orientation="vertical"
+        class="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible"
+        data-tabs
+      >
+        {h.scenarios.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`sct${i + 1}`}
+            aria-controls={`sc${i + 1}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="min-w-[15rem] flex-none rounded-card border border-line bg-surface px-4 py-3 text-left transition hover:border-ink-3/60 aria-selected:border-brand/50 aria-selected:bg-brand/15 lg:min-w-0"
+          >
+            <span class="font-mono text-label text-brand-soft">{s.n}</span>
+            <b class="block font-display text-[0.9375rem] font-semibold text-white">{s.title}</b>
+            <span class="mt-0.5 block text-label text-ink-3">{s.path}</span>
+          </button>
+        ))}
+      </div>
+      <div>
+        {h.scenarios.map((s, i) => (
+          <div
+            role="tabpanel"
+            id={`sc${i + 1}`}
+            aria-labelledby={`sct${i + 1}`}
+            hidden={i !== 0}
+            tabindex="0"
+          >
+            <ol class="relative space-y-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-line">
+              {s.steps.map((st, k) => (
+                <li class="relative flex gap-4">
+                  <span class="relative z-10 grid size-8 flex-none place-items-center rounded-full border border-line bg-bg-alt font-mono text-label text-ink-2">
+                    {k + 1}
+                  </span>
+                  <div class="min-w-0 flex-1 rounded-card border border-line bg-surface p-4 md:p-5">
+                    <p class="font-mono text-label uppercase tracking-[0.08em] text-ink-3">
+                      {st.who}
+                    </p>
+                    <h3 class="mt-1 text-[1.0625rem]">{st.title}</h3>
+                    <p class="mt-2 text-small text-ink-2">{st.text}</p>
+                    <div class="mt-3">
+                      <Maturity kind={st.maturity}>{st.label}</Maturity>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {s.note && (
+              <p class="mt-5 rounded-card border border-line bg-bg-alt p-4 text-small text-ink-2">
+                <b class="text-white">{s.note.strong}</b> {s.note.text}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="mt-10 rounded-card border border-line bg-bg-alt p-5 text-small leading-relaxed text-ink-2">
+      <b class="text-white">How to read the labels.</b>{' '}
+      <Maturity kind="established">Established</Maturity> means the capability is built and working
+      in that product today. <Maturity kind="integration">Integration level / defined</Maturity>{' '}
+      means the connection pattern is specified and implemented per deployment.{' '}
+      <Maturity kind="proposed">Proposed</Maturity> means it has not yet been validated against a
+      production system — each connection is scoped, tested and approved before it goes live.
+    </p>
+  </Section>
+</MainLayout>
+
+<script>
+  /* ---------- Workflow tabs: click, arrow keys, and #sc1–#sc4 / #sct1–#sct4 in the URL ---------- */
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tabs] [role="tab"]'));
+  const select = (t: HTMLButtonElement, focus = false) => {
+    tabs.forEach((o) => {
+      const on = o === t;
+      o.setAttribute('aria-selected', String(on));
+      o.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(o.getAttribute('aria-controls')!);
+      if (p) p.hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const n = tabs.length;
+      const j = {
+        ArrowRight: i + 1,
+        ArrowDown: i + 1,
+        ArrowLeft: i - 1 + n,
+        ArrowUp: i - 1 + n,
+        Home: 0,
+        End: n - 1,
+      }[e.key];
+      if (j === undefined) return;
+      e.preventDefault();
+      select(tabs[j % n], true);
+    });
+  });
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const t = tabs.find((o) => o.id === id || o.getAttribute('aria-controls') === id);
+    if (t) {
+      select(t);
+      document.getElementById('scenarios')?.scrollIntoView();
+    }
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+</script>

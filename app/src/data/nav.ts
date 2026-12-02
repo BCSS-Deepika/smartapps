@@ -79,8 +79,8 @@ export const nav: NavItem[] = [
       })),
     ],
   },
-  { label: 'Workflows', href: '/#scenarios' },
-  { label: 'Technology', href: '/#technology' },
+  { label: 'Workflows', href: '/workflows/' },
+  { label: 'Technology', href: '/technology/' },
 ];
 
 /** The live footer columns, in the live order. */
@@ -111,7 +111,7 @@ export const footerGroups: NavGroup[] = [
       { label: 'Platform overview', href: productUrl('access-genie') },
       { label: 'Retail & jewellery', href: productUrl('access-genie-retail') },
       { label: 'BluGo logistics', href: productUrl('blugo') },
-      { label: 'Six more industries', href: '/#access-genie-more' },
+      { label: 'Six more industries', href: '/industries/' },
     ],
   },
   {
@@ -124,11 +124,11 @@ export const footerGroups: NavGroup[] = [
   {
     heading: 'Portfolio',
     links: [
-      { label: 'What we solve', href: '/#overview' },
-      { label: 'The three platforms', href: '/#directory' },
-      { label: 'Connected workflows', href: '/#scenarios' },
-      { label: 'Technology', href: '/#technology' },
-      { label: 'Proof and company', href: '/#value' },
+      { label: 'The platforms and GARUDA', href: '/#directory' },
+      { label: 'About: proof and company', href: '/about/' },
+      { label: 'Connected workflows', href: '/workflows/' },
+      { label: 'Technology and deployment', href: '/technology/' },
+      { label: 'Interactive demonstrations', href: '/demos/' },
       { label: 'Request a demonstration', href: '/#contact' },
     ],
   },

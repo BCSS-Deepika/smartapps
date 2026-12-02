@@ -1,0 +1,66 @@
+---
+/* Technology foundations: where the platforms run, security and sovereignty, and evidence that holds
+   up. Moved from the homepage, which keeps a one-line summary and links here. */
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import * as h from '@/data/home';
+
+const title = 'Technology and deployment · SmartApps';
+const description =
+  'On-premise, private cloud or hybrid: where SmartApps runs, how data is protected, and how evidence holds up.';
+---
+
+<MainLayout title={title} description={description}>
+  <PageHero
+    eyebrow="Technology foundations"
+    title="Where it runs is your decision."
+    crumb="Technology"
+  >
+    The same platforms run where the organisation decides. Most government deployments keep data
+    inside the department: video, records and evidence are processed and stored on infrastructure
+    the department owns, and nothing is sent to outside AI services.
+  </PageHero>
+
+  <Section id="technology" tone="alt" title="Technology foundations">
+    <ul class="grid gap-4 md:grid-cols-3">
+      {h.deployOptions.map((o) => (
+        <li>
+          <Card accent={o.accent} class="h-full">
+            <span class="font-mono text-label text-[var(--accent-text)]">{o.n}</span>
+            <h3 class="mt-2 text-card">{o.title}</h3>
+            <p class="mt-2 text-small">{o.text}</p>
+          </Card>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+      {[
+        ['Security and sovereignty', h.security, 'shield'],
+        ['Evidence that holds up', h.evidence, 'check'],
+      ].map(([title, items, icon]) => (
+        <div class="rounded-panel border border-line bg-surface p-6 md:p-7">
+          <h3 class="flex items-center gap-2.5 text-card">
+            <Icon name={icon as 'shield'} size={20} class="text-brand-soft" />
+            {title as string}
+          </h3>
+          <ul class="mt-4 space-y-3">
+            {(items as string[][]).map(([k, v]) => (
+              <li class="text-small text-ink-2">
+                <b class="text-white">{k}</b> — {v}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 rounded-card border border-line bg-bg p-4 text-small text-ink-2">
+      <b class="text-white">Nothing here claims an integration that has not been validated.</b>{' '}
+      Where a connection is proposed rather than deployed, it is labelled as such on the
+      <a href="/workflows/">Connected workflows</a> page, and scoped source by source in the
+      deployment document.
+    </p>
+  </Section>
+</MainLayout>

@@ -1,38 +1,41 @@
 /**
- * Homepage content, copied word for word from the live index.html (main @ 7082f0d).
- * Changes from the live wording are marked CHANGED with the reason, and are listed
- * for approval at Gate 3.
+ * Portfolio copy: the homepage and the pages it links to (About, Workflows, Technology,
+ * Industries, Demonstrations). Copied word for word from the live index.html (main @ 7082f0d);
+ * changes from the live wording are marked CHANGED with the reason.
  */
 import type { Accent, Maturity } from '@/types/product';
 
-export const heroStats = [
-  { value: '3', label: 'platforms' },
-  { value: '13', label: 'policing products' },
-  { value: '4', label: 'intelligence workspaces' },
-  { value: '10', label: 'countries of presence' },
-];
-
-export const heroPlatforms = [
+// CHANGED: the hero shows the three platforms and the GARUDA vertical as cards, each with one or two
+// lines (from its directory and GARUDA text).
+export const heroPlatforms: { slug: string; logo: string; alt: string; title: string; text: string; round?: boolean }[] = [
   {
     slug: 'access-genie',
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
     title: 'AI video intelligence',
-    sub: 'Policing · retail · industry',
+    text: 'Turns the cameras, records and workflows you already run into alerts, evidence and decisions.',
   },
   {
     slug: 'blura-saga',
     logo: '/logos/blura-saga.webp',
     alt: 'Blura SAGA',
     title: 'Digital intelligence',
-    sub: 'Four workspaces',
+    text: 'One intelligence engine across four workspaces, reading public conversation on the surface, deep and dark web.',
   },
   {
     slug: 'edugenie',
     logo: '/logos/edugenie.webp',
     alt: 'EduGenie',
     title: 'Enterprise operations',
-    sub: 'Healthcare · Government · Education · Enterprise',
+    text: 'People, processes, finance and customers on one shared record, for healthcare, government, education and enterprise.',
+  },
+  {
+    slug: 'garuda',
+    logo: '/logos/garuda.webp',
+    alt: 'GARUDA',
+    title: 'Policing ecosystem',
+    text: 'Thirteen policing products behind one front door: one login, one alert feed, one search box.',
+    round: true,
   },
 ];
 
@@ -56,152 +59,6 @@ export const pillars: { title: string; text: string; accent: Accent }[] = [
     title: 'Prove it',
     text: 'Every search, match, draft and disclosure is logged, hashed and traceable, so the work holds up in court, in audit and in RTI.',
     accent: 'field',
-  },
-];
-
-export const audiences: {
-  title: string;
-  text: string;
-  href: string;
-  accent: Accent;
-  slug?: string;
-}[] = [
-  {
-    title: 'Police & law enforcement',
-    text: "GARUDA – Blue Cloud's Policing Operational Ecosystem",
-    href: '',
-    slug: 'garuda',
-    accent: 'garuda',
-  },
-  {
-    title: 'Government department',
-    text: 'Transport, infrastructure, citizen services',
-    href: '#access-genie-more',
-    accent: 'watch',
-  },
-  {
-    title: 'Enterprise & retail',
-    text: 'Video intelligence and store operations',
-    href: '',
-    slug: 'access-genie-retail',
-    accent: 'ag',
-  },
-  {
-    title: 'Political, brand or media',
-    text: 'Digital intelligence workspaces',
-    href: '',
-    slug: 'blura-saga',
-    accent: 'saga',
-  },
-  { title: 'University or college', text: 'EduGenie', href: '', slug: 'edugenie', accent: 'edu' },
-];
-
-export const directory = [
-  {
-    slug: 'access-genie',
-    kind: 'Platform 01 · Multi-industry',
-    name: 'Access Genie',
-    logo: '/logos/access-genie.webp',
-    accent: 'ag' as Accent,
-    text: 'AI video and operational intelligence. Turns the cameras, records and workflows an organisation already runs into alerts, evidence and decisions.',
-    chips: [
-      // CHANGED: was 'Policing & public safety · GARUDA'; GARUDA is its own vertical.
-      'Traffic enforcement',
-      'Enterprise & industry',
-      'Retail & jewellery',
-      'BluGo logistics',
-      'Transport',
-      'Healthcare',
-    ],
-    go: 'Open Access Genie',
-  },
-  {
-    slug: 'blura-saga',
-    kind: 'Platform 02 · Digital intelligence',
-    name: 'Blura SAGA',
-    logo: '/logos/blura-saga.webp',
-    accent: 'saga' as Accent,
-    text: 'Sentiment And Goodwill Analysis. One intelligence engine beneath four workspaces, reading public conversation across the surface, deep and dark web.',
-    chips: ['Police & Government', 'Political', 'Brand', 'Celebrity'],
-    go: 'Open Blura SAGA',
-  },
-  {
-    // Kind, text and chips follow the EduGenie page: four engines (LMS, HRMS, ERP, CRM) on one
-    // shared record, with the Centre of Excellence as an optional programme for institutions.
-    slug: 'edugenie',
-    kind: 'Platform 03 · Enterprise operations',
-    name: 'EduGenie',
-    logo: '/logos/edugenie.webp',
-    accent: 'edu' as Accent,
-    text: 'One platform. Multiple industries. Connected operations. EduGenie connects people, processes, resources, customer relationships and operations through configurable workflows, for hospitals, government departments, education institutions and enterprises.',
-    chips: ['Healthcare', 'Government', 'Education', 'Enterprise', 'LMS · HRMS · ERP · CRM'],
-    go: 'Open EduGenie',
-  },
-];
-
-export const agSteps = [
-  {
-    n: '01',
-    title: 'Collect',
-    text: 'Streams from IP and analog cameras, ANPR and radar, plus records, helplines and seized devices.',
-  },
-  {
-    n: '02',
-    title: 'Detect',
-    text: 'Models run on zones, time windows and thresholds the organisation sets — at the edge or in the cluster.',
-  },
-  {
-    n: '03',
-    title: 'Alert',
-    text: 'A detection becomes a prioritised alert with its evidence attached, routed to whoever owns it.',
-  },
-  {
-    n: '04',
-    title: 'Act',
-    text: 'The alert lands in a workflow: a dispatch, a challan, a case, a memo, a floor-team instruction.',
-  },
-];
-
-export const agPoints = [
-  {
-    title: 'Built on existing cameras',
-    text: 'IP and analog CCTV, PTZ, city and station cameras keep recording as before. Access Genie reads the streams and adds a layer on top; the recorder and the wiring stay where they are.',
-  },
-  {
-    title: 'Processing stays where you decide',
-    text: 'Fully on-premise, private cloud or hybrid. For most government deployments, video, records and evidence are processed and stored on infrastructure the department owns.',
-  },
-  {
-    title: 'Connected, not another silo',
-    text: 'Reads from and writes to the systems already in use, so officers and staff do not key the same data in twice. Each connection is scoped, tested and approved before it goes live.',
-  },
-];
-
-export const agVerticals = [
-  {
-    kind: 'Division · Enterprise & industry',
-    title: 'Retail & jewellery',
-    text: '16 operational KPIs across sales, risk and operations, with camera evidence against every one.',
-    go: 'Open the chapter',
-    slug: 'access-genie-retail',
-    href: '',
-  },
-  {
-    kind: 'Enterprise & industry · six more',
-    title: 'Industries',
-    text: 'Airports and transport, critical infrastructure, smart communities, healthcare and finance, education, and BluGo for logistics.',
-    go: 'See the industries',
-    href: '#access-genie-more',
-  },
-  {
-    // CHANGED: was 'Division · Policing & public safety', listed first.
-    kind: 'Separate vertical · Policing',
-    title: 'GARUDA',
-    text: "Blue Cloud's Policing Operational Ecosystem: thirteen connected products for intelligence, investigation, documentation, field and citizen services — behind one login.",
-    go: 'Open GARUDA',
-    slug: 'garuda',
-    href: '',
-    lead: true,
   },
 ];
 
@@ -231,123 +88,6 @@ export const industries = [
     text: 'Campus safety and operations: entry and exit monitoring, restricted-area access, attendance support and incident response — and the link into EduGenie.',
   },
 ];
-
-export const pages: {
-  slug: string;
-  kind: string;
-  line: string;
-  count: string;
-  logo: string;
-  accent: Accent;
-  round?: boolean;
-}[] = [
-  {
-    slug: 'garuda',
-    kind: "Blue Cloud's Policing Operational Ecosystem",
-    line: 'One front door. Thirteen products. Working as one.',
-    count: '13 products',
-    logo: '/logos/garuda.webp',
-    accent: 'garuda',
-    round: true,
-  },
-  {
-    slug: 'access-genie-retail',
-    kind: 'Retail vertical',
-    line: 'From passive CCTV to actionable retail intelligence.',
-    count: '19 modules',
-    logo: '/logos/access-genie-retail.webp',
-    accent: 'ag',
-  },
-  {
-    slug: 'blugo',
-    kind: 'Logistics & mobility',
-    line: 'The movement side of enterprise operations.',
-    count: '14 modules',
-    logo: '/logos/blugo.webp',
-    accent: 'blugo',
-  },
-  {
-    slug: 'blura-saga',
-    kind: 'Digital intelligence',
-    line: 'One engine. Four intelligence workspaces.',
-    count: '43 modules',
-    logo: '/logos/blura-saga.webp',
-    accent: 'saga',
-  },
-  // CHANGED: EduGenie now follows the page rebuilt in PR 6 (62 modules; was "Education ecosystem", 10 modules).
-  {
-    slug: 'edugenie',
-    kind: 'Enterprise operations',
-    line: 'One platform. Multiple industries. Connected operations.',
-    count: '62 modules',
-    logo: '/logos/edugenie.webp',
-    accent: 'edu',
-  },
-  {
-    slug: 'access-genie',
-    kind: 'Multi-industry platform',
-    line: 'From passive surveillance to proactive intelligence.',
-    count: '14 modules',
-    logo: '/logos/access-genie.webp',
-    accent: 'ag',
-  },
-];
-
-export const garudaProblems = [
-  {
-    title: 'Too many separate tools',
-    text: 'Public conversation, offender records, bank statements, seized devices and paperwork each sit in a different system with a different login.',
-  },
-  {
-    title: 'Intelligence stays in silos',
-    text: 'What one unit finds about a person is not seen by the station or wing working the same person next door.',
-  },
-  {
-    title: 'Every step must hold up',
-    text: 'Evidence, searches and decisions must be recorded properly so they stand in court, in audit and in information-rights requests.',
-  },
-];
-
-/** The four GARUDA groups as described on the homepage; tile lines are the live tile text. */
-export const garudaGroups = [
-  {
-    key: 'watch',
-    text: 'See what is happening in public spaces, online and on the ground, early.',
-    tiles: [
-      ['blura-saga', 'Digital intelligence'],
-      ['geo-intelligence', 'One map for every product'],
-    ],
-  },
-  {
-    key: 'invest',
-    text: 'Build the case: offenders, money, devices and evidence.',
-    tiles: [
-      ['drug-offender-portal', 'Narcotics offender register'],
-      ['women-safety-portal', 'Registry & controlled disclosure'],
-      ['bluflow', 'Financial intelligence'],
-      ['digital-forensics', 'Device & media evidence'],
-      ['trap-case-management', 'Anti-corruption trap cases'],
-    ],
-  },
-  {
-    key: 'draft',
-    text: 'Turn complaints and facts into correct documents and decisions, in minutes.',
-    tiles: [
-      ['ai-copwriter', 'Voice to structured complaint'],
-      ['fir-automation', 'Complaint to registered report'],
-      ['memo-generator', 'Supervision memos'],
-    ],
-  },
-  {
-    key: 'field',
-    text: 'Reach the officer on the beat and the citizen who called.',
-    tiles: [
-      ['smartcop', 'Officer mobile platform'],
-      ['grievance-management', 'Citizen grievances to closure'],
-      ['bluvaani', 'The sovereign AI call dispatcher'],
-    ],
-  },
-] as const;
 
 export interface Step {
   who: string;
@@ -583,6 +323,14 @@ export const proof = [
   ['1,000+', 'camera endpoints continuously monitored'],
   ['24', 'districts covered by statewide traffic enforcement on existing CCTV'],
 ];
+
+/** The homepage's proof strip: the three strongest figures, each with its context in the label.
+    CHANGED: the homepage shows three; About shows all of them with the before-and-after table. */
+export const proofHighlights = ['2', '56', '1,000+'].map((v) => {
+  const f = proof.find(([value]) => value === v);
+  if (!f) throw new Error(`proofHighlights: no proof figure "${v}"`);
+  return f;
+});
 
 export const beforeAfter = [
   [
