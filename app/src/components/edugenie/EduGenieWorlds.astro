@@ -1,15 +1,19 @@
 ---
-/* Four industries, four real scenarios. Each industry is told as one journey: a token (patient,
-   employee, student, customer) travels through six stages; the visitor clicks a stage, steps
-   through, or plays it. Only the active stage's detail shows, beside a sample-data dashboard;
-   scope, examples and what stays outside EduGenie sit behind one disclosure. Every stage carries
-   its status: EduGenie capability, integration required, or example workflow.
+/* The centre of the page. Four illustrated doors (healthcare, government, education,
+   enterprise); the chosen one tells one workflow in motion: a token (patient, employee, student,
+   customer) travels through six stages, and each stage reveals one short explanation and the
+   engine doing the work. It plays once when it comes into view; any interaction hands control to
+   the visitor. With reduced motion it never plays by itself and nothing slides.
+   Detail (a sample dashboard, more scope, what stays outside EduGenie) waits behind one disclosure.
+   Every stage carries its status: EduGenie capability, integration required, or example workflow.
+   The chosen industry is broadcast (eg:industry) so the platform graphic and the close follow it.
    Without JavaScript every industry and every stage is shown in full. */
 import Maturity from '@/components/ui/Maturity.astro';
+import Button from '@/components/ui/Button.astro';
 import type { Maturity as MaturityKind } from '@/types/product';
 import EduGenieScene from './EduGenieScene.astro';
 import EduGenieDashboard from './EduGenieDashboard.astro';
-import { BADGE, ENGINES, EXTERNAL_ICON, INDUSTRIES, SVG_ATTRS, industryVars, type EngineKey, type IndustryKey } from './engines';
+import { BADGE, ENGINES, EXTERNAL_ICON, INDUSTRIES, SVG_ATTRS, discussHref, industryVars, type EngineKey, type IndustryKey } from './engines';
 
 interface Stage { short: string; title: string; engines: (EngineKey | 'external')[]; who?: string; text: string; maturity: MaturityKind; module?: string }
 interface World {
@@ -34,16 +38,21 @@ interface World {
 interface Props { data: { eyebrow: string; title: string; lede: string; worlds: World[] } }
 const { data } = Astro.props;
 const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.who ?? 'Outside EduGenie') : ENGINES[e].name)).join(' + ');
+// The engines one workflow runs on, in the order they first appear: "CRM, ERP and HRMS".
+const uses = (w: World) => {
+  const names = [...new Set(w.stages.flatMap((s) => s.engines).filter((e) => e !== 'external'))].map((e) => ENGINES[e as EngineKey].name);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+};
 ---
 
 <div class="egw" data-egw>
   <header class="egw-head">
-    <p class="egw-eyebrow">{data.eyebrow}</p>
-    <h2>{data.title}</h2>
-    <p class="egw-lede">{data.lede}</p>
+    <p class="eg-eyebrow">{data.eyebrow}</p>
+    <h2 class="eg-h2">{data.title}</h2>
+    <p class="eg-lede">{data.lede}</p>
   </header>
 
-  <div class="egw-tabs" role="tablist" aria-label="Industries">
+  <div class="egw-doors" role="tablist" aria-label="Industries">
     {
       data.worlds.map((w, i) => (
         <button
@@ -53,15 +62,24 @@ const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.wh
           aria-controls={`world-${w.id}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
+          data-k={w.industry}
+          data-id={w.id}
           data-label={INDUSTRIES[w.industry].label}
           data-story={w.headline}
           data-aliases={(w.aliases ?? []).join(' ')}
           style={industryVars(w.industry)}
         >
-          <span class="egw-tic"><svg {...SVG_ATTRS} set:html={INDUSTRIES[w.industry].icon} /></span>
-          <span>
-            <b>{INDUSTRIES[w.industry].label}</b>
-            <small>{w.short}</small>
+          <span class="egw-art">
+            <EduGenieScene industry={w.industry} caption={false} />
+          </span>
+          <span class="egw-dl">
+            <span class="egw-tic">
+              <svg {...SVG_ATTRS} set:html={INDUSTRIES[w.industry].icon} />
+            </span>
+            <span class="egw-dt">
+              <b>{INDUSTRIES[w.industry].label}</b>
+              <small>{w.short}</small>
+            </span>
           </span>
         </button>
       ))
@@ -80,32 +98,25 @@ const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.wh
         tabindex="-1"
         style={industryVars(w.industry)}
       >
-        <div class="egj-top">
-          <div>
+        <div class="egj" data-journey style={`--n: ${w.stages.length}; --step: 0`}>
+          <div class="egj-intro">
             <p class="egj-kicker">
-              <span class="egw-tic"><svg {...SVG_ATTRS} set:html={INDUSTRIES[w.industry].icon} /></span>
-              {INDUSTRIES[w.industry].label}
+              {INDUSTRIES[w.industry].label} · one workflow, start to finish
             </p>
             <h3>{w.headline}</h3>
             <p class="egj-scn">{w.scenario}</p>
-            <p class="egj-outcome">
-              <b>Outcome</b> {w.outcome}
-            </p>
           </div>
-          <EduGenieScene industry={w.industry} />
-        </div>
 
-        <div class="egj-journey" data-journey style={`--n: ${w.stages.length}; --step: 0`}>
           <div class="egj-path">
             <div class="egj-track" aria-hidden="true">
               <span class="egj-rail" />
               <span class="egj-fill" />
               <span class="egj-token">
                 <svg {...SVG_ATTRS} set:html={INDUSTRIES[w.industry].icon} />
-                {w.subject}
+                <b>{w.subject}</b>
               </span>
             </div>
-            <div class="egj-stages" role="tablist" aria-label={`${INDUSTRIES[w.industry].label} journey stages`}>
+            <div class="egj-stages" role="tablist" aria-label={`${INDUSTRIES[w.industry].label} workflow stages`}>
               {w.stages.map((s, k) => (
                 <button
                   type="button"
@@ -125,52 +136,80 @@ const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.wh
               ))}
             </div>
           </div>
-          <div class="egj-ctl" data-ctl>
-            <button type="button" data-prev aria-label="Previous stage">←</button>
-            <button type="button" data-play>Play the journey</button>
-            <button type="button" data-next aria-label="Next stage">→</button>
-          </div>
-        </div>
 
-        <div class="egj-detail">
           <div class="egj-panels">
             {w.stages.map((s, k) => (
               <div class="egj-sp" role="tabpanel" id={`sp-${w.id}-${k}`} aria-labelledby={`st-${w.id}-${k}`} hidden={k !== 0}>
-                <p class="egj-who">
-                  {String(k + 1).padStart(2, '0')} · {engineLabel(s)}
-                </p>
-                <h4>{s.title}</h4>
-                <p class="egj-text">{s.text}</p>
-                <div class="egj-tags">
-                  <Maturity kind={s.maturity}>{BADGE[s.maturity]}</Maturity>
-                  {s.module && (
-                    <a href={s.module}>
-                      See the module <span aria-hidden="true">→</span>
-                    </a>
-                  )}
+                <span class="egj-num" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+                <div class="egj-body">
+                  <p class="egj-eng">
+                    {s.engines.map((e) =>
+                      e === 'external' ? (
+                        <span class="is-ext">
+                          <svg {...SVG_ATTRS} set:html={EXTERNAL_ICON} />
+                          {s.who ?? 'Outside EduGenie'}
+                        </span>
+                      ) : (
+                        <span>
+                          <svg {...SVG_ATTRS} set:html={ENGINES[e].icon} />
+                          {ENGINES[e].name}
+                        </span>
+                      ),
+                    )}
+                  </p>
+                  <h4>{s.title}</h4>
+                  <p class="egj-text">{s.text}</p>
+                  <div class="egj-tags">
+                    <Maturity kind={s.maturity}>{BADGE[s.maturity]}</Maturity>
+                    {s.module && (
+                      <a href={s.module}>
+                        See the module <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
           </div>
-          <EduGenieDashboard dash={w.dashboard} />
+
+          <div class="egj-ctl" data-ctl>
+            <button type="button" data-prev aria-label="Previous stage">←</button>
+            <button type="button" data-play>Play the workflow</button>
+            <button type="button" data-next aria-label="Next stage">→</button>
+          </div>
         </div>
 
-        {w.note && <p class="egj-note">{w.note}</p>}
+        <div class="egj-next">
+          <p class="egj-uses">
+            <b>Outcome</b> {w.outcome} It runs on {uses(w)}, sharing one record.{' '}
+            <a href="#ecosystem">
+              See the platform <span aria-hidden="true">→</span>
+            </a>
+          </p>
+          <Button href={discussHref(INDUSTRIES[w.industry].label)} variant="secondary" icon="mail">
+            Discuss this workflow
+          </Button>
+        </div>
 
         <details class="egj-more">
-          <summary>{w.more.label}</summary>
+          <summary>Look closer: a sample dashboard, more scope, and what stays outside EduGenie</summary>
           <div class="egj-more-body">
-            <ul class="egj-areas">
-              {w.more.areas.map((r) => (
-                <li>
-                  <span>
-                    <b>{r.area}</b> {r.text}
-                  </span>
-                  <Maturity kind={r.maturity}>{BADGE[r.maturity]}</Maturity>
-                </li>
-              ))}
-            </ul>
-            <div class="egj-side">
+            <div class="egj-dash">
+              <EduGenieDashboard dash={w.dashboard} />
+              {w.note && <p class="egj-note">{w.note}</p>}
+            </div>
+            <div class="egj-scope">
+              <h5>{w.more.label}</h5>
+              <ul class="egj-areas">
+                {w.more.areas.map((r) => (
+                  <li>
+                    <span>
+                      <b>{r.area}</b> {r.text}
+                    </span>
+                    <Maturity kind={r.maturity}>{BADGE[r.maturity]}</Maturity>
+                  </li>
+                ))}
+              </ul>
               <aside class="egj-out">
                 <h5>
                   <svg {...SVG_ATTRS} set:html={EXTERNAL_ICON} />
@@ -197,7 +236,7 @@ const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.wh
   <p class="egw-legend">
     <Maturity kind="established">{BADGE.established}</Maturity> built into EduGenie today
     <Maturity kind="integration">{BADGE.integration}</Maturity> depends on another system, scoped per deployment
-    <Maturity kind="proposed">{BADGE.proposed}</Maturity> proposed or configured per deployment, validated in a pilot
+    <Maturity kind="proposed">{BADGE.proposed}</Maturity> configured per deployment, validated in a pilot
   </p>
 </div>
 
@@ -205,117 +244,140 @@ const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.wh
   <style is:inline>
     .egw-panel[hidden], .egj-sp[hidden] { display: block !important; }
     .egw-panel + .egw-panel { margin-top: 64px; }
-    .egj-sp + .egj-sp { margin-top: 18px; }
-    .egw-tabs, .egj-ctl, .egj-token { display: none !important; }
+    .egj-sp + .egj-sp { margin-top: 12px; }
+    .egj-ctl, .egj-token { display: none !important; }
   </style>
 </noscript>
 
 <style>
-  .egw-head { max-width: 46rem; margin-bottom: clamp(28px, 4vw, 44px); }
-  .egw-eyebrow { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
-  .egw-head h2 { margin-top: 12px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.03em; }
-  .egw-lede { margin-top: 16px; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+  .egw-head { margin-bottom: clamp(24px, 4vw, 40px); }
 
-  .egw-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .egw-tabs button {
-    display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; text-align: left; cursor: pointer;
-    border: 1px solid var(--color-line-strong); border-radius: 16px; background: var(--color-surface); transition: border-color 0.2s, background 0.2s;
+  /* four visual doors */
+  .egw-doors { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .egw-doors > button {
+    display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; cursor: pointer; border-radius: 18px;
+    border: 1px solid var(--color-line); background: var(--color-surface); color: inherit;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
   }
-  .egw-tabs button > span:last-child { min-width: 0; }
-  .egw-tabs button:hover { border-color: var(--e); }
-  .egw-tabs button[aria-selected='true'] { border-color: var(--e); background: color-mix(in oklab, var(--e) 16%, var(--color-surface)); box-shadow: inset 0 -3px 0 var(--e); }
-  .egw-tabs b { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--color-white); }
-  .egw-tabs small { display: block; font-size: var(--text-label); line-height: 1.35; color: var(--color-ink-3); }
-  .egw-tic { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; color: var(--et); background: color-mix(in oklab, var(--e) 18%, transparent); }
-  .egw-tic :global(svg) { width: 18px; height: 18px; }
-  @media (max-width: 400px) { .egw-tabs button { padding: 10px; } .egw-tabs .egw-tic { display: none; } }
+  .egw-doors > button:hover { border-color: var(--e); transform: translateY(-2px); }
+  .egw-doors > button[aria-selected='true'] { border-color: var(--e); box-shadow: 0 0 0 1px var(--e), 0 18px 40px color-mix(in oklab, var(--e) 22%, transparent); }
+  .egw-art { display: block; position: relative; }
+  .egw-art :global(.egs) { border: 0; border-radius: 0; }
+  .egw-doors > button:not([aria-selected='true']) .egw-art { filter: saturate(0.55) brightness(0.8); transition: filter 0.3s; }
+  .egw-doors > button:hover .egw-art { filter: none; }
+  .egw-dl { display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid color-mix(in oklab, var(--e) 25%, var(--color-line)); }
+  .egw-dt { min-width: 0; }
+  .egw-dt b { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--color-white); }
+  .egw-dt small { display: block; font-size: var(--text-label); line-height: 1.35; color: var(--color-ink-3); }
+  .egw-tic { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; color: var(--et); background: color-mix(in oklab, var(--e) 18%, transparent); }
+  .egw-tic :global(svg) { width: 17px; height: 17px; }
+  @media (max-width: 479px) { .egw-dt small { display: none; } .egw-dl { padding: 10px; } .egw-tic { width: 28px; height: 28px; } }
+  @media (min-width: 900px) { .egw-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
 
-  .egw-panel { margin-top: 32px; }
-  .egj-top { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); align-items: center; }
-  .egj-kicker { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--et); }
-  .egj-top h3 { margin-top: 12px; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.1; letter-spacing: -0.025em; }
-  .egj-scn { margin-top: 12px; font-size: var(--text-body); line-height: 1.6; color: var(--color-ink-2); }
-  .egj-outcome { margin-top: 10px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
-  .egj-outcome b { margin-right: 6px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--et); }
+  /* the workflow in motion */
+  .egw-panel { margin-top: 18px; }
+  .egj {
+    --pt: 40px; position: relative; padding: clamp(20px, 3.4vw, 40px); border-radius: 26px;
+    border: 1px solid color-mix(in oklab, var(--e) 30%, var(--color-line));
+    background: radial-gradient(90% 120% at 0% 0%, color-mix(in oklab, var(--e) 16%, var(--color-surface)), var(--color-surface) 55%, color-mix(in oklab, var(--e) 6%, var(--color-surface)));
+  }
+  .egj-kicker { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--et); }
+  .egj-intro h3 { margin-top: 10px; max-width: 34rem; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.025em; }
+  .egj-scn { margin-top: 10px; max-width: 40rem; color: var(--color-ink-2); }
 
-  /* the journey */
-  .egj-journey { margin-top: 32px; padding: clamp(18px, 3vw, 28px); border-radius: 22px; border: 1px solid color-mix(in oklab, var(--e) 30%, var(--color-line)); background: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--e) 12%, var(--color-bg-alt)), var(--color-bg-alt) 60%); }
-  .egj-path { position: relative; }
-  .egj-track { position: absolute; pointer-events: none; }
-  .egj-rail, .egj-fill { position: absolute; border-radius: 3px; }
-  .egj-rail { background: color-mix(in oklab, var(--e) 25%, var(--color-line)); }
-  .egj-fill { background: linear-gradient(90deg, var(--et), var(--e)); box-shadow: 0 0 12px color-mix(in oklab, var(--e) 55%, transparent); transition: width 0.7s var(--ease-out), height 0.7s var(--ease-out); }
+  .egj-path { position: relative; margin-top: clamp(24px, 4vw, 40px); padding-top: var(--pt); }
+  .egj-track { position: absolute; pointer-events: none; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: calc(var(--pt) + 20.5px); height: 3px; }
+  .egj-rail, .egj-fill { position: absolute; top: 0; height: 3px; border-radius: 3px; }
+  .egj-rail { left: 0; right: 0; background: color-mix(in oklab, var(--e) 22%, var(--color-line)); }
+  .egj-fill { left: 0; width: calc(var(--step) / (var(--n) - 1) * 100%); background: linear-gradient(90deg, var(--e), var(--et)); box-shadow: 0 0 14px color-mix(in oklab, var(--e) 60%, transparent); }
   .egj-token {
-    position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 7px; border-radius: 999px; white-space: nowrap;
-    font-size: var(--text-label); font-weight: 600; color: var(--color-bg); background: var(--et); box-shadow: 0 6px 18px color-mix(in oklab, var(--e) 45%, transparent);
-    transition: left 0.7s var(--ease-out), top 0.7s var(--ease-out);
+    position: absolute; top: calc(4px - var(--pt) - 20px); left: calc(var(--step) / (var(--n) - 1) * 100%); transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 999px; white-space: nowrap;
+    font-size: var(--text-label); font-weight: 600; color: var(--color-deep); background: var(--et); box-shadow: 0 6px 20px color-mix(in oklab, var(--e) 55%, transparent);
   }
+  .egj-token::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 9px; height: 9px; background: var(--et); transform: translateX(-50%) rotate(45deg); z-index: -1; }
   .egj-token :global(svg) { width: 14px; height: 14px; }
+  .egj-token b { display: none; padding-right: 4px; }
 
-  .egj-stages { position: relative; display: grid; grid-auto-rows: 1fr; gap: 8px; }
+  .egj-stages { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
   .egj-stages button {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center;
-    min-height: 56px; padding: 6px 8px 6px 0; text-align: left; cursor: pointer; border-radius: 12px; background: transparent; border: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 2px 6px; min-height: 48px;
+    text-align: center; cursor: pointer; border-radius: 12px; background: transparent; border: 0;
   }
   .egj-dot {
-    grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-    font-family: var(--font-mono); font-size: var(--text-label); color: var(--et); border: 2px solid color-mix(in oklab, var(--e) 55%, var(--color-line)); background: var(--color-bg-alt);
-    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    font-family: var(--font-mono); font-size: var(--text-label); color: var(--et); border: 2px solid color-mix(in oklab, var(--e) 55%, var(--color-line)); background: var(--color-surface);
   }
   .egj-dot :global(svg) { width: 16px; height: 16px; }
   .is-ext .egj-dot { border-style: dashed; color: var(--color-ink-3); border-color: var(--color-line-strong); }
+  .egj-sl, .egj-se { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .egj-sl { font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; line-height: 1.25; color: var(--color-ink-2); }
   .egj-se { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; color: var(--color-ink-3); }
-  .egj-stages button[aria-selected='true'] .egj-dot { color: var(--color-bg); background: var(--et); border-color: var(--et); transform: scale(1.08); }
+  .egj-stages button[aria-selected='true'] .egj-dot { color: var(--color-deep); background: var(--et); border-color: var(--et); box-shadow: 0 0 0 6px color-mix(in oklab, var(--e) 22%, transparent); }
   .egj-stages button[aria-selected='true'] .egj-sl { color: var(--color-white); }
   .egj-stages button:hover .egj-dot { border-color: var(--e); }
 
-  /* vertical track (phones) */
-  .egj-track { left: 17px; top: calc(100% / var(--n) / 2); bottom: calc(100% / var(--n) / 2); width: 2px; }
-  .egj-rail { inset: 0; }
-  .egj-fill { left: 0; top: 0; width: 2px; height: calc(var(--step) / (var(--n) - 1) * 100%); }
-  .egj-token { display: none; }
+  /* one stage at a time: one sentence and the engine involved */
+  .egj-panels { margin-top: 20px; }
+  .egj-sp { display: flex; gap: clamp(14px, 2.4vw, 26px); padding: clamp(18px, 2.6vw, 28px); border-radius: 20px; background: color-mix(in oklab, var(--color-bg) 55%, transparent); border: 1px solid color-mix(in oklab, var(--e) 28%, var(--color-line)); }
+  .egj-num { flex: none; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 650; line-height: 0.9; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--e); }
+  .egj-body { min-width: 0; }
+  @media (max-width: 479px) { .egj-sp { flex-direction: column; gap: 10px; } .egj-num { font-size: 1.75rem; } }
+  .egj-eng { display: flex; flex-wrap: wrap; gap: 6px; }
+  .egj-eng > span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); }
+  .egj-eng > span.is-ext { color: var(--color-ink-2); background: transparent; border: 1px dashed var(--color-line-strong); }
+  .egj-eng :global(svg) { width: 14px; height: 14px; }
+  .egj-sp h4 { margin-top: 10px; font-size: clamp(1.2rem, 2.2vw, 1.5rem); letter-spacing: -0.015em; }
+  .egj-text { margin-top: 8px; font-size: var(--text-body); line-height: 1.6; color: var(--color-ink-2); }
+  .egj-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+  .egj-tags a { font-size: var(--text-small); font-weight: 600; color: var(--et); }
 
   .egj-ctl { display: flex; gap: 8px; margin-top: 16px; }
   .egj-ctl button {
     min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; font-size: var(--text-small); font-weight: 600;
     color: var(--color-white); border: 1px solid var(--color-line-strong); background: var(--color-surface);
   }
-  .egj-ctl [data-play] { flex: 1; color: var(--color-bg); background: var(--et); border-color: var(--et); }
+  .egj-ctl [data-play] { flex: 1; color: var(--color-deep); background: var(--et); border-color: var(--et); }
   .egj-ctl button:hover { border-color: var(--e); }
 
-  @media (min-width: 900px) {
-    .egj-path { padding-top: 46px; }
-    .egj-stages { grid-auto-rows: auto; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
-    .egj-stages button { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; justify-items: center; text-align: center; row-gap: 6px; padding: 4px 4px 8px; }
-    .egj-dot { grid-row: auto; }
-    .egj-track { left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: 66px; bottom: auto; width: auto; height: 3px; }
-    .egj-fill { top: 0; height: 3px; width: calc(var(--step) / (var(--n) - 1) * 100%); }
-    .egj-token { display: inline-flex; top: -60px; left: calc(var(--step) / (var(--n) - 1) * 100%); transform: translateX(-50%); }
-    .egj-token::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: var(--et); transform: translateX(-50%) rotate(45deg); z-index: -1; }
+  @media (min-width: 640px) {
+    .egj { --pt: 48px; }
+    .egj-token { padding: 5px 10px 5px 7px; }
+    .egj-token b { display: inline; padding: 0; }
+    .egj-sl { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
     .egj-ctl { justify-content: center; }
     .egj-ctl [data-play] { flex: 0 1 auto; padding: 0 22px; }
   }
+  @media (min-width: 900px) {
+    .egj-se { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+    .egj-panels { max-width: 46rem; margin-inline: auto; }
+  }
 
-  /* stage detail + dashboard */
-  .egj-detail { display: grid; gap: 18px; margin-top: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .egj-sp { padding: clamp(18px, 2.6vw, 26px); border-radius: 18px; background: var(--color-surface); border-left: 3px solid var(--e); }
-  .egj-who { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--et); }
-  .egj-sp h4 { margin-top: 6px; font-size: clamp(1.2rem, 2.2vw, 1.5rem); letter-spacing: -0.015em; }
-  .egj-text { margin-top: 10px; font-size: var(--text-body); line-height: 1.65; color: var(--color-ink-2); }
-  .egj-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
-  .egj-tags a { font-size: var(--text-small); font-weight: 600; color: var(--et); }
-  .egj-note { margin-top: 14px; font-size: var(--text-small); color: var(--color-ink-3); }
+  @keyframes egj-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .egj-fill { transition: width 0.8s var(--ease-out); }
+    .egj-token { transition: left 0.8s var(--ease-out); }
+    .egj-dot { transition: background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+    .egj-sp:not([hidden]) { animation: egj-in 0.4s var(--ease-out) both; }
+  }
 
-  .egj-more { margin-top: 18px; border-radius: 16px; border: 1px solid var(--color-line); background: var(--color-bg-alt); }
-  .egj-more summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px; cursor: pointer; list-style: none; font-weight: 600; color: var(--color-white); }
+  /* what the workflow adds up to, and the next step */
+  .egj-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 14px; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--color-line); background: var(--color-bg-alt); }
+  .egj-uses { flex: 1 1 24rem; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egj-uses b { margin-right: 6px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--et); }
+  .egj-uses a { font-weight: 600; color: var(--et); white-space: nowrap; }
+
+  .egj-more { margin-top: 12px; border-radius: 18px; border: 1px solid var(--color-line); background: var(--color-bg-alt); }
+  .egj-more summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px; cursor: pointer; list-style: none; font-size: var(--text-small); font-weight: 600; color: var(--color-ink); }
   .egj-more summary::-webkit-details-marker { display: none; }
-  .egj-more summary::after { content: '+'; font-size: 1.25rem; color: var(--color-ink-3); }
+  .egj-more summary::after { content: '+'; flex: none; font-size: 1.25rem; color: var(--color-ink-3); }
   .egj-more[open] summary::after { content: '−'; }
-  .egj-more-body { display: grid; gap: 18px; padding: 0 18px 18px; grid-template-columns: minmax(0, 1fr); }
-  .egj-areas li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); color: var(--color-ink-2); }
+  .egj-more-body { display: grid; gap: 22px; padding: 4px 18px 18px; grid-template-columns: minmax(0, 1fr); }
+  .egj-note { margin-top: 10px; font-size: var(--text-small); color: var(--color-ink-3); }
+  .egj-scope { display: grid; gap: 12px; align-content: start; }
+  .egj-scope > h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-white); }
+  .egj-areas li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 9px 0; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); color: var(--color-ink-2); }
   .egj-areas b { color: var(--color-white); margin-right: 4px; }
-  .egj-side { display: grid; gap: 12px; align-content: start; }
   .egj-out { padding: 14px; border-radius: 12px; border: 1px dashed var(--color-line-strong); }
   .egj-out h5 { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 600; color: var(--color-white); }
   .egj-out h5 :global(svg) { width: 17px; height: 17px; color: var(--color-ink-3); }
@@ -324,45 +386,96 @@ const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.wh
   .egj-out li::before { content: '– '; color: var(--color-ink-3); }
   .egj-caution { padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--color-warning) 40%, transparent); background: color-mix(in oklab, var(--color-warning) 7%, transparent); font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
   .egj-caution b { color: var(--color-warning); }
+  @media (min-width: 1024px) { .egj-more-body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px; } }
 
-  .egw-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 32px; font-size: var(--text-small); color: var(--color-ink-3); }
-
-  @media (min-width: 768px) { .egw-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) {
-    .egj-top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; }
-    .egj-detail { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
-    .egj-more-body { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 28px; }
-  }
+  .egw-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 24px; font-size: var(--text-small); color: var(--color-ink-3); }
 </style>
 
 <script>
-  /* Industry tabs: click, arrows, Home/End, #world-<id> or an old alias, announced politely; the
-     visible panel is marked live so its dashboard and illustration move only then. Journey stages:
-     click, arrows, previous/next, and "play", which steps through and stops on any interaction. */
+  /* Doors: click, arrows, Home/End, #world-<id> (or an old alias, or a hero link), announced
+     politely. The chosen industry is broadcast as eg:industry. Journeys: click a stage, use the
+     arrows or previous/next, or play; a journey plays once by itself when it comes into view
+     (never with reduced motion), and any interaction stops it. */
   const keyStep = (e: KeyboardEvent, i: number, n: number) =>
     ({ ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1 + n, ArrowUp: i - 1 + n, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll<HTMLElement>('[data-egw]').forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.egw-tabs [role="tab"]'));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.egw-doors [role="tab"]'));
+    const doors = root.querySelector<HTMLElement>('.egw-doors')!;
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
     const live = root.querySelector<HTMLElement>('[data-egw-live]');
     let onScreen = false;
-    const mark = () =>
+
+    // journeys
+    const journeys = new Map<HTMLElement, { reset: () => void; auto: () => void }>();
+    panels.forEach((panel) => {
+      const j = panel.querySelector<HTMLElement>('[data-journey]')!;
+      const stages = Array.from(j.querySelectorAll<HTMLButtonElement>('.egj-stages [role="tab"]'));
+      const sps = stages.map((s) => document.getElementById(s.getAttribute('aria-controls')!)!);
+      const play = j.querySelector<HTMLButtonElement>('[data-play]')!;
+      let step = 0, timer = 0, played = false, seen = false;
+      const label = () => (play.textContent = timer ? 'Pause' : step >= stages.length - 1 ? 'Replay the workflow' : 'Play the workflow');
+      const stop = () => { clearInterval(timer); timer = 0; label(); };
+      const go = (k: number, focus = false) => {
+        step = Math.max(0, Math.min(stages.length - 1, k));
+        j.style.setProperty('--step', String(step));
+        stages.forEach((s, i) => {
+          const on = i === step;
+          s.setAttribute('aria-selected', String(on));
+          s.tabIndex = on ? 0 : -1;
+          sps[i].hidden = !on;
+        });
+        if (focus) stages[step].focus();
+        label();
+      };
+      const start = () => {
+        if (step >= stages.length - 1) go(0);
+        timer = window.setInterval(() => (step >= stages.length - 1 ? stop() : go(step + 1)), 2600);
+        label();
+      };
+      stages.forEach((s, i) => {
+        s.addEventListener('click', () => { stop(); played = true; go(i); });
+        s.addEventListener('keydown', (e) => {
+          const k = keyStep(e, i, stages.length);
+          if (k === undefined) return;
+          e.preventDefault();
+          stop(); played = true;
+          go(k % stages.length, true);
+        });
+      });
+      j.querySelector('[data-prev]')!.addEventListener('click', () => { stop(); played = true; go(step - 1); });
+      j.querySelector('[data-next]')!.addEventListener('click', () => { stop(); played = true; go(step + 1); });
+      play.addEventListener('click', () => { played = true; timer ? stop() : start(); });
+      // plays once by itself, when it is on screen and its industry is showing
+      const auto = () => { if (!reduce && !played && seen && !panel.hidden && !timer) { played = true; start(); } };
+      journeys.set(panel, { reset: () => { stop(); played = false; go(0); }, auto });
+      if ('IntersectionObserver' in window)
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) auto(); else stop(); }, { threshold: 0, rootMargin: '-30% 0px -30% 0px' }).observe(j);
+    });
+
+    const mark = () => {
       panels.forEach((p) => {
         const active = !p.hidden && onScreen;
         p.classList.toggle('is-live', active);
         if (active) requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('is-in')));
       });
+      tabs.forEach((t) => t.classList.toggle('is-live', onScreen && t.getAttribute('aria-selected') === 'true'));
+    };
     const select = (t: HTMLButtonElement, focus = false, announce = false) => {
+      const was = tabs.find((o) => o.getAttribute('aria-selected') === 'true');
       tabs.forEach((o, i) => {
         const on = o === t;
         o.setAttribute('aria-selected', String(on));
         o.tabIndex = on ? 0 : -1;
         panels[i].hidden = !on;
       });
+      const panel = panels[tabs.indexOf(t)];
+      if (was !== t) { journeys.get(panel)?.reset(); journeys.get(panel)?.auto(); }
       mark();
       if (focus) t.focus();
       if (announce && live) live.textContent = `Showing ${t.dataset.label}: ${t.dataset.story}`;
+      document.dispatchEvent(new CustomEvent('eg:industry', { detail: { key: t.dataset.k, id: t.dataset.id, label: t.dataset.label } }));
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(t, false, true));
@@ -377,51 +490,25 @@ const engineLabel = (s: Stage) => s.engines.map((e) => (e === 'external' ? (s.wh
       panels.forEach((p) => (p.dataset.anim = ''));
       new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; mark(); }, { threshold: 0 }).observe(root);
     }
+
+    // #world-<id>, its tab id, or an old alias selects that industry and brings the doors into view
+    const find = (id: string) =>
+      tabs.find((o) => o.id === id || o.getAttribute('aria-controls') === id || (o.dataset.aliases ?? '').split(' ').includes(id));
     const fromHash = () => {
-      const id = location.hash.slice(1);
-      if (!id) return;
-      const t = tabs.find((o) => o.id === id || o.getAttribute('aria-controls') === id || (o.dataset.aliases ?? '').split(' ').includes(id));
-      if (t) { select(t); root.scrollIntoView({ block: 'start' }); }
+      const t = find(location.hash.slice(1));
+      if (t) { select(t); doors.scrollIntoView({ block: 'start' }); }
     };
     addEventListener('hashchange', fromHash);
     fromHash();
-
-    // journeys
-    root.querySelectorAll<HTMLElement>('[data-journey]').forEach((j) => {
-      const stages = Array.from(j.querySelectorAll<HTMLButtonElement>('.egj-stages [role="tab"]'));
-      const sps = stages.map((s) => document.getElementById(s.getAttribute('aria-controls')!)!);
-      const play = j.querySelector<HTMLButtonElement>('[data-play]')!;
-      let step = 0, timer = 0;
-      const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play the journey'; };
-      const go = (k: number, focus = false) => {
-        step = Math.max(0, Math.min(stages.length - 1, k));
-        j.style.setProperty('--step', String(step));
-        stages.forEach((s, i) => {
-          const on = i === step;
-          s.setAttribute('aria-selected', String(on));
-          s.tabIndex = on ? 0 : -1;
-          sps[i].hidden = !on;
-        });
-        if (focus) stages[step].focus();
-      };
-      stages.forEach((s, i) => {
-        s.addEventListener('click', () => { stop(); go(i); });
-        s.addEventListener('keydown', (e) => {
-          const k = keyStep(e, i, stages.length);
-          if (k === undefined) return;
-          e.preventDefault();
-          stop();
-          go(k % stages.length, true);
-        });
-      });
-      j.querySelector('[data-prev]')!.addEventListener('click', () => { stop(); go(step - 1); });
-      j.querySelector('[data-next]')!.addEventListener('click', () => { stop(); go(step + 1); });
-      play.addEventListener('click', () => {
-        if (timer) return stop();
-        if (step >= stages.length - 1) go(0);
-        play.textContent = 'Pause';
-        timer = window.setInterval(() => (step >= stages.length - 1 ? stop() : go(step + 1)), 2200);
-      });
+    // links to an industry (the hero's) work even when the URL already carries that hash
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#world-"]');
+      const t = a && find(a.getAttribute('href')!.slice(1));
+      if (!t) return;
+      e.preventDefault();
+      history.pushState(null, '', a!.getAttribute('href'));
+      select(t, false, true);
+      doors.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
     });
   });
 </script>
