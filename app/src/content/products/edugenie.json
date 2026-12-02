@@ -16,22 +16,14 @@
   ],
   "tag": "Enterprise operations platform",
   "h1": "EduGenie",
-  "tagline": "One platform. Multiple industries. Connected operations.",
   "lede": "EduGenie keeps people, processes, finance and customers on one shared record, configured for hospitals, government departments, education institutions and enterprises.",
-  "chips": [],
-  "actions": [],
   "logo": "/logos/edugenie-on-dark.webp",
-  "icon": null,
-  "round": false,
-  "facts": [],
-  "variant": "edugenie",
   "statement": [
    "One platform for the work",
    "behind every organisation."
   ],
   "action": {
-   "label": "Request a walkthrough",
-   "href": "mailto"
+   "label": "Request a walkthrough"
   },
   "secondary": {
    "label": "Watch the 40-second overview",
@@ -633,6 +625,7 @@
       "title": "Same platform. Configured for your industry."
      },
      "end": {
+      "kicker": "EduGenie",
       "lines": [
        "One platform.",
        "Multiple industries.",
@@ -676,10 +669,7 @@
       "text": "Leads from every channel, proposals, contracts, invoices and payment links, support tickets and service time limits."
      }
     ],
-    "coe": {
-     "title": "Optional: Centre of Excellence",
-     "text": "For universities working with industry: talent, research, AI labs and live projects, in {coe} modules. Not part of every deployment."
-    },
+    "coe": "optional Centre of Excellence",
     "catalogue": "Browse all {total} modules"
    }
   },
@@ -1068,7 +1058,6 @@
     "lede": "For teams checking fit: what EduGenie connects to, how data is protected, and where it stops.",
     "integrations": {
      "title": "Integrations",
-     "status": "In product",
      "items": [
       {
        "name": "Zoom, Google Meet",
@@ -1136,14 +1125,13 @@
   },
   {
    "kind": "modules",
-   "collapsed": true
+   "title": "Modules"
   }
  ],
  "demo": null,
  "related": null,
  "pager": [],
  "cta": {
-  "variant": "edugenie",
   "title": [
    "Ready to connect",
    "your operations?"

@@ -2,6 +2,7 @@
 /* The close: one statement, one primary action (a pre-filled walkthrough request), one secondary
    route (the enquiry form) and one portfolio link. */
 import Button from '@/components/ui/Button.astro';
+import EduGenieHeading from './EduGenieHeading.astro';
 import { discussHref } from './engines';
 
 interface Props {
@@ -18,17 +19,14 @@ const { cta } = Astro.props;
 
 <div class="egc">
   <span class="egc-glow" aria-hidden="true"></span>
-  <h2 class="eg-h2" data-reveal>
-    {cta.title.map((l, i) => <span class={i === cta.title.length - 1 ? 'eg-grad' : ''}>{l}</span>)}
-  </h2>
-  <p class="eg-body" data-reveal style="--d: 1">{cta.text}</p>
-  <div class="egc-act" data-reveal style="--d: 2">
+  <EduGenieHeading title={cta.title} lede={cta.text} />
+  <div class="egc-act" data-reveal style="--d: 3">
     <Button href={discussHref()} icon="mail">{cta.button}</Button>
     <Button href={cta.secondary.href} variant="secondary">{cta.secondary.label}</Button>
   </div>
   {
     cta.more && (
-      <a class="egc-more" href={cta.more.href} data-reveal style="--d: 3">
+      <a class="egc-more" href={cta.more.href} data-reveal style="--d: 4">
         {cta.more.label} <span aria-hidden="true">→</span>
       </a>
     )
@@ -42,7 +40,6 @@ const { cta } = Astro.props;
     background: radial-gradient(80% 120% at 100% 100%, color-mix(in oklab, var(--color-edu) 22%, transparent), transparent 60%), var(--color-band);
   }
   .egc-glow { position: absolute; z-index: -1; width: 520px; height: 520px; right: -160px; bottom: -300px; border-radius: 50%; filter: blur(80px); background: color-mix(in oklab, var(--color-brand) 30%, transparent); pointer-events: none; }
-  .egc .eg-h2 { margin-top: 0; }
   .egc-act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
   .egc-more { font-size: var(--text-small); font-weight: 600; color: var(--color-brand-soft); text-decoration: none; }
   .egc-more:hover { color: var(--color-white); }

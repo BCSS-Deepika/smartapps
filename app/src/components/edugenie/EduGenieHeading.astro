@@ -1,0 +1,20 @@
+---
+/* The heading every EduGenie section shares: an eyebrow, a title (a list of lines; with more than
+   one, the last line carries the orange gradient) and a lede. Each part reveals on scroll. */
+interface Props {
+  eyebrow?: string;
+  title: string | string[];
+  lede?: string;
+}
+const { eyebrow, title, lede } = Astro.props;
+const lines = Array.isArray(title) ? title : [title];
+const last = lines.length > 1 ? lines.length - 1 : -1;
+---
+
+<header class="eg-head">
+  {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+  <h2 class="eg-h2" data-reveal style="--d: 1">
+    {lines.map((l, i) => <span class={i === last ? 'eg-grad' : undefined}>{l}</span>)}
+  </h2>
+  {lede && <p class="eg-body" data-reveal style="--d: 2">{lede}</p>}
+</header>

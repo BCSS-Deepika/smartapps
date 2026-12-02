@@ -4,53 +4,23 @@
    in other systems) sits behind one disclosure per industry, so the overview stays short.
    Each row is a link target (#world-<id>), and a link to it opens its workflow. */
 import Button from '@/components/ui/Button.astro';
-import { BADGE, ENGINES, INDUSTRIES, SVG_ATTRS, discussHref, industryVars, type EngineKey, type IndustryKey } from './engines';
-import type { Maturity } from '@/types/product';
+import EduGenieHeading from './EduGenieHeading.astro';
+import { BADGE, INDUSTRIES, SVG_ATTRS, discussHref, idx, industryVars, stageEngines, type World } from './engines';
 
-interface Stage {
-  short: string;
-  title: string;
-  engines: (EngineKey | 'external')[];
-  text: string;
-  maturity: Maturity;
-  module?: string;
-  who?: string;
-}
-interface World {
-  id: string;
-  industry: IndustryKey;
-  short: string;
-  headline: string;
-  scenario: string;
-  outcome: string;
-  note?: string;
-  stages: Stage[];
-  more?: {
-    outside?: { title: string; items: string[] };
-    caution?: { title: string; text: string };
-  };
-}
 interface Props {
   data: { eyebrow: string; title: string[]; lede: string; worlds: World[] };
 }
 const { data } = Astro.props;
-const engineLabel = (e: Stage['engines'][number], s: Stage) => (e === 'external' ? s.who ?? 'External system' : ENGINES[e].name);
 ---
 
-<header class="egw-head">
-  <p class="eyebrow" data-reveal>{data.eyebrow}</p>
-  <h2 class="eg-h2" data-reveal style="--d: 1">
-    {data.title.map((l, i) => <span class={i === data.title.length - 1 ? 'eg-grad' : ''}>{l}</span>)}
-  </h2>
-  <p class="eg-body" data-reveal style="--d: 2">{data.lede}</p>
-</header>
+<EduGenieHeading eyebrow={data.eyebrow} title={data.title} lede={data.lede} />
 
 <ol class="egw-list" data-egw>
   {
     data.worlds.map((w, i) => (
       <li id={`world-${w.id}`} class="egw-row" style={industryVars(w.industry)} data-reveal>
         <div class="egw-side">
-          <span class="eg-idx">{String(i + 1).padStart(2, '0')}</span>
+          <span class="eg-idx">{idx(i)}</span>
           <p class="egw-ind">
             <span class="egw-ic"><svg {...SVG_ATTRS} set:html={INDUSTRIES[w.industry].icon} /></span>
             <span>
@@ -77,7 +47,7 @@ const engineLabel = (e: Stage['engines'][number], s: Stage) => (e === 'external'
             <ol class="egw-stages">
               {w.stages.map((s, k) => (
                 <li>
-                  <span class="egw-k">{String(k + 1).padStart(2, '0')}</span>
+                  <span class="egw-k">{idx(k)}</span>
                   <div>
                     <p class="egw-st">
                       <b>{s.title}</b>
@@ -85,7 +55,7 @@ const engineLabel = (e: Stage['engines'][number], s: Stage) => (e === 'external'
                     </p>
                     <p class="egw-tx">{s.text}</p>
                     <p class="egw-meta">
-                      {s.engines.map((e) => engineLabel(e, s)).join(' + ')}
+                      {stageEngines(s)}
                       {s.module && <a href={s.module}>See the module →</a>}
                     </p>
                   </div>
@@ -121,8 +91,6 @@ const engineLabel = (e: Stage['engines'][number], s: Stage) => (e === 'external'
 </p>
 
 <style>
-  .egw-head { max-width: 50rem; }
-  .egw-head .eg-body { margin-top: 22px; }
   .egw-list { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--color-line); }
   .egw-row { display: grid; gap: 20px 48px; padding-block: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--color-line); scroll-margin-top: calc(var(--nav-h) + 16px); }
   .egw-side { display: flex; align-items: flex-start; gap: 18px; }
