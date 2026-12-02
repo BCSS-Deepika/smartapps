@@ -162,7 +162,7 @@ const uses = (w: World) => {
                   <div class="egj-tags">
                     <Maturity kind={s.maturity}>{BADGE[s.maturity]}</Maturity>
                     {s.module && (
-                      <a href={s.module}>
+                      <a href={s.module.replace("#", "/products/edugenie/modules/#")}>
                         See the module <span aria-hidden="true">→</span>
                       </a>
                     )}
