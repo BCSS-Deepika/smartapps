@@ -56,6 +56,55 @@ export const heroPlatforms: {
   },
 ];
 
+// NEW: the homepage's platform showcase. Each picture is a screen from that platform's own interactive
+// demonstration (EduGenie's from its overview film), so the page shows the products rather than stock art.
+export const showcase: {
+  slug: string;
+  kicker: string;
+  text: string;
+  shot: string;
+  size: [number, number];
+  shotAlt: string;
+  more: { label: string; href: string };
+}[] = [
+  {
+    slug: 'access-genie',
+    kicker: 'AI video & AIoT intelligence',
+    text: 'Turns the cameras, records and workflows you already run into alerts, evidence and decisions, across policing, retail, logistics and campuses.',
+    shot: '/images/home/access-genie.webp',
+    size: [1140, 600],
+    shotAlt: 'Traffic AI Analytics: a camera wall of twelve city junctions with live vehicle counts',
+    more: { label: 'Try the traffic demo', href: '/demos/traffic-analytics/' },
+  },
+  {
+    slug: 'blura-saga',
+    kicker: 'OSINT & digital intelligence',
+    text: 'One intelligence engine across four workspaces, reading public conversation on the surface, deep and dark web.',
+    shot: '/images/home/blura-saga.webp',
+    size: [660, 420],
+    shotAlt: 'The Blura SAGA workspace: mentions, threat indicators, conversation volume and sentiment',
+    more: { label: 'Try the SAGA demo', href: '/demos/blura-saga/' },
+  },
+  {
+    slug: 'edugenie',
+    kicker: 'Enterprise operations',
+    text: 'Four engines, LMS, HRMS, ERP and CRM, on one shared record for education, healthcare, government and enterprise.',
+    shot: '/images/home/edugenie.webp',
+    size: [1100, 492],
+    shotAlt: 'EduGenie: the LMS, HRMS, ERP and CRM engines around one shared record',
+    more: { label: 'Watch the 40-second overview', href: '/products/edugenie/#overview' },
+  },
+  {
+    slug: 'garuda',
+    kicker: 'Policing ecosystem',
+    text: 'Thirteen policing products behind one front door: one login, one alert feed, one search box.',
+    shot: '/images/home/garuda.webp',
+    size: [800, 690],
+    shotAlt: 'The GARUDA ecosystem: thirteen products in four groups around the GARUDA emblem',
+    more: { label: 'Try the GARUDA demo', href: '/demos/garuda/' },
+  },
+];
+
 // NEW: the sectors the portfolio serves, from the hero's row and the "Where it matters" section.
 // Each line restates what the linked platform pages already say.
 export const sectors: {

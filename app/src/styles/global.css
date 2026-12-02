@@ -40,6 +40,14 @@
   --color-ink: #f2f3f7;
   --color-ink-2: #c2c4d0;
   --color-ink-3: #a7aabb;     /* Blue Cloud body text */
+  /* Editorial bands on the homepage: warm paper and deep navy alternate with the black. */
+  --color-paper: #f4f1eb;
+  --color-paper-ink: #14161c;
+  --color-paper-ink-2: #474b56;
+  --color-paper-ink-3: #5d616c;
+  --color-paper-line: #d9d1c3;
+  --color-navy: #0a1326;
+  --color-navy-2: #111d38;
   --color-white: #ffffff;
 
   /* brand: Blue Cloud rust is the call-to-action colour, with its royal blue in the brand gradient */
@@ -190,6 +198,19 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+/* A warm-paper band: the ink and line tokens flip, so headings, text and borders inside follow.
+   Accents on paper use the rust brand colour (8:1 on paper). */
+@utility paper {
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
+  --color-white: var(--color-paper-ink);
+  --color-ink: var(--color-paper-ink);
+  --color-ink-2: var(--color-paper-ink-2);
+  --color-ink-3: var(--color-paper-ink-3);
+  --color-line: var(--color-paper-line);
+  --color-brand-soft: var(--color-brand);
+  --color-sky: var(--color-brand);
 }
 @utility eyebrow {
   font-family: var(--font-mono);
