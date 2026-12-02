@@ -1,0 +1,264 @@
+---
+/* Request a demonstration: the enquiry form (it opens the visitor's email client; nothing is sent from
+   the page) and the direct contacts. Moved from the homepage, whose buttons now link here. */
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import * as h from '@/data/home';
+---
+
+<MainLayout
+  title="Request a demonstration · SmartApps"
+  description="Tell us which SmartApps platform you want to see and what you are trying to change. We will come back with a scoped demonstration on your own data."
+>
+  <PageHero eyebrow="Contact" title="Request a demonstration." crumb="Contact">
+    Tell us which platform you want to see and what you are trying to change.
+  </PageHero>
+
+  <Section id="contact" tone="base" title="Request a demonstration" class="paper">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <SectionHeading eyebrow="Next step" title="See it running on your own data.">
+          Tell us which platform you want to see and what you are trying to change. We will come
+          back with a scoped demonstration on your own cameras, records or sources — not a generic
+          slide walkthrough.
+        </SectionHeading>
+        <ul class="space-y-3">
+          {[
+            [
+              'mailto:smartapps@bluecloudsoftech.com',
+              'mail',
+              'smartapps@bluecloudsoftech.com',
+              'Email the SmartApps team',
+            ],
+            ['tel:+917259002609', 'phone', '+91 72590 02609', 'Speak to the team directly'],
+            [
+              'https://bluecloudsoftech.com',
+              'arrow-up-right',
+              'bluecloudsoftech.com',
+              'Blue Cloud Softech Solutions Ltd.',
+            ],
+          ].map(([u, icon, t, s]) => (
+            <li>
+              <a
+                href={u}
+                class="flex items-center gap-4 rounded-card border border-line bg-surface p-4 no-underline transition hover:border-ink-3/60"
+              >
+                <span class="grid size-10 flex-none place-items-center rounded-full bg-brand/15 text-brand-soft">
+                  <Icon name={icon as 'mail'} size={18} />
+                </span>
+                <span class="min-w-0">
+                  <b class="block break-all font-semibold text-white">{t}</b>
+                  <span class="text-small text-ink-3">{s}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-small text-ink-3">
+          Want to look first? Try one of the {h.demos.length} interactive demonstrations.{' '}
+          <a href="/demos/" class="font-semibold">Open the list →</a>
+        </p>
+      </div>
+      <form
+        id="enqForm"
+        novalidate
+        class="rounded-panel border border-line bg-surface p-6 shadow-raised md:p-8"
+      >
+        <h3 class="text-[1.375rem]">Request a demonstration</h3>
+        <p class="mb-6 mt-1 text-small text-ink-3">
+          This form opens your email client with the details filled in — nothing is transmitted from
+          this page.
+        </p>
+        <div class="grid gap-4">
+          <label class="field">
+            Which platform?
+            <select id="eProduct">
+              {h.enquiryOptions.map((o) => (
+                <option>{o}</option>
+              ))}
+            </select>
+          </label>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="field">
+              Your name
+              <input
+                type="text"
+                id="eName"
+                autocomplete="name"
+                placeholder="Full name"
+                aria-describedby="errName"
+              />
+              <span class="err" id="errName" aria-live="polite"></span>
+            </label>
+            <label class="field">
+              Organisation
+              <input
+                type="text"
+                id="eOrg"
+                autocomplete="organization"
+                placeholder="Department or company"
+              />
+            </label>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="field">
+              Email
+              <input
+                type="email"
+                id="eMail"
+                autocomplete="email"
+                placeholder="you@organisation.gov"
+                aria-describedby="errMail"
+              />
+              <span class="err" id="errMail" aria-live="polite"></span>
+            </label>
+            <label class="field">
+              <span>
+                Phone <span class="font-normal text-ink-3">optional</span>
+              </span>
+              <input type="tel" id="ePhone" autocomplete="tel" placeholder="+91" />
+            </label>
+          </div>
+          <label class="field">
+            What are you trying to change?
+            <textarea
+              id="eMsg"
+              rows="3"
+              placeholder="e.g. we have 400 cameras across 12 stations and no way to search them"
+            ></textarea>
+          </label>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button type="submit" icon="arrow-right">
+            Open in email
+          </Button>
+          <Button variant="secondary" id="copyEnq">
+            Copy details
+          </Button>
+        </div>
+        <p class="mt-3 text-small text-established" id="enqOk" role="status" hidden>
+          Copied — paste it into an email or a message.
+        </p>
+      </form>
+    </div>
+  </Section>
+</MainLayout>
+
+<style>
+  .field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .field :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    border-radius: 10px;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg-alt);
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 400;
+    color: var(--color-ink);
+  }
+  .field textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+  .field :is(input, select, textarea):focus {
+    outline: 2px solid var(--color-brand-soft);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+  .field input[aria-invalid='true'] {
+    border-color: var(--color-proposed);
+  }
+  .field ::placeholder {
+    color: var(--color-ink-3);
+    opacity: 0.8;
+  }
+  .err {
+    font-weight: 500;
+    font-size: var(--text-label);
+    color: var(--color-proposed);
+  }
+  .err:empty {
+    display: none;
+  }
+</style>
+
+<script>
+  /* ---------- Enquiry: same mailto and copy text as the live page ---------- */
+  const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+  const text = () =>
+    [
+      'Platform of interest: ' + v('eProduct'),
+      'Name: ' + v('eName'),
+      'Organisation: ' + v('eOrg'),
+      'Email: ' + v('eMail'),
+      'Phone: ' + (v('ePhone') || '—'),
+      '',
+      'What we are trying to change:',
+      v('eMsg') || '—',
+    ].join('\n');
+  const err = (field: string, box: string, msg: string) => {
+    document.getElementById(box)!.textContent = msg;
+    document.getElementById(field)!.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  };
+  const validate = () => {
+    let ok = true;
+    if (!v('eName').trim()) {
+      err('eName', 'errName', 'Enter your name first');
+      ok = false;
+    } else err('eName', 'errName', '');
+    const m = v('eMail').trim();
+    if (!m || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) {
+      err('eMail', 'errMail', 'Enter a valid email address');
+      ok = false;
+    } else err('eMail', 'errMail', '');
+    if (!ok) (document.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus();
+    return ok;
+  };
+  document.getElementById('eName')!.addEventListener('input', () => err('eName', 'errName', ''));
+  document.getElementById('eMail')!.addEventListener('input', () => err('eMail', 'errMail', ''));
+  document.getElementById('enqForm')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    const subject = 'SmartApps demonstration request — ' + v('eProduct');
+    window.location.href =
+      'mailto:smartapps@bluecloudsoftech.com?subject=' +
+      encodeURIComponent(subject) +
+      '&body=' +
+      encodeURIComponent(text());
+  });
+  document.getElementById('copyEnq')!.addEventListener('click', () => {
+    if (!validate()) return;
+    const ok = document.getElementById('enqOk')!;
+    const done = () => {
+      ok.hidden = false;
+      setTimeout(() => (ok.hidden = true), 3200);
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text()).then(done, () => {});
+    else {
+      const ta = document.createElement('textarea');
+      ta.value = text();
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done();
+      } catch {
+        /* nothing to do */
+      }
+      ta.remove();
+    }
+  });
+</script>

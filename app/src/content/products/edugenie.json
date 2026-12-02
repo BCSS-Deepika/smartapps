@@ -1140,7 +1140,7 @@
   "button": "Request a walkthrough",
   "secondary": {
    "label": "Full enquiry form",
-   "href": "/#contact"
+   "href": "/contact/"
   },
   "more": {
    "label": "See all SmartApps products",

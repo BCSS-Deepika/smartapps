@@ -73,7 +73,7 @@ export const nav: NavItem[] = [
       {
         heading: 'Where it matters',
         links: [
-          { label: 'Industries we serve', href: '/#industries', note: 'Public safety, government, enterprise, education' },
+          { label: 'Sectors we serve', href: '/#solutions', note: 'Public safety, government, enterprise, education' },
           { label: 'Connected workflows', href: '/workflows/', note: 'How the products hand work to each other' },
           { label: 'Access Genie across industries', href: '/industries/', note: 'Six more sectors and BluGo' },
         ],
@@ -89,60 +89,19 @@ export const nav: NavItem[] = [
         links: [
           { label: 'About us', href: '/about/', note: 'Proof from live deployments, and the company' },
           { label: 'Interactive demonstrations', href: '/demos/', note: 'Try the products in your browser' },
-          { label: 'Contact', href: '/#contact', note: 'Talk to the SmartApps team' },
+          { label: 'Contact', href: '/contact/', note: 'Talk to the SmartApps team' },
         ],
       },
     ],
   },
 ];
 
-/** The live footer columns, in the live order. */
-export const footerGroups: NavGroup[] = [
-  {
-    heading: "GARUDA – Blue Cloud's Policing Operational Ecosystem",
-    links: [
-      { label: "GARUDA – Blue Cloud's Policing Operational Ecosystem", href: productUrl('garuda') },
-      ...[
-        'geo-intelligence',
-        'drug-offender-portal',
-        'women-safety-portal',
-        'bluflow',
-        'digital-forensics',
-        'trap-case-management',
-        'ai-copwriter',
-        'fir-automation',
-        'memo-generator',
-        'smartcop',
-        'grievance-management',
-        'bluvaani',
-      ].map((s) => ({ label: bySlug(s).name, href: productUrl(s) })),
-    ],
-  },
-  {
-    heading: 'Access Genie · Enterprise',
-    links: [
-      { label: 'Platform overview', href: productUrl('access-genie') },
-      { label: 'Retail & jewellery', href: productUrl('access-genie-retail') },
-      { label: 'BluGo logistics', href: productUrl('blugo') },
-      { label: 'Six more industries', href: '/industries/' },
-    ],
-  },
-  {
-    heading: 'Blura SAGA & EduGenie',
-    links: [
-      { label: 'Blura SAGA', href: productUrl('blura-saga') },
-      { label: 'EduGenie', href: productUrl('edugenie') },
-    ],
-  },
-  {
-    heading: 'Portfolio',
-    links: [
-      { label: 'The platforms and GARUDA', href: '/#platforms' },
-      { label: 'About: proof and company', href: '/about/' },
-      { label: 'Connected workflows', href: '/workflows/' },
-      { label: 'Technology and deployment', href: '/technology/' },
-      { label: 'Interactive demonstrations', href: '/demos/' },
-      { label: 'Request a demonstration', href: '/#contact' },
-    ],
-  },
+/** The compact footer's one row of links. */
+export const footerLinks: NavLink[] = [
+  { label: 'Platforms', href: '/#platforms' },
+  { label: 'Solutions', href: '/#solutions' },
+  { label: 'Technology', href: '/technology/' },
+  { label: 'Company', href: '/about/' },
+  { label: 'Demonstrations', href: '/demos/' },
+  { label: 'Contact', href: '/contact/' },
 ];

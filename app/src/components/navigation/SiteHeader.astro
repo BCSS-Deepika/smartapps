@@ -5,14 +5,15 @@ import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 const current = Astro.url.pathname;
 ---
-<header class="sticky top-0 z-50 border-b border-line-soft bg-bg/85 backdrop-blur-md" data-site-header>
+<header class="light sticky top-0 z-50 border-b border-line bg-[rgba(255,255,255,0.94)] backdrop-blur-md" data-site-header>
   <div class="wrap relative flex h-[var(--nav-h)] items-center gap-4">
-    <!-- The white Blue Cloud logo, laid out in a row for the header (scripts/logos/on-dark.cjs). -->
+    <!-- The Blue Cloud logo in its colours, laid out in a row for the header (scripts/logos/brand.cjs). -->
     <a href="/" class="flex min-h-11 min-w-0 shrink items-center no-underline">
       <img src="/logos/blue-cloud-header.webp" alt="Blue Cloud Softech Solutions Limited — home" width="1120" height="120"
            class="h-[clamp(24px,7.2vw,38px)] w-auto max-w-full object-contain object-left" />
     </a>
 
+    <span aria-hidden="true" class="ml-2 hidden h-8 w-px bg-line xl:block"></span>
     <nav aria-label="Main" class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-0.5">
         {nav.map((item, i) => (
@@ -59,7 +60,7 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-3">
-      <span class="hidden md:block"><Button href="/#contact" size="sm">Request a demonstration</Button></span>
+      <span class="hidden md:block"><Button href="/contact/" size="sm">Request a demonstration</Button></span>
       <button type="button" class="grid size-10 place-items-center rounded-lg border border-line-strong text-ink-2 hover:text-white xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
         <Icon name="menu" size={20} />
       </button>
@@ -70,8 +71,8 @@ const current = Astro.url.pathname;
 
 <!-- mobile drawer: outside the header, whose backdrop blur would trap a fixed child -->
   <div id="drawer" hidden data-drawer class="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="absolute inset-0 bg-deep/70" data-drawer-close></div>
-    <div class="absolute inset-y-0 right-0 flex w-[min(400px,100%)] flex-col border-l border-line bg-bg">
+    <div class="absolute inset-0 bg-navy-deep/70" data-drawer-close></div>
+    <div class="light absolute inset-y-0 right-0 flex w-[min(400px,100%)] flex-col border-l border-line">
       <div class="flex h-[var(--nav-h)] items-center justify-between border-b border-line-soft px-4">
         <span class="font-display font-bold text-white">Menu</span>
         <button type="button" class="grid size-10 place-items-center rounded-lg border border-line-strong text-ink-2" aria-label="Close menu" data-drawer-close><Icon name="close" size={20} /></button>
@@ -104,7 +105,7 @@ const current = Astro.url.pathname;
           ))}
         </ul>
       </nav>
-      <div class="border-t border-line-soft p-4"><Button href="/#contact" class="w-full">Request a demonstration</Button></div>
+      <div class="border-t border-line-soft p-4"><Button href="/contact/" class="w-full">Request a demonstration</Button></div>
     </div>
   </div>
 
