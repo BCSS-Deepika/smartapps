@@ -24,15 +24,28 @@ const link = (slug: string, note?: string): NavLink => {
   return { label: p.name, href: productUrl(slug), note: note ?? p.line, accent: p.accent };
 };
 
-/** Mirrors the live navigation after PR 4: three flagships, then GARUDA as its own tab. */
+/** Four entries and the demonstration button: Platforms holds every product (the four platforms,
+    the Access Genie family and GARUDA's thirteen by division), Solutions the ways they are applied. */
 export const nav: NavItem[] = [
   {
-    label: 'Access Genie',
+    label: 'Platforms',
+    mega: true,
+    columns: [[0, 1], [2, 4], [3], [5]],
     groups: [
       {
-        heading: 'Access Genie platform',
+        heading: 'Our platforms',
         links: [
           link('access-genie', 'AI video and operational intelligence'),
+          link('blura-saga', 'Digital intelligence · OSINT'),
+          link('edugenie', 'Enterprise operations on one record'),
+          link('garuda', 'Policing ecosystem · thirteen products'),
+        ],
+      },
+      {
+        heading: 'Access Genie family',
+        links: [
+          link('access-genie-retail'),
+          link('blugo'),
           {
             label: 'Traffic AI Analytics',
             href: demoUrl('/demos/traffic-analytics/'),
@@ -41,33 +54,8 @@ export const nav: NavItem[] = [
           },
         ],
       },
-      { heading: 'Enterprise & industry', links: [link('access-genie-retail'), link('blugo')] },
-    ],
-  },
-  {
-    label: 'Blura SAGA',
-    groups: [{ heading: 'Digital intelligence', links: [link('blura-saga')] }],
-  },
-  { label: 'EduGenie', href: productUrl('edugenie') },
-  {
-    label: 'GARUDA',
-    mega: true,
-    columns: [[0], [1, 3], [2], [4]],
-    groups: [
-      {
-        heading: "Blue Cloud's Policing Operational Ecosystem",
-        links: [
-          link('garuda', 'One front door, thirteen products'),
-          {
-            label: 'GARUDA interactive demo',
-            href: demoUrl('/demos/garuda/'),
-            note: 'Architecture walkthrough with simulated screens',
-            accent: 'garuda',
-          },
-        ],
-      },
       ...divisions.map((d) => ({
-        heading: d.name,
+        heading: `GARUDA · ${d.name}`,
         links: garudaProducts(d.key).map((p) =>
           link(
             p.slug,
@@ -79,8 +67,33 @@ export const nav: NavItem[] = [
       })),
     ],
   },
-  { label: 'Workflows', href: '/workflows/' },
+  {
+    label: 'Solutions',
+    groups: [
+      {
+        heading: 'Where it matters',
+        links: [
+          { label: 'Industries we serve', href: '/#industries', note: 'Public safety, government, enterprise, education' },
+          { label: 'Connected workflows', href: '/workflows/', note: 'How the products hand work to each other' },
+          { label: 'Access Genie across industries', href: '/industries/', note: 'Six more sectors and BluGo' },
+        ],
+      },
+    ],
+  },
   { label: 'Technology', href: '/technology/' },
+  {
+    label: 'Company',
+    groups: [
+      {
+        heading: 'Blue Cloud Softech Solutions',
+        links: [
+          { label: 'About us', href: '/about/', note: 'Proof from live deployments, and the company' },
+          { label: 'Interactive demonstrations', href: '/demos/', note: 'Try the products in your browser' },
+          { label: 'Contact', href: '/#contact', note: 'Talk to the SmartApps team' },
+        ],
+      },
+    ],
+  },
 ];
 
 /** The live footer columns, in the live order. */
@@ -124,7 +137,7 @@ export const footerGroups: NavGroup[] = [
   {
     heading: 'Portfolio',
     links: [
-      { label: 'The platforms and GARUDA', href: '/#directory' },
+      { label: 'The platforms and GARUDA', href: '/#platforms' },
       { label: 'About: proof and company', href: '/about/' },
       { label: 'Connected workflows', href: '/workflows/' },
       { label: 'Technology and deployment', href: '/technology/' },

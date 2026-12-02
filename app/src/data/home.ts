@@ -5,36 +5,127 @@
  */
 import type { Accent, Maturity } from '@/types/product';
 
-// CHANGED: the hero shows the three platforms and the GARUDA vertical as cards, each with one or two
-// lines (from its directory and GARUDA text).
-export const heroPlatforms = [
+// CHANGED: the hero's ecosystem shows the three platforms and GARUDA around the SmartApps hub, each
+// with its logo drawn for the dark site, one line (from its directory and GARUDA text) and its tags.
+// `side` places the card left or right of the hub on wide screens, as in the approved concept.
+export const heroPlatforms: {
+  slug: string;
+  logo: string;
+  alt: string;
+  /** Logo height in px: GARUDA's edges fade out, so it is drawn taller to match the others. */
+  logoH: number;
+  text: string;
+  tags: string[];
+  side: 'left' | 'right';
+}[] = [
   {
     slug: 'access-genie',
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
-    title: 'AI video intelligence',
-    text: 'Turns the cameras, records and workflows you already run into alerts, evidence and decisions.',
+    logoH: 38,
+    text: 'AI video and operational intelligence on the cameras, records and workflows you already run.',
+    tags: ['Video AI', 'AIoT', 'Enterprise'],
+    side: 'left',
   },
   {
     slug: 'blura-saga',
-    logo: '/logos/blura-saga.webp',
+    logo: '/logos/blura-saga-on-dark.webp',
     alt: 'Blura SAGA',
-    title: 'Digital intelligence',
-    text: 'One intelligence engine across four workspaces, reading public conversation on the surface, deep and dark web.',
+    logoH: 44,
+    text: 'Digital intelligence across public conversation on the surface, deep and dark web.',
+    tags: ['OSINT', 'Social media', 'Digital intelligence'],
+    side: 'right',
   },
   {
     slug: 'edugenie',
-    logo: '/logos/edugenie.webp',
+    logo: '/logos/edugenie-on-dark.webp',
     alt: 'EduGenie',
-    title: 'Enterprise operations',
-    text: 'People, processes, finance and customers on one shared record, for healthcare, government, education and enterprise.',
+    logoH: 44,
+    text: 'People, processes, finance and customers on one shared record.',
+    tags: ['Education', 'Healthcare', 'Enterprise'],
+    side: 'left',
   },
   {
     slug: 'garuda',
     logo: '/logos/garuda.webp',
     alt: 'GARUDA',
-    title: 'Policing ecosystem',
+    logoH: 60,
     text: 'Thirteen policing products behind one front door: one login, one alert feed, one search box.',
+    tags: ['Public safety', 'Policing', 'Governance'],
+    side: 'right',
+  },
+];
+
+// NEW: the sectors the portfolio serves, from the hero's row and the "Where it matters" section.
+// Each line restates what the linked platform pages already say.
+export const sectors: {
+  id: string;
+  icon: 'shield' | 'landmark' | 'building' | 'book';
+  title: string;
+  text: string;
+  platforms: string[];
+}[] = [
+  {
+    id: 'public-safety',
+    icon: 'shield',
+    title: 'Public Safety',
+    text: 'Policing, investigation and traffic enforcement: cameras, records and calls turned into alerts and evidence that hold up in court.',
+    platforms: ['garuda', 'access-genie', 'blura-saga'],
+  },
+  {
+    id: 'government',
+    icon: 'landmark',
+    title: 'Government',
+    text: 'Citizen services and digital governance: grievances to closure, an AI helpline agent, and data kept on infrastructure the department owns.',
+    platforms: ['garuda', 'edugenie'],
+  },
+  {
+    id: 'enterprise',
+    icon: 'building',
+    title: 'Enterprise',
+    text: 'Retail estates, logistics, healthcare and critical infrastructure: measured KPIs from video, and operations on one shared record.',
+    platforms: ['access-genie', 'edugenie'],
+  },
+  {
+    id: 'education',
+    icon: 'book',
+    title: 'Education',
+    text: "Campus safety and operations, and the institution's people, processes and finance in one place.",
+    platforms: ['edugenie', 'access-genie'],
+  },
+];
+
+// NEW: the capabilities underneath the platforms, each restating the Technology and product pages.
+export const capabilities: { icon: 'cpu' | 'globe' | 'radio' | 'database' | 'workflow' | 'network'; title: string; text: string }[] = [
+  {
+    icon: 'cpu',
+    title: 'Artificial intelligence & machine learning',
+    text: 'Language, faces, documents, plates and behaviour, read in the languages people actually use.',
+  },
+  {
+    icon: 'globe',
+    title: 'OSINT & digital intelligence',
+    text: 'One engine reading public conversation across the surface, deep and dark web.',
+  },
+  {
+    icon: 'radio',
+    title: 'AIoT & connected systems',
+    text: 'The cameras and sensors already installed become live signals, at the edge or centrally.',
+  },
+  {
+    icon: 'database',
+    title: 'Data engineering & analytics',
+    text: 'Records, calls and video correlated into one search, one map and measured KPIs.',
+  },
+  {
+    icon: 'workflow',
+    title: 'Workflow automation',
+    text: 'FIRs, memos and reports drafted by AI, then reviewed and approved by a person.',
+  },
+  {
+    icon: 'network',
+    title: 'Enterprise integration & deployment',
+    text: 'On-premise, private cloud or hybrid, with one identity model across the products.',
   },
 ];
 

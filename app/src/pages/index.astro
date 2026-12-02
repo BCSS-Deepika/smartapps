@@ -1,24 +1,28 @@
 ---
-/* The homepage, kept short: who we are and the four ways in (hero and cards), proof from live
-   deployments, where it runs, one featured demonstration, and contact. The depth lives on the
+/* The homepage answers four questions and links on: who we are and what we build (the hero, with the
+   four platforms around the SmartApps hub), where it matters (industries), what is underneath (the
+   technology), and why trust it (proof from live deployments), then contact. The depth lives on the
    product pages and on About, Workflows, Technology, Industries and Demonstrations. */
 import MainLayout from '@/layouts/MainLayout.astro';
 import Section from '@/components/ui/Section.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import LogoPlate from '@/components/ui/LogoPlate.astro';
 import Stat from '@/components/ui/Stat.astro';
 import { accentStyle } from '@/lib/accent';
-import { bySlug, productUrl, demoUrl } from '@/data/products';
+import { logoSize } from '@/lib/logos';
+import { bySlug, productUrl } from '@/data/products';
 import * as h from '@/data/home';
 
-const featured = h.demos.find((d) => d.slug === 'access-genie-retail')!;
+const logoWidth = (src: string, height: number) => {
+  const [w, hh] = logoSize[src] ?? [height, height];
+  return Math.round((w / hh) * height);
+};
 ---
 
 <MainLayout
-  title="SmartApps — Building AI that matters | Blue Cloud Softech Solutions"
-  description="A portfolio of intelligent platforms connecting public safety, digital intelligence, citizen services, enterprise operations and education — built, deployed and supported by one team in Hyderabad."
+  title="SmartApps — Intelligence that powers real-world solutions | Blue Cloud Softech Solutions"
+  description="Enterprise AI platforms for public safety, digital intelligence, education and connected operations: Access Genie, Blura SAGA, EduGenie and GARUDA, built and supported by Blue Cloud Softech Solutions in Hyderabad."
 >
   <script is:inline>
     /* The homepage used to carry every section; links to them now go to their own pages. */
@@ -30,74 +34,187 @@ const featured = h.demos.find((d) => d.slug === 'access-genie-retail')!;
         scenarios: '/workflows/',
         technology: '/technology/',
         demos: '/demos/',
+        featured: '/demos/',
         'access-genie': '/products/access-genie/',
         'access-genie-more': '/industries/',
         garuda: '/products/garuda/',
-        'more-platforms': '/#directory',
+        directory: '/#platforms',
+        'more-platforms': '/#platforms',
       }[id] || (/^sct?[1-4]$/.test(id) ? '/workflows/#' + id : '');
       if (to) location.replace(to);
     })();
   </script>
 
-  <!-- ========== Hero ========== -->
+  <!-- ========== Hero: the positioning, then the four platforms around the SmartApps hub ========== -->
   <section id="top" data-title="SmartApps portfolio" class="relative overflow-hidden bg-deep">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_0%,color-mix(in_oklab,var(--color-cloud)_42%,transparent),transparent_72%),radial-gradient(45%_40%_at_50%_100%,color-mix(in_oklab,var(--color-brand)_20%,transparent),transparent_70%)]"
-    ></div>
-    <div class="wrap relative py-[clamp(44px,6vw,80px)]">
-      <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <p class="eyebrow">Think Big | AI-First</p>
-        <h1 class="mt-4 text-[clamp(2.75rem,11vw,6rem)] font-bold leading-[0.95] tracking-[-0.02em]">
-          SMART<span class="text-grad">APPS</span>
-        </h1>
-        <p class="mt-4 font-display text-[clamp(1.25rem,2.4vw,1.75rem)] font-semibold text-brand-soft">
-          Building AI that matters.
+    <div aria-hidden="true" class="hero-glow pointer-events-none absolute inset-0"></div>
+    <div class="wrap relative pb-[clamp(36px,5vw,56px)] pt-[clamp(36px,5vw,60px)]">
+      <div class="mx-auto max-w-4xl text-center">
+        <p class="eyebrow flex items-center justify-center gap-3">
+          <span aria-hidden="true" class="hidden h-px w-8 bg-brand-soft sm:block"></span>
+          <span class="flex flex-col sm:block">AI-powered platforms<span class="hidden sm:inline"> | </span> <span>Built for real-world impact</span></span>
+          <span aria-hidden="true" class="hidden h-px w-8 bg-brand-soft sm:block"></span>
         </p>
-        <p class="mt-4 max-w-2xl text-lede text-ink-2">
-          A portfolio of intelligent platforms connecting public safety, digital intelligence,
-          citizen services, enterprise operations and education — built, deployed and supported by
-          one team in Hyderabad.
+        <h1 class="mt-4 text-[clamp(2.25rem,6.2vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.02em]">
+          Intelligence that powers
+          <span class="block text-grad-warm">real-world solutions.</span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-lede text-ink-2">
+          Enterprise AI platforms for public safety, digital intelligence, education and connected
+          operations.
         </p>
         <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <Button href="/#directory" icon="arrow-right">
-            Explore the portfolio
-          </Button>
-          <Button href="/#contact" variant="secondary">
-            Request a demonstration
-          </Button>
+          <Button href="/#platforms" icon="arrow-right">Explore our platforms</Button>
+          <Button href="/#contact" variant="secondary">Talk to our team</Button>
         </div>
       </div>
 
-      <ul id="directory" class="mt-12 grid scroll-mt-24 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="The three platforms and GARUDA">
-        {h.heroPlatforms.map((p) => (
-          <li>
-            <a
-              href={productUrl(p.slug)}
-              style={accentStyle(bySlug(p.slug).accent)}
-              class="group relative flex h-full flex-col items-center overflow-hidden rounded-panel border border-line bg-surface/70 p-6 text-center no-underline shadow-card backdrop-blur transition hover:-translate-y-0.5 hover:border-[var(--accent)]"
-            >
-              <span aria-hidden="true" class="absolute inset-x-0 top-0 h-[3px] bg-[var(--accent)]"></span>
-              <LogoPlate src={p.logo} alt={p.alt} height={40} />
-              <b class="mt-5 block font-display text-card font-semibold text-white">{p.title}</b>
-              <span class="mt-2 block text-small text-ink-2">{p.text}</span>
-              <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-semibold text-[var(--accent-text)]">
-                Open {p.alt}
-                <Icon name="arrow-right" size={16} class="transition group-hover:translate-x-0.5" />
-              </span>
+      <div id="platforms" class="eco relative mx-auto mt-[clamp(32px,4.5vw,56px)] max-w-[1160px] scroll-mt-24">
+        <h2 class="sr-only">Our platforms</h2>
+        <div aria-hidden="true" class="eco-globe"></div>
+        <div aria-hidden="true" class="eco-ring"></div>
+        <svg aria-hidden="true" class="eco-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ecoLine" x1="0" x2="1">
+              <stop offset="0" stop-color="var(--color-ag)" />
+              <stop offset="0.5" stop-color="var(--color-sky)" />
+              <stop offset="1" stop-color="var(--color-ag)" />
+            </linearGradient>
+          </defs>
+          {/* hub centre to the dot on each card's inner edge: the side columns end at about 32.8% and 67.2%, the rows centre at 23% and 77% */}
+          {['M50 50 C42 50 40 23 32.8 23', 'M50 50 C42 50 40 77 32.8 77', 'M50 50 C58 50 60 23 67.2 23', 'M50 50 C58 50 60 77 67.2 77'].map((d) => (
+            <g>
+              <path d={d} class="eco-line" />
+              <path d={d} class="eco-pulse" />
+            </g>
+          ))}
+        </svg>
+
+        <ul class="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_minmax(240px,0.78fr)_1fr] lg:gap-x-12 lg:gap-y-10">
+          <li class="eco-hub sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-hidden="true">
+            <div class="eco-slab eco-slab--base"></div>
+            <div class="eco-slab"></div>
+            <div class="relative flex flex-col items-center gap-2">
+              <img src="/logos/blue-cloud-mark.webp" alt="" width="61" height="56" class="h-14 w-auto drop-shadow-[0_0_18px_rgba(240,138,93,0.45)]" />
+              <span class="font-display text-[1.625rem] font-bold tracking-[0.02em] text-white">SMART<span class="text-grad-warm">APPS</span></span>
+            </div>
+          </li>
+          {h.heroPlatforms.map((p, i) => (
+            <li class={`${p.side === 'left' ? 'lg:col-start-1' : 'lg:col-start-3'} ${i < 2 ? 'lg:row-start-1' : 'lg:row-start-2'}`}>
+              <a
+                href={productUrl(p.slug)}
+                style={accentStyle(bySlug(p.slug).accent)}
+                class:list={['eco-card group', p.side === 'left' ? 'eco-card--left' : 'eco-card--right']}
+              >
+                <span aria-hidden="true" class="eco-dot"></span>
+                <span class="flex h-[60px] items-center">
+                  <img
+                    src={p.logo}
+                    alt={p.alt}
+                    width={logoWidth(p.logo, p.logoH)}
+                    height={p.logoH}
+                    style={`height:${p.logoH}px; width:${logoWidth(p.logo, p.logoH)}px`}
+                    class={`max-w-full object-contain object-left ${p.slug === 'garuda' ? '-ml-3 mix-blend-lighten' : ''}`}
+                  />
+                </span>
+                <span class="mt-3 block text-small text-ink-2">{p.text}</span>
+                <span class="mt-3 flex flex-wrap gap-1.5">
+                  {p.tags.map((t) => (
+                    <span class="rounded-chip border border-[color-mix(in_oklab,var(--accent)_38%,transparent)] bg-[color-mix(in_oklab,var(--accent)_10%,transparent)] px-2 py-0.5 text-[0.75rem] font-medium text-[var(--accent-text)]">{t}</span>
+                  ))}
+                </span>
+                <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-semibold text-white">
+                  Explore {p.alt}
+                  <Icon name="arrow-right" size={16} class="transition group-hover:translate-x-0.5" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ul class="relative mx-auto mt-[clamp(28px,4vw,44px)] grid max-w-4xl grid-cols-2 gap-y-3 sm:grid-cols-4" aria-label="Where it matters">
+        {h.sectors.map((s, i) => (
+          <li class={i > 0 ? 'sm:border-l sm:border-line' : ''}>
+            <a href={`/#${s.id}`} class="flex flex-col items-center gap-2 rounded-card px-2 py-2 text-center font-display text-small font-semibold text-white no-underline transition hover:text-brand-soft">
+              <Icon name={s.icon} size={26} class="text-ink-2" />
+              {s.title}
             </a>
           </li>
         ))}
       </ul>
-
     </div>
   </section>
 
-  <!-- ========== Proof and deployment ========== -->
+  <!-- ========== 01 Industries ========== -->
+  <Section id="industries" tone="alt" title="Industries we serve">
+    <SectionHeading eyebrow="01 — Industries we serve" title="Technology built for real-world deployment.">
+      One portfolio across four sectors, each served by the platforms below it.
+    </SectionHeading>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {h.sectors.map((s) => (
+        <li id={s.id} class="flex scroll-mt-24 flex-col rounded-panel border border-line bg-surface p-6">
+          <span class="grid size-11 place-items-center rounded-full bg-brand/15 text-brand-soft">
+            <Icon name={s.icon} size={22} />
+          </span>
+          <h3 class="mt-4 text-card">{s.title}</h3>
+          <p class="mt-2 text-small text-ink-2">{s.text}</p>
+          <ul class="mt-auto flex flex-wrap gap-1.5 pt-5" aria-label={`Platforms for ${s.title}`}>
+            {s.platforms.map((slug) => {
+              const pr = bySlug(slug);
+              return (
+                <li>
+                  <a href={productUrl(slug)} style={accentStyle(pr.accent)} class="inline-flex items-center gap-1.5 rounded-chip border border-line bg-bg-alt px-2.5 py-1 text-label font-medium text-ink-2 no-underline hover:border-[var(--accent)] hover:text-white">
+                    <span aria-hidden="true" class="size-1.5 rounded-full bg-[var(--accent)]"></span>
+                    {pr.name}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- ========== 02 Technology ========== -->
+  <Section id="capabilities" title="Our technology">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+      <div>
+        <SectionHeading eyebrow="02 — Our technology" title="One technology ecosystem. Multiple possibilities.">
+          The four platforms share the engineering underneath them, so a camera alert, a call and a
+          record can reach the same person, in the same place, with the evidence attached.
+        </SectionHeading>
+        <div class="-mt-4 flex flex-wrap gap-x-6 gap-y-2 md:-mt-8">
+          <a href="/technology/" class="inline-flex items-center gap-1.5 font-semibold text-sky no-underline hover:text-white">
+            Technology and deployment <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/workflows/" class="inline-flex items-center gap-1.5 font-semibold text-sky no-underline hover:text-white">
+            Connected workflows <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {h.capabilities.map((c) => (
+          <li class="flex gap-4 rounded-card border border-line bg-surface p-5">
+            <span class="grid size-10 flex-none place-items-center rounded-[10px] border border-line bg-bg-alt text-sky">
+              <Icon name={c.icon} size={20} />
+            </span>
+            <span>
+              <b class="block font-display text-[1rem] font-semibold text-white">{c.title}</b>
+              <span class="mt-1 block text-small text-ink-2">{c.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- ========== 03 Proven in deployment ========== -->
   <Section id="proof" tone="alt" title="Proof from live deployments">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1.5fr_1fr]">
       <div>
-        <SectionHeading eyebrow="On the ground" title="Live deployments. Measured outcomes." />
+        <SectionHeading eyebrow="03 — Proven in deployment" title="Live deployments. Measured outcomes." />
         <dl class="grid gap-6 rounded-panel border border-line bg-surface p-6 sm:grid-cols-3 md:p-7">
           {h.proofHighlights.map(([v, l]) => (
             <Stat value={v} label={l} />
@@ -127,36 +244,21 @@ const featured = h.demos.find((d) => d.slug === 'access-genie-retail')!;
         </a>
       </div>
     </div>
-  </Section>
-
-  <!-- ========== Featured demonstration ========== -->
-  <Section id="featured" title="Featured demonstration">
-    <div
-      style={accentStyle(bySlug(featured.slug).accent)}
-      class="flex flex-col gap-6 rounded-panel border border-[color-mix(in_oklab,var(--accent)_40%,transparent)] bg-[linear-gradient(135deg,color-mix(in_oklab,var(--accent)_12%,var(--color-surface)),var(--color-surface))] p-6 md:flex-row md:items-center md:p-8"
-    >
-      <LogoPlate src="/logos/access-genie-retail.webp" alt={featured.title} height={44} class="self-start md:self-center" />
-      <div class="min-w-0 flex-1">
-        <p class="eyebrow !text-[var(--accent-text)]">Interactive demonstration</p>
-        <h2 class="mt-2 text-[clamp(1.375rem,2.6vw,1.875rem)]">See {featured.title} in action.</h2>
-        <p class="mt-2 text-ink-2">{featured.line}</p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <Button href={demoUrl(featured.path)} icon="play">Open the demonstration</Button>
-        <Button href={productUrl(featured.slug)} variant="secondary">Read about it</Button>
-      </div>
-    </div>
-    <p class="mt-4 text-small text-ink-3">
-      {h.demos.length} interactive demonstrations in all.{' '}
-      <a href="/demos/" class="font-semibold">Open the full list →</a>
-    </p>
+    <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-line bg-line md:grid-cols-4">
+      {h.companyFacts.map(([v, l]) => (
+        <div class="flex flex-col-reverse justify-end bg-surface p-5">
+          <dt class="mt-1 text-small text-ink-3">{l}</dt>
+          <dd class="font-display text-[1.375rem] font-semibold text-white">{v}</dd>
+        </div>
+      ))}
+    </dl>
   </Section>
 
   <!-- ========== Contact ========== -->
   <Section id="contact" tone="deep" title="Request a demonstration">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <SectionHeading eyebrow="Next step" title="See it running on your own data.">
+        <SectionHeading eyebrow="Next step" title="Let’s build what’s next.">
           Tell us which platform you want to see and what you are trying to change. We will come
           back with a scoped demonstration on your own cameras, records or sources — not a generic
           slide walkthrough.
@@ -193,6 +295,10 @@ const featured = h.demos.find((d) => d.slug === 'access-genie-retail')!;
             </li>
           ))}
         </ul>
+        <p class="mt-5 text-small text-ink-3">
+          Want to look first? Try one of the {h.demos.length} interactive demonstrations.{' '}
+          <a href="/demos/" class="font-semibold">Open the list →</a>
+        </p>
       </div>
       <form
         id="enqForm"
@@ -280,6 +386,179 @@ const featured = h.demos.find((d) => d.slug === 'access-genie-retail')!;
 </MainLayout>
 
 <style>
+  /* ---------- Hero: the glow, and the ecosystem around the SmartApps hub ---------- */
+  .hero-glow {
+    background:
+      radial-gradient(55% 50% at 50% 0%, color-mix(in oklab, var(--color-cloud) 45%, transparent), transparent 72%),
+      radial-gradient(30% 35% at 100% 8%, color-mix(in oklab, var(--color-brand) 30%, transparent), transparent 70%),
+      radial-gradient(28% 30% at 0% 20%, color-mix(in oklab, var(--color-cloud) 30%, transparent), transparent 70%);
+  }
+  .eco-globe,
+  .eco-ring,
+  .eco-lines {
+    display: none;
+  }
+  .eco-hub {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 150px;
+  }
+  .eco-slab {
+    position: absolute;
+    width: 136px;
+    aspect-ratio: 1;
+    border-radius: 26px;
+    transform: perspective(700px) rotateX(56deg) rotateZ(45deg);
+    background: linear-gradient(135deg, #1d2140, #0b0d18 70%);
+    border: 1.5px solid color-mix(in oklab, var(--color-sky) 60%, transparent);
+    box-shadow:
+      inset 0 0 24px color-mix(in oklab, var(--color-cloud) 60%, transparent),
+      0 0 46px color-mix(in oklab, var(--color-cloud) 70%, transparent);
+  }
+  .eco-slab--base {
+    translate: 0 16px;
+    background: linear-gradient(135deg, #2b1a12, #120b08);
+    border-color: color-mix(in oklab, var(--color-ag) 70%, transparent);
+    box-shadow: 0 0 60px color-mix(in oklab, var(--color-ag) 65%, transparent);
+  }
+  .eco-card {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    border-radius: var(--radius-panel);
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+    background: linear-gradient(150deg, color-mix(in oklab, var(--accent) 15%, #0c0e17), #0a0b12 72%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 18px 50px -24px var(--accent);
+    padding: 20px;
+    text-decoration: none;
+    transition: transform 0.3s ease, border-color 0.2s ease, box-shadow 0.3s ease;
+  }
+  .eco-card:hover,
+  .eco-card:focus-visible {
+    border-color: var(--accent);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 20px 60px -18px var(--accent);
+  }
+  .eco-dot {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .eco-globe,
+    .eco-ring,
+    .eco-lines {
+      display: block;
+    }
+    .eco-globe {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 560px;
+      aspect-ratio: 1;
+      translate: -50% -54%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 58%, color-mix(in oklab, var(--color-cloud) 40%, transparent) 69%, transparent 71%),
+        radial-gradient(color-mix(in oklab, var(--color-sky) 34%, transparent) 1px, transparent 1.6px) 0 0 / 9px 9px;
+      -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+      mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+      opacity: 0.75;
+    }
+    .eco-ring {
+      position: absolute;
+      left: 50%;
+      bottom: -60px;
+      width: 116%;
+      height: 34%;
+      translate: -50% 0;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in oklab, var(--color-ag) 55%, transparent);
+      background: radial-gradient(closest-side, color-mix(in oklab, var(--color-cloud) 22%, transparent), transparent);
+      box-shadow:
+        0 0 40px -6px color-mix(in oklab, var(--color-ag) 55%, transparent),
+        inset 0 0 50px -10px color-mix(in oklab, var(--color-sky) 45%, transparent);
+    }
+    .eco-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .eco-line,
+    .eco-pulse {
+      fill: none;
+      vector-effect: non-scaling-stroke;
+    }
+    .eco-line {
+      stroke: url(#ecoLine);
+      stroke-width: 1.5;
+      opacity: 0.7;
+    }
+    .eco-pulse {
+      stroke: #fff;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 2 160;
+      animation: eco-flow 3.2s linear infinite;
+      opacity: 0.9;
+    }
+    .eco-hub {
+      min-height: 0;
+    }
+    .eco-slab {
+      width: 200px;
+    }
+    .eco-card--left {
+      transform: perspective(1100px) rotateY(9deg);
+    }
+    .eco-card--right {
+      transform: perspective(1100px) rotateY(-9deg);
+    }
+    .eco-card:hover,
+    .eco-card:focus-visible {
+      transform: perspective(1100px) rotateY(0deg) translateY(-3px);
+    }
+    .eco-dot {
+      display: block;
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      margin-top: -4.5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .eco-card--left .eco-dot {
+      right: -5px;
+    }
+    .eco-card--right .eco-dot {
+      left: -5px;
+    }
+  }
+  @keyframes eco-flow {
+    from {
+      stroke-dashoffset: 162;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eco-pulse {
+      animation: none;
+      display: none;
+    }
+    .eco-card {
+      transition: none;
+    }
+  }
+
   .field {
     display: grid;
     gap: 6px;

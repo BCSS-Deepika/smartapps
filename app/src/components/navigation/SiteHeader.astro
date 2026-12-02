@@ -7,12 +7,10 @@ const current = Astro.url.pathname;
 ---
 <header class="sticky top-0 z-50 border-b border-line-soft bg-bg/85 backdrop-blur-md" data-site-header>
   <div class="wrap relative flex h-[var(--nav-h)] items-center gap-4">
-    <a href="/" class="flex min-h-11 min-w-0 items-center gap-2.5 no-underline" aria-label="Blue Cloud Softech Solutions, SmartApps home">
-      <span class="grid size-9 shrink-0 place-items-center rounded-[9px] bg-white p-1"><img src="/logos/blue-cloud-mark.webp" alt="" class="size-full object-contain" /></span>
-      <span class="min-w-0 leading-tight">
-        <b class="block truncate font-display text-[0.78rem] font-bold text-white xs:text-[0.95rem]">Blue Cloud Softech Solutions</b>
-        <span class="block font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-3">SmartApps</span>
-      </span>
+    <!-- The white Blue Cloud logo, laid out in a row for the header (scripts/logos/on-dark.cjs). -->
+    <a href="/" class="flex min-h-11 min-w-0 shrink items-center no-underline">
+      <img src="/logos/blue-cloud-header.webp" alt="Blue Cloud Softech Solutions Limited — home" width="1120" height="120"
+           class="h-[clamp(24px,7.2vw,38px)] w-auto max-w-full object-contain object-left" />
     </a>
 
     <nav aria-label="Main" class="ml-auto hidden xl:block">
@@ -29,7 +27,7 @@ const current = Astro.url.pathname;
                   {item.label}<Icon name="chevron-down" size={14} class="opacity-70 transition-transform [[aria-expanded=true]>&]:rotate-180" />
                 </button>
                 <div id={`menu-${i}`} hidden data-menu-panel
-                  class={`absolute ${item.mega ? 'top-full' : 'top-[calc(100%+10px)]'} rounded-card border border-line bg-surface p-3 shadow-raised ${item.mega ? 'right-[var(--gutter)] w-[min(1060px,calc(100%-2*var(--gutter)))]' : 'left-0 w-80'}`}>
+                  class={`absolute ${item.mega ? 'top-full' : 'top-[calc(100%+10px)]'} rounded-card border border-line bg-surface p-3 shadow-raised ${item.mega ? 'right-[var(--gutter)] w-[min(1060px,calc(100%-2*var(--gutter)))]' : i === nav.length - 1 ? 'right-0 w-80' : 'left-0 w-80'}`}>
                   <div class={item.mega ? 'grid grid-cols-[1.15fr_1fr_1fr_1fr] gap-x-2' : ''}>
                     {(item.columns ?? [item.groups!.map((_, gi) => gi)]).map((col, ci) => (
                       <div class={item.mega && ci === 0 ? 'rounded-[10px] bg-bg-alt p-1' : ''}>
@@ -61,7 +59,7 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-3">
-      <span class="hidden sm:block"><Button href="/#contact" size="sm">Request a demonstration</Button></span>
+      <span class="hidden md:block"><Button href="/#contact" size="sm">Request a demonstration</Button></span>
       <button type="button" class="grid size-10 place-items-center rounded-lg border border-line-strong text-ink-2 hover:text-white xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
         <Icon name="menu" size={20} />
       </button>

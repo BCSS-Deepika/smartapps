@@ -184,6 +184,13 @@
   background-clip: text;
   color: transparent;
 }
+/* The warm gradient of the homepage headline: Access Genie orange into coral. */
+@utility text-grad-warm {
+  background-image: linear-gradient(90deg, var(--color-ag), var(--color-brand-soft) 55%, #ec6a5c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-label);
