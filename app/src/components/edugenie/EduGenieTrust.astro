@@ -1,8 +1,7 @@
 ---
-/* Implementation details, for visitors who are evaluating fit: integrations, where EduGenie stops,
-   data security and the reference figures, each behind its own disclosure, so the overview stays
-   short. Proof points render only when there are verified ones (each with a source and a date);
-   the reference figures are not proof until they have a source, date and basis, and say so. */
+/* Implementation details, for teams evaluating fit: integrations, data security and where EduGenie
+   stops, as three plain cards. Proof points render only when there are verified ones (each with a
+   source and a date). */
 import { SVG_ATTRS } from './engines';
 
 interface Props {
@@ -14,148 +13,108 @@ interface Props {
     integrations: { title: string; status: string; items: { name: string; use: string }[] };
     boundaries: { title: string; items: { title: string; text: string }[] };
     security: { title: string; items: string[]; note: string };
-    figures: { title: string; note: string; items: { value: string; label: string }[] };
   };
 }
 const { data } = Astro.props;
 const proof = data.proof ?? [];
 const PLUG = '<path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>';
-const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
 const LOCK = '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
-const NOTE = '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>';
+const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
 ---
 
-<div class="egt">
-  <header class="egt-head">
-    <p class="eg-eyebrow">{data.eyebrow}</p>
-    <h2 class="eg-h2">{data.title}</h2>
-    <p class="eg-lede">{data.lede}</p>
-  </header>
+<header class="egt-head">
+  <p class="eyebrow" data-reveal>{data.eyebrow}</p>
+  <h2 class="eg-h2" data-reveal style="--d: 1">{data.title}</h2>
+  <p class="eg-body" data-reveal style="--d: 2">{data.lede}</p>
+</header>
 
-  {
-    proof.length > 0 && (
-      <ul class="egt-proof">
-        {proof.map((p) => (
-          <li>
-            <b>{p.value}</b>
-            <span>{p.text}</span>
-            <small>
-              {p.source} · {p.date}
-            </small>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+{
+  proof.length > 0 && (
+    <ul class="egt-proof">
+      {proof.map((p) => (
+        <li>
+          <b>{p.value}</b>
+          <span>{p.text}</span>
+          <small>{p.source} · {p.date}</small>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
-  <div class="egt-list">
-    <details>
-      <summary>
-        <span class="egt-ic"><svg {...SVG_ATTRS} set:html={PLUG} /></span>
-        <span>{data.integrations.title}</span>
-        <small>{data.integrations.items.length} connections · {data.integrations.status}</small>
-      </summary>
-      <ul class="egt-int">
-        {
-          data.integrations.items.map((x) => (
-            <li>
-              <b>{x.name}</b>
-              <span>{x.use}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </details>
+<div class="egt-grid">
+  <section class="eg-card" data-reveal data-glow aria-labelledby="egt-int">
+    <span class="egt-ic"><svg {...SVG_ATTRS} set:html={PLUG} /></span>
+    <h3 class="eg-h3" id="egt-int">{data.integrations.title}</h3>
+    <dl class="egt-int">
+      {
+        data.integrations.items.map((x) => (
+          <div>
+            <dt>{x.name}</dt>
+            <dd>{x.use}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
 
-    <details>
-      <summary>
-        <span class="egt-ic"><svg {...SVG_ATTRS} set:html={STOP} /></span>
-        <span>{data.boundaries.title}</span>
-        <small>{data.boundaries.items.map((b) => b.title).join(', ')}</small>
-      </summary>
-      <ul class="egt-bounds">
-        {
-          data.boundaries.items.map((b) => (
-            <li>
-              <b>{b.title}</b>
-              <p>{b.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </details>
+  <section class="eg-card" data-reveal data-glow style="--d: 1" aria-labelledby="egt-sec">
+    <span class="egt-ic"><svg {...SVG_ATTRS} set:html={LOCK} /></span>
+    <h3 class="eg-h3" id="egt-sec">{data.security.title}</h3>
+    <ul class="egt-sec">
+      {data.security.items.map((x) => {
+        const [head, ...rest] = x.split(': ');
+        return <li>{rest.length ? <><b>{head}</b> {rest.join(': ')}</> : x}</li>;
+      })}
+    </ul>
+    <p class="egt-note">{data.security.note}</p>
+  </section>
 
-    <details>
-      <summary>
-        <span class="egt-ic"><svg {...SVG_ATTRS} set:html={LOCK} /></span>
-        <span>{data.security.title}</span>
-        <small>Access, encryption, hosting</small>
-      </summary>
-      <ul class="egt-sec">
-        {data.security.items.map((x) => <li>{x}</li>)}
-      </ul>
-      <p class="egt-note">{data.security.note}</p>
-    </details>
-
-    <details>
-      <summary>
-        <span class="egt-ic"><svg {...SVG_ATTRS} set:html={NOTE} /></span>
-        <span>{data.figures.title}</span>
-        <small>Awaiting a source</small>
-      </summary>
-      <p class="egt-note egt-note--top">{data.figures.note}</p>
-      <ul class="egt-fig">
-        {
-          data.figures.items.map((f) => (
-            <li>
-              <b>{f.value}</b>
-              <span>{f.label}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </details>
-  </div>
+  <section class="eg-card" data-reveal data-glow style="--d: 2" aria-labelledby="egt-stop">
+    <span class="egt-ic"><svg {...SVG_ATTRS} set:html={STOP} /></span>
+    <h3 class="eg-h3" id="egt-stop">{data.boundaries.title}</h3>
+    <div class="egt-bounds">
+      {
+        data.boundaries.items.map((b) => (
+          <details>
+            <summary>{b.title}</summary>
+            <p>{b.text}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
 </div>
 
 <style>
-  .egt { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
-  .egt-proof { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-  .egt-proof li { display: grid; gap: 4px; padding: 18px; border-radius: 16px; border: 1px solid var(--color-line); background: var(--color-surface); }
-  .egt-proof b { font-family: var(--font-display); font-size: 1.75rem; color: var(--accent-text); }
+  .egt-head { max-width: 50rem; }
+  .egt-head .eg-body { margin-top: 22px; }
+  .egt-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); align-items: start; }
+  .egt-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 28%, transparent); }
+  .egt-ic :global(svg) { width: 20px; height: 20px; }
+  .eg-card .eg-h3 { margin-top: 6px; }
+
+  .egt-int { display: grid; }
+  .egt-int > div { padding: 10px 0; border-top: 1px solid var(--color-line-soft); }
+  .egt-int dt { font-size: var(--text-small); font-weight: 600; color: var(--color-white); }
+  .egt-int dd { margin-top: 2px; font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-3); }
+
+  .egt-sec { display: grid; gap: 12px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egt-sec b { display: block; color: var(--color-white); font-weight: 600; }
+  .egt-note { padding-top: 12px; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-3); }
+
+  .egt-bounds details { border-top: 1px solid var(--color-line-soft); }
+  .egt-bounds summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; font-weight: 600; color: var(--color-white); }
+  .egt-bounds summary::-webkit-details-marker { display: none; }
+  .egt-bounds summary::after { content: '+'; font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent-text); }
+  .egt-bounds details[open] summary::after { content: '–'; }
+  .egt-bounds p { padding-bottom: 14px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+
+  .egt-proof { display: grid; gap: 16px; margin-top: 32px; }
+  .egt-proof li { display: grid; gap: 4px; }
+  .egt-proof b { font-family: var(--font-display); font-size: 2rem; color: var(--color-white); }
   .egt-proof span { color: var(--color-ink-2); }
-  .egt-proof small { font-size: var(--text-label); color: var(--color-ink-3); }
+  .egt-proof small { color: var(--color-ink-3); }
 
-  .egt-list { display: grid; gap: 10px; align-content: start; }
-  .egt-list details { border-radius: 16px; border: 1px solid var(--color-line); background: var(--color-surface); }
-  .egt-list summary {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'ic t m' 'ic s m'; column-gap: 14px; align-items: center;
-    min-height: 64px; padding: 12px 16px; cursor: pointer; list-style: none;
-  }
-  .egt-list summary::-webkit-details-marker { display: none; }
-  .egt-list summary::after { grid-area: m; content: '+'; font-size: 1.3rem; color: var(--color-ink-3); }
-  .egt-list details[open] summary::after { content: '−'; }
-  .egt-ic { grid-area: ic; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); }
-  .egt-ic :global(svg) { width: 19px; height: 19px; }
-  .egt-list summary > span:not(.egt-ic) { grid-area: t; font-weight: 600; color: var(--color-white); }
-  .egt-list summary > small { grid-area: s; font-size: var(--text-label); color: var(--color-ink-3); }
-  .egt-list details > :not(summary) { margin-inline: 16px; }
-  .egt-list details > :last-child { margin-bottom: 18px; }
-
-  .egt-int { display: grid; gap: 0 24px; grid-template-columns: minmax(0, 1fr); }
-  .egt-int li, .egt-sec li { padding: 9px 0; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-2); }
-  .egt-int b { display: block; color: var(--color-white); }
-  .egt-bounds { display: grid; gap: 12px; }
-  .egt-bounds li { padding-top: 10px; border-top: 1px solid var(--color-line-soft); }
-  .egt-bounds b { color: var(--color-white); }
-  .egt-bounds p { margin-top: 4px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
-  .egt-note { margin-top: 10px; font-size: var(--text-small); color: var(--color-ink-3); }
-  .egt-note--top { margin-top: 0; margin-bottom: 10px; }
-  .egt-fig { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
-  .egt-fig li { padding: 12px; border-radius: 12px; border: 1px dashed var(--color-line-strong); }
-  .egt-fig b { display: block; font-family: var(--font-display); font-size: 1.2rem; color: var(--color-ink); }
-  .egt-fig span { font-size: var(--text-label); line-height: 1.4; color: var(--color-ink-3); }
-
-  @media (min-width: 640px) { .egt-int { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .egt { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; } .egt-proof { grid-column: 1 / -1; order: 3; } }
+  @media (min-width: 900px) { .egt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

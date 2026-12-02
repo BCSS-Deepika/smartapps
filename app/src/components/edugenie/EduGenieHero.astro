@@ -1,13 +1,11 @@
 ---
-/* EduGenie hero: one promise, one primary action, one striking visual. The industry links are a
-   visible, inviting starting point: hovering or focusing one previews that industry's record in
-   the visual; clicking it goes straight to that industry's workflow. With no interaction the
-   visual cycles slowly; it pauses while a visitor is engaged and never cycles with reduced motion.
-   Everything is a plain link, so it all works without JavaScript. */
+/* EduGenie hero: the logo, one promise, two actions, over a living field. The canvas draws a slow
+   particle network around the platform itself: one shared record at the centre, the four engines
+   orbiting it, data pulsing along the spokes. It is decoration only (aria-hidden); it pauses off
+   screen and in a background tab, and draws a single still frame with reduced motion. */
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Button from '@/components/ui/Button.astro';
-import EduGenieRecord from './EduGenieRecord.astro';
-import { INDUSTRIES, SVG_ATTRS, industryVars, type IndustryKey } from './engines';
+import { INDUSTRIES, discussHref, type IndustryKey } from './engines';
 
 interface Props {
   hero: {
@@ -17,125 +15,199 @@ interface Props {
     statement: string[];
     lede: string;
     logo: string | null;
-    action: { label: string; href: string };
-    choose: string;
-    record: { industries: { key: IndustryKey; target: string; record: any }[] };
+    action: { label: string };
+    secondary: { label: string; href: string };
+    scroll: string;
   };
+  industries: { id: string; industry: IndustryKey }[];
 }
-const { hero } = Astro.props;
+const { hero, industries } = Astro.props;
 const crumbs = hero.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
-const inds = hero.record.industries;
+const last = hero.statement.length - 1;
 ---
 
-<section data-title={hero.h1} class="egh" data-egh>
-  <span class="egh-glow egh-glow--a" aria-hidden="true"></span>
-  <span class="egh-glow egh-glow--b" aria-hidden="true"></span>
-  <div class="wrap egh-grid">
+<section data-title={hero.h1} class="egh">
+  <canvas class="egh-field" aria-hidden="true" data-egh-field></canvas>
+  <div class="egh-fade" aria-hidden="true"></div>
+  <div class="wrap egh-inner">
+    <Breadcrumbs items={crumbs} />
     <div class="egh-copy">
-      <Breadcrumbs items={crumbs} />
-      {
-        hero.logo && (
-          <span class="egh-plate">
-            <img src={hero.logo} alt={hero.h1} width="386" height="150" />
-          </span>
-        )
-      }
-      <p class="egh-tag">{hero.tag}</p>
-      <h1>
+      {hero.logo && <img class="egh-logo" src={hero.logo} alt={hero.h1} width="386" height="150" data-reveal />}
+      <p class="eyebrow" data-reveal style="--d: 1">{hero.tag}</p>
+      <h1 data-reveal style="--d: 2">
         <span class="sr-only">{hero.h1}: </span>
-        {hero.statement.map((line, i) => <span class={i === hero.statement.length - 1 ? 'egh-em' : ''}>{line}</span>)}
+        {hero.statement.map((line, i) => <span class={i === last ? 'eg-grad' : ''}>{line}</span>)}
       </h1>
-      <p class="egh-lede">{hero.lede}</p>
-      <div class="egh-cta">
-        <Button href={hero.action.href} icon="chevron-down">{hero.action.label}</Button>
+      <p class="eg-body" data-reveal style="--d: 3">{hero.lede}</p>
+      <div class="egh-act" data-reveal style="--d: 4">
+        <Button href={discussHref()} icon="arrow-right">{hero.action.label}</Button>
+        <Button href={hero.secondary.href} variant="secondary" icon="play">{hero.secondary.label}</Button>
       </div>
-
-      <nav class="egh-doors" aria-labelledby="egh-choose">
-        <p id="egh-choose">{hero.choose}</p>
-        <ul>
-          {
-            inds.map((ind, i) => (
-              <li>
-                <a href={ind.target} data-k={ind.key} class={i === 0 ? 'is-preview' : ''} style={industryVars(ind.key)}>
-                  <span class="egh-dic">
-                    <svg {...SVG_ATTRS} set:html={INDUSTRIES[ind.key].icon} />
-                  </span>
-                  {INDUSTRIES[ind.key].label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+      <p class="egh-for" data-reveal style="--d: 5">
+        <span>Built for</span>
+        {industries.map((w) => <a href={`#world-${w.id}`}>{INDUSTRIES[w.industry].label}</a>)}
+      </p>
     </div>
-    <EduGenieRecord industries={inds} />
   </div>
+  <a class="egh-scroll" href={hero.secondary.href} aria-hidden="true" tabindex="-1">{hero.scroll}</a>
 </section>
 
 <style>
-  .egh { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 85% 0%, #0b2340, var(--color-deep) 62%); }
-  .egh::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
-    background-image: radial-gradient(color-mix(in oklab, var(--accent) 35%, transparent) 1px, transparent 1.5px); background-size: 28px 28px;
-    mask-image: radial-gradient(60% 70% at 75% 45%, #000, transparent);
+  .egh {
+    position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center;
+    min-height: clamp(620px, calc(100svh - var(--nav-h)), 920px);
+    background: radial-gradient(70% 80% at 78% 45%, color-mix(in oklab, var(--color-edu) 14%, transparent), transparent 70%), var(--color-deep);
   }
-  .egh-glow { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
-  .egh-glow--a { width: 560px; height: 560px; right: -160px; top: -180px; background: color-mix(in oklab, var(--accent) 32%, transparent); }
-  .egh-glow--b { width: 460px; height: 460px; left: -200px; bottom: -260px; background: color-mix(in oklab, var(--color-ind-gov) 22%, transparent); }
-  .egh-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 6vw, 64px); align-items: center; padding-block: clamp(28px, 5vw, 72px); }
-
-  .egh-plate { display: inline-block; margin-top: 22px; padding: 8px 14px; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
-  .egh-plate img { display: block; width: clamp(132px, 14vw, 168px); height: auto; }
-  .egh-tag { margin-top: 22px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
-  .egh h1 { margin-top: 12px; font-size: clamp(2.1rem, 3.6vw, 3.2rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--color-white); }
+  .egh-field { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+  .egh-fade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--color-deep) 0%, color-mix(in oklab, var(--color-deep) 70%, transparent) 38%, transparent 64%), linear-gradient(0deg, var(--color-bg), transparent 22%); }
+  .egh-inner { padding-block: clamp(20px, 3vw, 28px) clamp(72px, 9vw, 112px); }
+  .egh-copy { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, 2.2vw, 26px); max-width: 50rem; margin-top: clamp(20px, 3.4vw, 44px); }
+  .egh-logo { width: clamp(168px, 16vw, 210px); height: auto; margin-bottom: 4px; }
+  .egh h1 { font-size: clamp(2.4rem, 4.9vw, 4.4rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--color-white); }
   .egh h1 > span:not(.sr-only) { display: block; }
-  .egh-em { background: linear-gradient(90deg, var(--accent-text), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .egh-lede { margin-top: 20px; max-width: 34rem; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
-  .egh-cta { margin-top: 28px; }
-
-  .egh-doors { margin-top: 28px; }
-  .egh-doors p { font-size: var(--text-small); color: var(--color-ink-3); }
-  .egh-doors ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .egh-doors a {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border-radius: 999px; text-decoration: none;
-    font-size: var(--text-small); font-weight: 600; color: var(--color-ink);
-    border: 1px solid var(--color-line-strong); background: color-mix(in oklab, var(--color-surface) 60%, transparent);
-    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  .egh h1 .eg-grad { padding-bottom: 0.08em; }
+  .egh-act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .egh-for { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); }
+  .egh-for a { display: inline-flex; align-items: center; min-height: 32px; color: var(--color-ink-2); text-decoration: none; transition: color 0.2s; }
+  .egh-for a:hover { color: var(--color-white); }
+  .egh-for span::after { content: ' —'; }
+  .egh-scroll {
+    position: absolute; left: 50%; bottom: 22px; translate: -50% 0; font-family: var(--font-mono); font-size: var(--text-label);
+    letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: var(--color-ink-3); animation: egh-pulse 2.4s ease-in-out infinite;
   }
-  .egh-doors a:hover, .egh-doors a:focus-visible, .egh-doors a.is-preview { color: var(--color-white); border-color: var(--e); background: color-mix(in oklab, var(--e) 18%, var(--color-surface)); }
-  .egh-dic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--et); background: color-mix(in oklab, var(--e) 20%, transparent); }
-  .egh-dic :global(svg) { width: 16px; height: 16px; }
-
-  @media (min-width: 1024px) { .egh-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); } }
+  @keyframes egh-pulse { 0%, 100% { opacity: 0.3; transform: none; } 50% { opacity: 0.85; transform: translateY(6px); } }
+  @media (max-width: 1023px) { .egh-fade { background: linear-gradient(0deg, var(--color-deep) 10%, color-mix(in oklab, var(--color-deep) 72%, transparent) 60%, transparent); } }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-egh]').forEach((hero) => {
-    const rec = hero.querySelector<HTMLElement>('[data-egrec]');
-    const doors = Array.from(hero.querySelectorAll<HTMLAnchorElement>('.egh-doors a'));
-    if (!rec || !doors.length) return;
+  type P = { x: number; y: number; vx: number; vy: number; r: number; warm: boolean };
+  const BLUE = '140, 194, 245';
+  const EDU = '74, 141, 232';
+  const ORANGE = '245, 129, 32';
+  const ENGINES = ['LMS', 'HRMS', 'ERP', 'CRM'];
+
+  document.querySelectorAll<HTMLCanvasElement>('[data-egh-field]').forEach((cv) => {
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let visible = false, engaged = false, timer = 0;
-    const show = (k: string) => {
-      if (rec.dataset.active !== k) rec.dataset.active = k;
-      doors.forEach((d) => d.classList.toggle('is-preview', d.dataset.k === k));
+    let w = 0, h = 0, dpr = 1, pts: P[] = [], raf = 0, running = false, t0 = performance.now();
+    const pointer = { x: -9999, y: -9999 };
+
+    const hub = () => {
+      const wide = w >= 1024;
+      const r = Math.min(wide ? h * 0.27 : w * 0.3, wide ? 230 : 150);
+      return { x: wide ? w * 0.74 : w * 0.72, y: wide ? h * 0.5 : h * 0.24, r };
     };
-    const tick = () => {
-      clearInterval(timer);
-      if (reduce || !visible || engaged) return;
-      timer = window.setInterval(() => {
-        const i = doors.findIndex((d) => d.dataset.k === rec.dataset.active);
-        show(doors[(i + 1) % doors.length].dataset.k!);
-      }, 5500);
+
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(120, Math.round((w * h) / 12000));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+        r: Math.random() * 1.4 + 0.5, warm: Math.random() < 0.14,
+      }));
+      if (!running) draw(performance.now());
     };
-    doors.forEach((d) => {
-      const preview = () => { engaged = true; tick(); show(d.dataset.k!); };
-      d.addEventListener('pointerenter', preview);
-      d.addEventListener('focus', preview);
-    });
-    hero.addEventListener('pointerleave', () => { engaged = false; tick(); });
-    hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget as Node)) { engaged = false; tick(); } });
-    if ('IntersectionObserver' in window)
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; tick(); }, { threshold: 0 }).observe(hero);
+
+    const draw = (now: number) => {
+      const t = (now - t0) / 1000;
+      ctx.clearRect(0, 0, w, h);
+      const H = hub();
+      const link = 118;
+
+      // particles and their links
+      for (const p of pts) {
+        if (!reduce) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
+          if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
+        }
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j];
+          const dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+          if (d < link * link) {
+            ctx.strokeStyle = `rgba(${BLUE}, ${(1 - Math.sqrt(d) / link) * 0.16})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const px = a.x - pointer.x, py = a.y - pointer.y, pd = Math.sqrt(px * px + py * py);
+        if (pd < 160) {
+          ctx.strokeStyle = `rgba(${ORANGE}, ${(1 - pd / 160) * 0.35})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+        }
+        ctx.fillStyle = a.warm ? `rgba(${ORANGE}, 0.75)` : `rgba(${BLUE}, 0.55)`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // the platform: orbit ring, four engines, one shared record
+      ctx.strokeStyle = `rgba(${BLUE}, 0.14)`;
+      ctx.setLineDash([2, 6]);
+      ctx.beginPath(); ctx.arc(H.x, H.y, H.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(H.x, H.y, H.r * 0.55, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const spin = reduce ? 0.6 : 0.6 + t * 0.05;
+      const nodes = ENGINES.map((label, i) => {
+        const ang = spin + (i * Math.PI) / 2;
+        return { label, x: H.x + Math.cos(ang) * H.r, y: H.y + Math.sin(ang) * H.r };
+      });
+      nodes.forEach((n, i) => {
+        const g = ctx.createLinearGradient(H.x, H.y, n.x, n.y);
+        g.addColorStop(0, `rgba(${ORANGE}, 0.5)`); g.addColorStop(1, `rgba(${EDU}, 0.5)`);
+        ctx.strokeStyle = g; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(H.x, H.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+        // a pulse of data travelling the spoke, alternating direction
+        const k = reduce ? 0.5 : (t * 0.45 + i * 0.25) % 1;
+        const q = i % 2 ? k : 1 - k;
+        ctx.fillStyle = `rgba(${i % 2 ? ORANGE : BLUE}, ${0.9 - Math.abs(0.5 - k)})`;
+        ctx.beginPath(); ctx.arc(H.x + (n.x - H.x) * q, H.y + (n.y - H.y) * q, 2.4, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.lineWidth = 1;
+      nodes.forEach((n) => {
+        const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 34);
+        glow.addColorStop(0, `rgba(${EDU}, 0.35)`); glow.addColorStop(1, `rgba(${EDU}, 0)`);
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(n.x, n.y, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(8, 21, 37, 0.92)'; ctx.strokeStyle = `rgba(${BLUE}, 0.7)`;
+        ctx.beginPath(); ctx.arc(n.x, n.y, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(234, 241, 249, 0.92)';
+        ctx.font = '500 10px "Roboto Mono", ui-monospace, monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(n.label, n.x, n.y + 0.5);
+      });
+
+      const beat = reduce ? 1 : 1 + Math.sin(t * 1.6) * 0.06;
+      const core = ctx.createRadialGradient(H.x, H.y, 0, H.x, H.y, 74 * beat);
+      core.addColorStop(0, `rgba(${ORANGE}, 0.42)`); core.addColorStop(1, `rgba(${ORANGE}, 0)`);
+      ctx.fillStyle = core; ctx.beginPath(); ctx.arc(H.x, H.y, 74 * beat, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(8, 21, 37, 0.95)'; ctx.strokeStyle = `rgba(${ORANGE}, 0.85)`; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(H.x, H.y, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 178, 122, 0.95)';
+      ctx.font = '500 8.5px "Roboto Mono", ui-monospace, monospace';
+      ctx.fillText('SHARED', H.x, H.y - 5); ctx.fillText('RECORD', H.x, H.y + 6);
+      ctx.lineWidth = 1;
+
+      if (running) raf = requestAnimationFrame(draw);
+    };
+
+    const start = () => { if (reduce || running) return; running = true; raf = requestAnimationFrame(draw); };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+
+    new ResizeObserver(resize).observe(cv);
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && !document.hidden ? start() : stop(); }).observe(cv);
+    document.addEventListener('visibilitychange', () => (document.hidden || !visible ? stop() : start()));
+    const host = cv.parentElement!;
+    host.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); pointer.x = e.clientX - b.left; pointer.y = e.clientY - b.top; });
+    host.addEventListener('pointerleave', () => { pointer.x = pointer.y = -9999; });
+    // redraw once the mono font arrives, so the still frame's labels use it
+    document.fonts?.ready.then(() => { if (!running) draw(performance.now()); });
   });
 </script>

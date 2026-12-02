@@ -11,38 +11,26 @@ import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import ProductMark from '@/components/product/ProductMark.astro';
 import ModuleExplorer from '@/components/module/ModuleExplorer';
-import EduGenieHero from '@/components/edugenie/EduGenieHero.astro';
-import EduGenieEngines from '@/components/edugenie/EduGenieEngines.astro';
-import EduGenieWorlds from '@/components/edugenie/EduGenieWorlds.astro';
-import EduGenieTrust from '@/components/edugenie/EduGenieTrust.astro';
-import EduGenieClose from '@/components/edugenie/EduGenieClose.astro';
+import EduGeniePage from '@/components/edugenie/EduGeniePage.astro';
 import { accentStyle } from '@/lib/accent';
 import { bySlug, productUrl } from '@/data/products';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
 import '@/styles/product-content.css';
-import '@/styles/edugenie-theme.css';
 
 interface Section_ {
-  kind: 'html' | 'modules' | 'component';
+  kind: 'html' | 'modules';
   title?: string;
   id?: string | null;
   tone?: 'base' | 'alt' | 'deep';
   tight?: boolean;
   html?: string;
-  /** For kind "component": which typed section to render, and its structured data. */
-  component?: keyof typeof COMPONENTS;
-  data?: any;
-  /** On a themed page, "dark" makes this one of the deepest bands. */
-  theme?: 'dark';
-  /** For kind "modules": keep the catalogue behind an explicit "browse" step. */
-  collapsed?: boolean;
 }
 interface Content {
   slug: string;
   title: string;
   description: string;
   accent: Accent;
-  /** Optional page theme. "edugenie": the dark EduGenie product story. */
+  /** "edugenie": the page is EduGenie's own (EduGeniePage), built from its own content shape. */
   theme?: 'edugenie';
   hero: {
     crumbs: { label: string; href: string | null }[];
@@ -56,12 +44,6 @@ interface Content {
     icon: string | null;
     round: boolean;
     facts: { value: string; label: string }[];
-    /** "edugenie": the product's own hero (logo, promise, one action, record visual). */
-    variant?: 'edugenie';
-    statement?: string[];
-    action?: { label: string; href: string };
-    choose?: string;
-    record?: any;
   };
   modules: {
     eyebrow: string;
@@ -86,19 +68,8 @@ interface Content {
     text: string;
     subject?: string;
     body?: string;
-    /** "edugenie": the product's own close, following the industry chosen on the page. */
-    variant?: 'edugenie';
-    button?: string;
-    more?: { label: string; href: string };
   } | null;
 }
-
-/* Typed sections a product can select by name, for content too structured for an HTML string. */
-const COMPONENTS = {
-  'edugenie-worlds': EduGenieWorlds,
-  'edugenie-engines': EduGenieEngines,
-  'edugenie-trust': EduGenieTrust,
-};
 
 export function getStaticPaths() {
   const files = import.meta.glob<{ default: Content }>('../../content/products/*.json', {
@@ -120,17 +91,13 @@ const tones = c.sections.map(
   (s) => (s.tone === 'deep' ? 'band' : k++ % 2 ? 'base' : 'alt') as 'base' | 'alt' | 'band',
 );
 const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
-// On a themed page, the sections marked dark (and the close) take the deepest band.
-const themed = c.theme === 'edugenie';
-const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
 ---
 
 <MainLayout title={c.title} description={c.description}>
+  {c.theme === 'edugenie' ? (
+    <EduGeniePage c={c} productName={p.name} />
+  ) : (
   <div style={accentStyle(accent)}>
-  <div class={themed ? 'eg-night' : undefined}>
-    {h.variant === 'edugenie' ? (
-      <EduGenieHero hero={h as any} />
-    ) : (
     <section data-title={h.h1} class="relative overflow-hidden bg-deep">
       <div
         aria-hidden="true"
@@ -185,9 +152,8 @@ const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
         </div>
       </div>
     </section>
-    )}
 
-    {!h.variant && h.facts.length > 0 && (
+    {h.facts.length > 0 && (
       <div class="border-y border-line bg-surface">
         <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-6 md:grid-cols-4">
           {h.facts.map((f) => (
@@ -204,46 +170,7 @@ const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
 
     {c.sections.map((s, i) =>
       s.kind === 'modules' ? (
-        s.collapsed ? (
-        <Section id="modules" tone={tones[i - 1] ?? tones[i]} title="Modules" class={`!pt-0 ${dark(s.theme === 'dark')}`}>
-          <details id="catalogue" class="eg-cat">
-            <summary>
-              <span class="eg-cat-t">
-                {c.modules.eyebrow && <span class="eg-eyebrow">{c.modules.eyebrow}</span>}
-                <b>{c.modules.title}</b>
-                {c.modules.lede && <small set:html={c.modules.lede} />}
-              </span>
-              <span class="eg-cat-btn" aria-hidden="true">Browse</span>
-            </summary>
-            <div class="eg-cat-body">
-              <p class="mb-6 text-small text-ink-3">
-                Click any module to open it. Each module has its own link you can send on its own.
-              </p>
-              <ModuleExplorer client:load modules={c.modules.items} groups={c.modules.groups} productName={p.name} />
-            </div>
-          </details>
-          <script is:inline>
-            /* The catalogue opens itself for a link to it or to any module, before the browser scrolls. */
-            (function () {
-              var cat = document.getElementById('catalogue');
-              if (!cat) return;
-              var wants = function (h) { return /^#(m-|modules$|catalogue$)/.test(h || ''); };
-              if (wants(location.hash)) cat.open = true;
-              addEventListener('hashchange', function () {
-                if (!wants(location.hash)) return;
-                cat.open = true;
-                var t = document.getElementById(location.hash.slice(1));
-                if (t) t.scrollIntoView();
-              });
-              document.addEventListener('click', function (e) {
-                var a = e.target.closest && e.target.closest('a[href^="#"]');
-                if (a && wants(a.getAttribute('href'))) cat.open = true;
-              }, true);
-            })();
-          </script>
-        </Section>
-        ) : (
-        <Section id="modules" tone={tones[i]} rule title="Modules" class={dark(s.theme === 'dark')}>
+        <Section id="modules" tone={tones[i]} rule title="Modules">
           <header class="mb-8 max-w-3xl md:mb-10">
             {c.modules.eyebrow && (
               <p class="eyebrow mb-3 !text-[var(--accent-text)]">{c.modules.eyebrow}</p>
@@ -261,23 +188,13 @@ const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
             productName={p.name}
           />
         </Section>
-        )
-      ) : s.kind === 'component' && s.component && COMPONENTS[s.component] ? (
-        (() => {
-          const C = COMPONENTS[s.component!] as any;
-          return (
-            <Section id={s.id ?? undefined} tone={tones[i]} rule title={s.title || undefined} class={dark(s.theme === 'dark')}>
-              <C data={s.data} modules={c.modules.items} />
-            </Section>
-          );
-        })()
       ) : (
         <Section
           id={s.id ?? undefined}
           tone={tones[i]}
           rule
           title={s.title || undefined}
-          class={`${s.tight ? '!py-[clamp(32px,5vw,64px)]' : ''} ${dark(s.theme === 'dark')}`}
+          class={s.tight ? '!py-[clamp(32px,5vw,64px)]' : ''}
         >
           <div class="pc" set:html={s.html} />
         </Section>
@@ -360,17 +277,8 @@ const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
       </Section>
     )}
 
-    {c.cta && c.cta.variant === 'edugenie' && (
-      <Section tone="deep" title="Request a walkthrough" class={dark(true)}>
-        <EduGenieClose
-          cta={c.cta as any}
-          worlds={c.sections.find((x) => x.component === 'edugenie-worlds')?.data.worlds ?? []}
-        />
-      </Section>
-    )}
-
-    {c.cta && c.cta.variant !== 'edugenie' && (
-      <Section tone="deep" title="Request a demonstration" class={`!py-[clamp(32px,5vw,64px)] ${dark(true)}`}>
+    {c.cta && (
+      <Section tone="deep" title="Request a demonstration" class="!py-[clamp(32px,5vw,64px)]">
         <div class="flex flex-col gap-6 rounded-panel border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <div class="max-w-2xl">
             <h2 class="text-[clamp(1.25rem,2.4vw,1.6rem)]">{c.cta.title}</h2>
@@ -391,7 +299,7 @@ const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
       </Section>
     )}
   </div>
-  </div>
+  )}
 </MainLayout>
 
 <script>
