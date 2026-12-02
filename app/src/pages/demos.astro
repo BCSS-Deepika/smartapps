@@ -1,0 +1,50 @@
+---
+/* Every interactive demonstration, each opening in its own page. Moved from the homepage, which now
+   features one; each product page also links its own. */
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { bySlug, demoUrl } from '@/data/products';
+import * as h from '@/data/home';
+
+const title = 'Interactive demonstrations · SmartApps';
+const description =
+  'Open an interactive demonstration of a SmartApps platform or product, in the browser.';
+---
+
+<MainLayout title={title} description={description}>
+  <PageHero
+    eyebrow="Interactive demonstrations"
+    title="Open a demonstration."
+    crumb="Demonstrations"
+  >
+    Selected platforms and products have an interactive demonstration that opens in its own page, in
+    the browser.
+  </PageHero>
+
+  <Section id="demos" tone="band" title="Interactive demonstrations">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {h.demos.map((d) => {
+        const p = bySlug(d.slug);
+        return (
+          <li>
+            <Card href={demoUrl(d.path)} accent={p.accent} class="h-full">
+              <div class="flex items-center justify-between gap-3">
+                <p class="font-mono text-label uppercase tracking-[0.08em] text-[var(--accent-text)]">
+                  {p.family === 'garuda' && d.slug !== 'garuda' ? 'GARUDA' : p.name}
+                </p>
+                <span class="grid size-8 place-items-center rounded-full bg-[color-mix(in_oklab,var(--accent)_18%,transparent)] text-[var(--accent-text)]">
+                  <Icon name="play" size={14} />
+                </span>
+              </div>
+              <h3 class="mt-3 text-card">{d.title}</h3>
+              <p class="mt-2 flex-1 text-small">{d.line}</p>
+            </Card>
+          </li>
+        );
+      })}
+    </ul>
+  </Section>
+</MainLayout>

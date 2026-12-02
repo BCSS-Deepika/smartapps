@@ -1,0 +1,152 @@
+---
+/* About SmartApps: the operational idea behind the portfolio, the proof from live deployments, the
+   company and how an engagement runs. Moved from the homepage, which keeps the three strongest
+   figures and links here. */
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Card from '@/components/ui/Card.astro';
+import Stat from '@/components/ui/Stat.astro';
+import * as h from '@/data/home';
+
+const title = 'About SmartApps · Blue Cloud Softech Solutions';
+const description =
+  'What SmartApps solves, proof from live deployments, and the Hyderabad team that builds, deploys and supports it.';
+---
+
+<MainLayout title={title} description={description}>
+  <PageHero eyebrow="About SmartApps" title="What we solve, and the proof it works." crumb="About">
+    Blue Cloud Softech Solutions Limited builds AI video and IoT intelligence for public safety,
+    government and enterprise — and runs the deployments it builds.
+  </PageHero>
+
+  <Section id="what-we-solve" title="What we solve">
+    <SectionHeading eyebrow="The portfolio" title="Three platforms. One operational idea.">
+      Every organisation we work with already owns the raw material — cameras, records, helplines,
+      public conversation, classrooms. What they lack is the layer that turns it into something a
+      person can act on before the moment passes. That layer is what SmartApps builds.
+    </SectionHeading>
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {h.pillars.map((p, i) => (
+        <li>
+          <Card accent={p.accent} class="h-full">
+            <span class="font-mono text-label text-[var(--accent-text)]">0{i + 1}</span>
+            <h3 class="mt-2 text-card">{p.title}</h3>
+            <p class="mt-2 text-small">{p.text}</p>
+          </Card>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="proof" tone="alt" title="Proof and company">
+    <SectionHeading eyebrow="On the ground" title="Proof from live deployments.">
+      The figures below come from deployments that are running today. Client names are withheld here
+      because this page is shared across regions; they are available under a confidentiality
+      agreement, and references can be arranged.
+    </SectionHeading>
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-8 rounded-panel border border-line bg-surface p-6 md:grid-cols-4 md:p-8">
+      {h.proof.map(([v, l]) => (
+        <Stat value={v} label={l} />
+      ))}
+    </dl>
+    <p class="mt-4 text-small text-ink-3">
+      <b class="text-ink-2">These are reference deployment figures, not guarantees.</b> They
+      describe what specific deployments have produced. What any other customer sees depends on
+      their cameras, their records, their network and the scope they deploy.
+    </p>
+
+    <div class="mt-16">
+      <SectionHeading eyebrow="What changes on the ground" title="Before and after." />
+      <table class="w-full border-separate border-spacing-0 overflow-hidden rounded-panel border border-line text-small max-md:block">
+        <thead class="max-md:sr-only">
+          <tr class="bg-surface-2 text-left">
+            <th
+              scope="col"
+              class="w-1/5 p-4 font-mono text-label font-medium uppercase tracking-[0.08em] text-ink-3"
+            >
+              <span class="sr-only">Area</span>
+            </th>
+            <th
+              scope="col"
+              class="p-4 font-mono text-label font-medium uppercase tracking-[0.08em] text-ink-3"
+            >
+              Before
+            </th>
+            <th
+              scope="col"
+              class="p-4 font-mono text-label font-medium uppercase tracking-[0.08em] text-brand-soft"
+            >
+              With the platform
+            </th>
+          </tr>
+        </thead>
+        <tbody class="max-md:block">
+          {h.beforeAfter.map(([area, before, after]) => (
+            <tr class="bg-surface max-md:block max-md:border-b max-md:border-line max-md:p-4 max-md:last:border-0">
+              <th
+                scope="row"
+                class="border-t border-line-soft p-4 text-left font-display font-semibold text-white max-md:block max-md:border-0 max-md:p-0"
+              >
+                {area}
+              </th>
+              <td
+                data-label="Before"
+                class="border-t border-line-soft p-4 text-ink-3 max-md:block max-md:border-0 max-md:p-0 max-md:pt-2 max-md:before:block max-md:before:font-mono max-md:before:text-label max-md:before:uppercase max-md:before:content-[attr(data-label)]"
+              >
+                {before}
+              </td>
+              <td
+                data-label="With the platform"
+                class="border-t border-line-soft p-4 text-ink max-md:block max-md:border-0 max-md:p-0 max-md:pt-2 max-md:before:block max-md:before:font-mono max-md:before:text-label max-md:before:uppercase max-md:before:text-brand-soft max-md:before:content-[attr(data-label)]"
+              >
+                {after}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-16 grid gap-10 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow mb-3">About the company</p>
+        <h3 class="text-[clamp(1.375rem,2.6vw,1.75rem)]">
+          One Hyderabad team that builds the software, supplies the hardware and stays after
+          go-live.
+        </h3>
+        <p class="mt-4 text-ink-2">
+          Blue Cloud Softech Solutions Limited builds AI video and IoT intelligence for public
+          safety, government and enterprise — and runs the deployments it builds.
+        </p>
+        <dl class="mt-8 grid grid-cols-2 gap-6">
+          {h.companyFacts.map(([v, l]) => (
+            <Stat value={v} label={l} />
+          ))}
+        </dl>
+      </div>
+      <div>
+        <p class="eyebrow mb-3">How we engage</p>
+        <h3 class="text-[clamp(1.375rem,2.6vw,1.75rem)]">A pilot first.</h3>
+        <p class="mt-4 text-ink-2">
+          We start with your cameras, your stations and the problems your teams face today — not
+          with a platform rollout.
+        </p>
+        <ol class="mt-6 space-y-3">
+          {h.engagement.map(([t, d], i) => (
+            <li class="flex gap-4 rounded-card border border-line bg-surface p-4">
+              <span class="grid size-8 flex-none place-items-center rounded-full bg-brand/15 font-mono text-label text-brand-soft">
+                {i + 1}
+              </span>
+              <div>
+                <b class="font-display font-semibold text-white">{t}</b>
+                <p class="mt-1 text-small text-ink-2">{d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+</MainLayout>
