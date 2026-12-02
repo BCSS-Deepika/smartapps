@@ -1,7 +1,7 @@
 ---
 /* Implementation details, for teams evaluating fit: integrations, data security and where EduGenie
-   stops, as three plain cards. Proof points render only when there are verified ones (each with a
-   source and a date). */
+   stops, as three plain cards. */
+import EduGenieHeading from './EduGenieHeading.astro';
 import { SVG_ATTRS } from './engines';
 
 interface Props {
@@ -9,42 +9,22 @@ interface Props {
     eyebrow: string;
     title: string;
     lede: string;
-    proof?: { value: string; text: string; source: string; date: string }[];
-    integrations: { title: string; status: string; items: { name: string; use: string }[] };
+    integrations: { title: string; items: { name: string; use: string }[] };
     boundaries: { title: string; items: { title: string; text: string }[] };
     security: { title: string; items: string[]; note: string };
   };
 }
 const { data } = Astro.props;
-const proof = data.proof ?? [];
 const PLUG = '<path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>';
 const LOCK = '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
 const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
 ---
 
-<header class="egt-head">
-  <p class="eyebrow" data-reveal>{data.eyebrow}</p>
-  <h2 class="eg-h2" data-reveal style="--d: 1">{data.title}</h2>
-  <p class="eg-body" data-reveal style="--d: 2">{data.lede}</p>
-</header>
-
-{
-  proof.length > 0 && (
-    <ul class="egt-proof">
-      {proof.map((p) => (
-        <li>
-          <b>{p.value}</b>
-          <span>{p.text}</span>
-          <small>{p.source} · {p.date}</small>
-        </li>
-      ))}
-    </ul>
-  )
-}
+<EduGenieHeading eyebrow={data.eyebrow} title={data.title} lede={data.lede} />
 
 <div class="egt-grid">
   <section class="eg-card" data-reveal data-glow aria-labelledby="egt-int">
-    <span class="egt-ic"><svg {...SVG_ATTRS} set:html={PLUG} /></span>
+    <span class="eg-ic"><svg {...SVG_ATTRS} set:html={PLUG} /></span>
     <h3 class="eg-h3" id="egt-int">{data.integrations.title}</h3>
     <dl class="egt-int">
       {
@@ -59,7 +39,7 @@ const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
   </section>
 
   <section class="eg-card" data-reveal data-glow style="--d: 1" aria-labelledby="egt-sec">
-    <span class="egt-ic"><svg {...SVG_ATTRS} set:html={LOCK} /></span>
+    <span class="eg-ic"><svg {...SVG_ATTRS} set:html={LOCK} /></span>
     <h3 class="eg-h3" id="egt-sec">{data.security.title}</h3>
     <ul class="egt-sec">
       {data.security.items.map((x) => {
@@ -71,7 +51,7 @@ const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
   </section>
 
   <section class="eg-card" data-reveal data-glow style="--d: 2" aria-labelledby="egt-stop">
-    <span class="egt-ic"><svg {...SVG_ATTRS} set:html={STOP} /></span>
+    <span class="eg-ic"><svg {...SVG_ATTRS} set:html={STOP} /></span>
     <h3 class="eg-h3" id="egt-stop">{data.boundaries.title}</h3>
     <div class="egt-bounds">
       {
@@ -87,11 +67,7 @@ const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
 </div>
 
 <style>
-  .egt-head { max-width: 50rem; }
-  .egt-head .eg-body { margin-top: 22px; }
   .egt-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); align-items: start; }
-  .egt-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 28%, transparent); }
-  .egt-ic :global(svg) { width: 20px; height: 20px; }
   .eg-card .eg-h3 { margin-top: 6px; }
 
   .egt-int { display: grid; }
@@ -110,11 +86,6 @@ const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
   .egt-bounds details[open] summary::after { content: '–'; }
   .egt-bounds p { padding-bottom: 14px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
 
-  .egt-proof { display: grid; gap: 16px; margin-top: 32px; }
-  .egt-proof li { display: grid; gap: 4px; }
-  .egt-proof b { font-family: var(--font-display); font-size: 2rem; color: var(--color-white); }
-  .egt-proof span { color: var(--color-ink-2); }
-  .egt-proof small { color: var(--color-ink-3); }
 
   @media (min-width: 900px) { .egt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

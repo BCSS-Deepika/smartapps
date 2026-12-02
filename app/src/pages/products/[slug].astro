@@ -14,6 +14,7 @@ import ModuleExplorer from '@/components/module/ModuleExplorer';
 import EduGeniePage from '@/components/edugenie/EduGeniePage.astro';
 import { accentStyle } from '@/lib/accent';
 import { bySlug, productUrl } from '@/data/products';
+import type { ComponentProps } from 'astro/types';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
 import '@/styles/product-content.css';
 
@@ -95,7 +96,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
 
 <MainLayout title={c.title} description={c.description}>
   {c.theme === 'edugenie' ? (
-    <EduGeniePage c={c} productName={p.name} />
+    <EduGeniePage c={c as unknown as ComponentProps<typeof EduGeniePage>['c']} productName={p.name} />
   ) : (
   <div style={accentStyle(accent)}>
     <section data-title={h.h1} class="relative overflow-hidden bg-deep">

@@ -5,7 +5,8 @@
    data come from this page's content (the journey is the education workflow, stage for stage).
    It plays muted when it scrolls into view, pauses when it leaves, never autoplays with reduced
    motion, and has play/pause, chapters and a transcript. Without JavaScript it shows the first scene. */
-import { ENGINES, INDUSTRIES, SVG_ATTRS, industryVars, type EngineKey, type IndustryKey } from './engines';
+import EduGenieHeading from './EduGenieHeading.astro';
+import { ENGINES, ENGINE_KEYS, INDUSTRIES, SVG_ATTRS, idx, industryVars, moduleCounts, stageEngines, type World } from './engines';
 import type { ModuleItem } from '@/types/product';
 
 interface Props {
@@ -19,37 +20,31 @@ interface Props {
       engines: { kicker: string; title: string };
       journey: { kicker: string; title: string; world: string; subject: string };
       industries: { kicker: string; title: string };
-      end: { lines: string[] };
+      end: { kicker: string; lines: string[] };
     };
   };
   modules: ModuleItem[];
-  worlds: { id: string; industry: IndustryKey; subject: string; short: string; stages: { short: string; engines: string[] }[] }[];
+  worlds: World[];
   logo: string;
 }
 const { data, modules, worlds, logo } = Astro.props;
 const S = data.scenes;
-const journey = worlds.find((w) => w.id === S.journey.world)!;
-const coe = modules.filter((m) => m.group === 'Centre of Excellence (CoE)').length;
-const core = modules.length - coe;
-const ENGINE_ORDER: EngineKey[] = ['lms', 'hrms', 'erp', 'crm'];
-const engineName = (e: string) => (e in ENGINES ? ENGINES[e as EngineKey].name : 'External');
+const journey = worlds.find((w) => w.id === S.journey.world);
+if (!journey) throw new Error(`EduGenie film: no industry world "${S.journey.world}" for the journey scene`);
+const { core } = moduleCounts(modules);
 
 /* Seconds per scene; the chapter labels follow the same order. */
 const DUR = [6, 6, 7, 9, 7, 6];
-const CHAPTERS = [S.problem.kicker, S.record.kicker, S.engines.kicker, S.journey.kicker, S.industries.kicker, 'EduGenie'];
+const CHAPTERS = [S.problem.kicker, S.record.kicker, S.engines.kicker, S.journey.kicker, S.industries.kicker, S.end.kicker];
 const total = DUR.reduce((a, b) => a + b, 0);
-const fmt = (s: number) => `0:${String(s).padStart(2, '0')}`;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* Where the scattered tiles sit (left %, top %) on a 16:9 frame, and the engines around the record. */
 const TILE_POS = [[20, 44], [50, 40], [80, 44], [22, 76], [50, 82], [78, 76]];
 const ENGINE_POS = [[24, 46], [76, 46], [24, 84], [76, 84]];
+if (S.problem.tiles.length > TILE_POS.length) throw new Error(`EduGenie film: at most ${TILE_POS.length} tiles in the first scene`);
 ---
 
-<header class="egf-head">
-  <p class="eyebrow" data-reveal>{data.eyebrow}</p>
-  <h2 class="eg-h2" data-reveal style="--d: 1">
-    {data.title.map((l, i) => <span class={i === data.title.length - 1 ? 'eg-grad' : ''}>{l}</span>)}
-  </h2>
-  <p class="eg-body" data-reveal style="--d: 2">{data.lede}</p>
-</header>
+<EduGenieHeading eyebrow={data.eyebrow} title={data.title} lede={data.lede} />
 
 <figure class="egf" data-egf data-dur={DUR.join(',')} data-reveal style="--d: 1">
   <div class="egf-stage" aria-label="EduGenie overview, an animated story in six scenes" role="region">
@@ -89,7 +84,7 @@ const ENGINE_POS = [[24, 46], [76, 46], [24, 84], [76, 84]];
         ))}
       </svg>
       <div class="egf-core"><span>Shared<br />record</span></div>
-      {ENGINE_ORDER.map((k, i) => (
+      {ENGINE_KEYS.map((k, i) => (
         <span class="egf-engine" style={`--l: ${ENGINE_POS[i][0]}%; --t: ${ENGINE_POS[i][1]}%; --i: ${i}`}>
           <i><svg {...SVG_ATTRS} set:html={ENGINES[k].icon} /></i>
           <b>{ENGINES[k].name}</b>
@@ -104,9 +99,9 @@ const ENGINE_POS = [[24, 46], [76, 46], [24, 84], [76, 84]];
       <ol class="egf-journey" style={industryVars(journey.industry)}>
         {journey.stages.map((s, i) => (
           <li style={`--i: ${i}`}>
-            <span class="egf-n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="egf-n">{idx(i)}</span>
             <b>{s.short}</b>
-            <small>{s.engines.map(engineName).join(' + ')}</small>
+            <small>{stageEngines(s)}</small>
           </li>
         ))}
       </ol>
@@ -162,7 +157,7 @@ const ENGINE_POS = [[24, 46], [76, 46], [24, 84], [76, 84]];
         </li>
       ))}
     </ol>
-    <span class="egf-time"><span data-egf-time>0:00</span> / {fmt(total)}</span>
+    <span class="egf-time"><span data-egf-time>{clock(0)}</span> / {clock(total)}</span>
   </div>
 
   <details class="egf-tx">
@@ -170,7 +165,7 @@ const ENGINE_POS = [[24, 46], [76, 46], [24, 84], [76, 84]];
     <ol>
       <li>{S.problem.title} {S.problem.tiles.map(([a, b]) => `${a} ${b}`).join('. ')}.</li>
       <li>{S.record.title} {S.record.rows.join(', ')}.</li>
-      <li>{S.engines.title} {ENGINE_ORDER.map((k) => `${ENGINES[k].name} (${ENGINES[k].verb})`).join(', ')}.</li>
+      <li>{S.engines.title} {ENGINE_KEYS.map((k) => `${ENGINES[k].name} (${ENGINES[k].verb})`).join(', ')}.</li>
       <li>{S.journey.title} {journey.stages.map((s) => s.short).join(', ')}.</li>
       <li>{S.industries.title} {worlds.map((w) => INDUSTRIES[w.industry].label).join(', ')}.</li>
       <li>{S.end.lines.join(' ')}</li>
@@ -179,8 +174,6 @@ const ENGINE_POS = [[24, 46], [76, 46], [24, 84], [76, 84]];
 </figure>
 
 <style>
-  .egf-head { max-width: 50rem; }
-  .egf-head .eg-body { margin-top: 22px; }
   .egf { margin-top: clamp(36px, 5vw, 56px); }
 
   /* The frame: 16:9, or 4:5 on a phone. Everything inside is sized from the frame (cqmin). */
@@ -368,7 +361,7 @@ const ENGINE_POS = [[24, 46], [76, 46], [24, 84], [76, 84]];
         if (i === scene) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
       });
       const t = Math.floor((before[scene] + elapsed) / 1000);
-      time.textContent = `0:${String(t).padStart(2, '0')}`;
+      time.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
     };
     const show = (i: number) => {
       scene = i; elapsed = 0;

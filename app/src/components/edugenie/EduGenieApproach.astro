@@ -1,21 +1,19 @@
 ---
 /* Approach: one statement and two short paragraphs, side by side on wide screens. */
+import EduGenieHeading from './EduGenieHeading.astro';
+
 interface Props {
   data: { eyebrow: string; title: string[]; paragraphs: string[] };
 }
 const { data } = Astro.props;
 ---
 
-<p class="eyebrow" data-reveal>{data.eyebrow}</p>
-<h2 class="eg-h2 ega-h" data-reveal style="--d: 1">
-  {data.title.map((l, i) => <span class={i === data.title.length - 1 ? 'eg-grad' : ''}>{l}</span>)}
-</h2>
+<EduGenieHeading eyebrow={data.eyebrow} title={data.title} />
 <div class="ega-cols">
   {data.paragraphs.map((p, i) => <p class="eg-body" data-reveal style={`--d: ${i + 2}`}>{p}</p>)}
 </div>
 
 <style>
-  .ega-h { max-width: 22ch; }
   .ega-cols { display: grid; gap: 24px 56px; margin-top: clamp(28px, 4vw, 44px); }
   @media (min-width: 860px) { .ega-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

@@ -1,8 +1,8 @@
 ---
-/* The platform: four numbered engines, each with its plain-language outcome, then one line of
-   counts and the way into the full catalogue. Module counts are computed from the catalogue
-   itself, so they can never drift from it. */
-import { ENGINES, SVG_ATTRS, type EngineKey } from './engines';
+/* The platform: four numbered engines, each with its plain-language outcome and module count, then
+   one line of counts and the way into the full catalogue. */
+import EduGenieHeading from './EduGenieHeading.astro';
+import { ENGINES, SVG_ATTRS, idx, moduleCounts, type EngineKey } from './engines';
 import type { ModuleItem } from '@/types/product';
 
 interface Props {
@@ -11,62 +11,43 @@ interface Props {
     title: string[];
     lede: string;
     engines: { key: EngineKey; outcome: string; text: string }[];
-    coe: { title: string; text: string };
+    coe: string;
     catalogue: string;
   };
   modules: ModuleItem[];
 }
 const { data, modules } = Astro.props;
-
-const COE = 'Centre of Excellence (CoE)';
-const GROUP: Record<EngineKey, string> = { lms: 'Learning (LMS)', hrms: 'HRMS', erp: 'ERP', crm: 'CRM' };
-const known = [COE, ...Object.values(GROUP)];
-const unknown = modules.filter((m) => !known.includes(m.group));
-if (unknown.length) throw new Error(`EduGenie: modules outside the four engines and the CoE: ${unknown.map((m) => m.id).join(', ')}`);
-const count = (g: string) => modules.filter((m) => m.group === g).length;
-const coe = count(COE);
-const core = modules.length - coe;
-const fill = (s: string) => s.replace('{core}', String(core)).replace('{coe}', String(coe)).replace('{total}', String(modules.length));
+const n = moduleCounts(modules);
 ---
 
-<header class="ege-head">
-  <p class="eyebrow" data-reveal>{data.eyebrow}</p>
-  <h2 class="eg-h2" data-reveal style="--d: 1">
-    {data.title.map((l, i) => <span class={i === data.title.length - 1 ? 'eg-grad' : ''}>{l}</span>)}
-  </h2>
-  <p class="eg-body" data-reveal style="--d: 2">{fill(data.lede)}</p>
-</header>
+<EduGenieHeading eyebrow={data.eyebrow} title={data.title} lede={data.lede} />
 
 <ol class="ege-grid">
   {
     data.engines.map((e, i) => (
       <li class="eg-card" data-reveal data-glow style={`--d: ${i}`}>
         <div class="ege-top">
-          <span class="eg-idx">{String(i + 1).padStart(2, '0')}</span>
-          <span class="ege-ic"><svg {...SVG_ATTRS} set:html={ENGINES[e.key].icon} /></span>
+          <span class="eg-idx">{idx(i)}</span>
+          <span class="eg-ic"><svg {...SVG_ATTRS} set:html={ENGINES[e.key].icon} /></span>
         </div>
         <p class="ege-name">{ENGINES[e.key].name} · {ENGINES[e.key].verb}</p>
         <h3 class="eg-h3">{e.outcome}</h3>
         <p class="ege-text">{e.text}</p>
-        <p class="ege-n">{count(GROUP[e.key])} modules</p>
+        <p class="ege-n">{n.engine(e.key)} modules</p>
       </li>
     ))
   }
 </ol>
 
 <div class="ege-foot" data-reveal>
-  <p><b>{core}</b> core modules</p>
-  <p><b>+{coe}</b> {data.coe.title.replace(/^Optional:\s*/, 'optional ')}</p>
-  <a href="#catalogue">{fill(data.catalogue)} <span aria-hidden="true">→</span></a>
+  <p><b>{n.core}</b> core modules</p>
+  <p><b>+{n.coe}</b> {data.coe}</p>
+  <a href="#catalogue">{data.catalogue.replace('{total}', String(n.total))} <span aria-hidden="true">→</span></a>
 </div>
 
 <style>
-  .ege-head { max-width: 50rem; }
-  .ege-head .eg-body { margin-top: 22px; }
   .ege-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
   .ege-top { display: flex; align-items: center; justify-content: space-between; }
-  .ege-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 28%, transparent); }
-  .ege-ic :global(svg) { width: 20px; height: 20px; }
   .ege-name { margin-top: 18px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-3); }
   .ege-text { font-size: var(--text-body); line-height: 1.65; color: var(--color-ink-2); }
   .ege-n { margin-top: auto; padding-top: 10px; font-family: var(--font-mono); font-size: var(--text-label); color: var(--accent-text); }

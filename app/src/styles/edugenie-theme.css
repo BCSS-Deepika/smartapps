@@ -16,13 +16,20 @@
 .eg .eg-sec { position: relative; padding-block: var(--eg-sec); }
 .eg .eg-sec + .eg-sec { padding-top: 0; }
 
-/* Type */
+/* Type, and the shared section heading (EduGenieHeading) */
+.eg .eg-head { max-width: 50rem; }
+.eg .eg-head > .eg-body { margin-top: 22px; }
+.eg .eg-head > .eg-h2:first-child { margin-top: 0; }
 .eg .eg-h2 { margin-top: 18px; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; }
 .eg .eg-h2 > span { display: block; }
 .eg .eg-h3 { font-size: clamp(1.2rem, 1.9vw, 1.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
 .eg .eg-body { max-width: 62ch; font-size: var(--text-lede); line-height: 1.65; color: var(--color-ink-2); }
 .eg .eg-grad { background: var(--eg-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .eg .eg-idx { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.08em; color: var(--accent-text); }
+
+/* An icon on a soft accent tile, at the top of a card. */
+.eg .eg-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 28%, transparent); }
+.eg .eg-ic svg { width: 20px; height: 20px; }
 
 /* Glass card with a soft light that follows the pointer (--mx, --my). */
 .eg .eg-card {
@@ -36,8 +43,6 @@
 }
 .eg .eg-card:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); transform: translateY(-4px); }
 .eg .eg-card:hover::after { opacity: 1; }
-
-.eg .eg-rule { border: 0; border-top: 1px solid var(--color-line-soft); }
 
 /* Reveal on scroll. Content is only hidden once the script has run, and never with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {

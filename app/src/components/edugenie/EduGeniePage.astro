@@ -1,8 +1,10 @@
 ---
 /* The EduGenie product page, built from src/content/products/edugenie.json: a short editorial story
-   on the site's own tokens. Hero, the platform, industries, approach, implementation details, the
-   full module catalogue (behind a "browse" step) and the close. Every section is a plain, titled
-   <section>, so presentation mode walks it, and everything works without JavaScript. */
+   on the site's own tokens. Hero, the 40-second overview, the platform, industries, approach,
+   implementation details, the full module catalogue (behind a "browse" step) and the close. Every
+   section is a plain, titled <section>, so presentation mode walks it, and everything works
+   without JavaScript. */
+import type { ComponentProps } from 'astro/types';
 import ModuleExplorer from '@/components/module/ModuleExplorer';
 import EduGenieHero from './EduGenieHero.astro';
 import EduGenieFilm from './EduGenieFilm.astro';
@@ -12,21 +14,35 @@ import EduGenieApproach from './EduGenieApproach.astro';
 import EduGenieTrust from './EduGenieTrust.astro';
 import EduGenieClose from './EduGenieClose.astro';
 import { accentStyle } from '@/lib/accent';
+import type { Accent, ModuleGroup, ModuleItem } from '@/types/product';
 import '@/styles/edugenie-theme.css';
 
-interface Props {
-  c: any;
-  productName: string;
-}
-const { c, productName } = Astro.props;
-const COMPONENTS: Record<string, any> = {
+/* The sections the content can list, by name. Each one's data is typed by its component's props. */
+const COMPONENTS = {
   'edugenie-film': EduGenieFilm,
   'edugenie-engines': EduGenieEngines,
   'edugenie-worlds': EduGenieWorlds,
   'edugenie-approach': EduGenieApproach,
   'edugenie-trust': EduGenieTrust,
 };
-const worlds = c.sections.find((s: any) => s.component === 'edugenie-worlds')?.data.worlds ?? [];
+type Name = keyof typeof COMPONENTS;
+type Section =
+  | { kind: 'modules'; title: string }
+  | { [K in Name]: { kind: 'component'; component: K; id: string; title: string; data: ComponentProps<(typeof COMPONENTS)[K]>['data'] } }[Name];
+
+interface Props {
+  c: {
+    accent: Accent;
+    hero: ComponentProps<typeof EduGenieHero>['hero'];
+    modules: { eyebrow: string; title: string; lede: string; groups: ModuleGroup[]; items: ModuleItem[] };
+    sections: Section[];
+    cta: ComponentProps<typeof EduGenieClose>['cta'] | null;
+  };
+  productName: string;
+}
+const { c, productName } = Astro.props;
+const worlds = c.sections.flatMap((s) => (s.kind === 'component' && s.component === 'edugenie-worlds' ? s.data.worlds : []));
+const logo = c.hero.logo ?? '';
 ---
 
 <script is:inline>document.documentElement.classList.add('eg-js');</script>
@@ -35,9 +51,9 @@ const worlds = c.sections.find((s: any) => s.component === 'edugenie-worlds')?.d
   <EduGenieHero hero={c.hero} industries={worlds} />
 
   {
-    c.sections.map((s: any) =>
+    c.sections.map((s) =>
       s.kind === 'modules' ? (
-        <section id="modules" data-title="Modules" class="eg-sec">
+        <section id="modules" data-title={s.title} class="eg-sec">
           <div class="wrap">
             <details id="catalogue" class="eg-cat" data-reveal>
               <summary>
@@ -57,18 +73,19 @@ const worlds = c.sections.find((s: any) => s.component === 'edugenie-worlds')?.d
             </details>
           </div>
         </section>
-      ) : COMPONENTS[s.component] ? (
+      ) : (
         (() => {
-          const C = COMPONENTS[s.component];
+          // Every section component takes its data plus the page context it may need.
+          const C = COMPONENTS[s.component] as (p: { data: unknown; modules: ModuleItem[]; worlds: typeof worlds; logo: string }) => any;
           return (
-            <section id={s.id ?? undefined} data-title={s.title} class="eg-sec">
+            <section id={s.id} data-title={s.title} class="eg-sec">
               <div class="wrap">
-                <C data={s.data} modules={c.modules.items} worlds={worlds} logo={c.hero.logo} />
+                <C data={s.data} modules={c.modules.items} worlds={worlds} logo={logo} />
               </div>
             </section>
           );
         })()
-      ) : null,
+      ),
     )
   }
 
