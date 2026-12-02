@@ -1,59 +1,46 @@
-/* =====================================================================
-   EduGenie theme: a dark, cinematic product story on a deep navy
-   foundation, with a restrained teal accent and one colour per industry.
-   Scoped to the EduGenie page. Depth comes from layered bands and soft
-   light, not from more cards. Redefining the site's tokens inside the
-   wrapper re-themes every component on the page.
-   Every text pair is >= 4.5:1 and every UI line/icon >= 3:1 on the
-   backgrounds it is used on (checked).
-   ===================================================================== */
-
+/* EduGenie: deep midnight blue, electric blue light, and warm orange action. */
 .eg-night {
   color-scheme: dark;
-  --accent: #2fb0b3;               /* EduGenie teal */
-  --accent-text: #8edcde;
-  --color-deep: #030a16;
-  --color-bg: #061224;             /* deep navy foundation */
-  --color-band: #040c1a;           /* the deepest layer: the story and the close */
-  --color-bg-alt: #081830;
-  --color-surface: #0d2039;
-  --color-surface-2: #122a4a;
-  --color-line: #1e3657;
-  --color-line-soft: #172c48;
-  --color-line-strong: #5a7ea6;
-  --color-ink: #eaf1f9;
-  --color-ink-2: #bccbdd;
-  --color-ink-3: #9db0c6;
+  --accent: #4c8eff;
+  --accent-text: #ffae5c;
+  --color-deep: #030713;
+  --color-bg: #070d1b;
+  --color-band: #040916;
+  --color-bg-alt: #0b1426;
+  --color-surface: #101c31;
+  --color-surface-2: #172742;
+  --color-line: #273a57;
+  --color-line-soft: #1c2b43;
+  --color-line-strong: #6982a6;
+  --color-ink: #edf3ff;
+  --color-ink-2: #c4d0e4;
+  --color-ink-3: #9eafc8;
   --color-white: #ffffff;
-  --color-sky: #8edcde;
-  --color-ind-health: #2fb0b3; --color-ind-health-text: #8edcde;
-  --color-ind-gov: #5b94e6;    --color-ind-gov-text: #b0cdf6;
-  --color-ind-edu: #a08dd4;    --color-ind-edu-text: #d2c7f0;
-  --color-ind-ent: #dda94e;    --color-ind-ent-text: #f2d49a;
-  --eg-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  --color-sky: #8bbcff;
+  --color-ind-health: #398bff; --color-ind-health-text: #a8ceff;
+  --color-ind-gov: #718ff2;    --color-ind-gov-text: #c2d0ff;
+  --color-ind-edu: #ed9137;    --color-ind-edu-text: #ffd0a1;
+  --color-ind-ent: #e8754d;    --color-ind-ent-text: #ffb9a3;
+  --eg-shadow: 0 24px 60px rgb(0 0 0 / 0.48);
   --eg-glass: color-mix(in oklab, var(--color-surface) 78%, transparent);
   color: var(--color-ink);
   background: var(--color-bg);
 }
-
-/* The deepest layer, for the workflow story and the close. */
 .eg-night .eg-dark { background-color: var(--color-band); }
-
-/* Shared EduGenie section header. */
 .eg-night .eg-eyebrow { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
 .eg-night .eg-h2 { margin-top: 12px; font-size: clamp(1.9rem, 3.8vw, 3rem); line-height: 1.06; letter-spacing: -0.03em; }
 .eg-night .eg-lede { margin-top: 14px; max-width: 40rem; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
 
-/* The full module catalogue, behind an explicit "browse" step (the template's collapsed modules section). */
+/* The optional deep-dive catalogue lives on its own page, away from the product story. */
 .eg-night .eg-cat { border-radius: 22px; border: 1px solid var(--color-line); background: var(--color-surface); }
 .eg-night .eg-cat > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px, 3vw, 28px); cursor: pointer; list-style: none; }
 .eg-night .eg-cat > summary::-webkit-details-marker { display: none; }
 .eg-night .eg-cat-t { display: grid; gap: 6px; min-width: 0; }
 .eg-night .eg-cat-t b { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 650; color: var(--color-white); }
 .eg-night .eg-cat-t small { max-width: 44rem; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
-.eg-night .eg-cat-btn { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 0; color: var(--color-deep); background: var(--accent-text); }
+.eg-night .eg-cat-btn { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 0; color: #101522; background: var(--accent-text); }
 .eg-night .eg-cat-btn::before { content: 'Browse ↓'; font-size: var(--text-small); font-weight: 600; }
 .eg-night .eg-cat[open] .eg-cat-btn::before { content: 'Hide ↑'; }
-.eg-night .eg-cat > summary:hover .eg-cat-btn { background: var(--color-white); }
+.eg-night .eg-cat > summary:hover .eg-cat-btn { background: #ffd0a1; }
 .eg-night .eg-cat-body { padding: 0 clamp(18px, 3vw, 28px) clamp(18px, 3vw, 28px); }
 @media (max-width: 479px) { .eg-night .eg-cat > summary { flex-direction: column; align-items: flex-start; } }
