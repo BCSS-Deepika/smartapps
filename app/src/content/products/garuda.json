@@ -37,8 +37,9 @@
    }
   ],
   "logo": "/logos/garuda.webp",
+  "art": "/logos/garuda-ecosystem.webp",
   "icon": null,
-  "round": true,
+  "round": false,
   "facts": [
    {
     "value": "13",

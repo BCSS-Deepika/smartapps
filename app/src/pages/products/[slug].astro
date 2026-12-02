@@ -42,6 +42,8 @@ interface Content {
     chips: { text: string; division: boolean }[];
     actions: { label: string; href: string; primary: boolean }[];
     logo: string | null;
+    /** Optional key art, shown large in the hero in place of the logo and used as the share image. */
+    art?: string;
     icon: string | null;
     round: boolean;
     facts: { value: string; label: string }[];
@@ -94,7 +96,7 @@ const tones = c.sections.map(
 const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
 ---
 
-<MainLayout title={c.title} description={c.description}>
+<MainLayout title={c.title} description={c.description} image={h.art}>
   {c.theme === 'edugenie' ? (
     <EduGeniePage c={c as unknown as ComponentProps<typeof EduGeniePage>['c']} productName={p.name} />
   ) : (
@@ -142,7 +144,15 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
           </div>
         </div>
         <div class="hidden justify-center lg:flex">
-          {h.logo ? (
+          {h.art ? (
+            <img
+              src={h.art}
+              alt={`${h.h1} artwork`}
+              width="1600"
+              height="900"
+              class="w-full max-w-[460px] rounded-panel border border-line shadow-raised"
+            />
+          ) : h.logo ? (
             <ProductMark slug={c.slug} size={h.round || c.slug === 'smartcop' ? 150 : 72} />
           ) : (
             <span

@@ -7,7 +7,7 @@ import type { Accent, Maturity } from '@/types/product';
 
 // CHANGED: the hero shows the three platforms and the GARUDA vertical as cards, each with one or two
 // lines (from its directory and GARUDA text).
-export const heroPlatforms: { slug: string; logo: string; alt: string; title: string; text: string; round?: boolean }[] = [
+export const heroPlatforms = [
   {
     slug: 'access-genie',
     logo: '/logos/access-genie.webp',
@@ -35,7 +35,6 @@ export const heroPlatforms: { slug: string; logo: string; alt: string; title: st
     alt: 'GARUDA',
     title: 'Policing ecosystem',
     text: 'Thirteen policing products behind one front door: one login, one alert feed, one search box.',
-    round: true,
   },
 ];
 
