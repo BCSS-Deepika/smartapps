@@ -7,8 +7,17 @@ import MainLayout from '@/layouts/MainLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
+import HeroArt from '@/components/illustrations/HeroArt.astro';
+import AccessGenieArt from '@/components/illustrations/AccessGenieArt.astro';
+import SagaArt from '@/components/illustrations/SagaArt.astro';
+import EduGenieArt from '@/components/illustrations/EduGenieArt.astro';
+import GarudaArt from '@/components/illustrations/GarudaArt.astro';
+import OperationsArt from '@/components/illustrations/OperationsArt.astro';
 import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
+
+// Each platform's illustration shows the product doing its job.
+const art = { 'access-genie': AccessGenieArt, 'blura-saga': SagaArt, edugenie: EduGenieArt, garuda: GarudaArt } as const;
 
 const logoWidth = (src: string, height: number) => {
   const [w, hh] = logoSize[src] ?? [height, height];
@@ -57,11 +66,11 @@ const waves = Array.from({ length: 26 }, (_, i) => {
 
   <!-- ========== Hero (paper): SMARTAPPS and the positioning, an architectural photograph on the right ========== -->
   <section id="top" data-title="SmartApps" class="paper relative flex flex-col overflow-hidden lg:block">
-    <div class="hero-photo order-2 lg:order-none" aria-hidden="true">
-      <img src="/images/photos/hero-architecture.webp" alt="" width="1300" height="1400" fetchpriority="high" decoding="async" />
+    <div class="hero-photo order-2 lg:order-none">
+      <HeroArt />
     </div>
     <div class="wrap relative order-1 lg:order-none">
-      <div class="flex min-h-[clamp(520px,calc(100svh-var(--nav-h)-40px),720px)] max-w-[640px] flex-col justify-center py-[clamp(48px,7vw,88px)]" data-reveal>
+      <div class="flex max-w-[640px] lg:min-h-[clamp(520px,calc(100svh-var(--nav-h)-40px),720px)] flex-col justify-center py-[clamp(48px,7vw,88px)]" data-reveal>
         <p class="ed-eyebrow">AI-powered platforms • Built for real-world impact</p>
         <h1 class="mt-6 font-display text-[clamp(3.25rem,8.4vw,6.75rem)] font-bold leading-[0.92] tracking-[-0.03em]">
           SMART<span class="apps-grad">APPS</span>
@@ -95,10 +104,15 @@ const waves = Array.from({ length: 26 }, (_, i) => {
       </div>
       <ul class="mt-[clamp(40px,5vw,64px)] grid gap-x-16 gap-y-12 lg:grid-cols-2">
         {h.platforms.map((p) => (
-          <li class="grid items-center gap-6 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] sm:gap-8" data-reveal>
-            <a href={productUrl(p.slug)} class={`pf-photo pf-photo--${p.accent}`} tabindex="-1" aria-hidden="true">
-              <img src={p.photo} alt="" width="1000" height="667" loading="lazy" decoding="async" />
-            </a>
+          <li class="grid items-center gap-6 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-8" data-reveal>
+            {(() => {
+              const Art = art[p.slug as keyof typeof art];
+              return (
+                <div class={`pf-photo pf-photo--${p.accent}`}>
+                  <div class="pf-art"><Art /></div>
+                </div>
+              );
+            })()}
             <div>
               <h3 class="flex items-center gap-3">
                 <span aria-hidden="true" class={`text-[2rem] font-light leading-none ${p.accent === 'orange' ? 'text-orange' : 'text-[#5b8ff0]'}`}>/</span>
@@ -194,8 +208,8 @@ const waves = Array.from({ length: 26 }, (_, i) => {
         </p>
       </div>
     </div>
-    <div class="action-photo" aria-hidden="true">
-      <img src="/images/photos/command-centre.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async" />
+    <div class="action-photo">
+      <OperationsArt />
     </div>
   </section>
 
@@ -266,44 +280,24 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     color: transparent;
   }
 
-  /* ---------- Hero photograph: fills the right of the band and fades into the paper ---------- */
+  /* ---------- Hero illustration: the right of the band behind a slanted left edge; on phones it
+     follows the text at its own proportions, so nothing in it is cropped ---------- */
   .hero-photo {
     position: relative;
-    height: clamp(240px, 56vw, 420px);
+    aspect-ratio: 600 / 640;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
-    mask-image: linear-gradient(to bottom, transparent, #000 22%);
-  }
-  .hero-photo img,
-  .action-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .hero-photo img {
-    object-position: 50% 35%;
-    animation: hero-drift 28s ease-in-out infinite alternate;
-  }
-  @keyframes hero-drift {
-    from {
-      transform: scale(1.02);
-    }
-    to {
-      transform: scale(1.09) translateX(-1.5%);
-    }
   }
   @media (min-width: 1024px) {
     .hero-photo {
       position: absolute;
       inset: 0 0 0 auto;
       width: 50%;
-      height: auto;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 32%);
-      mask-image: linear-gradient(to right, transparent, #000 32%);
+      aspect-ratio: auto;
+      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
     }
   }
 
-  /* ---------- Platform photographs: an angular crop with an accent stripe on the slanted edge ---------- */
+  /* ---------- Platform illustrations: an angular crop with an accent stripe on the slanted edge ---------- */
   .pf-photo {
     display: block;
     aspect-ratio: 16 / 10;
@@ -314,15 +308,11 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   .pf-photo--blue {
     background: #5b8ff0;
   }
-  .pf-photo img {
+  .pf-art {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    overflow: hidden;
     clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
-    transition: transform 0.6s ease;
-  }
-  .pf-photo:hover img {
-    transform: scale(1.05);
   }
   .pf-link {
     transition: color 0.2s ease, gap 0.2s ease;
@@ -355,9 +345,9 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     }
   }
 
-  /* ---------- In action: a wide photograph from the right edge, fading into the paper ---------- */
+  /* ---------- In action: a wide illustration from the right edge, behind a slanted left edge ---------- */
   .action-photo {
-    height: clamp(240px, 56vw, 420px);
+    aspect-ratio: 900 / 560;
     overflow: hidden;
   }
   @media (min-width: 1024px) {
@@ -365,9 +355,8 @@ const waves = Array.from({ length: 26 }, (_, i) => {
       position: absolute;
       inset: 0 0 0 auto;
       width: 60%;
-      height: auto;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 18%);
-      mask-image: linear-gradient(to right, transparent, #000 18%);
+      aspect-ratio: auto;
+      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
     }
   }
 
@@ -382,10 +371,6 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-photo img {
-      animation: none;
-    }
-    .pf-photo img,
     .pf-link {
       transition: none;
     }
