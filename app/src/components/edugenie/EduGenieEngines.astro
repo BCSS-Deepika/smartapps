@@ -16,7 +16,6 @@ interface Props {
     industries: { key: IndustryKey; caption: string; apps: Record<EngineKey, string> }[];
     shared: { title: string; text: string };
     coe: { title: string; text: string };
-    catalogue: string;
   };
   modules: ModuleItem[];
 }
@@ -27,8 +26,7 @@ const ENGINE_GROUPS = ['Learning (LMS)', 'HRMS', 'ERP', 'CRM'];
 const unknown = modules.filter((m) => m.group !== COE && !ENGINE_GROUPS.includes(m.group));
 if (unknown.length) throw new Error(`EduGenie: modules outside the four engines and the CoE: ${unknown.map((m) => m.id).join(', ')}`);
 const coe = modules.filter((m) => m.group === COE).length;
-const core = modules.length - coe;
-const fill = (s: string) => s.replace('{core}', String(core)).replace('{coe}', String(coe)).replace('{total}', String(modules.length));
+const fill = (s: string) => s.replace('{coe}', String(coe));
 ---
 
 <div class="ege">
@@ -48,13 +46,9 @@ const fill = (s: string) => s.replace('{core}', String(core)).replace('{coe}', S
       </li>
     </ul>
 
-    <p class="ege-count">
-      <span><b>{core}</b> core modules</span>
-      <span><b>+{coe}</b> optional CoE</span>
-      <a href="#catalogue" data-eg-catalogue>
-        {fill(data.catalogue)} <span aria-hidden="true">→</span>
-      </a>
-    </p>
+    <a class="ege-directory" href="/products/edugenie/modules/">
+      Explore the capability directory <span aria-hidden="true">↗</span>
+    </a>
   </div>
 
   <EduGenieSignature data={{ outcomes: data.outcomes, industries: data.industries }} />
@@ -68,8 +62,7 @@ const fill = (s: string) => s.replace('{core}', String(core)).replace('{coe}', S
   .ege-coe { border-style: dashed !important; border-color: var(--color-line-strong) !important; background: transparent !important; }
   .ege-ic { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; font-family: var(--font-mono); font-size: var(--text-label); font-weight: 600; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); }
   .ege-ic :global(svg) { width: 18px; height: 18px; }
-  .ege-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 20px; font-size: var(--text-small); color: var(--color-ink-3); }
-  .ege-count b { font-family: var(--font-display); font-size: 1.25rem; color: var(--color-white); }
-  .ege-count a { font-weight: 600; color: var(--accent-text); }
+  .ege-directory { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; color: var(--accent-text); font-size: var(--text-small); font-weight: 650; text-decoration: none; }
+  .ege-directory:hover { color: #ffd0a1; }
   @media (min-width: 1024px) { .ege { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
 </style>
