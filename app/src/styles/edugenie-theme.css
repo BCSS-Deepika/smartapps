@@ -1,13 +1,13 @@
 /* =====================================================================
    EduGenie page: a quiet, editorial product page on the site's own
-   Deep Ocean tokens. Large type, generous space, few elements.
-   Orange (the site's brand) carries action and emphasis; EduGenie blue
-   (from the logo) carries the product's identity: indices, rules, glow.
+   Blue Cloud tokens. Large type, generous space, few elements.
+   The brand (rust, and its rust-to-blue gradient) carries action and
+   emphasis; EduGenie blue (from the logo) carries the product's
+   identity: indices, rules, glow.
    Scoped to .eg so no other page changes.
    ===================================================================== */
 
 .eg {
-  --eg-grad: linear-gradient(100deg, var(--color-brand-soft) 0%, var(--color-brand) 70%);
   --eg-glass: linear-gradient(160deg, color-mix(in oklab, var(--color-surface) 82%, transparent), color-mix(in oklab, var(--color-bg) 55%, transparent));
   --eg-sec: clamp(72px, 10vw, 136px);
   background: var(--color-bg);
@@ -24,7 +24,6 @@
 .eg .eg-h2 > span { display: block; }
 .eg .eg-h3 { font-size: clamp(1.2rem, 1.9vw, 1.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
 .eg .eg-body { max-width: 62ch; font-size: var(--text-lede); line-height: 1.65; color: var(--color-ink-2); }
-.eg .eg-grad { background: var(--eg-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .eg .eg-idx { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.08em; color: var(--accent-text); }
 
 /* An icon on a soft accent tile, at the top of a card. */

@@ -131,7 +131,7 @@ if (S.problem.tiles.length > TILE_POS.length) throw new Error(`EduGenie film: at
     <div class="egf-scene egf-end" data-scene="5" aria-hidden="true">
       <img src={logo} alt="EduGenie" width="386" height="150" />
       <p class="egf-end-h">
-        {S.end.lines.map((l, i) => <span class={i === S.end.lines.length - 1 ? 'eg-grad' : ''} style={`--i: ${i}`}>{l}</span>)}
+        {S.end.lines.map((l, i) => <span class={i === S.end.lines.length - 1 ? 'text-grad' : ''} style={`--i: ${i}`}>{l}</span>)}
       </p>
       <p class="egf-end-s">4 engines · {core} core modules · {worlds.length} industries</p>
     </div>
