@@ -17,156 +17,27 @@
   "tag": "Enterprise operations platform",
   "h1": "EduGenie",
   "tagline": "One platform. Multiple industries. Connected operations.",
-  "lede": "EduGenie keeps people, processes, resources and customers on one shared record, configured for your industry.",
-  "chips": [
-   {
-    "text": "Healthcare",
-    "division": false
-   },
-   {
-    "text": "Government",
-    "division": false
-   },
-   {
-    "text": "Education",
-    "division": false
-   },
-   {
-    "text": "Enterprise",
-    "division": false
-   }
-  ],
+  "lede": "EduGenie keeps people, processes, finance and customers on one shared record, configured for hospitals, government departments, education institutions and enterprises.",
+  "chips": [],
   "actions": [],
-  "logo": "/logos/edugenie.webp",
+  "logo": "/logos/edugenie-on-dark.webp",
   "icon": null,
   "round": false,
   "facts": [],
   "variant": "edugenie",
   "statement": [
-   "One connected platform",
-   "for the work behind every organisation."
+   "One platform for the work",
+   "behind every organisation."
   ],
   "action": {
-   "label": "Explore your industry",
-   "href": "#industries"
+   "label": "Request a walkthrough",
+   "href": "mailto"
   },
-  "choose": "Or go straight to your industry",
-  "record": {
-   "industries": [
-    {
-     "key": "health",
-     "target": "#world-healthcare",
-     "record": {
-      "type": "Patient record",
-      "ref": "IP-2048 · sample",
-      "status": "In progress",
-      "title": "International patient · Uganda to India",
-      "entries": [
-       {
-        "node": "customers",
-        "text": "Enquiry routed to a coordinator by country"
-       },
-       {
-        "node": "process",
-        "text": "Follow-up time limit set, with an alert if it slips"
-       },
-       {
-        "node": "resource",
-        "text": "Deposit received by payment link"
-       },
-       {
-        "node": "people",
-        "text": "Appointment and staff roster confirmed"
-       }
-      ]
-     }
-    },
-    {
-     "key": "gov",
-     "target": "#world-government",
-     "record": {
-      "type": "Employee record",
-      "ref": "EMP-1186 · sample",
-      "status": "Active",
-      "title": "New joiner · Revenue office",
-      "entries": [
-       {
-        "node": "people",
-        "text": "KYC and background documents verified"
-       },
-       {
-        "node": "process",
-        "text": "Leave request approved through the workflow"
-       },
-       {
-        "node": "resource",
-        "text": "Purchase order approved and linked to finance"
-       },
-       {
-        "node": "customers",
-        "text": "Service request closed within its time limit"
-       }
-      ]
-     }
-    },
-    {
-     "key": "edu",
-     "target": "#world-education",
-     "record": {
-      "type": "Student record",
-      "ref": "STU-4820 · sample",
-      "status": "Enrolled",
-      "title": "Year 1 · Science",
-      "entries": [
-       {
-        "node": "customers",
-        "text": "Admission enquiry followed up"
-       },
-       {
-        "node": "process",
-        "text": "Admission approved, digital ID issued"
-       },
-       {
-        "node": "resource",
-        "text": "Term fee received and tracked"
-       },
-       {
-        "node": "people",
-        "text": "Class teacher and timetable assigned"
-       }
-      ]
-     }
-    },
-    {
-     "key": "ent",
-     "target": "#world-enterprise",
-     "record": {
-      "type": "Customer record",
-      "ref": "CL-0631 · sample",
-      "status": "Active",
-      "title": "Client account · Dubai office",
-      "entries": [
-       {
-        "node": "customers",
-        "text": "Lead assigned to the sales team"
-       },
-       {
-        "node": "process",
-        "text": "Proposal accepted, contract sent for approval"
-       },
-       {
-        "node": "resource",
-        "text": "Invoice paid in AED"
-       },
-       {
-        "node": "people",
-        "text": "Support task assigned and time tracked"
-       }
-      ]
-     }
-    }
-   ]
-  }
+  "secondary": {
+   "label": "Watch the 40-second overview",
+   "href": "#overview"
+  },
+  "scroll": "Scroll"
  },
  "modules": {
   "eyebrow": "Module catalogue",
@@ -696,16 +567,134 @@
  "sections": [
   {
    "kind": "component",
+   "title": "EduGenie in 40 seconds",
+   "id": "overview",
+   "component": "edugenie-film",
+   "data": {
+    "eyebrow": "At a glance",
+    "title": [
+     "What EduGenie is,",
+     "in 40 seconds."
+    ],
+    "lede": "The problem it solves, how it works, and who it is for. No sound needed.",
+    "scenes": {
+     "problem": {
+      "kicker": "Today",
+      "title": "The work behind every organisation is scattered.",
+      "tiles": [
+       [
+        "Enquiries",
+        "in email"
+       ],
+       [
+        "Fees",
+        "in spreadsheets"
+       ],
+       [
+        "Attendance",
+        "on paper"
+       ],
+       [
+        "Payroll",
+        "in another app"
+       ],
+       [
+        "Approvals",
+        "on WhatsApp"
+       ],
+       [
+        "Support",
+        "in an inbox"
+       ]
+      ]
+     },
+     "record": {
+      "kicker": "One record",
+      "title": "EduGenie brings it together on one shared record.",
+      "rows": [
+       "People",
+       "Processes",
+       "Finance",
+       "Customers"
+      ]
+     },
+     "engines": {
+      "kicker": "Four engines",
+      "title": "Four engines read and write that record."
+     },
+     "journey": {
+      "kicker": "One journey",
+      "title": "Follow one student, from admission to certificate.",
+      "world": "education",
+      "subject": "Student record"
+     },
+     "industries": {
+      "kicker": "Any industry",
+      "title": "Same platform. Configured for your industry."
+     },
+     "end": {
+      "lines": [
+       "One platform.",
+       "Multiple industries.",
+       "Connected operations."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "component",
+   "title": "The platform",
+   "id": "platform",
+   "component": "edugenie-engines",
+   "data": {
+    "eyebrow": "The platform",
+    "title": [
+     "Four engines.",
+     "One shared record."
+    ],
+    "lede": "Every workflow runs on the same four engines, reading and writing the same records. Each role sees only the view it needs.",
+    "engines": [
+     {
+      "key": "lms",
+      "outcome": "Train and certify",
+      "text": "Courses, live classes, AI learning paths, practice quizzes and certificates, delivered securely on mobile in several languages."
+     },
+     {
+      "key": "hrms",
+      "outcome": "Manage your people",
+      "text": "Staff records, HR documents and payroll on one profile per person, with biometric attendance."
+     },
+     {
+      "key": "erp",
+      "outcome": "Run operations and finance",
+      "text": "Admissions and fees, scheduling, inventory, purchasing, finance and statutory compliance, with role-based dashboards."
+     },
+     {
+      "key": "crm",
+      "outcome": "Win and serve customers",
+      "text": "Leads from every channel, proposals, contracts, invoices and payment links, support tickets and service time limits."
+     }
+    ],
+    "coe": {
+     "title": "Optional: Centre of Excellence",
+     "text": "For universities working with industry: talent, research, AI labs and live projects, in {coe} modules. Not part of every deployment."
+    },
+    "catalogue": "Browse all {total} modules"
+   }
+  },
+  {
+   "kind": "component",
    "title": "Your industry",
    "id": "industries",
-   "tone": "base",
-   "tight": false,
    "component": "edugenie-worlds",
-   "theme": "dark",
    "data": {
-    "eyebrow": "Choose your industry",
-    "title": "See one workflow come together.",
-    "lede": "Pick the world closest to yours. Its workflow plays below, one stage at a time, with the engine doing the work.",
+    "eyebrow": "Industries",
+    "title": [
+     "Configured for your world.",
+     "Not rebuilt for it."
+    ],
+    "lede": "The same engines, set up around the workflow each industry actually runs. Open one to see it stage by stage.",
     "worlds": [
      {
       "id": "healthcare",
@@ -780,99 +769,7 @@
         "module": "#m-crm-engagement"
        }
       ],
-      "dashboard": {
-       "title": "International patient desk",
-       "kpis": [
-        {
-         "label": "Open enquiries",
-         "value": "48"
-        },
-        {
-         "label": "Coordinators on duty",
-         "value": "12"
-        },
-        {
-         "label": "Deposits received",
-         "value": "31"
-        },
-        {
-         "label": "Follow-ups due today",
-         "value": "9"
-        }
-       ],
-       "chart": {
-        "title": "Enquiries by country, this month",
-        "bars": [
-         {
-          "label": "Uganda",
-          "value": 18
-         },
-         {
-          "label": "Bangladesh",
-          "value": 24
-         },
-         {
-          "label": "UAE",
-          "value": 11
-         },
-         {
-          "label": "Kenya",
-          "value": 15
-         },
-         {
-          "label": "Other",
-          "value": 9
-         }
-        ]
-       },
-       "feed": [
-        {
-         "text": "Enquiry from Kampala assigned to a coordinator",
-         "when": "2 min"
-        },
-        {
-         "text": "Estimate approved, Dhaka",
-         "when": "14 min"
-        },
-        {
-         "text": "Deposit received, Nairobi",
-         "when": "38 min"
-        },
-        {
-         "text": "Follow-up call booked, Dubai",
-         "when": "1 h"
-        }
-       ]
-      },
       "more": {
-       "label": "Scope in healthcare: more capabilities, and what stays in clinical systems",
-       "areas": [
-        {
-         "area": "Interpreters and international services",
-         "text": "Interpreters, transport and visa help arranged as tasks",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Payroll",
-         "text": "Payroll with all deductions and bonuses",
-         "maturity": "established"
-        },
-        {
-         "area": "Assets",
-         "text": "Equipment tracked by ID, type and warranty",
-         "maturity": "established"
-        },
-        {
-         "area": "Patient requests",
-         "text": "Patient and family requests handled as tickets",
-         "maturity": "established"
-        },
-        {
-         "area": "Budgeting",
-         "text": "Departmental budgets and spend against them",
-         "maturity": "proposed"
-        }
-       ],
        "outside": {
         "title": "Stays in clinical systems",
         "items": [
@@ -959,104 +856,7 @@
         "module": "#m-erp-analytics"
        }
       ],
-      "dashboard": {
-       "title": "Department overview",
-       "kpis": [
-        {
-         "label": "Employees",
-         "value": "1,240"
-        },
-        {
-         "label": "On leave today",
-         "value": "37"
-        },
-        {
-         "label": "Approvals pending",
-         "value": "18"
-        },
-        {
-         "label": "Open service tickets",
-         "value": "22"
-        }
-       ],
-       "chart": {
-        "title": "Attendance by office, today (%)",
-        "bars": [
-         {
-          "label": "HQ",
-          "value": 96
-         },
-         {
-          "label": "Revenue",
-          "value": 91
-         },
-         {
-          "label": "Works",
-          "value": 88
-         },
-         {
-          "label": "Health",
-          "value": 93
-         },
-         {
-          "label": "IT",
-          "value": 97
-         }
-        ]
-       },
-       "feed": [
-        {
-         "text": "Leave approved, Revenue office",
-         "when": "4 min"
-        },
-        {
-         "text": "Purchase order approved, Public works",
-         "when": "20 min"
-        },
-        {
-         "text": "Service ticket resolved, IT cell",
-         "when": "52 min"
-        },
-        {
-         "text": "Monthly payroll run completed",
-         "when": "2 h"
-        }
-       ]
-      },
       "more": {
-       "label": "Scope in government: more capabilities, and what stays in government systems",
-       "areas": [
-        {
-         "area": "Performance",
-         "text": "Performance monitoring for staff",
-         "maturity": "established"
-        },
-        {
-         "area": "Service desk",
-         "text": "IT and service tickets with priority and SLA timelines",
-         "maturity": "established"
-        },
-        {
-         "area": "Transfer and retirement",
-         "text": "Transfers between offices and retirement processing",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Budgeting",
-         "text": "Departmental budgets and spend against them",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Files and correspondence",
-         "text": "Files moving between offices",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Employee grievances",
-         "text": "Grievances handled as tickets with time limits",
-         "maturity": "proposed"
-        }
-       ],
        "outside": {
         "title": "Stays in government systems",
         "items": [
@@ -1142,100 +942,7 @@
         "module": "#m-lms-gamification"
        }
       ],
-      "dashboard": {
-       "title": "Campus overview",
-       "kpis": [
-        {
-         "label": "Students enrolled",
-         "value": "4,820"
-        },
-        {
-         "label": "Admissions in progress",
-         "value": "214"
-        },
-        {
-         "label": "Fee reminders due",
-         "value": "126"
-        },
-        {
-         "label": "Classes today",
-         "value": "88"
-        }
-       ],
-       "chart": {
-        "title": "Attendance by year, today (%)",
-        "bars": [
-         {
-          "label": "Year 1",
-          "value": 94
-         },
-         {
-          "label": "Year 2",
-          "value": 91
-         },
-         {
-          "label": "Year 3",
-          "value": 89
-         },
-         {
-          "label": "Year 4",
-          "value": 92
-         }
-        ]
-       },
-       "feed": [
-        {
-         "text": "Admission approved, Year 1 science",
-         "when": "3 min"
-        },
-        {
-         "text": "Fee reminders sent to 42 parents",
-         "when": "18 min"
-        },
-        {
-         "text": "Term 2 exam timetable published",
-         "when": "1 h"
-        },
-        {
-         "text": "Certificate issued, Python basics",
-         "when": "2 h"
-        }
-       ]
-      },
       "more": {
-       "label": "Scope in education: more capabilities, and the optional Centre of Excellence",
-       "areas": [
-        {
-         "area": "Timetables",
-         "text": "Timetables and class allocation",
-         "maturity": "established"
-        },
-        {
-         "area": "Transport",
-         "text": "Transport, as part of the ERP module set",
-         "maturity": "established"
-        },
-        {
-         "area": "Faculty and staff",
-         "text": "Staff records, payroll and performance monitoring",
-         "maturity": "established"
-        },
-        {
-         "area": "Centre of Excellence",
-         "text": "Optional programme for universities: talent, research, AI labs and live projects",
-         "maturity": "established"
-        },
-        {
-         "area": "Hostel and campus operations",
-         "text": "Rooms, mess and campus facilities",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Alumni and student services",
-         "text": "Alumni records and service requests after graduation",
-         "maturity": "proposed"
-        }
-       ],
        "outside": {
         "title": "Connect, don't replace",
         "items": [
@@ -1319,100 +1026,7 @@
         "module": "#m-erp-dashboards"
        }
       ],
-      "dashboard": {
-       "title": "Group operations",
-       "kpis": [
-        {
-         "label": "Offices",
-         "value": "4"
-        },
-        {
-         "label": "Open opportunities",
-         "value": "63"
-        },
-        {
-         "label": "Invoices pending",
-         "value": "27"
-        },
-        {
-         "label": "Approvals waiting",
-         "value": "11"
-        }
-       ],
-       "chart": {
-        "title": "Open service tickets by office",
-        "bars": [
-         {
-          "label": "India",
-          "value": 21
-         },
-         {
-          "label": "UAE",
-          "value": 12
-         },
-         {
-          "label": "UK",
-          "value": 9
-         },
-         {
-          "label": "Africa",
-          "value": 14
-         }
-        ]
-       },
-       "feed": [
-        {
-         "text": "Invoice issued in AED, Dubai office",
-         "when": "6 min"
-        },
-        {
-         "text": "Purchase order approved, London",
-         "when": "25 min"
-        },
-        {
-         "text": "New lead assigned, Nairobi",
-         "when": "48 min"
-        },
-        {
-         "text": "Payroll processed, Hyderabad",
-         "when": "3 h"
-        }
-       ]
-      },
       "more": {
-       "label": "Scope in enterprise: more capabilities, and what to connect",
-       "areas": [
-        {
-         "area": "People and payroll",
-         "text": "Employee records, attendance, leave and payroll",
-         "maturity": "established"
-        },
-        {
-         "area": "Industry templates",
-         "text": "The ERP adapted for manufacturing, service, real estate and security services",
-         "maturity": "established"
-        },
-        {
-         "area": "Recruitment and onboarding",
-         "text": "Hiring pipeline and new-joiner onboarding",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Budgets",
-         "text": "Budget planning and control",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Asset maintenance",
-         "text": "Maintenance schedules and service history",
-         "maturity": "proposed"
-        },
-        {
-         "area": "Multi-country set-up",
-         "text": "Country-specific tax, localisation and language beyond India",
-         "maturity": "proposed"
-        }
-       ],
        "outside": {
         "title": "Connect as needed",
         "items": [
@@ -1428,85 +1042,30 @@
   },
   {
    "kind": "component",
-   "title": "The platform",
-   "id": "ecosystem",
-   "tone": "base",
-   "tight": false,
-   "component": "edugenie-engines",
+   "title": "Approach",
+   "id": "approach",
+   "component": "edugenie-approach",
    "data": {
-    "eyebrow": "The platform",
-    "title": "Four engines. One shared record.",
-    "lede": "Every workflow above runs on the same four engines, reading and writing the same records. Each role sees only the view it needs.",
-    "outcomes": {
-     "lms": "Train and certify",
-     "hrms": "Manage your people",
-     "erp": "Run operations and finance",
-     "crm": "Win and serve customers"
-    },
-    "industries": [
-     {
-      "key": "health",
-      "caption": "In a hospital: international patient enquiries, estimates and payments, staff rosters and supplies on one record. Clinical care stays in clinical systems.",
-      "apps": {
-       "lms": "Staff training",
-       "hrms": "Doctor & nurse rosters",
-       "erp": "Billing & supplies",
-       "crm": "International patients"
-      }
-     },
-     {
-      "key": "gov",
-      "caption": "In a government department: employee records, leave and payroll, purchases and service requests, traceable from end to end.",
-      "apps": {
-       "lms": "Mandatory training",
-       "hrms": "Employee records",
-       "erp": "Purchases & approvals",
-       "crm": "Service requests"
-      }
-     },
-     {
-      "key": "edu",
-      "caption": "In a college: one student record from admission to certificate, with faculty and fees alongside.",
-      "apps": {
-       "lms": "Courses & certificates",
-       "hrms": "Faculty & payroll",
-       "erp": "Admissions & fees",
-       "crm": "Enquiries & follow-up"
-      }
-     },
-     {
-      "key": "ent",
-      "caption": "In a multi-office company: sales, finance, purchasing and people, with one group view.",
-      "apps": {
-       "lms": "Employee learning",
-       "hrms": "People & payroll",
-       "erp": "Finance & procurement",
-       "crm": "Sales & service"
-      }
-     }
+    "eyebrow": "Approach",
+    "title": [
+     "We don't replace your core systems.",
+     "We connect the work around them."
     ],
-    "shared": {
-     "title": "One shared record",
-     "text": "The engines read and write the same records. The ERP and CRM share one customer record across sales, billing and service."
-    },
-    "coe": {
-     "title": "Optional: Centre of Excellence",
-     "text": "For universities working with industry: talent, research, AI labs and live projects, in {coe} modules. Not part of every deployment."
-    },
-    "catalogue": "Browse all {total} modules"
+    "paragraphs": [
+     "A patient enquiry, an employee, a student or a client account has one record that sales, finance, HR and service all work from. The ERP and CRM share one customer record, so nobody keys the same data twice.",
+     "Clinical records, public finance and e-procurement stay in the systems built for them and connect by scoped integration. Each deployment is configured for your workflows and proven in a pilot before it goes wide."
+    ]
    }
   },
   {
    "kind": "component",
    "title": "Implementation details",
    "id": "implementation",
-   "tone": "base",
-   "tight": false,
    "component": "edugenie-trust",
    "data": {
     "eyebrow": "For evaluation",
     "title": "Implementation details",
-    "lede": "For teams checking fit: what EduGenie connects to, where it stops, how data is protected, and the full module catalogue.",
+    "lede": "For teams checking fit: what EduGenie connects to, how data is protected, and where it stops.",
     "integrations": {
      "title": "Integrations",
      "status": "In product",
@@ -1572,32 +1131,6 @@
       "White-label: your logo, colours and design elements across the platform."
      ],
      "note": "Certifications, data residency and the deployment model are confirmed for each engagement."
-    },
-    "figures": {
-     "title": "Reference figures",
-     "note": "From EduGenie's product material for education institutions; each awaits a source, date and basis. The institution count refers to education, not to hospitals, government or businesses.",
-     "items": [
-      {
-       "value": "1000+",
-       "label": "education institutions using EduGenie"
-      },
-      {
-       "value": "30%+",
-       "label": "improvement in learning outcomes reported with personalised learning"
-      },
-      {
-       "value": "3x",
-       "label": "faster administration"
-      },
-      {
-       "value": "7 days",
-       "label": "from start to running at an institution"
-      },
-      {
-       "value": "100 to 100,000+",
-       "label": "users per deployment"
-      }
-     ]
     }
    }
   },
@@ -1611,9 +1144,16 @@
  "pager": [],
  "cta": {
   "variant": "edugenie",
-  "title": "See this workflow with your team.",
-  "text": "We'll walk through the {industry} workflow with your roles, your data and the systems you already run.",
+  "title": [
+   "Ready to connect",
+   "your operations?"
+  ],
+  "text": "Tell us which workflow costs your team the most time. We'll walk through it with your roles, your data and the systems you already run.",
   "button": "Request a walkthrough",
+  "secondary": {
+   "label": "Full enquiry form",
+   "href": "/#contact"
+  },
   "more": {
    "label": "See all SmartApps products",
    "href": "/#directory"

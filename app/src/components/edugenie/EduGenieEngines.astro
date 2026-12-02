@@ -1,20 +1,16 @@
 ---
-/* The one platform explanation: four engines around a shared record, each with a plain-language
-   outcome, following the industry chosen in the story. Then three short facts: the shared record,
-   the optional Centre of Excellence, and the module count with the way into the full catalogue.
-   Module counts are computed from the catalogue itself, so they can never drift from it. */
-import EduGenieSignature from './EduGenieSignature.astro';
-import { RECORD_ICON, SVG_ATTRS, type EngineKey, type IndustryKey } from './engines';
+/* The platform: four numbered engines, each with its plain-language outcome, then one line of
+   counts and the way into the full catalogue. Module counts are computed from the catalogue
+   itself, so they can never drift from it. */
+import { ENGINES, SVG_ATTRS, type EngineKey } from './engines';
 import type { ModuleItem } from '@/types/product';
 
 interface Props {
   data: {
     eyebrow: string;
-    title: string;
+    title: string[];
     lede: string;
-    outcomes: Record<EngineKey, string>;
-    industries: { key: IndustryKey; caption: string; apps: Record<EngineKey, string> }[];
-    shared: { title: string; text: string };
+    engines: { key: EngineKey; outcome: string; text: string }[];
     coe: { title: string; text: string };
     catalogue: string;
   };
@@ -23,53 +19,62 @@ interface Props {
 const { data, modules } = Astro.props;
 
 const COE = 'Centre of Excellence (CoE)';
-const ENGINE_GROUPS = ['Learning (LMS)', 'HRMS', 'ERP', 'CRM'];
-const unknown = modules.filter((m) => m.group !== COE && !ENGINE_GROUPS.includes(m.group));
+const GROUP: Record<EngineKey, string> = { lms: 'Learning (LMS)', hrms: 'HRMS', erp: 'ERP', crm: 'CRM' };
+const known = [COE, ...Object.values(GROUP)];
+const unknown = modules.filter((m) => !known.includes(m.group));
 if (unknown.length) throw new Error(`EduGenie: modules outside the four engines and the CoE: ${unknown.map((m) => m.id).join(', ')}`);
-const coe = modules.filter((m) => m.group === COE).length;
+const count = (g: string) => modules.filter((m) => m.group === g).length;
+const coe = count(COE);
 const core = modules.length - coe;
 const fill = (s: string) => s.replace('{core}', String(core)).replace('{coe}', String(coe)).replace('{total}', String(modules.length));
 ---
 
-<div class="ege">
-  <div class="ege-copy">
-    <p class="eg-eyebrow">{data.eyebrow}</p>
-    <h2 class="eg-h2">{fill(data.title)}</h2>
-    <p class="eg-lede">{fill(data.lede)}</p>
+<header class="ege-head">
+  <p class="eyebrow" data-reveal>{data.eyebrow}</p>
+  <h2 class="eg-h2" data-reveal style="--d: 1">
+    {data.title.map((l, i) => <span class={i === data.title.length - 1 ? 'eg-grad' : ''}>{l}</span>)}
+  </h2>
+  <p class="eg-body" data-reveal style="--d: 2">{fill(data.lede)}</p>
+</header>
 
-    <ul class="ege-facts">
-      <li>
-        <span class="ege-ic"><svg {...SVG_ATTRS} set:html={RECORD_ICON} /></span>
-        <span><b>{data.shared.title}</b> {data.shared.text}</span>
+<ol class="ege-grid">
+  {
+    data.engines.map((e, i) => (
+      <li class="eg-card" data-reveal data-glow style={`--d: ${i}`}>
+        <div class="ege-top">
+          <span class="eg-idx">{String(i + 1).padStart(2, '0')}</span>
+          <span class="ege-ic"><svg {...SVG_ATTRS} set:html={ENGINES[e.key].icon} /></span>
+        </div>
+        <p class="ege-name">{ENGINES[e.key].name} · {ENGINES[e.key].verb}</p>
+        <h3 class="eg-h3">{e.outcome}</h3>
+        <p class="ege-text">{e.text}</p>
+        <p class="ege-n">{count(GROUP[e.key])} modules</p>
       </li>
-      <li class="ege-coe">
-        <span class="ege-ic">+{coe}</span>
-        <span><b>{data.coe.title}</b> {fill(data.coe.text)}</span>
-      </li>
-    </ul>
+    ))
+  }
+</ol>
 
-    <p class="ege-count">
-      <span><b>{core}</b> core modules</span>
-      <span><b>+{coe}</b> optional CoE</span>
-      <a href="#catalogue" data-eg-catalogue>
-        {fill(data.catalogue)} <span aria-hidden="true">→</span>
-      </a>
-    </p>
-  </div>
-
-  <EduGenieSignature data={{ outcomes: data.outcomes, industries: data.industries }} />
+<div class="ege-foot" data-reveal>
+  <p><b>{core}</b> core modules</p>
+  <p><b>+{coe}</b> {data.coe.title.replace(/^Optional:\s*/, 'optional ')}</p>
+  <a href="#catalogue">{fill(data.catalogue)} <span aria-hidden="true">→</span></a>
 </div>
 
 <style>
-  .ege { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr); align-items: center; }
-  .ege-facts { display: grid; gap: 12px; margin-top: 26px; }
-  .ege-facts li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--color-line); background: var(--color-surface); font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
-  .ege-facts b { display: block; margin-bottom: 2px; font-size: 0.9375rem; color: var(--color-white); }
-  .ege-coe { border-style: dashed !important; border-color: var(--color-line-strong) !important; background: transparent !important; }
-  .ege-ic { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; font-family: var(--font-mono); font-size: var(--text-label); font-weight: 600; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); }
-  .ege-ic :global(svg) { width: 18px; height: 18px; }
-  .ege-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 20px; font-size: var(--text-small); color: var(--color-ink-3); }
-  .ege-count b { font-family: var(--font-display); font-size: 1.25rem; color: var(--color-white); }
-  .ege-count a { font-weight: 600; color: var(--accent-text); }
-  @media (min-width: 1024px) { .ege { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+  .ege-head { max-width: 50rem; }
+  .ege-head .eg-body { margin-top: 22px; }
+  .ege-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
+  .ege-top { display: flex; align-items: center; justify-content: space-between; }
+  .ege-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 28%, transparent); }
+  .ege-ic :global(svg) { width: 20px; height: 20px; }
+  .ege-name { margin-top: 18px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-3); }
+  .ege-text { font-size: var(--text-body); line-height: 1.65; color: var(--color-ink-2); }
+  .ege-n { margin-top: auto; padding-top: 10px; font-family: var(--font-mono); font-size: var(--text-label); color: var(--accent-text); }
+  .ege-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); color: var(--color-ink-3); }
+  .ege-foot b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--color-white); }
+  .ege-foot a { margin-left: auto; font-weight: 600; color: var(--color-brand-soft); text-decoration: none; }
+  .ege-foot a:hover { color: var(--color-white); }
+  @media (min-width: 720px) { .ege-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1180px) { .ege-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 559px) { .ege-foot a { margin-left: 0; } }
 </style>
