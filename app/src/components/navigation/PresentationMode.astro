@@ -1,6 +1,6 @@
 ---
-/* Presentation mode, as on the live site: the header button walks every section that has a
-   data-title, one per screen. Arrows, Page Up/Down and Space move; Escape exits. */
+/* Presentation mode: walks every section that has a data-title, one per screen. Open any page
+   with ?present to start it; arrows, Page Up/Down and Space move; Escape exits. */
 ---
 
 <div
@@ -40,7 +40,6 @@
   const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[data-title]'));
   const $ = (s: string) => document.querySelector<HTMLElement>(s);
   let idx = 0;
-  const toggles = () => document.querySelectorAll<HTMLElement>('[data-present-btn]');
   const show = (i: number) => {
     if (!sections.length) return;
     idx = Math.max(0, Math.min(sections.length - 1, i));
@@ -52,7 +51,6 @@
   const enter = () => {
     if (!sections.length) return;
     body.dataset.present = 'true';
-    toggles().forEach((b) => b.setAttribute('aria-pressed', 'true'));
     // Start on the section the person was reading; trust geometry only once the page has scrolled.
     let cur = 0;
     if (window.scrollY > 40)
@@ -66,14 +64,10 @@
   const exit = () => {
     const at = sections[idx];
     body.dataset.present = 'false';
-    toggles().forEach((b) => b.setAttribute('aria-pressed', 'false'));
     sections.forEach((s) => s.classList.remove('present-on'));
     at?.scrollIntoView();
-    toggles()[0]?.focus();
   };
-  document
-    .querySelectorAll('[data-present-btn]')
-    .forEach((b) => b.addEventListener('click', enter));
+  if (new URLSearchParams(location.search).has('present')) enter();
   $('[data-present-exit]')?.addEventListener('click', exit);
   $('[data-present-next]')?.addEventListener('click', () => show(idx + 1));
   $('[data-present-prev]')?.addEventListener('click', () => show(idx - 1));

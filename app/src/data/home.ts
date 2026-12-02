@@ -12,27 +12,28 @@ export const heroStats = [
   { value: '10', label: 'countries of presence' },
 ];
 
+// CHANGED: the hero shows the three platforms as cards, so each has one or two lines (from its directory text).
 export const heroPlatforms = [
   {
     slug: 'access-genie',
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
     title: 'AI video intelligence',
-    sub: 'Policing · retail · industry',
+    text: 'Turns the cameras, records and workflows you already run into alerts, evidence and decisions.',
   },
   {
     slug: 'blura-saga',
     logo: '/logos/blura-saga.webp',
     alt: 'Blura SAGA',
     title: 'Digital intelligence',
-    sub: 'Four workspaces',
+    text: 'One intelligence engine across four workspaces, reading public conversation on the surface, deep and dark web.',
   },
   {
     slug: 'edugenie',
     logo: '/logos/edugenie.webp',
     alt: 'EduGenie',
     title: 'Enterprise operations',
-    sub: 'Healthcare · Government · Education · Enterprise',
+    text: 'People, processes, finance and customers on one shared record, for healthcare, government, education and enterprise.',
   },
 ];
 
