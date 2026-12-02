@@ -79,3 +79,10 @@ export const SVG_ATTRS = {
   'stroke-linejoin': 'round',
   'aria-hidden': 'true',
 } as const;
+
+/** A walkthrough request for one industry's workflow, pre-filled. Used by the story and the close. */
+export const discussHref = (label: string) => {
+  const subject = `EduGenie walkthrough: the ${label.toLowerCase()} workflow`;
+  const body = `Industry: ${label}\nThe workflow we want to see:\nSystems we use today:\nWho should join the walkthrough:\n`;
+  return `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};

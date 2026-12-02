@@ -1,78 +1,59 @@
 /* =====================================================================
-   EduGenie 2.1 theme: a light, editorial page with deep showcase bands.
-   Scoped to the EduGenie page only. Redefining the site's colour tokens
-   inside a wrapper re-themes every component on the page; the header,
-   footer and every other SmartApps product keep the Deep Ocean dark theme.
+   EduGenie theme: a dark, cinematic product story on a deep navy
+   foundation, with a restrained teal accent and one colour per industry.
+   Scoped to the EduGenie page. Depth comes from layered bands and soft
+   light, not from more cards. Redefining the site's tokens inside the
+   wrapper re-themes every component on the page.
    Every text pair is >= 4.5:1 and every UI line/icon >= 3:1 on the
    backgrounds it is used on (checked).
    ===================================================================== */
 
-.eg-light {
-  color-scheme: light;
-  --accent: #087f83;               /* primary teal */
-  --accent-text: #07545a;          /* deep teal, for words */
-  --color-deep: #142c35;
-  --color-bg: #f7f8f6;
-  --color-band: #eef2ef;
-  --color-bg-alt: #eef2ef;
-  --color-surface: #ffffff;
-  --color-surface-2: #f2f5f3;
-  --color-line: #d5ded9;
-  --color-line-soft: #e3e9e5;
-  --color-line-strong: #72867e;
-  --color-ink: #182a32;
-  --color-ink-2: #3a4d55;
-  --color-ink-3: #56686f;
-  --color-white: #0e2028;          /* the "strongest text" token: dark ink on this theme */
-  --color-sky: #1f5a94;
-  --color-brand-soft: #a4500e;     /* eyebrows and focus ring */
-  --color-established: #1b6a47;
-  --color-integration: #2d5893;
-  --color-proposed: #8f4c0e;
-  --color-success: #1b6a47;
-  --color-warning: #7a5200;
-  --color-error: #b0233a;
-  --color-ind-health: #087f83; --color-ind-health-text: #07545a;
-  --color-ind-gov: #4a6fb0;    --color-ind-gov-text: #2f4f8a;
-  --color-ind-edu: #7e68ae;    --color-ind-edu-text: #56428a;
-  --color-ind-ent: #b07a22;    --color-ind-ent-text: #7a4e0c;
-  --eg-shadow: 0 1px 2px rgb(14 32 40 / 0.06), 0 12px 32px rgb(14 32 40 / 0.08);
+.eg-night {
+  color-scheme: dark;
+  --accent: #2fb0b3;               /* EduGenie teal */
+  --accent-text: #8edcde;
+  --color-deep: #030a16;
+  --color-bg: #061224;             /* deep navy foundation */
+  --color-band: #040c1a;           /* the deepest layer: the story and the close */
+  --color-bg-alt: #081830;
+  --color-surface: #0d2039;
+  --color-surface-2: #122a4a;
+  --color-line: #1e3657;
+  --color-line-soft: #172c48;
+  --color-line-strong: #5a7ea6;
+  --color-ink: #eaf1f9;
+  --color-ink-2: #bccbdd;
+  --color-ink-3: #9db0c6;
+  --color-white: #ffffff;
+  --color-sky: #8edcde;
+  --color-ind-health: #2fb0b3; --color-ind-health-text: #8edcde;
+  --color-ind-gov: #5b94e6;    --color-ind-gov-text: #b0cdf6;
+  --color-ind-edu: #a08dd4;    --color-ind-edu-text: #d2c7f0;
+  --color-ind-ent: #dda94e;    --color-ind-ent-text: #f2d49a;
+  --eg-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  --eg-glass: color-mix(in oklab, var(--color-surface) 78%, transparent);
   color: var(--color-ink);
   background: var(--color-bg);
 }
-/* Logo plates must stay white, not take the dark "white" token. */
-.eg-light .bg-white { background-color: #ffffff; }
 
-/* Deep showcase bands inside the light page: industry stories, catalogue, closing. */
-.eg-light .eg-dark {
-  color-scheme: dark;
-  --accent: #2fb0b3;
-  --accent-text: #8edcde;
-  --color-deep: #0f242c;
-  --color-bg: #142c35;
-  --color-band: #142c35;
-  --color-bg-alt: #183440;
-  --color-surface: #1c3a46;
-  --color-surface-2: #224452;
-  --color-line: #2d5060;
-  --color-line-soft: #24434f;
-  --color-line-strong: #6a909d;
-  --color-ink: #eaf2f3;
-  --color-ink-2: #c3d3d7;
-  --color-ink-3: #9fb6bc;
-  --color-white: #ffffff;
-  --color-sky: #9ad7da;
-  --color-brand-soft: #ffb27a;
-  --color-established: #8fe6bc;
-  --color-integration: #9cc4f2;
-  --color-proposed: #ffb27a;
-  --color-success: #7fe0b0;
-  --color-warning: #ffd27a;
-  --color-error: #ff9aae;
-  --color-ind-health: #2fb0b3; --color-ind-health-text: #8edcde;
-  --color-ind-gov: #6f95d6;    --color-ind-gov-text: #b5c9ee;
-  --color-ind-edu: #a08dd4;    --color-ind-edu-text: #d2c7f0;
-  --color-ind-ent: #dda94e;    --color-ind-ent-text: #f2d49a;
-  --eg-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
-  color: var(--color-ink);
-}
+/* The deepest layer, for the workflow story and the close. */
+.eg-night .eg-dark { background-color: var(--color-band); }
+
+/* Shared EduGenie section header. */
+.eg-night .eg-eyebrow { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.eg-night .eg-h2 { margin-top: 12px; font-size: clamp(1.9rem, 3.8vw, 3rem); line-height: 1.06; letter-spacing: -0.03em; }
+.eg-night .eg-lede { margin-top: 14px; max-width: 40rem; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+
+/* The full module catalogue, behind an explicit "browse" step (the template's collapsed modules section). */
+.eg-night .eg-cat { border-radius: 22px; border: 1px solid var(--color-line); background: var(--color-surface); }
+.eg-night .eg-cat > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px, 3vw, 28px); cursor: pointer; list-style: none; }
+.eg-night .eg-cat > summary::-webkit-details-marker { display: none; }
+.eg-night .eg-cat-t { display: grid; gap: 6px; min-width: 0; }
+.eg-night .eg-cat-t b { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 650; color: var(--color-white); }
+.eg-night .eg-cat-t small { max-width: 44rem; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+.eg-night .eg-cat-btn { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 0; color: var(--color-deep); background: var(--accent-text); }
+.eg-night .eg-cat-btn::before { content: 'Browse ↓'; font-size: var(--text-small); font-weight: 600; }
+.eg-night .eg-cat[open] .eg-cat-btn::before { content: 'Hide ↑'; }
+.eg-night .eg-cat > summary:hover .eg-cat-btn { background: var(--color-white); }
+.eg-night .eg-cat-body { padding: 0 clamp(18px, 3vw, 28px) clamp(18px, 3vw, 28px); }
+@media (max-width: 479px) { .eg-night .eg-cat > summary { flex-direction: column; align-items: flex-start; } }

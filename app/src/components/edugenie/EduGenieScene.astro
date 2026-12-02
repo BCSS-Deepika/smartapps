@@ -3,8 +3,8 @@
    organisations). Decorative: the panel text carries the meaning. Colour comes from --e/--et. */
 import type { IndustryKey } from './engines';
 
-interface Props { industry: IndustryKey }
-const { industry } = Astro.props;
+interface Props { industry: IndustryKey; caption?: boolean }
+const { industry, caption = true } = Astro.props;
 
 const origins = [
   { y: 34, name: 'Uganda' },
@@ -117,7 +117,7 @@ const offices = [
       )
     }
   </svg>
-  <span class="egs-cap">Illustration</span>
+  {caption && <span class="egs-cap">Illustration</span>}
 </div>
 
 <style>
