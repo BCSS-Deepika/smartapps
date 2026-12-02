@@ -78,7 +78,7 @@ const featured = h.demos.find((d) => d.slug === 'access-genie-retail')!;
               class="group relative flex h-full flex-col items-center overflow-hidden rounded-panel border border-line bg-surface/70 p-6 text-center no-underline shadow-card backdrop-blur transition hover:-translate-y-0.5 hover:border-[var(--accent)]"
             >
               <span aria-hidden="true" class="absolute inset-x-0 top-0 h-[3px] bg-[var(--accent)]"></span>
-              <LogoPlate src={p.logo} alt={p.alt} height={40} class={p.round ? '!rounded-full' : ''} />
+              <LogoPlate src={p.logo} alt={p.alt} height={40} />
               <b class="mt-5 block font-display text-card font-semibold text-white">{p.title}</b>
               <span class="mt-2 block text-small text-ink-2">{p.text}</span>
               <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-semibold text-[var(--accent-text)]">

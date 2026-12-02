@@ -9,6 +9,11 @@ export const logoSize: Record<string, [number, number]> = {
   '/logos/blura-saga.webp': [400, 150],
   '/logos/bluvaani.webp': [558, 150],
   '/logos/edugenie.webp': [386, 150],
-  '/logos/garuda.webp': [200, 200],
+  '/logos/garuda.webp': [1000, 408],
+  '/logos/garuda-ecosystem.webp': [1600, 900],
   '/logos/smartcop.svg': [64, 64],
 };
+
+/** Logos drawn for dark backgrounds (their edges fade to transparent), shown without the white plate.
+    garuda.webp is built by scripts/logos/garuda.cjs. */
+export const onDark = new Set(['/logos/garuda.webp']);

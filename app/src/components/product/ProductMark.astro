@@ -1,5 +1,5 @@
 ---
-/* A product's mark: its logo on a white plate, or, for products without a logo, the line icon
+/* A product's mark: its logo (on a white plate unless drawn for dark), or, for products without a logo, the line icon
    from the live site inside an accent-tinted disc. */
 import { bySlug } from '@/data/products';
 import { accentStyle } from '@/lib/accent';
@@ -14,7 +14,7 @@ interface Props {
 const { slug, size = 36, class: cls = '' } = Astro.props;
 const p = bySlug(slug);
 const svg = (marks as Record<string, string>)[slug];
-const round = slug === 'garuda' || slug === 'smartcop';
+const round = slug === 'smartcop';
 ---
 
 {p.logo ? (

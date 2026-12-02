@@ -1,11 +1,15 @@
 ---
-import { logoSize } from '@/lib/logos';
-/* Product logos are drawn for white backgrounds, so they always sit on a white plate. */
+import { logoSize, onDark } from '@/lib/logos';
+/* Product logos are drawn for white backgrounds, so they sit on a white plate; the few drawn for
+   dark backgrounds (logos.ts: onDark) sit directly on the surface. */
 interface Props { src: string; alt: string; height?: number; class?: string }
-const { src, alt, height = 40, class: cls = '' } = Astro.props;
+const { src, alt, height: logo = 40, class: cls = '' } = Astro.props;
+const bare = onDark.has(src);
+// A logo without a plate takes the plate's padding (py-2) as height, so every mark fills the same box.
+const height = bare ? logo + 16 : logo;
 const [w, h] = logoSize[src] ?? [height, height];
 const width = Math.round((w / h) * height);
 ---
-<span class={`inline-flex items-center justify-center rounded-[12px] bg-white px-3 py-2 ${cls}`}>
+<span class={`inline-flex items-center justify-center ${bare ? '' : 'rounded-[12px] bg-white px-3 py-2'} ${cls}`}>
   <img src={src} alt={alt} width={width} height={height} style={`height:${height}px; width:${width}px`} class="max-w-full object-contain" loading="lazy" decoding="async" />
 </span>
