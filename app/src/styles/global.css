@@ -1,9 +1,14 @@
 @import 'tailwindcss';
 
 /* =====================================================================
-   SmartApps 2.0 design tokens · Deep Ocean (dark only)
-   Source: the live site's palette-deep-ocean block (PR 3) and its
-   type and spacing tokens. Every page uses these and nothing else.
+   SmartApps 2.0 design tokens · Blue Cloud (dark only)
+   Colours follow bluecloudsoftech.com (its Elementor kit): near-black
+   #060606, white headings, #A7AABB text, rust #A93E17 and royal blue
+   #15399A, used together as a rust-to-blue gradient. The exact rust and
+   blue are for fills, glows and large type; brand-soft and sky are their
+   tints for small text on dark. Every page uses these and nothing else.
+   Checked: text >= 6.9:1 and line-strong >= 3.5:1 on every surface;
+   white on brand 6.2:1.
    ===================================================================== */
 
 @font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
@@ -21,29 +26,29 @@
   --color-*: initial;
 
   /* surfaces, darkest to lightest */
-  --color-deep: #040b15;      /* hero and closing bands */
-  --color-bg: #06101c;        /* page */
-  --color-band: #081525;      /* feature band */
-  --color-bg-alt: #0a1726;    /* alternate band, inputs */
-  --color-surface: #0e1e31;   /* cards */
-  --color-surface-2: #13263d; /* raised, table header */
-  --color-line: #213751;
-  --color-line-soft: #1a2e46;
-  --color-line-strong: #466c97; /* 3:1 non-text contrast (WCAG 1.4.11) for form fields and bordered controls */
+  --color-deep: #030303;      /* hero and closing bands */
+  --color-bg: #060606;        /* page (Blue Cloud background) */
+  --color-band: #0a0a0b;      /* feature band */
+  --color-bg-alt: #0e0e10;    /* alternate band, inputs */
+  --color-surface: #131316;   /* cards */
+  --color-surface-2: #1b1b1f; /* raised, table header */
+  --color-line: #26262b;
+  --color-line-soft: #1c1c20;
+  --color-line-strong: #6e7080; /* 3:1 non-text contrast (WCAG 1.4.11) for form fields and bordered controls */
 
   /* text */
-  --color-ink: #eaf1f9;
-  --color-ink-2: #bccbdd;
-  --color-ink-3: #9db0c6;
+  --color-ink: #f2f3f7;
+  --color-ink-2: #c2c4d0;
+  --color-ink-3: #a7aabb;     /* Blue Cloud body text */
   --color-white: #ffffff;
 
-  /* brand: Blue Cloud orange is the only call-to-action colour */
-  --color-brand: #f58120;
-  --color-brand-hover: #ff9a45;
-  --color-brand-soft: #ffb27a;
-  --color-brand-ink: #040b15;
-  --color-cloud: #2070b3;     /* Blue Cloud blue */
-  --color-sky: #8cc2f5;       /* links and info on dark */
+  /* brand: Blue Cloud rust is the call-to-action colour, with its royal blue in the brand gradient */
+  --color-brand: #a93e17;
+  --color-brand-hover: #c04a1e;
+  --color-brand-soft: #f08a5d; /* rust tint for eyebrows, stats and words on dark */
+  --color-brand-ink: #ffffff;  /* text on brand fills */
+  --color-cloud: #15399a;     /* Blue Cloud royal blue: fills, glows, gradients */
+  --color-sky: #93abf2;       /* blue tint for links and info on dark */
 
   /* product accents, from each product's logo */
   --color-ag: #f58120;
@@ -120,7 +125,7 @@
   --radius-panel: 22px;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 26px rgba(0, 0, 0, 0.28);
   --shadow-raised: 0 2px 6px rgba(0, 0, 0, 0.4), 0 22px 56px rgba(0, 0, 0, 0.42);
-  --shadow-brand: 0 4px 16px rgba(245, 129, 32, 0.28);
+  --shadow-brand: 0 4px 18px rgba(169, 62, 23, 0.38);
 
   /* layout */
   --container-page: 1280px;
@@ -150,7 +155,7 @@
   p { text-wrap: pretty; }
   a { color: var(--color-sky); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--color-brand-soft); outline-offset: 2px; border-radius: 4px; }
-  ::selection { background: rgba(245, 129, 32, 0.35); color: var(--color-white); }
+  ::selection { background: rgba(169, 62, 23, 0.6); color: var(--color-white); }
   img, svg, video { max-width: 100%; }
   [hidden] { display: none !important; }
 }
@@ -167,6 +172,17 @@
 }
 @utility section-y {
   padding-block: var(--section-y);
+}
+/* The Blue Cloud gradient, rust to royal blue: on fills (white text reads on both ends) and,
+   with the tints, on words. */
+@utility bg-brand-grad {
+  background-image: linear-gradient(90deg, var(--color-brand), var(--color-cloud));
+}
+@utility text-grad {
+  background-image: linear-gradient(90deg, var(--color-brand-soft), var(--color-sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 @utility eyebrow {
   font-family: var(--font-mono);

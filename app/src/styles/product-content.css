@@ -1,6 +1,6 @@
 /*
  * Product page content. The sections that differ page to page are kept as clean HTML from the
- * live pages (see scripts/migrate/extract_products.py); this sheet draws them with the Deep Ocean
+ * live pages (see scripts/migrate/extract_products.py); this sheet draws them with the Blue Cloud
  * tokens. Everything is scoped to .pc so it never leaks into the shared components.
  * --c / --ct are the accent and its readable tint; data-acc switches them per element.
  */

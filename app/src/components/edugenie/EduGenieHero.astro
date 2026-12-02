@@ -36,7 +36,7 @@ const last = hero.statement.length - 1;
       <p class="eyebrow" data-reveal style="--d: 1">{hero.tag}</p>
       <h1 data-reveal style="--d: 2">
         <span class="sr-only">{hero.h1}: </span>
-        {hero.statement.map((line, i) => <span class={i === last ? 'eg-grad' : ''}>{line}</span>)}
+        {hero.statement.map((line, i) => <span class={i === last ? 'text-grad' : ''}>{line}</span>)}
       </h1>
       <p class="eg-body" data-reveal style="--d: 3">{hero.lede}</p>
       <div class="egh-act" data-reveal style="--d: 4">
@@ -65,7 +65,7 @@ const last = hero.statement.length - 1;
   .egh-logo { width: clamp(168px, 16vw, 210px); height: auto; margin-bottom: 4px; }
   .egh h1 { font-size: clamp(2.4rem, 4.9vw, 4.4rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--color-white); }
   .egh h1 > span:not(.sr-only) { display: block; }
-  .egh h1 .eg-grad { padding-bottom: 0.08em; }
+  .egh h1 .text-grad { padding-bottom: 0.08em; }
   .egh-act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
   .egh-for { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); }
   .egh-for a { display: inline-flex; align-items: center; min-height: 32px; color: var(--color-ink-2); text-decoration: none; transition: color 0.2s; }
