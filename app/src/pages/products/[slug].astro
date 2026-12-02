@@ -241,6 +241,15 @@ const dark = (on: boolean) => (themed && on ? 'eg-dark' : '');
               }, true);
             })();
           </script>
+
+<script is:inline>
+  (function () {
+    if (location.pathname.replace(/\\/$/, '') !== '/products/edugenie') return;
+    if (/^#(m-|modules$|catalogue$)/.test(location.hash)) {
+      location.replace('/products/edugenie/modules/' + location.hash);
+    }
+  })();
+</script>
         </Section>
         ) : (
         <Section id="modules" tone={tones[i]} rule title="Modules" class={dark(s.theme === 'dark')}>
