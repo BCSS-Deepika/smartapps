@@ -1,6 +1,7 @@
 ---
 /* EduGenie: a campus ERP screen: attendance and timetable widgets, a student profile, the fee and result
    summary, and a campus map. Mock data only. 16:10, inside the slanted frame's safe area. */
+import Media from './Media.astro';
 ---
 <svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img"
   aria-label="EduGenie illustration: a campus ERP screen with attendance, a timetable, a student profile, fees and results, and a campus map">
@@ -34,8 +35,7 @@
   </g>
   <!-- student profile -->
   <rect class="pn" x="44" y="97" width="104" height="48" rx="5" />
-  <circle class="w20" cx="62" cy="114" r="9" />
-  <circle class="lb" cx="62" cy="111" r="3.2" /><path class="lb" d="M56 120 a6 5 0 0 1 12 0 z" />
+  <Media x={52} y={104} width={20} height={20} slot="edu-campus" kind="photo" radius={10} tint={0.25} />
   <text class="tx th" x="76" y="112" font-size="8">Student</text>
   <text class="td" x="76" y="122" font-size="7">Grade 10 · B</text>
   <text class="td" x="52" y="138" font-size="7">ID 2024-0137</text>

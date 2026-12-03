@@ -1,6 +1,7 @@
 ---
 /* Blura SAGA: a social-listening view: a sentiment donut, the mentions trend, a hashtag cloud and a risk
    alert, with platform-neutral source icons. Mock data only. 16:10, inside the slanted frame's safe area. */
+import Media from './Media.astro';
 ---
 <svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img"
   aria-label="Blura SAGA illustration: a sentiment donut, a rising mentions trend, a hashtag cloud and a risk alert card">
@@ -23,13 +24,13 @@
   <path class="slb" d="M162 98 L176 88 L190 92 L204 78 L218 82 L232 60 L246 50 L254 40" stroke-width="1.8" />
   <circle class="o pulse" cx="254" cy="40" r="3.5" />
   <text class="tx th" x="198" y="45" font-size="11">48.2K</text>
-  <!-- hashtag cloud -->
-  <text class="tx th" x="48" y="132" font-size="12">#traffic</text>
-  <text class="o th" x="104" y="130" font-size="10">rumour</text>
-  <text class="lb" x="150" y="131" font-size="9">#water</text>
-  <text class="td" x="44" y="146" font-size="8">#outage</text>
-  <text class="lb th" x="86" y="147" font-size="10">#civic</text>
-  <text class="td" x="124" y="146" font-size="8">#exam</text>
+  <!-- posts: two cards, each with its picture and tag -->
+  <rect class="pn" x="44" y="116" width="68" height="44" rx="5" />
+  <Media x={48} y={120} width={60} height={25} slot="saga-posts" n={1} kind="photo" radius={3} />
+  <text class="tx th" x="48" y="155" font-size="8">#traffic</text>
+  <rect class="pn" x="116" y="116" width="68" height="44" rx="5" />
+  <Media x={120} y={120} width={60} height={25} slot="saga-posts" n={2} kind="photo" radius={3} />
+  <text class="o th" x="120" y="155" font-size="8">rumour</text>
   <!-- risk alert -->
   <rect class="pn" x="190" y="120" width="76" height="44" rx="6" />
   <rect class="o" x="190" y="120" width="3" height="44" />

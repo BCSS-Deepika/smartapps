@@ -2,12 +2,14 @@
 /* GARUDA: a command-centre view: a generic state outline with incident markers, the module tiles (case
    management, intelligence, women safety, enforcement) and the graph joining them to GARUDA.
    The outline is invented, not a real state. 16:10, inside the slanted frame's safe area. */
+import Media from './Media.astro';
 ---
 <svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img"
   aria-label="GARUDA illustration: a command-centre map with incident markers, linked to case management, intelligence, women safety and enforcement modules">
   <rect class="bg" width="320" height="200" />
   <!-- map -->
   <rect class="pn" x="56" y="12" width="118" height="126" rx="6" />
+  <Media x={56} y={12} width={118} height={126} slot="garuda-ops" kind="photo" radius={6} tint={0.6} />
   <text class="td" x="64" y="25" font-size="7.5">COMMAND VIEW</text>
   <path class="w05 sw2" stroke-width="1"
     d="M86 38 L112 32 L132 42 L150 40 L160 58 L154 78 L162 96 L148 116 L126 124 L110 118 L94 128 L78 112 L80 92 L70 76 L76 56 Z" />

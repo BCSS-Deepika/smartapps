@@ -1,0 +1,35 @@
+---
+/* A photo or a looping video placed in an illustration's SVG coordinates, under its overlays (draw the
+   overlays after this). A navy tint ties every source to the palette. Videos are muted and preload
+   nothing; the homepage script plays them only while in view, and never with reduced motion (the
+   poster shows instead). The media is decorative: the illustration's aria-label describes the scene. */
+import { photo, video } from '@/lib/media';
+
+interface Props {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  slot: string;
+  n?: number;
+  kind: 'video' | 'photo';
+  radius?: number;
+  /** How strongly the navy tint covers the media (0 to 1). */
+  tint?: number;
+}
+const { x, y, width, height, slot, n, kind, radius = 0, tint = 0.38 } = Astro.props;
+const v = kind === 'video' ? video(slot, n) : null;
+const p = kind === 'photo' ? photo(slot, n) : null;
+---
+<foreignObject x={x} y={y} width={width} height={height}>
+  <div class="ill-media" style={`border-radius:${radius}px; --tint:${tint}`} aria-hidden="true">
+    {v && (
+      <video class="ill-video" muted loop playsinline preload="none" poster={v.poster.file}
+        width={v.poster.width} height={v.poster.height}>
+        <source src={v.webm} type="video/webm" />
+        <source src={v.mp4} type="video/mp4" />
+      </video>
+    )}
+    {p && <img src={p.file} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />}
+  </div>
+</foreignObject>
