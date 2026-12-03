@@ -297,6 +297,21 @@
   .ill .scan { animation: ill-scan 4.5s linear infinite; }
   .ill .flow { stroke-dasharray: 4 6; animation: ill-flow 1.6s linear infinite; }
 }
+/* Sample media inside the illustrations (Media.astro): a muted, navy-tinted feed so every source
+   matches the palette and none reads as raw stock. */
+@layer components {
+  .ill-media { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--color-navy-deep); }
+  .ill-media video,
+  .ill-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.35) contrast(1.06) brightness(1); }
+  .ill-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(150deg, var(--color-navy), color-mix(in oklab, var(--color-blue) 55%, var(--color-navy)));
+    mix-blend-mode: multiply;
+    opacity: calc(0.15 + 0.6 * var(--tint, 0.38));
+  }
+}
 @keyframes ill-pulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
 @keyframes ill-scan { from { transform: translateY(0); } to { transform: translateY(var(--scan, 100px)); } }
 @keyframes ill-flow { to { stroke-dashoffset: -20; } }

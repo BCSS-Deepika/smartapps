@@ -1,6 +1,7 @@
 ---
 /* "Built to work where it matters": the four platforms feeding one operations screen. Mock data only.
    900x560, drawn so the sources sit right of the slanted left edge. */
+import Media from './Media.astro';
 ---
 <svg class="ill" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" role="img"
   aria-label="Illustration of one operations screen fed by Access Genie video, Blura SAGA signals, EduGenie records and GARUDA cases, showing a map, live feeds, alerts and a trend">
@@ -45,9 +46,9 @@
   <circle class="lb" cx="550" cy="200" r="5" />
   <!-- live feeds -->
   <g>
-    <rect class="w10" x="636" y="124" width="112" height="66" rx="6" />
+    <Media x={636} y={124} width={112} height={66} slot="ops-cams" n={1} kind="video" radius={6} />
     <rect class="so" x="676" y="140" width="34" height="40" rx="2" stroke-width="1.6" />
-    <rect class="w10" x="756" y="124" width="98" height="66" rx="6" />
+    <Media x={756} y={124} width={98} height={66} slot="ops-cams" n={2} kind="video" radius={6} />
     <rect class="slb" x="772" y="150" width="62" height="28" rx="2" stroke-width="1.6" />
     <text class="td" x="640" y="208" font-size="13">CAM 04 · CAM 12</text>
   </g>

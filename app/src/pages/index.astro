@@ -378,6 +378,21 @@ const waves = Array.from({ length: 26 }, (_, i) => {
 </style>
 
 <script>
+  /* Sample video in the illustrations plays only while on screen, and never with reduced motion: the
+     poster frame shows instead. preload="none" means nothing downloads until a video first plays. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }),
+      { threshold: 0.25 },
+    );
+    document.querySelectorAll<HTMLVideoElement>('video.ill-video').forEach((v) => vio.observe(v));
+  }
+
   /* Sections ease in as they reach the viewport. Without the script, or with reduced motion, they simply show. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const items = document.querySelectorAll<HTMLElement>('[data-reveal]');

@@ -2,6 +2,7 @@
 /* The hero: a layered intelligence view on a navy-to-blue ground. A map grid with connected, pulsing nodes; a CCTV frame with a
    detection box; an alert chip; and a sentiment sparkline. Mock data only. 600x640, drawn so the
    important layers sit right of the slanted left edge. */
+import Media from './Media.astro';
 ---
 <svg class="ill" viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" role="img"
   aria-label="Illustration of the SmartApps intelligence view: a map with connected sites, a camera feed detecting a vehicle, a crowd-density alert and a sentiment trend">
@@ -33,11 +34,7 @@
   <!-- CCTV feed with a detection box -->
   <rect class="pn" x="262" y="96" width="290" height="176" rx="10" />
   <g clip-path="url(#hero-feed)">
-    <path class="sw" d="M262 272 L380 180 L440 180 L552 272 M410 180 V272 M262 180 H552" />
-    <rect class="w05" x="280" y="118" width="60" height="62" />
-    <rect class="w05" x="478" y="110" width="60" height="70" />
-    <rect class="w20" x="392" y="206" width="96" height="36" rx="8" />
-    <rect class="w10" x="406" y="192" width="66" height="20" rx="6" />
+    <Media x={262} y={96} width={290} height={176} slot="hero-feed" kind="video" radius={10} />
     <rect class="slb" x="382" y="182" width="116" height="70" rx="3" stroke-width="2" />
     <rect class="lb" x="382" y="164" width="96" height="18" rx="3" />
     <text class="tn" x="389" y="177" font-size="11">VEHICLE 0.94</text>

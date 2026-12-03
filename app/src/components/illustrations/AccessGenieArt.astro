@@ -1,6 +1,7 @@
 ---
 /* Access Genie: a live camera feed with detection boxes (person, vehicle, ANPR plate), the event
    timeline beneath it, and the devices that feed it. 16:10, content inside the slanted frame's safe area. */
+import Media from './Media.astro';
 ---
 <svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img"
   aria-label="Access Genie illustration: a live camera feed detecting a person, a vehicle and its number plate, with an event timeline and connected devices">
@@ -11,24 +12,16 @@
   <!-- feed -->
   <rect class="pn" x="62" y="14" width="200" height="104" rx="6" />
   <g clip-path="url(#ag-feed)">
-    <path class="sw" d="M62 118 L140 66 L184 66 L262 118 M162 66 L162 118" />
-    <rect class="w05" x="70" y="30" width="34" height="36" />
-    <rect class="w05" x="214" y="26" width="40" height="40" />
-    <path class="sw" d="M62 66 H262" />
+    <Media x={62} y={14} width={200} height={104} slot="ag-feed" kind="video" radius={6} />
     <!-- person -->
-    <circle class="w20" cx="104" cy="72" r="5" />
-    <rect class="w20" x="98" y="78" width="12" height="22" rx="4" />
     <rect class="so" x="93" y="63" width="22" height="42" rx="2" stroke-width="1.5" />
     <rect class="o" x="93" y="53" width="50" height="10" rx="2" />
     <text class="tn" x="96" y="60.5" font-size="7">PERSON .96</text>
     <!-- vehicle -->
-    <rect class="w20" x="166" y="80" width="58" height="22" rx="5" />
-    <rect class="w10" x="174" y="72" width="40" height="12" rx="4" />
     <rect class="slb" x="160" y="68" width="70" height="40" rx="2" stroke-width="1.5" />
     <rect class="lb" x="160" y="58" width="52" height="10" rx="2" />
     <text class="tn" x="163" y="65.5" font-size="7">VEHICLE .94</text>
     <!-- ANPR plate -->
-    <rect class="p" x="182" y="94" width="26" height="7" rx="1" />
     <rect class="so" x="179" y="91" width="32" height="13" rx="2" stroke-width="1.2" />
     <rect class="scan o" x="62" y="14" width="200" height="1.5" opacity="0.55" style="--scan: 102px" />
   </g>
