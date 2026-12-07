@@ -1,13 +1,12 @@
 ---
-/* The homepage, in the editorial system: warm off-white and deep navy bands alternate. The hero carries
-   the SMARTAPPS identity and the positioning beside an architectural photograph; then the four
+/* The homepage, in the editorial system: warm off-white and deep navy bands alternate. The hero centres
+   the SMARTAPPS identity and the tagline over the AI platform artwork; then the four
    platforms, the sectors, the technology, the work in action, and a closing call to action. The depth
    lives on the product pages and on About, Workflows, Technology, Industries, Demonstrations and Contact. */
 import MainLayout from '@/layouts/MainLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
-import HeroArt from '@/components/illustrations/HeroArt.astro';
 import AccessGenieArt from '@/components/illustrations/AccessGenieArt.astro';
 import SagaArt from '@/components/illustrations/SagaArt.astro';
 import EduGenieArt from '@/components/illustrations/EduGenieArt.astro';
@@ -64,27 +63,25 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     })();
   </script>
 
-  <!-- ========== Hero (paper): SMARTAPPS and the positioning, an architectural photograph on the right ========== -->
-  <section id="top" data-title="SmartApps" class="paper relative flex flex-col overflow-hidden lg:block">
-    <div class="hero-photo order-2 lg:order-none">
-      <HeroArt />
-    </div>
-    <div class="wrap relative order-1 lg:order-none">
-      <div class="flex max-w-[640px] lg:min-h-[clamp(520px,calc(100svh-var(--nav-h)-40px),720px)] flex-col justify-center py-[clamp(48px,7vw,88px)]" data-reveal>
-        <p class="ed-eyebrow">AI-powered platforms • Built for real-world impact</p>
-        <h1 class="mt-6 font-display text-[clamp(3.25rem,8.4vw,6.75rem)] font-bold leading-[0.92] tracking-[-0.03em]">
-          SMART<span class="apps-grad">APPS</span>
-        </h1>
-        <p class="mt-6 font-display text-[clamp(1.875rem,3.6vw,3rem)] font-bold leading-[1.06] tracking-[-0.02em] text-paper-ink">
-          Intelligence that<br />moves the <span class="text-orange-ink">real world.</span>
-        </p>
-        <p class="mt-5 max-w-[34rem] text-lede text-ink-2">
-          Enterprise AI for public safety, digital intelligence, education and connected operations.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <Button href="/#platforms" icon="arrow-right">Explore our platforms</Button>
-          <Button href="/contact/" variant="secondary">Talk to our team</Button>
-        </div>
+  <!-- ========== Hero (navy): SMARTAPPS and the tagline centred over the AI platform artwork ========== -->
+  <section id="top" data-title="SmartApps" class="hero-ai relative flex flex-col overflow-hidden bg-navy-deep text-[#fff]">
+    <img class="hero-ai__img" src="/hero/ai-platform.webp"
+      srcset="/hero/ai-platform-960.webp 960w, /hero/ai-platform.webp 1672w" sizes="(min-width: 1024px) 1672px, 100vw"
+      width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
+    <div class="hero-ai__scrim" aria-hidden="true"></div>
+    <div class="wrap relative flex flex-col items-center pt-[clamp(40px,6.5vw,76px)] text-center" data-reveal>
+      <h1 class="font-display text-[clamp(3rem,7.6vw,6.25rem)] font-bold leading-[0.92] tracking-[-0.03em] text-[#fff]">
+        SMART<span class="apps-grad">APPS</span>
+      </h1>
+      <p class="mt-4 font-display text-[clamp(1.5rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#fff]">
+        Building AI that <span class="text-orange">matters.</span>
+      </p>
+      <p class="mt-4 max-w-[36rem] text-[1.0625rem] leading-relaxed text-[#c9d3e1]">
+        Enterprise AI for public safety, digital intelligence, education and connected operations.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button href="/#platforms" icon="arrow-right">Explore our platforms</Button>
+        <Button href="/contact/" variant="secondary">Talk to our team</Button>
       </div>
     </div>
   </section>
@@ -280,20 +277,39 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     color: transparent;
   }
 
-  /* ---------- Hero illustration: the right of the band behind a slanted left edge; on phones it
-     follows the text at its own proportions, so nothing in it is cropped ---------- */
-  .hero-photo {
-    position: relative;
-    aspect-ratio: 600 / 640;
-    overflow: hidden;
+  /* ---------- Hero: the artwork fills the band on wide screens, the title sits in the open sky above
+     the platform; on phones the title comes first and the artwork follows at its own proportions ---------- */
+  .hero-ai__img {
+    order: 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: -6%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  }
+  .hero-ai__scrim {
+    display: none;
   }
   @media (min-width: 1024px) {
-    .hero-photo {
+    .hero-ai {
+      min-height: clamp(560px, calc(100svh - var(--nav-h)), 900px);
+    }
+    .hero-ai__img {
       position: absolute;
-      inset: 0 0 0 auto;
-      width: 50%;
-      aspect-ratio: auto;
-      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+      inset: 0;
+      height: 100%;
+      margin: 0;
+      object-fit: cover;
+      object-position: 50% 100%;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .hero-ai__scrim {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 46% 38% at 50% 22%, rgba(11, 23, 37, 0.72), rgba(11, 23, 37, 0) 100%);
     }
   }
 
