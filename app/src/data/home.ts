@@ -7,7 +7,7 @@ import type { Accent, Maturity } from '@/types/product';
 
 // The homepage copy below is the approved wording from the homepage redesign brief.
 
-/** Our platforms: each with its logo drawn for the navy band, its illustration
+/** Our platforms: each with its logo (shown on a neutral tile), its illustration
     (src/components/illustrations) and the brief's line. */
 export const platforms: {
   slug: string;
@@ -44,7 +44,7 @@ export const platforms: {
   },
   {
     slug: 'garuda',
-    logo: '/logos/garuda.webp',
+    logo: '/logos/garuda-tile.webp',
     alt: 'GARUDA',
     logoH: 66,
     text: 'Cases, intelligence and field response for police, from first alert to closed case.',
