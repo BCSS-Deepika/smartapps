@@ -11,7 +11,7 @@ import AccessGenieArt from '@/components/illustrations/AccessGenieArt.astro';
 import SagaArt from '@/components/illustrations/SagaArt.astro';
 import EduGenieArt from '@/components/illustrations/EduGenieArt.astro';
 import GarudaArt from '@/components/illustrations/GarudaArt.astro';
-import OperationsArt from '@/components/illustrations/OperationsArt.astro';
+import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
 import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
 
@@ -197,23 +197,27 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     </div>
   </section>
 
-  <!-- ========== In action (paper): the text beside the artwork, framed like the platform cards ========== -->
+  <!-- ========== In action (paper): from signal to action, the workflow in a dark warm panel ========== -->
   <section id="in-action" data-title="In action" class="paper section-y">
-    <div class="wrap grid items-center gap-[clamp(32px,4vw,56px)] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
-      <div data-reveal>
-        <p class="ed-eyebrow"><span class="ed-num">04</span> In action</p>
-        <h2 class="ed-title">Built to work<br />where it matters.</h2>
-        <p class="mt-5 text-lede text-ink-2">
-          Deployed in complex, high-impact environments to support safer communities, efficient
-          governance and smarter institutions.
-        </p>
-        <a href="#cta" class="ed-next ed-next--paper">
-          <span>Have a workflow like this one?</span>
-          <b>Talk to our team <Icon name="arrow-right" size={16} /></b>
-        </a>
+    <div class="wrap">
+      <div class="action-head" data-reveal>
+        <div>
+          <p class="ed-eyebrow"><span class="ed-num">04</span> In action</p>
+          <h2 class="ed-title">From signal to action.</h2>
+        </div>
+        <div>
+          <p class="text-lede text-ink-2">
+            SMARTAPPS helps teams review signals as they arrive, coordinate the response, and keep a
+            clear record of every outcome.
+          </p>
+          <a href="#cta" class="ed-next ed-next--paper">
+            <span>Have a workflow like this one?</span>
+            <b>Talk to our team <Icon name="arrow-right" size={16} /></b>
+          </a>
+        </div>
       </div>
-      <div class="ill-frame action-frame" data-reveal>
-        <OperationsArt />
+      <div class="action-flow" data-reveal>
+        <SignalWorkflow />
       </div>
     </div>
   </section>
@@ -550,14 +554,22 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     }
   }
 
-  /* ---------- In action: a wide illustration from the right edge, behind a slanted left edge ---------- */
-  .action-frame {
-    aspect-ratio: 900 / 560;
+  /* ---------- In action: the heading and copy, then the workflow panel at full width ---------- */
+  .action-head {
+    display: grid;
+    gap: 20px 64px;
   }
-  .action-frame :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
+  .action-head .text-lede {
+    max-width: 34rem;
+  }
+  .action-flow {
+    margin-top: clamp(32px, 4vw, 52px);
+  }
+  @media (min-width: 1024px) {
+    .action-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
   }
 
   /* ---------- Reveal on scroll: only once the script has marked the page, and never with reduced motion ---------- */

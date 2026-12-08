@@ -1,0 +1,202 @@
+---
+/* From signal to action: four steps (Signal, Review, Action, Outcome) on a dark, warm panel,
+   joined by one continuous line. A row on wide screens, a stacked list in order below 900px.
+   Colours are literal because the panel sits inside a `paper` section, which remaps the ink tokens:
+   charcoal, ivory, rust, muted brass and a restrained sage, with no blue. */
+const steps = [
+  {
+    name: 'Signal',
+    text: 'An alert or operational signal is received.',
+    // A waveform rising into an alert marker.
+    icon: `<path class="sw-wave" d="M10 58h12l5-10 6 22 7-34 7 40 6-24 5 6h8"/>
+      <circle cx="72" cy="58" r="9" class="sw-halo"/><circle cx="72" cy="58" r="4.5" class="sw-rust-f"/>
+      <path d="M72 49V38" class="sw-rust-s"/>
+      <path d="M72 14 86 37H58z" class="sw-rust-f"/><path d="M72 22v7" class="sw-ivory-s"/><circle cx="72" cy="32.5" r="1.6" class="sw-ivory-f"/>`,
+  },
+  {
+    name: 'Review',
+    text: 'The relevant information is assessed and verified.',
+    // A record under a magnifying glass.
+    icon: `<rect x="14" y="12" width="52" height="68" rx="7" class="sw-sheet"/>
+      <rect x="22" y="22" width="36" height="24" rx="3" class="sw-map"/>
+      <path d="M38 30h10v9H36z" class="sw-rust-f" opacity=".85"/>
+      <path d="M22 56h30M22 64h22" class="sw-line"/><rect x="48" y="61" width="12" height="6" rx="2" class="sw-rust-f"/>
+      <circle cx="58" cy="44" r="15" class="sw-lens"/>
+      <path d="m69 55 13 13" class="sw-handle"/>`,
+  },
+  {
+    name: 'Action',
+    text: 'A task is routed to the right team or field unit.',
+    // A route on a map to a pinned location, with the assigned task below.
+    icon: `<rect x="10" y="12" width="76" height="72" rx="8" class="sw-map"/>
+      <path d="M10 40 46 24l40 10M30 12l8 72M58 12l-6 72" class="sw-street"/>
+      <path d="M62 52 86 46v20H66z" class="sw-sage-f"/>
+      <path d="M22 70c10-2 14-14 24-18s14-8 16-14" class="sw-route"/>
+      <path d="M62 14c-7 0-12 5-12 12 0 9 12 20 12 20s12-11 12-20c0-7-5-12-12-12z" class="sw-rust-f"/>
+      <circle cx="62" cy="26" r="4.5" class="sw-ivory-f"/>
+      <circle cx="22" cy="70" r="4" class="sw-brass-f"/>`,
+  },
+  {
+    name: 'Outcome',
+    text: 'The response is recorded and confirmed.',
+    // A closed record with a confirmed check.
+    icon: `<path d="M18 10h40l20 20v56H18z" class="sw-sheet"/><path d="M58 10v20h20" class="sw-fold"/>
+      <circle cx="48" cy="40" r="14" class="sw-sage-f"/><path d="m41 40 5 5 9-10" class="sw-check"/>
+      <path d="M30 64h36M30 72h28" class="sw-line"/>`,
+  },
+];
+---
+
+<div class="sw-panel">
+  <ol class="sw-steps" aria-label="From signal to outcome, in four steps">
+    {
+      steps.map((s, i) => (
+        <li class="sw-step" style={`--i: ${i}`}>
+          <span class="sw-card" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} />
+          </span>
+          <span class="sw-copy">
+            <span class="sw-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="sw-name">{s.name}</h3>
+            <p class="sw-text">{s.text}</p>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .sw-panel {
+    --sw-charcoal: #1d1815;
+    --sw-ivory: #f3ebdd;
+    --sw-rust: #c4552a;
+    --sw-brass: #c6a15b;
+    --sw-sage: #7d9470;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4vw, 56px);
+    border-radius: 20px;
+    background:
+      radial-gradient(70% 90% at 30% 0%, rgba(198, 161, 91, 0.1), transparent 65%),
+      var(--sw-charcoal);
+    color: var(--sw-ivory);
+  }
+
+  .sw-steps {
+    position: relative;
+    display: grid;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The one continuous line: down the cards' centres when stacked, across them in a row. */
+  .sw-steps::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--card) / 2 - 1px);
+    top: calc(var(--card) / 2);
+    bottom: calc(var(--card) / 2);
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--sw-rust), var(--sw-brass) 55%, var(--sw-sage));
+    box-shadow: 0 0 12px rgba(198, 161, 91, 0.45);
+  }
+  .sw-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--card) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+  .sw-steps { --card: 76px; }
+
+  .sw-card {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--card);
+    aspect-ratio: 1;
+    border-radius: 18px;
+    background: var(--sw-ivory);
+    box-shadow: 0 0 0 6px var(--sw-charcoal), 0 14px 28px rgba(0, 0, 0, 0.35);
+  }
+  .sw-card svg {
+    width: 78%;
+    height: 78%;
+  }
+
+  .sw-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--sw-brass);
+  }
+  .sw-name {
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--sw-ivory);
+  }
+  .sw-text {
+    margin-top: 6px;
+    max-width: 30ch;
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: rgba(243, 235, 221, 0.78);
+  }
+
+  @media (min-width: 900px) {
+    .sw-steps {
+      --card: clamp(108px, 11vw, 148px);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 40px);
+    }
+    .sw-steps::before {
+      left: 12.5%;
+      right: 12.5%;
+      top: calc(var(--card) / 2 - 1px);
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--sw-rust), var(--sw-brass) 55%, var(--sw-sage));
+    }
+    .sw-step {
+      grid-template-columns: none;
+      justify-items: center;
+      align-content: start;
+      gap: 22px;
+      text-align: center;
+    }
+    .sw-card { border-radius: 22px; }
+    .sw-text { margin-inline: auto; }
+  }
+
+  /* Icon parts */
+  .sw-card :global(.sw-wave) { stroke: #8a6f52; stroke-width: 3.5; }
+  .sw-card :global(.sw-halo) { fill: rgba(196, 85, 42, 0.18); }
+  .sw-card :global(.sw-rust-f) { fill: var(--sw-rust); }
+  .sw-card :global(.sw-rust-s) { stroke: var(--sw-rust); stroke-width: 3; }
+  .sw-card :global(.sw-ivory-f) { fill: var(--sw-ivory); }
+  .sw-card :global(.sw-ivory-s) { stroke: var(--sw-ivory); stroke-width: 3.5; }
+  .sw-card :global(.sw-brass-f) { fill: var(--sw-brass); }
+  .sw-card :global(.sw-sage-f) { fill: var(--sw-sage); }
+  .sw-card :global(.sw-sheet) { fill: #fffaf1; stroke: #cbbca4; stroke-width: 2; }
+  .sw-card :global(.sw-fold) { fill: #e6d9c4; stroke: #cbbca4; stroke-width: 2; }
+  .sw-card :global(.sw-map) { fill: #ddd0bb; }
+  .sw-card :global(.sw-street) { stroke: #f6efe3; stroke-width: 4; }
+  .sw-card :global(.sw-route) { stroke: var(--sw-brass); stroke-width: 3.5; stroke-dasharray: 2 6; }
+  .sw-card :global(.sw-line) { stroke: #bfae94; stroke-width: 4; }
+  .sw-card :global(.sw-lens) { fill: rgba(255, 250, 241, 0.35); stroke: var(--sw-brass); stroke-width: 5; }
+  .sw-card :global(.sw-handle) { stroke: var(--sw-rust); stroke-width: 7; }
+  .sw-card :global(.sw-check) { stroke: var(--sw-ivory); stroke-width: 4; }
+
+  @media (forced-colors: active) {
+    .sw-steps::before { background: CanvasText; box-shadow: none; }
+  }
+</style>
