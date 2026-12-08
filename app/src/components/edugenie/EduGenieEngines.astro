@@ -1,8 +1,9 @@
 ---
-/* The platform: four numbered engines, each with its plain-language outcome and module count, then
-   one line of counts and the way into the full catalogue. */
+/* The platform: four numbered engines, each with its plain-language outcome and module count, how
+   the record is shared between them, then the catalogue's size and the way into it. Cards size to
+   their content, so a short card leaves no gap. */
 import EduGenieHeading from './EduGenieHeading.astro';
-import { ENGINES, SVG_ATTRS, idx, moduleCounts, type EngineKey } from './engines';
+import { ENGINES, SVG_ATTRS, catalogueLine, idx, moduleCounts, type EngineKey } from './engines';
 import type { ModuleItem } from '@/types/product';
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
     engines: { key: EngineKey; outcome: string; text: string }[];
     coe: string;
     catalogue: string;
+    /** How one engine's work reaches another's through the shared record. */
+    flow?: string;
   };
   modules: ModuleItem[];
 }
@@ -39,18 +42,21 @@ const n = moduleCounts(modules);
   }
 </ol>
 
+{data.flow && <p class="ege-flow" data-reveal>{data.flow}</p>}
+
 <div class="ege-foot" data-reveal>
   <p><b>{n.core}</b> core modules</p>
-  <p><b>+{n.coe}</b> {data.coe}</p>
-  <a href="#catalogue">{data.catalogue.replace('{total}', String(n.total))} <span aria-hidden="true">→</span></a>
+  <p><b>+ a {n.coe}</b>{data.coe}</p>
+  <a href="#catalogue" aria-label={`${data.catalogue}: ${catalogueLine(modules)}`}>{data.catalogue} <span aria-hidden="true">→</span></a>
 </div>
 
 <style>
-  .ege-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
+  .ege-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); align-items: start; }
   .ege-top { display: flex; align-items: center; justify-content: space-between; }
   .ege-name { margin-top: 18px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-3); }
   .ege-text { font-size: var(--text-body); line-height: 1.65; color: var(--color-ink-2); }
-  .ege-n { margin-top: auto; padding-top: 10px; font-family: var(--font-mono); font-size: var(--text-label); color: var(--accent-text); }
+  .ege-flow { max-width: 74ch; margin-top: 24px; padding: 16px 20px; border-left: 2px solid var(--accent); border-radius: 0 12px 12px 0; background: color-mix(in oklab, var(--accent) 7%, transparent); font-size: var(--text-body); line-height: 1.65; color: var(--color-ink-2); }
+  .ege-n { padding-top: 10px; font-family: var(--font-mono); font-size: var(--text-label); color: var(--accent-text); }
   .ege-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); color: var(--color-ink-3); }
   .ege-foot b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--color-white); }
   .ege-foot a { margin-left: auto; font-weight: 600; color: var(--color-brand-soft); text-decoration: none; }

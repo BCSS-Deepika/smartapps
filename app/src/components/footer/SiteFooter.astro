@@ -3,6 +3,11 @@
    contact, and the legal lines. The full product list lives in the Platforms menu. */
 import { footerLinks } from '@/data/nav';
 import Icon from '../ui/Icon.astro';
+interface Props {
+  /** A page's own disclaimer, in place of the default line about deployment figures (EduGenie quotes no figures). */
+  note?: string;
+}
+const { note } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -60,12 +65,16 @@ const year = new Date().getFullYear();
     <p class="wrap pb-2 text-label text-ink-3">
       Sample imagery: the photos and video loops inside the homepage illustrations are sample media
       from Pixabay, used under its licence.{' '}
-      <a href="/media/CREDITS.md" class="text-ink-2 hover:text-white">Credits</a>
+      <a href="/media/CREDITS.md" class="text-ink-2 underline underline-offset-2 hover:text-white">Credits</a>
     </p>
-    <p class="wrap pb-6 text-label text-ink-3">
-      Deployment figures are drawn from specific live deployments and are stated as reference
-      information, not as guarantees. Integrations are scoped, tested and approved per deployment;
-      capabilities marked as proposed have not been validated against a production system.
-    </p>
+    {note ? (
+      <p class="wrap pb-6 text-label text-ink-3">{note}</p>
+    ) : (
+      <p class="wrap pb-6 text-label text-ink-3">
+        Deployment figures are drawn from specific live deployments and are stated as reference
+        information, not as guarantees. Integrations are scoped, tested and approved per deployment;
+        capabilities marked as proposed have not been validated against a production system.
+      </p>
+    )}
   </div>
 </footer>

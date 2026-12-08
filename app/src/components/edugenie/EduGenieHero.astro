@@ -5,7 +5,7 @@
    screen and in a background tab, and draws a single still frame with reduced motion. */
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Button from '@/components/ui/Button.astro';
-import { ENGINES, ENGINE_KEYS, INDUSTRIES, discussHref, type World } from './engines';
+import { BOOK_HREF, ENGINES, ENGINE_KEYS, INDUSTRIES, type World } from './engines';
 
 interface Props {
   hero: {
@@ -36,11 +36,12 @@ const last = hero.statement.length - 1;
       <p class="eyebrow" data-reveal style="--d: 1">{hero.tag}</p>
       <h1 data-reveal style="--d: 2">
         <span class="sr-only">{hero.h1}: </span>
-        {hero.statement.map((line, i) => <span class={i === last ? 'text-grad' : ''}>{line}</span>)}
+        {/* Lines are block spans; the space between them keeps the text whole for screen readers and search. */}
+        {hero.statement.map((line, i) => <>{i > 0 && ' '}<span class={i === last ? 'text-grad' : ''}>{line}</span></>)}
       </h1>
       <p class="eg-body" data-reveal style="--d: 3">{hero.lede}</p>
       <div class="egh-act" data-reveal style="--d: 4">
-        <Button href={discussHref()} icon="arrow-right">{hero.action.label}</Button>
+        <Button href={BOOK_HREF} icon="arrow-right">{hero.action.label}</Button>
         <Button href={hero.secondary.href} variant="secondary" icon="play">{hero.secondary.label}</Button>
       </div>
       <p class="egh-for" data-reveal style="--d: 5">

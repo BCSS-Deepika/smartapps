@@ -14,7 +14,7 @@ const last = lines.length > 1 ? lines.length - 1 : -1;
 <header class="eg-head">
   {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
   <h2 class="eg-h2" data-reveal style="--d: 1">
-    {lines.map((l, i) => <span class={i === last ? 'text-grad' : undefined}>{l}</span>)}
+    {lines.map((l, i) => <>{i > 0 && ' '}<span class={i === last ? 'text-grad' : undefined}>{l}</span></>)}
   </h2>
   {lede && <p class="eg-body" data-reveal style="--d: 2">{lede}</p>}
 </header>

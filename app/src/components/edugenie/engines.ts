@@ -9,42 +9,48 @@ export type IndustryKey = 'health' | 'gov' | 'edu' | 'ent';
 const USERS =
   '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>';
 
-/** The four engines, in the order the page shows them; group is the engine's catalogue group. */
-export const ENGINES: Record<EngineKey, { verb: string; name: string; group: string; icon: string }> = {
+/** The four engines, in the order the page shows them; groups are the engine's catalogue groups. */
+export const ENGINES: Record<EngineKey, { verb: string; name: string; groups: string[]; icon: string }> = {
   lms: {
     verb: 'Learn',
     name: 'LMS',
-    group: 'Learning (LMS)',
+    groups: ['Learning (LMS)'],
     icon: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
   },
-  hrms: { verb: 'People', name: 'HRMS', group: 'HRMS', icon: USERS },
+  hrms: { verb: 'People', name: 'HRMS', groups: ['HRMS'], icon: USERS },
   erp: {
     verb: 'Operate',
     name: 'ERP',
-    group: 'ERP',
+    groups: ['ERP', 'Internal services'],
     icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   },
   crm: {
     verb: 'Engage',
     name: 'CRM',
-    group: 'CRM',
+    groups: ['CRM'],
     icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   },
 };
 export const ENGINE_KEYS = Object.keys(ENGINES) as EngineKey[];
 
-/** The optional Centre of Excellence modules, outside the four engines. */
-const COE_GROUP = 'Centre of Excellence (CoE)';
+/** The optional Centre of Excellence programme: its parts sit in the catalogue but are not modules. */
+const COE_GROUP = 'Centre of Excellence programme';
 
 /** Module counts, computed from the catalogue so they can never drift from it. The build fails if a
-    module sits outside the four engines and the Centre of Excellence. */
+    module sits outside the four engines and the Centre of Excellence programme. */
 export const moduleCounts = (modules: ModuleItem[]) => {
-  const known = [COE_GROUP, ...ENGINE_KEYS.map((k) => ENGINES[k].group)];
+  const known = [COE_GROUP, ...ENGINE_KEYS.flatMap((k) => ENGINES[k].groups)];
   const unknown = modules.filter((m) => !known.includes(m.group));
   if (unknown.length) throw new Error(`EduGenie: modules outside the four engines and the CoE: ${unknown.map((m) => m.id).join(', ')}`);
-  const count = (group: string) => modules.filter((m) => m.group === group).length;
-  const coe = count(COE_GROUP);
-  return { total: modules.length, coe, core: modules.length - coe, engine: (k: EngineKey) => count(ENGINES[k].group) };
+  const count = (groups: string[]) => modules.filter((m) => groups.includes(m.group)).length;
+  const coe = count([COE_GROUP]);
+  return { coe, core: modules.length - coe, engine: (k: EngineKey) => count(ENGINES[k].groups) };
+};
+
+/** The one way the page states the catalogue's size: "39 core modules + a 10-part CoE programme". */
+export const catalogueLine = (modules: ModuleItem[]) => {
+  const n = moduleCounts(modules);
+  return `${n.core} core modules + a ${n.coe}-part CoE programme`;
 };
 
 export const INDUSTRIES: Record<IndustryKey, { label: string; icon: string }> = {
@@ -60,7 +66,8 @@ export const INDUSTRIES: Record<IndustryKey, { label: string; icon: string }> = 
 /** --e (hue) and --et (readable tint) for an industry. */
 export const industryVars = (k: IndustryKey) => `--e: var(--color-ind-${k}); --et: var(--color-ind-${k}-text)`;
 
-/** One industry workflow: a stage runs on one or more engines, or on a system outside EduGenie (who). */
+/** One industry workflow: a stage runs on one or more engines, or on a system outside EduGenie (who).
+    users names the roles that work the stage; module links to the catalogue module it uses. */
 export interface Stage {
   short: string;
   title: string;
@@ -69,6 +76,7 @@ export interface Stage {
   maturity: Maturity;
   module?: string;
   who?: string;
+  users: string;
 }
 
 /** One industry's world: who it is for, its workflow, and what stays in other systems. */
@@ -95,12 +103,25 @@ export const stageEngines = (s: Pick<Stage, 'engines' | 'who'>) =>
 /** A list position as the page numbers it: 0 -> "01". */
 export const idx = (i: number) => String(i + 1).padStart(2, '0');
 
-/** One vocabulary for claim status, everywhere on the page. */
+/** One vocabulary for claim status, everywhere on the page (legend, stages and footer): the label and
+    what it means. */
 export const BADGE: Record<Maturity, string> = {
   established: 'EduGenie capability',
   integration: 'Integration required',
   proposed: 'Example workflow',
 };
+export const BADGE_MEANS: Record<Maturity, string> = {
+  established: 'in the product today',
+  integration: 'depends on another system, connected by scoped integration',
+  proposed: 'configured per deployment, not yet a standard feature',
+};
+
+/** The one definition of a pilot, used wherever the page says "pilot". */
+export const PILOT =
+  'A pilot is a scoped deployment on your own users and records, measured against what you asked it to change. No figure on this page is a pilot result.';
+
+/** Where a walkthrough is booked. */
+export const BOOK_HREF = '/contact/';
 
 export const SVG_ATTRS = {
   viewBox: '0 0 24 24',

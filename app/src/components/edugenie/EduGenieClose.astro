@@ -1,9 +1,9 @@
 ---
-/* The close: one statement, one primary action (a pre-filled walkthrough request), one secondary
-   route (the enquiry form) and one portfolio link. */
+/* The close: one statement, one primary action (book a walkthrough on the contact page), email as
+   the second route (a pre-filled walkthrough request), and one portfolio link. */
 import Button from '@/components/ui/Button.astro';
 import EduGenieHeading from './EduGenieHeading.astro';
-import { discussHref } from './engines';
+import { BOOK_HREF, discussHref } from './engines';
 
 interface Props {
   cta: {
@@ -21,8 +21,8 @@ const { cta } = Astro.props;
   <span class="egc-glow" aria-hidden="true"></span>
   <EduGenieHeading title={cta.title} lede={cta.text} />
   <div class="egc-act" data-reveal style="--d: 3">
-    <Button href={discussHref()} icon="mail">{cta.button}</Button>
-    <Button href={cta.secondary.href} variant="secondary">{cta.secondary.label}</Button>
+    <Button href={BOOK_HREF} icon="arrow-right">{cta.button}</Button>
+    <Button href={cta.secondary.href === 'mailto' ? discussHref() : cta.secondary.href} variant="secondary" icon="mail">{cta.secondary.label}</Button>
   </div>
   {
     cta.more && (

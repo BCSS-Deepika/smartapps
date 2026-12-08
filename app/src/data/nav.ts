@@ -56,14 +56,10 @@ export const nav: NavItem[] = [
       },
       ...divisions.map((d) => ({
         heading: `GARUDA · ${d.name}`,
-        links: garudaProducts(d.key).map((p) =>
-          link(
-            p.slug,
-            d.key === 'watch' && p.slug === 'blura-saga'
-              ? 'Social media & web intelligence'
-              : undefined,
-          ),
-        ),
+        // Blura SAGA is listed once, under Our platforms, not again in its GARUDA division.
+        links: garudaProducts(d.key)
+          .filter((p) => p.slug !== 'blura-saga')
+          .map((p) => link(p.slug)),
       })),
     ],
   },
