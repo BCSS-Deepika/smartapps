@@ -1,59 +1,14 @@
 ---
-/* EduGenie: a campus ERP screen: attendance and timetable widgets, a student profile, the fee and result
-   summary, and a campus map. Mock data only. 16:10, inside the slanted frame's safe area. */
-import Media from './Media.astro';
+/* EduGenie: a structured campus-management dashboard using abstract records, not student photos. */
 ---
-<svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img"
-  aria-label="EduGenie illustration: a campus ERP screen with attendance, a timetable, a student profile, fees and results, and a campus map">
-  <rect class="bg" width="320" height="200" />
-  <!-- title bar -->
-  <rect class="pn" x="58" y="10" width="206" height="16" rx="4" />
-  <circle class="o" cx="67" cy="18" r="2.5" /><circle class="lb" cx="75" cy="18" r="2.5" />
-  <text class="tx th" x="84" y="21" font-size="8">Campus ERP</text>
-  <text class="td" x="214" y="21" font-size="7">Term 2</text>
-  <!-- attendance -->
-  <rect class="pn" x="58" y="31" width="92" height="60" rx="5" />
-  <text class="td" x="65" y="42" font-size="7.5">ATTENDANCE</text>
-  <text class="tx th" x="65" y="60" font-size="15">94%</text>
-  <g class="lb">
-    <rect x="104" y="66" width="5" height="18" rx="1" /><rect x="111" y="62" width="5" height="22" rx="1" />
-    <rect x="118" y="68" width="5" height="16" rx="1" /><rect x="125" y="60" width="5" height="24" rx="1" />
-    <rect x="132" y="64" width="5" height="20" rx="1" />
-  </g>
-  <rect class="o" x="139" y="70" width="5" height="14" rx="1" />
-  <text class="td" x="65" y="82" font-size="6.5">Mon–Sat</text>
-  <!-- timetable -->
-  <rect class="pn" x="156" y="31" width="108" height="60" rx="5" />
-  <text class="td" x="163" y="42" font-size="7.5">TIMETABLE</text>
-  <g>
-    <rect class="o" x="163" y="48" width="18" height="10" rx="2" /><rect class="w10" x="183" y="48" width="18" height="10" rx="2" />
-    <rect class="lb" x="203" y="48" width="18" height="10" rx="2" /><rect class="w10" x="223" y="48" width="18" height="10" rx="2" />
-    <rect class="w10" x="163" y="61" width="18" height="10" rx="2" /><rect class="lb" x="183" y="61" width="18" height="10" rx="2" />
-    <rect class="w10" x="203" y="61" width="18" height="10" rx="2" /><rect class="o" x="223" y="61" width="18" height="10" rx="2" />
-    <rect class="lb" x="163" y="74" width="18" height="10" rx="2" /><rect class="w10" x="183" y="74" width="18" height="10" rx="2" />
-    <rect class="o" x="203" y="74" width="18" height="10" rx="2" /><rect class="w10" x="223" y="74" width="18" height="10" rx="2" />
-  </g>
-  <!-- student profile -->
-  <rect class="pn" x="44" y="97" width="104" height="48" rx="5" />
-  <Media x={52} y={104} width={20} height={20} slot="edu-campus" kind="photo" radius={10} tint={0.25} />
-  <text class="tx th" x="76" y="112" font-size="8">Student</text>
-  <text class="td" x="76" y="122" font-size="7">Grade 10 · B</text>
-  <text class="td" x="52" y="138" font-size="7">ID 2024-0137</text>
-  <!-- fees and results -->
-  <rect class="pn" x="154" y="97" width="108" height="48" rx="5" />
-  <text class="td" x="161" y="108" font-size="7.5">FEES PAID</text>
-  <rect class="w10" x="161" y="112" width="94" height="5" rx="2.5" />
-  <rect class="o" x="161" y="112" width="77" height="5" rx="2.5" />
-  <text class="td" x="161" y="129" font-size="7.5">RESULTS</text>
-  <text class="tx th" x="161" y="140" font-size="8.5">A · B+ · A · A-</text>
-  <!-- campus map -->
-  <rect class="pn" x="30" y="151" width="222" height="42" rx="5" />
-  <path class="sw2" d="M38 172 H244 M120 155 V189" stroke-width="1" />
-  <g class="slb" stroke-width="1.2">
-    <rect x="46" y="157" width="30" height="11" rx="2" /><rect x="84" y="176" width="26" height="11" rx="2" />
-    <rect x="132" y="157" width="38" height="11" rx="2" /><rect x="180" y="176" width="22" height="11" rx="2" />
-    <rect x="210" y="157" width="30" height="11" rx="2" />
-  </g>
-  <circle class="o pulse" cx="151" cy="162" r="3" />
-  <circle class="o pulse d2" cx="97" cy="181" r="3" />
+<svg class="ill" viewBox="0 0 320 200" role="img" aria-label="EduGenie campus dashboard showing attendance, timetable, fee progress and academic results">
+  <rect class="bg" width="320" height="200"/><text class="td" x="28" y="24" font-size="8">CAMPUS OPERATIONS</text><text class="tx th" x="28" y="43" font-size="13">Today at a glance</text>
+  <rect class="pn" x="28" y="53" width="124" height="58" rx="5"/><text class="td" x="37" y="67" font-size="7">ATTENDANCE</text><text class="tx th" x="37" y="93" font-size="22">94%</text><path class="sw" d="M91 99 H141"/><path class="so" stroke-width="3" d="M91 99 L100 92 L109 95 L118 82 L127 86 L136 74 L145 77"/>
+  <rect class="pn" x="160" y="53" width="132" height="58" rx="5"/><text class="td" x="169" y="67" font-size="7">TODAY'S TIMETABLE</text>
+  <rect class="o" x="169" y="76" width="33" height="9" rx="2"/><rect class="w10" x="207" y="76" width="33" height="9" rx="2"/><rect class="w10" x="245" y="76" width="36" height="9" rx="2"/>
+  <rect class="w10" x="169" y="91" width="33" height="9" rx="2"/><rect class="o" x="207" y="91" width="33" height="9" rx="2"/><rect class="w10" x="245" y="91" width="36" height="9" rx="2"/>
+  <rect class="pn" x="28" y="121" width="124" height="55" rx="5"/><text class="td" x="37" y="135" font-size="7">FEE COLLECTION</text><text class="tx th" x="37" y="153" font-size="12">On track</text><rect class="w10" x="37" y="161" width="98" height="5" rx="2.5"/><rect class="o" x="37" y="161" width="73" height="5" rx="2.5"/>
+  <rect class="pn" x="160" y="121" width="132" height="55" rx="5"/><text class="td" x="169" y="135" font-size="7">ACADEMIC PROGRESS</text>
+  <text class="tx th" x="169" y="154" font-size="10">Grade 10 · Term 2</text><text class="td" x="169" y="168" font-size="7">Results published · 28 sections</text>
+  <circle class="o pulse" cx="279" cy="136" r="3"/>
 </svg>
