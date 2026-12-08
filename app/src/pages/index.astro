@@ -7,7 +7,6 @@ import MainLayout from '@/layouts/MainLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
-import PlatformArt from '@/components/illustrations/PlatformArt.astro';
 import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
 import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
@@ -95,8 +94,8 @@ const waves = Array.from({ length: 26 }, (_, i) => {
         </p>
       </div>
       <!-- Four equal cards: one row on wide screens, two on tablets, one on phones. Each has the same
-           order: the logo (which names the product) on a neutral tile, the purpose, a restrained
-           illustration and the Explore link. The whole card is one link target. -->
+           order: the logo (which names the product) on a neutral tile, the purpose, a photograph of
+           the product in its setting (one crop for all four) and the Explore link. The whole card is one link target. -->
       <ul class="pf-grid">
         {h.platforms.map((p) => (
           <li class="pf-card" data-reveal>
@@ -104,7 +103,12 @@ const waves = Array.from({ length: 26 }, (_, i) => {
               <img src={p.logo} alt={p.alt} width={logoWidth(p.logo, 44)} height={44} loading="lazy" decoding="async" />
             </h3>
             <p class="pf-text">{p.text}</p>
-            <div class="pf-frame"><PlatformArt slug={p.slug as 'access-genie'} /></div>
+            <div class="pf-frame">
+              <img src={`/images/products/${p.slug}-card-640.webp`}
+                srcset={`/images/products/${p.slug}-card-640.webp 640w, /images/products/${p.slug}-card-960.webp 960w`}
+                sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
+                alt="" width="640" height="400" loading="lazy" decoding="async" />
+            </div>
             <a href={productUrl(p.slug)} class="pf-link">
               <span class="pf-link__t">Explore<span class="sr-only"> {p.alt}</span></span>
               <Icon name="arrow-right" size={16} class="pf-link__i" />
@@ -420,7 +424,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
 
   /* ---------- Our platforms: a warm charcoal band (no blue), closer to the hero, and four compact
-     cards with one hierarchy: logo tile, purpose, illustration, Explore. ---------- */
+     cards with one hierarchy: logo tile, purpose, photograph, Explore. ---------- */
   .pf-band {
     --color-ink-2: rgba(243, 235, 221, 0.78);
     padding-block: clamp(40px, 5vw, 64px) var(--section-y);
@@ -469,7 +473,9 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     max-width: 100%;
     object-fit: contain;
   }
+  /* The purpose line takes any spare height, so the photographs line up across a row. */
   .pf-text {
+    flex: 1;
     margin-top: 14px;
     font-size: var(--text-small);
     line-height: 1.55;
@@ -477,10 +483,26 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   .pf-frame {
     margin-top: 16px;
-    aspect-ratio: 240 / 136;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
     border-radius: 10px;
     border: 1px solid rgba(243, 235, 221, 0.08);
-    background: rgba(0, 0, 0, 0.22);
+    background: var(--color-surface-2);
+  }
+  .pf-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .pf-card:hover .pf-frame img,
+  .pf-card:focus-within .pf-frame img {
+    transform: scale(1.03);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-frame img { transition: none; }
+    .pf-card:hover .pf-frame img, .pf-card:focus-within .pf-frame img { transform: none; }
   }
   .pf-link {
     display: inline-flex;
