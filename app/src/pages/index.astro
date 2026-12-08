@@ -7,16 +7,10 @@ import MainLayout from '@/layouts/MainLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
-import AccessGenieArt from '@/components/illustrations/AccessGenieArt.astro';
-import SagaArt from '@/components/illustrations/SagaArt.astro';
-import EduGenieArt from '@/components/illustrations/EduGenieArt.astro';
-import GarudaArt from '@/components/illustrations/GarudaArt.astro';
+import PlatformArt from '@/components/illustrations/PlatformArt.astro';
 import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
 import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
-
-// Each platform's illustration shows the product doing its job.
-const art = { 'access-genie': AccessGenieArt, 'blura-saga': SagaArt, edugenie: EduGenieArt, garuda: GarudaArt } as const;
 
 const logoWidth = (src: string, height: number) => {
   const [w, hh] = logoSize[src] ?? [height, height];
@@ -87,40 +81,36 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     </div>
   </section>
 
-  <!-- ========== Our platforms (navy) ========== -->
-  <section id="platforms" data-title="Our platforms" class="section-y bg-navy">
+  <!-- ========== Our platforms (warm charcoal): four compact cards ========== -->
+  <section id="platforms" data-title="Our platforms" class="pf-band">
     <div class="wrap">
       <div class="ed-head" data-reveal>
         <div>
           <p class="ed-eyebrow"><span class="ed-num">01</span> Our platforms</p>
-          <h2 class="ed-title">Four platforms. Distinct missions.<br />One technology partner.</h2>
+          <h2 class="ed-title">Four platforms.<br />One technology partner.</h2>
         </div>
         <p class="ed-aside">
-          A unified portfolio of AI platforms, each solving a critical part of today’s operational and
-          governance challenges.
+          AI platforms for operations, digital intelligence, education and policing, each built for a
+          distinct mission.
         </p>
       </div>
-      <!-- Four equal cards, 2×2 on wide screens and stacked on phones, each with the same order:
-           logo tile, name and purpose, the product's illustration (one aspect ratio and crop), and the
-           Explore link at the foot. The whole card is one link target. -->
-      <ul class="mt-[clamp(40px,5vw,64px)] grid gap-5 md:grid-cols-2 lg:gap-6">
-        {h.platforms.map((p) => {
-          const Art = art[p.slug as keyof typeof art];
-          return (
-            <li class="pf-card" data-reveal>
-              <span class="pf-tile" aria-hidden="true">
-                <img src={p.logo} alt="" width={logoWidth(p.logo, 44)} height={44} style={`width:${logoWidth(p.logo, 44)}px`} loading="lazy" />
-              </span>
-              <h3 class="mt-5 font-display text-[1.375rem] font-semibold leading-tight text-white">{p.alt}</h3>
-              <p class="mt-2 text-ink-2">{p.text}</p>
-              <div class="pf-frame"><Art /></div>
-              <a href={productUrl(p.slug)} class="pf-link">
-                <span class="pf-link__t">Explore {p.alt}</span>
-                <Icon name="arrow-right" size={17} class="pf-link__i" />
-              </a>
-            </li>
-          );
-        })}
+      <!-- Four equal cards: one row on wide screens, two on tablets, one on phones. Each has the same
+           order: the logo (which names the product) on a neutral tile, the purpose, a restrained
+           illustration and the Explore link. The whole card is one link target. -->
+      <ul class="pf-grid">
+        {h.platforms.map((p) => (
+          <li class="pf-card" data-reveal>
+            <h3 class="pf-tile">
+              <img src={p.logo} alt={p.alt} width={logoWidth(p.logo, 44)} height={44} loading="lazy" decoding="async" />
+            </h3>
+            <p class="pf-text">{p.text}</p>
+            <div class="pf-frame"><PlatformArt slug={p.slug as 'access-genie'} /></div>
+            <a href={productUrl(p.slug)} class="pf-link">
+              <span class="pf-link__t">Explore<span class="sr-only"> {p.alt}</span></span>
+              <Icon name="arrow-right" size={16} class="pf-link__i" />
+            </a>
+          </li>
+        ))}
       </ul>
 
       <a href="#solutions" class="ed-next" data-reveal>
@@ -429,61 +419,78 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     }
   }
 
-  /* ---------- Platform cards: one hierarchy in every card. The logo sits on the same warm off-white tile
-     (the logos keep their colours); the illustration has one aspect ratio and crop, with the warm accent
-     edge shared with the "In action" artwork; the Explore link sits at the foot. ---------- */
+  /* ---------- Our platforms: a warm charcoal band (no blue), closer to the hero, and four compact
+     cards with one hierarchy: logo tile, purpose, illustration, Explore. ---------- */
+  .pf-band {
+    --color-ink-2: rgba(243, 235, 221, 0.78);
+    padding-block: clamp(40px, 5vw, 64px) var(--section-y);
+    background: #1c1714;
+  }
+  .pf-band .ed-aside {
+    border-color: rgba(243, 235, 221, 0.16);
+  }
+  .pf-band .ed-next {
+    border-top-color: rgba(243, 235, 221, 0.12);
+  }
+  .pf-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(28px, 3.5vw, 44px);
+  }
+  @media (min-width: 640px) {
+    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  }
   .pf-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: clamp(20px, 2.4vw, 28px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.025);
-    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    padding: 18px;
+    border: 1px solid rgba(243, 235, 221, 0.12);
+    border-radius: 14px;
+    background: rgba(243, 235, 221, 0.03);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
   }
+  /* The same neutral tile for every logo; the logos keep their own colours. */
   .pf-tile {
-    display: inline-flex;
-    align-self: flex-start;
+    display: flex;
     align-items: center;
-    width: 200px;
-    max-width: 100%;
-    height: 64px;
-    padding: 10px 18px;
+    justify-content: center;
+    height: 68px;
+    padding: 0 16px;
     border-radius: 10px;
-    background: var(--color-paper);
+    background: #f3ede3;
   }
   .pf-tile img {
+    width: auto;
     height: 44px;
     max-width: 100%;
     object-fit: contain;
-    object-position: left center;
   }
-  .ill-frame,
-  .pf-frame {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 12px;
-    border-left: 4px solid var(--color-orange);
-    background: var(--color-navy-deep);
+  .pf-text {
+    margin-top: 14px;
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: var(--color-ink-2);
   }
   .pf-frame {
-    margin-top: 22px;
-  }
-  .pf-frame :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.5s ease;
+    margin-top: 16px;
+    aspect-ratio: 240 / 136;
+    border-radius: 10px;
+    border: 1px solid rgba(243, 235, 221, 0.08);
+    background: rgba(0, 0, 0, 0.22);
   }
   .pf-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 16px;
+    font-size: var(--text-small);
     font-weight: 600;
-    color: var(--color-white);
+    color: #f3ebdd;
     text-decoration: none;
     transition: color 0.2s ease, gap 0.2s ease;
   }
@@ -492,26 +499,21 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 16px;
+    border-radius: 14px;
   }
   .pf-link__t {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-    transition: background-size 0.25s ease;
+    transition: background-size 0.2s ease;
   }
   .pf-card:hover,
   .pf-card:focus-within {
-    border-color: rgba(243, 107, 50, 0.45);
-    background: rgba(255, 255, 255, 0.04);
-    transform: translateY(-3px);
-  }
-  .pf-card:hover .pf-frame :global(svg),
-  .pf-card:focus-within .pf-frame :global(svg) {
-    transform: scale(1.02);
+    border-color: rgba(212, 104, 58, 0.5);
+    background: rgba(243, 235, 221, 0.05);
   }
   .pf-card:hover .pf-link,
   .pf-card:focus-within .pf-link {
     color: var(--color-orange);
-    gap: 12px;
+    gap: 11px;
   }
   .pf-card:hover .pf-link__t,
   .pf-card:focus-within .pf-link__t {
@@ -525,9 +527,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .pf-card, .pf-frame :global(svg), .pf-link, .pf-link__t { transition: none; }
-    .pf-card:hover, .pf-card:focus-within,
-    .pf-card:hover .pf-frame :global(svg), .pf-card:focus-within .pf-frame :global(svg) { transform: none; }
+    .pf-card, .pf-link, .pf-link__t { transition: none; }
     .pf-card:hover .pf-link, .pf-card:focus-within .pf-link { gap: 8px; }
   }
 

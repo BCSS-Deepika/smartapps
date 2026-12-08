@@ -12,6 +12,7 @@ export const logoSize: Record<string, [number, number]> = {
   '/logos/edugenie.webp': [386, 150],
   '/logos/edugenie-on-dark.webp': [386, 150],
   '/logos/garuda.webp': [1000, 408],
+  '/logos/garuda-tile.webp': [361, 144],
   '/logos/garuda-ecosystem.webp': [1600, 900],
   '/logos/smartcop.svg': [64, 64],
 };
