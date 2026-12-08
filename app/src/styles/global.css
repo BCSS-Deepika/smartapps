@@ -46,6 +46,9 @@
   --color-paper-ink-2: #424b59;
   --color-paper-ink-3: #5a6271; /* 5.4:1 on paper */
   --color-paper-line: #dcd5ca;
+  /* The landing page's warm dark palette: charcoal bands, a deeper charcoal for the hero and footer. */
+  --color-char: #1c1714;
+  --color-char-deep: #15110e;
   --color-navy: #101d2c;
   --color-navy-deep: #0b1725;
   --color-orange: #f36b32;      /* accents, icons and words on navy (5.6:1) */

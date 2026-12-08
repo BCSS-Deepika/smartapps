@@ -1,5 +1,5 @@
 ---
-/* The homepage, in the editorial system: warm off-white and deep navy bands alternate. The hero centres
+/* The homepage, in the editorial system: warm off-white and warm charcoal bands alternate. The hero centres
    the SMARTAPPS identity and the tagline over the AI platform artwork; then the four
    platforms, the sectors, the technology, the work in action, and a closing call to action. The depth
    lives on the product pages and on About, Workflows, Technology, Industries, Demonstrations and Contact. */
@@ -58,7 +58,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     })();
   </script>
 
-  <!-- ========== Hero (navy): one headline, "SMARTAPPS — Building AI that matters.", left of the AI platform artwork ========== -->
+  <!-- ========== Hero (deep charcoal): one headline, "SMARTAPPS — Building AI that matters.", left of the AI platform artwork ========== -->
   <section id="top" data-title="SmartApps" class="hero-ai relative flex flex-col overflow-hidden bg-navy-deep text-[#fff]">
     <img class="hero-ai__img" src="/hero/ai-platform.webp"
       srcset="/hero/ai-platform-960.webp 960w, /hero/ai-platform.webp 1672w" sizes="(min-width: 1024px) 1672px, 100vw"
@@ -70,7 +70,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
         <span class="hero-ai__line">Building AI that <span class="text-orange">matters.</span></span>
       </h1>
       <div class="hero-ai__group">
-        <p class="max-w-[34rem] text-[1.0625rem] leading-relaxed text-[#c9d3e1]">
+        <p class="max-w-[34rem] text-[1.0625rem] leading-relaxed text-[#ddd4c7]">
           Enterprise AI for public safety, digital intelligence, education and connected operations.
         </p>
         <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -150,13 +150,13 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     </div>
   </section>
 
-  <!-- ========== Our technology (navy) ========== -->
+  <!-- ========== Our technology (charcoal) ========== -->
   <section id="capabilities" data-title="Our technology" class="section-y relative overflow-hidden bg-navy">
     <svg aria-hidden="true" class="ed-waves" viewBox="0 0 640 320" preserveAspectRatio="none">
       <defs>
         <linearGradient id="waveGrad" x1="0" x2="1">
-          <stop offset="0" stop-color="#5b8ff0" stop-opacity="0.08" />
-          <stop offset="0.55" stop-color="#5b8ff0" stop-opacity="0.45" />
+          <stop offset="0" stop-color="#c6a15b" stop-opacity="0.08" />
+          <stop offset="0.55" stop-color="#c6a15b" stop-opacity="0.4" />
           <stop offset="1" stop-color="var(--color-orange)" stop-opacity="0.75" />
         </linearGradient>
       </defs>
@@ -212,7 +212,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     </div>
   </section>
 
-  <!-- ========== Closing call to action (navy) ========== -->
+  <!-- ========== Closing call to action (charcoal) ========== -->
   <section id="cta" data-title="Let’s build what matters" class="bg-navy">
     <div class="wrap py-[clamp(48px,6vw,80px)]" data-reveal>
       <p class="ed-eyebrow"><span class="ed-num">05</span> Contact</p>
@@ -229,6 +229,20 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     </div>
   </section>
 </MainLayout>
+
+<style is:global>
+  /* One palette for the whole landing page, header and footer included: the shared navy bands take
+     the warm charcoal, and the text greys and paper inks lose their blue cast. Other pages keep theirs. */
+  html {
+    --color-navy: var(--color-char);
+    --color-navy-deep: var(--color-char-deep);
+    --color-ink-2: #d2c9bc;
+    --color-ink-3: #b0a698;
+    --color-paper-ink: #241e1a;
+    --color-paper-ink-2: #4b433c;
+    --color-paper-ink-3: #62584f;
+  }
+</style>
 
 <style>
   /* ---------- Shared editorial type ---------- */
@@ -374,14 +388,14 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   /* The secondary call to action reads over the artwork: a dark glass chip with a light edge. */
   .hero-ai :global(.hero-ai__btn2) {
-    background: rgba(14, 23, 38, 0.6);
+    background: rgba(28, 23, 20, 0.6);
     border-color: rgba(255, 255, 255, 0.4);
     color: #fff;
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
   .hero-ai :global(.hero-ai__btn2:hover) {
-    background: rgba(14, 23, 38, 0.78);
+    background: rgba(28, 23, 20, 0.78);
     border-color: rgba(255, 255, 255, 0.6);
   }
   @media (min-width: 1024px) {
@@ -414,8 +428,8 @@ const waves = Array.from({ length: 26 }, (_, i) => {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(11, 23, 37, 0.98) 0%, rgba(11, 23, 37, 0.94) 30%, rgba(11, 23, 37, 0.6) 46%, rgba(11, 23, 37, 0) 62%),
-        linear-gradient(0deg, rgba(11, 23, 37, 0.5), rgba(11, 23, 37, 0) 30%);
+        linear-gradient(90deg, rgba(21, 17, 14, 0.98) 0%, rgba(21, 17, 14, 0.94) 30%, rgba(21, 17, 14, 0.6) 46%, rgba(21, 17, 14, 0) 62%),
+        linear-gradient(0deg, rgba(21, 17, 14, 0.5), rgba(21, 17, 14, 0) 30%);
     }
   }
 
@@ -424,7 +438,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   .pf-band {
     --color-ink-2: rgba(243, 235, 221, 0.78);
     padding-block: clamp(40px, 5vw, 64px) var(--section-y);
-    background: #1c1714;
+    background: var(--color-char);
   }
   .pf-band .ed-aside {
     border-color: rgba(243, 235, 221, 0.16);
