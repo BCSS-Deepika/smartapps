@@ -16,7 +16,8 @@ export interface NavItem {
   href?: string;
   groups?: NavGroup[];
   mega?: boolean;
-  /** Group indexes per desktop column, so the mega-menu stays balanced. */ columns?: number[][];
+  /** The mega-menu's labelled sections, by group index; grid 2 lays a section's groups out 2×2. */
+  sections?: { label: string; groups: number[]; grid?: 2 }[];
 }
 
 const link = (slug: string, note?: string): NavLink => {
@@ -30,7 +31,10 @@ export const nav: NavItem[] = [
   {
     label: 'Platforms',
     mega: true,
-    columns: [[0, 1], [2, 4], [3], [5]],
+    sections: [
+      { label: 'SmartApps platforms', groups: [0, 1] },
+      { label: 'GARUDA policing ecosystem', groups: [2, 3, 4, 5], grid: 2 },
+    ],
     groups: [
       {
         heading: 'Our platforms',

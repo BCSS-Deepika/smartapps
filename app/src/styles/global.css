@@ -150,7 +150,7 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --nav-h: 64px;
+    --nav-h: 58px;
     --section-y: clamp(48px, 8vw, 104px);
     --gutter: clamp(16px, 4vw, 32px);
   }

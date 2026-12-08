@@ -1,6 +1,5 @@
 ---
 import { nav } from '@/data/nav';
-import { accentStyle } from '@/lib/accent';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 const current = Astro.url.pathname;
@@ -10,47 +9,63 @@ const current = Astro.url.pathname;
     <!-- The Blue Cloud logo in its colours, laid out in a row for the header (scripts/logos/brand.cjs). -->
     <a href="/" class="flex min-h-11 min-w-0 shrink items-center no-underline">
       <img src="/logos/blue-cloud-header.webp" alt="Blue Cloud Softech Solutions Limited — home" width="1120" height="120"
-           class="h-[clamp(24px,7.2vw,38px)] w-auto max-w-full object-contain object-left" />
+           class="h-[clamp(22px,6.4vw,32px)] w-auto max-w-full object-contain object-left" />
     </a>
 
-    <span aria-hidden="true" class="ml-2 hidden h-8 w-px bg-line xl:block"></span>
+    <span aria-hidden="true" class="ml-1 hidden h-7 w-px bg-line xl:block"></span>
     <nav aria-label="Main" class="ml-auto hidden xl:block">
-      <ul class="flex items-center gap-0.5">
+      <ul class="flex items-center gap-0">
         {nav.map((item, i) => (
           <li class={item.mega ? '' : 'relative'} data-menu>
             {item.href ? (
               <a href={item.href} aria-current={current === item.href ? 'page' : undefined}
-                 class="inline-flex min-h-10 items-center rounded-lg px-3 text-small font-medium text-ink-2 no-underline transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:text-white">{item.label}</a>
+                 class="inline-flex min-h-9 items-center rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 no-underline transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:text-white">{item.label}</a>
             ) : (
               <>
                 <button type="button" aria-expanded="false" aria-haspopup="true" aria-controls={`menu-${i}`} data-menu-btn
-                  class="inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-small font-medium text-ink-2 transition-colors hover:bg-white/5 hover:text-white aria-expanded:bg-white/5 aria-expanded:text-white">
+                  class="inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 transition-colors hover:bg-white/5 hover:text-white aria-expanded:bg-white/5 aria-expanded:text-white">
                   {item.label}<Icon name="chevron-down" size={14} class="opacity-70 transition-transform [[aria-expanded=true]>&]:rotate-180" />
                 </button>
                 <div id={`menu-${i}`} hidden data-menu-panel
-                  class={`absolute ${item.mega ? 'top-full' : 'top-[calc(100%+10px)]'} rounded-card border border-line bg-surface p-3 shadow-raised ${item.mega ? 'right-[var(--gutter)] w-[min(1060px,calc(100%-2*var(--gutter)))]' : i === nav.length - 1 ? 'right-0 w-80' : 'left-0 w-80'}`}>
-                  <div class={item.mega ? 'grid grid-cols-[1.15fr_1fr_1fr_1fr] gap-x-2' : ''}>
-                    {(item.columns ?? [item.groups!.map((_, gi) => gi)]).map((col, ci) => (
-                      <div class={item.mega && ci === 0 ? 'rounded-[10px] bg-bg-alt p-1' : ''}>
-                        {col.map((gi) => { const g = item.groups![gi]; return (
-                          <div class="mb-1">
-                            <p class="px-3 pb-1 pt-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-3">{g.heading}</p>
-                            <ul>
-                              {g.links.map((l) => (
-                                <li>
-                                  <a href={l.href} style={l.accent ? accentStyle(l.accent) : undefined}
-                                     class="flex gap-3 rounded-lg px-3 py-2 no-underline transition-colors hover:bg-white/5">
-                                    <span class="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--accent,var(--color-ink-3))]" aria-hidden="true"></span>
-                                    <span><b class="block text-small font-semibold text-white">{l.label}</b>{l.note && <span class="block text-[0.8125rem] leading-snug text-ink-3">{l.note}</span>}</span>
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
+                  class={`absolute ${item.mega ? 'top-full' : 'top-[calc(100%+8px)]'} rounded-card border border-line bg-surface p-2.5 shadow-raised ${item.mega ? 'right-[var(--gutter)] w-[min(1040px,calc(100%-2*var(--gutter)))]' : i === nav.length - 1 ? 'right-0 w-80' : 'left-0 w-80'}`}>
+                  {item.sections ? (
+                    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-2.5">
+                      {item.sections.map((sec, si) => (
+                        <section class={`rounded-[10px] p-1.5 ${si === 0 ? 'bg-bg-alt' : ''}`} aria-label={sec.label}>
+                          <p class="nav-sec">{sec.label}</p>
+                          {/* With grid 2 the groups stack in two columns (first half, second half), so short and
+                              long groups pair up into columns of equal length. */}
+                          <div class={sec.grid === 2 ? 'grid grid-cols-2 gap-x-2' : ''}>
+                            {(sec.grid === 2 ? [sec.groups.slice(0, Math.ceil(sec.groups.length / 2)), sec.groups.slice(Math.ceil(sec.groups.length / 2))] : [sec.groups]).map((colGroups) => (
+                            <div>
+                            {colGroups.map((gi) => { const g = item.groups![gi]; return (
+                              <div class="mb-1">
+                                <p class="nav-group">{g.heading.replace(/^GARUDA · /, '')}</p>
+                                <ul>{g.links.map((l) => <li><a href={l.href} class="nav-row group/row">
+                                    <span class="nav-dot" aria-hidden="true"></span>
+                                    <span class="min-w-0"><b class="nav-name">{l.label}</b>{l.note && <span class="nav-note">{l.note}</span>}</span>
+                                    <Icon name="arrow-right" size={14} class="nav-arrow" />
+                                  </a></li>)}</ul>
+                              </div>
+                            ); })}
+                            </div>
+                            ))}
                           </div>
-                        ); })}
+                        </section>
+                      ))}
+                    </div>
+                  ) : (
+                    item.groups!.map((g) => (
+                      <div class="mb-1">
+                        <p class="nav-group">{g.heading}</p>
+                        <ul>{g.links.map((l) => <li><a href={l.href} class="nav-row group/row">
+                                    <span class="nav-dot" aria-hidden="true"></span>
+                                    <span class="min-w-0"><b class="nav-name">{l.label}</b>{l.note && <span class="nav-note">{l.note}</span>}</span>
+                                    <Icon name="arrow-right" size={14} class="nav-arrow" />
+                                  </a></li>)}</ul>
                       </div>
-                    ))}
-                  </div>
+                    ))
+                  )}
                 </div>
               </>
             )}
@@ -60,8 +75,8 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-3">
-      <span class="hidden md:block"><Button href="/contact/" size="sm">Request a demonstration</Button></span>
-      <button type="button" class="grid size-10 place-items-center rounded-lg border border-line-strong text-ink-2 hover:text-white xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
+      <span class="hidden md:block"><Button href="/contact/" size="sm" class="min-h-9! px-3! text-[0.8125rem]!">Request a demonstration</Button></span>
+      <button type="button" class="grid size-9 place-items-center rounded-lg border border-line-strong text-ink-2 hover:text-white xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
         <Icon name="menu" size={20} />
       </button>
     </div>
@@ -89,13 +104,18 @@ const current = Astro.url.pathname;
                     {item.label}<Icon name="chevron-down" size={16} class="text-ink-3 transition-transform group-open:rotate-180" />
                   </summary>
                   <div class="px-1 pb-2">
-                    {item.groups!.map((g) => (
+                    {(item.sections ?? [{ label: '', groups: item.groups!.map((_, gi) => gi) }]).map((sec) => (
                       <div>
-                        <p class="px-3 pb-1 pt-3 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-3">{g.heading}</p>
+                      {sec.label && <p class="nav-sec mt-2">{sec.label}</p>}
+                      {sec.groups.map((gi) => { const g = item.groups![gi]; return (
+                      <div>
+                        <p class="px-3 pb-1 pt-3 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-3">{g.heading.replace(/^GARUDA · /, '')}</p>
                         <ul>{g.links.map((l) => (
-                          <li><a href={l.href} style={l.accent ? accentStyle(l.accent) : undefined} class="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-small text-ink-2 no-underline hover:bg-white/5 hover:text-white">
-                            <span class="size-2 shrink-0 rounded-full bg-[var(--accent,var(--color-ink-3))]" aria-hidden="true"></span>{l.label}</a></li>
+                          <li><a href={l.href} class="nav-drow flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-small text-ink-2 no-underline hover:bg-white/5 hover:text-white">
+                            <span class="nav-dot" aria-hidden="true"></span>{l.label}</a></li>
                         ))}</ul>
+                      </div>
+                      ); })}
                       </div>
                     ))}
                   </div>
@@ -108,6 +128,31 @@ const current = Astro.url.pathname;
       <div class="border-t border-line-soft p-4"><Button href="/contact/" class="w-full">Request a demonstration</Button></div>
     </div>
   </div>
+
+<style is:global>
+  /* Menu rows: one compact, aligned row per product. The dot is a quiet neutral that warms to the brand
+     orange on hover or keyboard focus, with the name, and an arrow slides in. */
+  .nav-sec { padding: 6px 10px 2px; font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; color: var(--color-white); }
+  .nav-group { padding: 6px 10px 2px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); }
+  .nav-row {
+    display: grid; grid-template-columns: 6px minmax(0, 1fr) 14px; align-items: start; column-gap: 10px;
+    padding: 6px 10px; border-radius: 8px; text-decoration: none; transition: background-color 0.15s ease;
+  }
+  .nav-dot { width: 6px; height: 6px; margin-top: 7px; flex: none; border-radius: 999px; background: var(--color-line-strong); transition: background-color 0.15s ease; }
+  .nav-name { display: block; font-size: 0.875rem; font-weight: 600; line-height: 1.35; color: var(--color-white); transition: color 0.15s ease; }
+  .nav-note { display: block; font-size: 0.78125rem; line-height: 1.35; color: var(--color-ink-3); }
+  .nav-arrow { margin-top: 3px; color: var(--color-orange-ink); opacity: 0; transform: translateX(-4px); transition: opacity 0.15s ease, transform 0.15s ease; }
+  .nav-row:hover, .nav-row:focus-visible { background: var(--color-bg-alt); }
+  .nav-row:hover .nav-dot, .nav-row:focus-visible .nav-dot, .nav-drow:hover .nav-dot, .nav-drow:focus-visible .nav-dot { background: var(--color-orange); }
+  .nav-row:hover .nav-name, .nav-row:focus-visible .nav-name { color: var(--color-orange-ink); }
+  .nav-row:hover .nav-arrow, .nav-row:focus-visible .nav-arrow { opacity: 1; transform: none; }
+  .nav-row:focus-visible, .nav-drow:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 1px; }
+  .nav-drow .nav-dot { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-row, .nav-dot, .nav-name, .nav-arrow { transition: none; }
+    .nav-arrow { transform: none; }
+  }
+</style>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-site-header]')!;
