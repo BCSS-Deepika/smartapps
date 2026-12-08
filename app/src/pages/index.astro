@@ -87,7 +87,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   </section>
 
   <!-- ========== Our platforms (navy) ========== -->
-  <section id="platforms" data-title="Our platforms" class="section-y bg-navy">
+  <section id="platforms" data-title="Our platforms" class="section-y bg-navy platforms-section">
     <div class="wrap">
       <div class="ed-head" data-reveal>
         <div>
@@ -338,6 +338,8 @@ const waves = Array.from({ length: 26 }, (_, i) => {
       background: radial-gradient(ellipse 46% 38% at 50% 22%, rgba(11, 23, 37, 0.72), rgba(11, 23, 37, 0) 100%);
     }
   }
+
+  .platforms-section { padding-top: clamp(32px, 4vw, 56px); }
 
   /* ---------- Platform illustrations: an angular crop with an accent stripe on the slanted edge ---------- */
   .pf-photo {
