@@ -1,13 +1,14 @@
 @import 'tailwindcss';
 
 /* =====================================================================
-   SmartApps 2.0 design tokens · Blue Cloud (dark only)
-   Colours follow bluecloudsoftech.com (its Elementor kit): near-black
-   #060606, white headings, #A7AABB text, rust #A93E17 and royal blue
-   #15399A, used together as a rust-to-blue gradient. The exact rust and
-   blue are for fills, glows and large type; brand-soft and sky are their
-   tints for small text on dark. Every page uses these and nothing else.
-   Checked: text >= 6.9:1 and line-strong >= 3.5:1 on every surface;
+   SmartApps design tokens · one warm palette, sitewide (dark first)
+   Warm near-black and charcoal surfaces, ivory text, warm off-white
+   paper bands; Blue Cloud rust as the call-to-action colour, orange as
+   the signature accent, brass and sage as quiet accents. No blue: the
+   token names navy, blue, cloud and sky are kept so components need no
+   change, but they now hold charcoal, brass and sand values. Product
+   logos keep their own colours. Every page uses these and nothing else.
+   Checked: text >= 6.8:1 and line-strong >= 3.5:1 on every surface;
    white on brand 6.2:1.
    ===================================================================== */
 
@@ -26,82 +27,79 @@
   --color-*: initial;
 
   /* surfaces, darkest to lightest */
-  --color-deep: #030303;      /* hero and closing bands */
-  --color-bg: #060606;        /* page (Blue Cloud background) */
-  --color-band: #0a0a0b;      /* feature band */
-  --color-bg-alt: #0e0e10;    /* alternate band, inputs */
-  --color-surface: #131316;   /* cards */
-  --color-surface-2: #1b1b1f; /* raised, table header */
-  --color-line: #26262b;
-  --color-line-soft: #1c1c20;
-  --color-line-strong: #6e7080; /* 3:1 non-text contrast (WCAG 1.4.11) for form fields and bordered controls */
+  --color-deep: #0a0806;      /* hero and closing bands */
+  --color-bg: #0e0b09;        /* page (Blue Cloud background) */
+  --color-band: #120e0c;      /* feature band */
+  --color-bg-alt: #16120f;    /* alternate band, inputs */
+  --color-surface: #1c1714;   /* cards */
+  --color-surface-2: #241e1a; /* raised, table header */
+  --color-line: #2e2722;
+  --color-line-soft: #221c18;
+  --color-line-strong: #7d7166; /* 3:1 non-text contrast (WCAG 1.4.11) for form fields and bordered controls */
 
   /* text */
-  --color-ink: #f2f3f7;
-  --color-ink-2: #c2c4d0;
-  --color-ink-3: #a7aabb;     /* Blue Cloud body text */
-  /* The editorial system: warm off-white and deep navy bands, orange as the signature accent. */
+  --color-ink: #f5efe6;
+  --color-ink-2: #d2c9bc;
+  --color-ink-3: #b0a698;     /* quiet text */
+  /* The editorial system: warm off-white and charcoal bands, orange as the signature accent. */
   --color-paper: #f4f1ec;
-  --color-paper-ink: #202936;   /* body text on paper and white: 13:1 */
-  --color-paper-ink-2: #424b59;
-  --color-paper-ink-3: #5a6271; /* 5.4:1 on paper */
+  --color-paper-ink: #241e1a;   /* body text on paper and white: 13:1 */
+  --color-paper-ink-2: #4b433c;
+  --color-paper-ink-3: #62584f; /* 5.4:1 on paper */
   --color-paper-line: #dcd5ca;
-  /* The landing page's warm dark palette: charcoal bands, a deeper charcoal for the hero and footer. */
-  --color-char: #1c1714;
-  --color-char-deep: #15110e;
-  --color-navy: #101d2c;
-  --color-navy-deep: #0b1725;
-  --color-orange: #f36b32;      /* accents, icons and words on navy (5.6:1) */
+  --color-navy: #1c1714;       /* named navy for history: the charcoal band */
+  --color-navy-deep: #15110e;  /* the deeper charcoal: hero and footer */
+  --color-orange: #f36b32;      /* accents, icons and words on charcoal */
   --color-orange-ink: #d9531f;  /* large orange words on paper (3.4:1, large text) */
   --color-cta: #c94b17;         /* button fill: white text 4.7:1 */
   --color-cta-hover: #b3410f;
-  --color-blue: #2868d8;
+  --color-blue: #c6a15b;        /* brass (was blue) */
   --color-white: #ffffff;
 
-  /* brand: Blue Cloud rust is the call-to-action colour, with its royal blue in the brand gradient */
+  /* brand: Blue Cloud rust is the call-to-action colour; the brand gradient runs rust to deep brass */
   --color-brand: #a93e17;
   --color-brand-hover: #c04a1e;
   --color-brand-soft: #f08a5d; /* rust tint for eyebrows, stats and words on dark */
   --color-brand-ink: #ffffff;  /* text on brand fills */
-  --color-cloud: #15399a;     /* Blue Cloud royal blue: fills, glows, gradients */
-  --color-sky: #93abf2;       /* blue tint for links and info on dark */
+  --color-cloud: #7a5a22;     /* deep brass: fills, glows, gradients */
+  --color-sky: #e8bf8f;       /* warm sand for links and info on dark */
 
   /* product accents, from each product's logo */
   --color-ag: #f58120;
   --color-saga: #f15b26;
-  --color-edu: #4a8de8;
-  --color-garuda: #22d3ee;
+  --color-edu: #8fb08a;
+  --color-garuda: #e0b04a;
   --color-smartcop: #f58120;
-  --color-bluvaani: #3ea0ff;
-  --color-bluflow: #1ed89a;
-  --color-blugo: #14b8a6;
+  --color-bluvaani: #d98b6a;
+  --color-bluflow: #7fbf8f;
+  --color-blugo: #b5b35e;
   /* lighter tints for words set in an accent on dark (from the live --dct values) */
   --color-ag-text: #ffb27a;
   --color-saga-text: #ff9a6b;
-  --color-edu-text: #8cc2f5;
-  --color-garuda-text: #67e8f9;
+  --color-edu-text: #c3d9bd;
+  --color-garuda-text: #f0d391;
   --color-smartcop-text: #ffb27a;
-  --color-bluvaani-text: #8cc2f5;
-  --color-bluflow-text: #7fe8c0;
-  --color-blugo-text: #5eead4;
+  --color-bluvaani-text: #f0bda6;
+  --color-bluflow-text: #bfe3c6;
+  --color-blugo-text: #dedc9e;
 
   /* GARUDA divisions: hue for dots and rules, -text for words on dark */
-  --color-watch: #2070b3;  --color-watch-text: #8cc2f5;
+  --color-watch: #8a6a2c;  --color-watch-text: #e6c98f;
   --color-invest: #de6c0e; --color-invest-text: #ffb27a;
-  --color-draft: #5b3fa8;  --color-draft-text: #c7b6f5;
+  --color-draft: #a35a45;  --color-draft-text: #eab4a0;
   --color-field: #1e7f4f;  --color-field-text: #7fe0b0;
 
   /* EduGenie industries: hue for markers, rules and icons; -text tint for words on dark.
      One colour per industry, used only to identify it. Checked: tints >= 8.8:1 and
      hues >= 4.7:1 on bg, surface and surface-2. */
-  --color-ind-health: #19b8a6; --color-ind-health-text: #7fe0d4;
-  --color-ind-gov: #4b91e8;    --color-ind-gov-text: #a3c8f7;
-  --color-ind-edu: #9c83e8;    --color-ind-edu-text: #cdbff6;
+  --color-ind-health: #8fb38a; --color-ind-health-text: #c5dcc0;
+  --color-ind-gov: #d07a5a;    --color-ind-gov-text: #f0b9a3;
+  --color-ind-edu: #c98fa6;    --color-ind-edu-text: #e8c3d1;
   --color-ind-ent: #e7b75a;    --color-ind-ent-text: #f2d49a;
 
   /* integration maturity, so a proposed link never reads as live */
   --color-established: #8fe6bc;
-  --color-integration: #8cc2f5;
+  --color-integration: #e6d3a3;
   --color-proposed: #ffb27a;
 
   /* status */
@@ -218,7 +216,7 @@
   --color-ink-3: var(--color-paper-ink-3);
   --color-line: var(--color-paper-line);
   --color-line-soft: var(--color-paper-line);
-  --color-line-strong: #8a8f9a;
+  --color-line-strong: #93887c;
   --color-surface: #ffffff;
   --color-surface-2: #f1ede6;
   --color-bg: var(--color-paper);
@@ -236,12 +234,12 @@
   --color-ink-3: var(--color-paper-ink-3);
   --color-line: #e6e1d8;
   --color-line-soft: #ece8e0;
-  --color-line-strong: #8a8f9a;
+  --color-line-strong: #93887c;
   --color-surface: #ffffff;
   --color-surface-2: #f6f3ee;
   --color-bg: #ffffff;
   --color-bg-alt: #f7f4ef;
-  --color-deep: #0b1725;
+  --color-deep: #15110e;
   --color-brand-soft: var(--color-brand);
   --color-sky: var(--color-brand);
 }

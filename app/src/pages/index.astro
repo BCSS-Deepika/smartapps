@@ -230,20 +230,6 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   </section>
 </MainLayout>
 
-<style is:global>
-  /* One palette for the whole landing page, header and footer included: the shared navy bands take
-     the warm charcoal, and the text greys and paper inks lose their blue cast. Other pages keep theirs. */
-  html {
-    --color-navy: var(--color-char);
-    --color-navy-deep: var(--color-char-deep);
-    --color-ink-2: #d2c9bc;
-    --color-ink-3: #b0a698;
-    --color-paper-ink: #241e1a;
-    --color-paper-ink-2: #4b433c;
-    --color-paper-ink-3: #62584f;
-  }
-</style>
-
 <style>
   /* ---------- Shared editorial type ---------- */
   .ed-head {
@@ -438,7 +424,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   .pf-band {
     --color-ink-2: rgba(243, 235, 221, 0.78);
     padding-block: clamp(40px, 5vw, 64px) var(--section-y);
-    background: var(--color-char);
+    background: var(--color-navy);
   }
   .pf-band .ed-aside {
     border-color: rgba(243, 235, 221, 0.16);
