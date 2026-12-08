@@ -12,6 +12,7 @@ import Icon from '@/components/ui/Icon.astro';
 import ProductMark from '@/components/product/ProductMark.astro';
 import ModuleExplorer from '@/components/module/ModuleExplorer';
 import EduGeniePage from '@/components/edugenie/EduGeniePage.astro';
+import { BADGE, BADGE_MEANS, PILOT } from '@/components/edugenie/engines';
 import { accentStyle } from '@/lib/accent';
 import { bySlug, productUrl } from '@/data/products';
 import type { ComponentProps } from 'astro/types';
@@ -94,9 +95,11 @@ const tones = c.sections.map(
   (s) => (s.tone === 'deep' ? 'band' : k++ % 2 ? 'base' : 'alt') as 'base' | 'alt' | 'band',
 );
 const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
+// EduGenie's footer line uses the page's own status vocabulary and its one definition of a pilot.
+const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).map((k) => `${BADGE[k]}, ${BADGE_MEANS[k]}`).join('; ')}. ${PILOT}`;
 ---
 
-<MainLayout title={c.title} description={c.description} image={h.art}>
+<MainLayout title={c.title} description={c.description} image={h.art} footerNote={c.theme === 'edugenie' ? egNote : undefined}>
   {c.theme === 'edugenie' ? (
     <EduGeniePage c={c as unknown as ComponentProps<typeof EduGeniePage>['c']} productName={p.name} />
   ) : (

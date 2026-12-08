@@ -6,7 +6,7 @@
    It plays muted when it scrolls into view, pauses when it leaves, never autoplays with reduced
    motion, and has play/pause, chapters and a transcript. Without JavaScript it shows the first scene. */
 import EduGenieHeading from './EduGenieHeading.astro';
-import { ENGINES, ENGINE_KEYS, INDUSTRIES, SVG_ATTRS, idx, industryVars, moduleCounts, stageEngines, type World } from './engines';
+import { ENGINES, ENGINE_KEYS, INDUSTRIES, SVG_ATTRS, idx, industryVars, catalogueLine, stageEngines, type World } from './engines';
 import type { ModuleItem } from '@/types/product';
 
 interface Props {
@@ -31,10 +31,10 @@ const { data, modules, worlds, logo } = Astro.props;
 const S = data.scenes;
 const journey = worlds.find((w) => w.id === S.journey.world);
 if (!journey) throw new Error(`EduGenie film: no industry world "${S.journey.world}" for the journey scene`);
-const { core } = moduleCounts(modules);
+const catalogue = catalogueLine(modules);
 
-/* Seconds per scene; the chapter labels follow the same order. */
-const DUR = [6, 6, 7, 9, 7, 6];
+/* Seconds per scene (40 in all, so the label "40 seconds" is exact); the chapter labels follow the same order. */
+const DUR = [6, 6, 7, 8, 7, 6];
 const CHAPTERS = [S.problem.kicker, S.record.kicker, S.engines.kicker, S.journey.kicker, S.industries.kicker, S.end.kicker];
 const total = DUR.reduce((a, b) => a + b, 0);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -67,7 +67,7 @@ if (S.problem.tiles.length > TILE_POS.length) throw new Error(`EduGenie film: at
         <span class="egf-tile egf-tile--in" style={`--l: ${TILE_POS[i][0]}%; --t: ${TILE_POS[i][1]}%; --i: ${i}`}><b>{what}</b></span>
       ))}
       <div class="egf-record">
-        <img src={logo} alt="" width="386" height="150" />
+        <img src={logo} alt="EduGenie" width="386" height="150" />
         <p class="egf-record-h">Shared record</p>
         <ul>
           {S.record.rows.map((r, i) => <li style={`--i: ${i}`}><span></span>{r}</li>)}
@@ -96,7 +96,7 @@ if (S.problem.tiles.length > TILE_POS.length) throw new Error(`EduGenie film: at
     <!-- 4 · one journey (the education workflow, from the page's own data) -->
     <div class="egf-scene" data-scene="3" aria-hidden="true">
       <div class="egf-title"><p>{S.journey.kicker}</p><h3>{S.journey.title}</h3></div>
-      <ol class="egf-journey" style={industryVars(journey.industry)}>
+      <ol class="egf-journey" style={`${industryVars(journey.industry)}; --n: ${journey.stages.length}`}>
         {journey.stages.map((s, i) => (
           <li style={`--i: ${i}`}>
             <span class="egf-n">{idx(i)}</span>
@@ -133,7 +133,7 @@ if (S.problem.tiles.length > TILE_POS.length) throw new Error(`EduGenie film: at
       <p class="egf-end-h">
         {S.end.lines.map((l, i) => <span class={i === S.end.lines.length - 1 ? 'text-grad' : ''} style={`--i: ${i}`}>{l}</span>)}
       </p>
-      <p class="egf-end-s">4 engines · {core} core modules · {worlds.length} industries</p>
+      <p class="egf-end-s">4 engines · {catalogue} · {worlds.length} industries</p>
     </div>
 
     <button type="button" class="egf-big" data-egf-big aria-label="Play the overview">
@@ -250,14 +250,14 @@ if (S.problem.tiles.length > TILE_POS.length) throw new Error(`EduGenie film: at
   .is-on .egf-engine { animation: egf-pop 0.6s var(--ease-out) both; animation-delay: calc(1.5s + var(--i) * 0.4s); }
 
   /* 4 · one journey */
-  .egf-journey { position: absolute; left: 6%; right: 6%; top: 47%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.6cqmin; }
+  .egf-journey { position: absolute; left: 6%; right: 6%; top: 47%; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 1.6cqmin; }
   .egf-journey li {
     display: grid; gap: 0.6cqmin; padding: 2cqmin; border-radius: 1.8cqmin; border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-surface) 70%, transparent); opacity: 0.4;
   }
   .egf-n { font-family: var(--font-mono); font-size: max(9px, 1.7cqmin); color: var(--color-ink-3); }
   .egf-journey b { font-size: max(11px, 2.5cqmin); font-weight: 600; color: var(--color-white); }
   .egf-journey small { justify-self: start; padding: 0.2cqmin 1.2cqmin; border-radius: 99px; font-family: var(--font-mono); font-size: max(9px, 1.6cqmin); color: var(--color-sky); background: color-mix(in oklab, var(--color-edu) 18%, transparent); }
-  .is-on .egf-journey li { animation: egf-stage 0.5s ease both; animation-delay: calc(0.9s + var(--i) * 1.05s); }
+  .is-on .egf-journey li { animation: egf-stage 0.5s ease both; animation-delay: calc(0.8s + var(--i) * 0.9s); }
   .egf-bar { position: absolute; left: 6%; right: 6%; top: 74%; display: flex; align-items: center; gap: 2cqmin; font-family: var(--font-mono); font-size: max(9px, 1.8cqmin); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); }
   .egf-bar i { flex: 1; height: 0.8cqmin; min-height: 4px; border-radius: 99px; background: var(--color-line); overflow: hidden; }
   .egf-bar em { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--color-edu), var(--color-brand)); }

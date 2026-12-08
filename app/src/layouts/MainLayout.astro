@@ -3,8 +3,8 @@ import '@/styles/global.css';
 import SiteHeader from '@/components/navigation/SiteHeader.astro';
 import SiteFooter from '@/components/footer/SiteFooter.astro';
 import PresentationMode from '@/components/navigation/PresentationMode.astro';
-interface Props { title: string; description: string; noindex?: boolean; image?: string }
-const { title, description, noindex = false, image = '/logos/blue-cloud.webp' } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; image?: string; footerNote?: string }
+const { title, description, noindex = false, image = '/logos/blue-cloud.webp', footerNote } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 ---
@@ -36,7 +36,7 @@ const ogImage = new URL(image, Astro.site);
     <a href="#main" class="sr-only z-[60] rounded-btn bg-brand px-4 py-2 font-semibold text-brand-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-3">Skip to content</a>
     <SiteHeader />
     <main id="main"><slot /></main>
-    <SiteFooter />
+    <SiteFooter note={footerNote} />
     <PresentationMode />
   </body>
 </html>

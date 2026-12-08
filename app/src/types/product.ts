@@ -41,6 +41,8 @@ export interface ModuleDetail {
 export interface ModuleItem {
   /** Stable anchor, e.g. "m-frs". Never changes, so old deep links keep working. */
   id: string;
+  /** Anchors of modules merged into this one; a link to any of them opens this module. */
+  aliases?: string[];
   name: string;
   tag?: string;
   group: string;

@@ -1,23 +1,39 @@
 ---
-/* Implementation details, for teams evaluating fit: integrations, data security and where EduGenie
-   stops, as three plain cards. */
+/* Implementation details, for teams evaluating fit: integrations (each with its status), data
+   security (what is standard and what varies per engagement), then scope and boundaries: per
+   industry, a two-line summary always shown and the Covers / Connects to / Not included lists
+   behind a disclosure, plus the module notes for the HRMS and the LMS. */
 import EduGenieHeading from './EduGenieHeading.astro';
 import { SVG_ATTRS } from './engines';
 
+type Status = 'built' | 'config' | 'scoped';
 interface Props {
   data: {
     eyebrow: string;
     title: string;
     lede: string;
-    integrations: { title: string; items: { name: string; use: string }[] };
-    boundaries: { title: string; items: { title: string; text: string }[] };
-    security: { title: string; items: string[]; note: string };
+    integrations: {
+      title: string;
+      statuses: Record<Status, string>;
+      items: { name: string; use: string; status: Status }[];
+      note: string;
+    };
+    security: { title: string; columns: string[]; rows: string[][]; note: string };
+    boundaries: {
+      title: string;
+      labels: { covers: string; connects: string; excluded: string };
+      items: { title: string; summary: string; covers: string[]; connects: string[]; excluded: string[] }[];
+      modules: { title: string; covers: string; excluded: string }[];
+      note: string;
+    };
   };
 }
 const { data } = Astro.props;
+const { integrations: int, security: sec, boundaries: b } = data;
 const PLUG = '<path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>';
 const LOCK = '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
 const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
+const ORDER: Status[] = ['built', 'config', 'scoped'];
 ---
 
 <EduGenieHeading eyebrow={data.eyebrow} title={data.title} lede={data.lede} />
@@ -25,67 +41,133 @@ const STOP = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
 <div class="egt-grid">
   <section class="eg-card" data-reveal data-glow aria-labelledby="egt-int">
     <span class="eg-ic"><svg {...SVG_ATTRS} set:html={PLUG} /></span>
-    <h3 class="eg-h3" id="egt-int">{data.integrations.title}</h3>
-    <dl class="egt-int">
-      {
-        data.integrations.items.map((x) => (
-          <div>
-            <dt>{x.name}</dt>
-            <dd>{x.use}</dd>
+    <h3 class="eg-h3" id="egt-int">{int.title}</h3>
+    <div class="egt-int-cols">
+    {
+      ORDER.map((st) => {
+        const items = int.items.filter((x) => x.status === st);
+        return items.length ? (
+          <div class="egt-int-g">
+            <p class={`egt-st egt-st--${st}`}>{int.statuses[st]}</p>
+            <dl class="egt-int">
+              {items.map((x) => (
+                <div>
+                  <dt>{x.name}</dt>
+                  <dd>{x.use}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        ))
-      }
-    </dl>
+        ) : null;
+      })
+    }
+    </div>
+    <p class="egt-note">{int.note}</p>
   </section>
 
   <section class="eg-card" data-reveal data-glow style="--d: 1" aria-labelledby="egt-sec">
     <span class="eg-ic"><svg {...SVG_ATTRS} set:html={LOCK} /></span>
-    <h3 class="eg-h3" id="egt-sec">{data.security.title}</h3>
-    <ul class="egt-sec">
-      {data.security.items.map((x) => {
-        const [head, ...rest] = x.split(': ');
-        return <li>{rest.length ? <><b>{head}</b> {rest.join(': ')}</> : x}</li>;
-      })}
-    </ul>
-    <p class="egt-note">{data.security.note}</p>
-  </section>
-
-  <section class="eg-card" data-reveal data-glow style="--d: 2" aria-labelledby="egt-stop">
-    <span class="eg-ic"><svg {...SVG_ATTRS} set:html={STOP} /></span>
-    <h3 class="eg-h3" id="egt-stop">{data.boundaries.title}</h3>
-    <div class="egt-bounds">
-      {
-        data.boundaries.items.map((b) => (
-          <details>
-            <summary>{b.title}</summary>
-            <p>{b.text}</p>
-          </details>
-        ))
-      }
-    </div>
+    <h3 class="eg-h3" id="egt-sec">{sec.title}</h3>
+    <table class="egt-sec">
+      <thead>
+        <tr>{sec.columns.map((c, i) => (i ? <th scope="col">{c}</th> : <td />))}</tr>
+      </thead>
+      <tbody>
+        {sec.rows.map(([area, std, varies]) => (
+          <tr>
+            <th scope="row">{area}</th>
+            <td class={std === '—' ? 'is-none' : ''}>{std === '—' ? <span aria-label="Not standard">—</span> : std}</td>
+            <td class={varies === '—' ? 'is-none' : ''}>{varies === '—' ? <span aria-label="Nothing varies">—</span> : varies}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="egt-note">{sec.note}</p>
   </section>
 </div>
+
+<section class="eg-card egt-scope" data-reveal data-glow aria-labelledby="egt-stop">
+  <span class="eg-ic"><svg {...SVG_ATTRS} set:html={STOP} /></span>
+  <h3 class="eg-h3" id="egt-stop">{b.title}</h3>
+  <div class="egt-bounds">
+    {
+      b.items.map((x) => (
+        <article>
+          <h4>{x.title}</h4>
+          <p class="egt-sum">{x.summary}</p>
+          <details>
+            <summary>
+              <span>{b.labels.covers}, {b.labels.connects.toLowerCase()} and {b.labels.excluded.toLowerCase()}</span>
+            </summary>
+            <dl class="egt-lists">
+              <div><dt>{b.labels.covers}</dt><dd><ul>{x.covers.map((i) => <li>{i}</li>)}</ul></dd></div>
+              <div><dt>{b.labels.connects}</dt><dd><ul>{x.connects.map((i) => <li>{i}</li>)}</ul></dd></div>
+              <div><dt>{b.labels.excluded}</dt><dd><ul>{x.excluded.map((i) => <li>{i}</li>)}</ul></dd></div>
+            </dl>
+          </details>
+        </article>
+      ))
+    }
+  </div>
+  <div class="egt-mods">
+    {
+      b.modules.map((mo) => (
+        <p>
+          <b>{mo.title} module note.</b> <span class="egt-lab">{b.labels.covers}:</span> {mo.covers}{' '}
+          <span class="egt-lab">{b.labels.excluded}:</span> {mo.excluded}
+        </p>
+      ))
+    }
+  </div>
+  <p class="egt-note">{b.note}</p>
+</section>
 
 <style>
   .egt-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); align-items: start; }
   .eg-card .eg-h3 { margin-top: 6px; }
 
+  .egt-int-g + .egt-int-g { margin-top: 6px; }
+  .egt-int-g { break-inside: avoid-column; }
+  .egt-int > div { break-inside: avoid; }
+  .egt-st { display: inline-flex; margin: 6px 0 2px; padding: 2px 10px; border-radius: 999px; border: 1px solid; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; }
+  .egt-st--built { color: var(--color-established); border-color: color-mix(in oklab, var(--color-established) 40%, transparent); }
+  .egt-st--config { color: var(--color-ink); border-color: var(--color-line-strong); }
+  .egt-st--scoped { color: var(--color-integration); border-color: color-mix(in oklab, var(--color-integration) 40%, transparent); }
   .egt-int { display: grid; }
-  .egt-int > div { padding: 10px 0; border-top: 1px solid var(--color-line-soft); }
+  .egt-int > div { padding: 9px 0; border-top: 1px solid var(--color-line-soft); }
   .egt-int dt { font-size: var(--text-small); font-weight: 600; color: var(--color-white); }
-  .egt-int dd { margin-top: 2px; font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-3); }
+  .egt-int dd { margin-top: 2px; font-size: var(--text-small); line-height: 1.5; color: var(--color-ink-2); }
 
-  .egt-sec { display: grid; gap: 12px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
-  .egt-sec b { display: block; color: var(--color-white); font-weight: 600; }
-  .egt-note { padding-top: 12px; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-3); }
+  .egt-sec { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: 1.5; }
+  .egt-sec th, .egt-sec td { padding: 9px 8px 9px 0; vertical-align: top; text-align: left; border-top: 1px solid var(--color-line-soft); }
+  .egt-sec thead th { border-top: 0; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-2); }
+  .egt-sec thead td { border-top: 0; }
+  .egt-sec tbody th { width: 28%; font-weight: 600; color: var(--color-white); }
+  .egt-sec tbody td { color: var(--color-ink-2); }
+  .egt-sec td.is-none { color: var(--color-ink-3); }
+  .egt-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
 
-  .egt-bounds details { border-top: 1px solid var(--color-line-soft); }
-  .egt-bounds summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; font-weight: 600; color: var(--color-white); }
+  .egt-scope { margin-top: 16px; }
+  .egt-bounds { display: grid; gap: 0 32px; margin-top: 8px; }
+  .egt-bounds article { padding: 14px 0; border-top: 1px solid var(--color-line-soft); }
+  .egt-bounds h4 { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; color: var(--color-white); }
+  .egt-sum { margin-top: 4px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egt-bounds summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font-size: var(--text-small); font-weight: 600; color: var(--color-brand-soft); }
   .egt-bounds summary::-webkit-details-marker { display: none; }
-  .egt-bounds summary::after { content: '+'; font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent-text); }
+  .egt-bounds summary::after { content: '+'; font-family: var(--font-mono); font-size: 1.05rem; color: var(--accent-text); }
   .egt-bounds details[open] summary::after { content: '–'; }
-  .egt-bounds p { padding-bottom: 14px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egt-bounds summary:hover { color: var(--color-white); }
+  .egt-lists { display: grid; gap: 10px; padding-bottom: 4px; }
+  .egt-lists dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+  .egt-lists ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 4px; font-size: var(--text-small); color: var(--color-ink-2); }
+  .egt-lists li::before { content: '–  '; color: var(--color-ink-3); }
+  .egt-mods { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-line-soft); font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egt-mods b { color: var(--color-white); }
+  .egt-lab { font-weight: 600; color: var(--color-ink); }
 
-
-  @media (min-width: 900px) { .egt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) {
+    .egt-int-cols { column-count: 2; column-gap: 40px; }
+    .egt-int-g { break-inside: auto; }
+    .egt-bounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>

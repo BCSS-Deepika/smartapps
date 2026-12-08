@@ -1,7 +1,8 @@
 ---
 /* The EduGenie product page, built from src/content/products/edugenie.json: a short editorial story
-   on the site's own tokens. Hero, the 40-second overview, the platform, industries, approach,
-   implementation details, the full module catalogue (behind a "browse" step) and the close. Every
+   on the site's own tokens. Hero, the 40-second overview, the platform, industries (Education first),
+   approach, implementation details with scope and boundaries, the module catalogue (behind a
+   "browse" step) and the close. Every
    section is a plain, titled <section>, so presentation mode walks it, and everything works
    without JavaScript. */
 import type { ComponentProps } from 'astro/types';
@@ -14,6 +15,7 @@ import EduGenieApproach from './EduGenieApproach.astro';
 import EduGenieTrust from './EduGenieTrust.astro';
 import EduGenieClose from './EduGenieClose.astro';
 import { accentStyle } from '@/lib/accent';
+import { moduleCounts } from './engines';
 import type { Accent, ModuleGroup, ModuleItem } from '@/types/product';
 import '@/styles/edugenie-theme.css';
 
@@ -43,6 +45,8 @@ interface Props {
 const { c, productName } = Astro.props;
 const worlds = c.sections.flatMap((s) => (s.kind === 'component' && s.component === 'edugenie-worlds' ? s.data.worlds : []));
 const logo = c.hero.logo ?? '';
+const n = moduleCounts(c.modules.items);
+const catLede = c.modules.lede.replace('{core}', String(n.core)).replace('{coe}', String(n.coe));
 ---
 
 <script is:inline>document.documentElement.classList.add('eg-js');</script>
@@ -60,7 +64,7 @@ const logo = c.hero.logo ?? '';
                 <span class="eg-cat-t">
                   {c.modules.eyebrow && <span class="eyebrow">{c.modules.eyebrow}</span>}
                   <b>{c.modules.title}</b>
-                  {c.modules.lede && <small set:html={c.modules.lede} />}
+                  {catLede && <small set:html={catLede} />}
                 </span>
                 <span class="eg-cat-btn" aria-hidden="true">Browse</span>
               </summary>
@@ -104,6 +108,10 @@ const logo = c.hero.logo ?? '';
   /* The catalogue opens itself for a link to it or to any module, before the browser scrolls. */
   const cat = document.getElementById('catalogue') as HTMLDetailsElement | null;
   if (cat) {
+    // Transport left the catalogue; its old link goes to the scope section, which lists it.
+    const moved = () => location.hash === '#m-erp-transport' && location.replace('#implementation');
+    moved();
+    addEventListener('hashchange', moved);
     const wants = (h: string) => /^#(m-|modules$|catalogue$)/.test(h || '');
     if (wants(location.hash)) cat.open = true;
     addEventListener('hashchange', () => {

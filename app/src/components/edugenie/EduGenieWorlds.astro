@@ -1,16 +1,27 @@
 ---
-/* Industries: one numbered row per industry, with its headline, the scenario, the stage path and
-   the outcome. The full workflow (each stage, the engines doing it, its claim status, and what stays
-   in other systems) sits behind one disclosure per industry, so the overview stays short.
+/* Industries: one numbered row per industry (Education first), with its headline, the scenario, the
+   stage path, the status legend for that path and the outcome. The full workflow (each stage, its
+   claim status, the module it uses, who uses it, and what it connects to) sits behind one
+   disclosure per industry, so the overview stays short.
    Each row is a link target (#world-<id>), and a link to it opens its workflow. */
 import Button from '@/components/ui/Button.astro';
 import EduGenieHeading from './EduGenieHeading.astro';
-import { BADGE, INDUSTRIES, SVG_ATTRS, discussHref, idx, industryVars, stageEngines, type World } from './engines';
+import { BADGE, BADGE_MEANS, INDUSTRIES, SVG_ATTRS, discussHref, idx, industryVars, stageEngines, type World } from './engines';
+import type { Maturity, ModuleItem } from '@/types/product';
 
 interface Props {
   data: { eyebrow: string; title: string[]; lede: string; worlds: World[] };
+  modules: ModuleItem[];
 }
-const { data } = Astro.props;
+const { data, modules } = Astro.props;
+/** The catalogue name of a stage's module link ("#m-erp-fees" -> "Fee management"). */
+const moduleName = (href: string) => {
+  const m = modules.find((x) => `#${x.id}` === href);
+  if (!m) throw new Error(`EduGenie industries: no module ${href} in the catalogue`);
+  return m.name;
+};
+const ORDER: Maturity[] = ['established', 'integration', 'proposed'];
+const statuses = (w: World) => ORDER.filter((k) => w.stages.some((s) => s.maturity === k));
 ---
 
 <EduGenieHeading eyebrow={data.eyebrow} title={data.title} lede={data.lede} />
@@ -36,6 +47,11 @@ const { data } = Astro.props;
           <ol class="egw-path" aria-label={`${INDUSTRIES[w.industry].label} workflow stages`}>
             {w.stages.map((s) => <li class={s.maturity !== 'established' ? `is-${s.maturity}` : ''}>{s.short}</li>)}
           </ol>
+          <p class="egw-key">
+            {statuses(w).map((k) => (
+              <span><span class={`egw-badge egw-badge--${k}`}>{BADGE[k]}</span> {BADGE_MEANS[k]}</span>
+            ))}
+          </p>
           <p class="egw-out"><span>Outcome</span> {w.outcome}</p>
 
           <details class="egw-more">
@@ -54,10 +70,14 @@ const { data } = Astro.props;
                       <span class={`egw-badge egw-badge--${s.maturity}`}>{BADGE[s.maturity]}</span>
                     </p>
                     <p class="egw-tx">{s.text}</p>
-                    <p class="egw-meta">
-                      {stageEngines(s)}
-                      {s.module && <a href={s.module}>See the module →</a>}
-                    </p>
+                    <dl class="egw-meta">
+                      <div><dt>Runs on</dt><dd>{stageEngines(s)}</dd></div>
+                      <div>
+                        <dt>Module used</dt>
+                        <dd>{s.module ? <a href={s.module}>{moduleName(s.module)} <span aria-hidden="true">→</span></a> : 'Outside EduGenie'}</dd>
+                      </div>
+                      <div><dt>Who uses it</dt><dd>{s.users}</dd></div>
+                    </dl>
                   </div>
                 </li>
               ))}
@@ -84,11 +104,6 @@ const { data } = Astro.props;
   }
 </ol>
 
-<p class="egw-key" data-reveal>
-  <span class="egw-badge egw-badge--established">{BADGE.established}</span> built in today
-  <span class="egw-badge egw-badge--integration">{BADGE.integration}</span> depends on another system
-  <span class="egw-badge egw-badge--proposed">{BADGE.proposed}</span> configured per deployment, proven in a pilot
-</p>
 
 <style>
   .egw-list { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--color-line); }
@@ -109,8 +124,8 @@ const { data } = Astro.props;
   .egw-path li:not(:last-child)::after { content: ''; width: 22px; height: 1px; margin-inline: 8px; background: linear-gradient(90deg, var(--e), color-mix(in oklab, var(--e) 20%, transparent)); }
   .egw-path li.is-integration { color: var(--color-integration); }
   .egw-path li.is-proposed { color: var(--color-proposed); }
-  .egw-out { margin-top: 18px; color: var(--color-white); font-weight: 500; }
-  .egw-out span { margin-right: 8px; font-family: var(--font-mono); font-size: var(--text-label); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--et); }
+  .egw-out { margin-top: 18px; font-size: 1.125rem; line-height: 1.5; color: var(--color-white); font-weight: 500; }
+  .egw-out span { margin-right: 8px; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--et); }
 
   .egw-more { margin-top: 20px; }
   .egw-more > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-size: var(--text-small); font-weight: 600; color: var(--color-brand-soft); }
@@ -127,11 +142,14 @@ const { data } = Astro.props;
   .egw-st { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .egw-st b { color: var(--color-white); font-weight: 600; }
   .egw-tx { margin-top: 6px; max-width: 64ch; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
-  .egw-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.06em; color: var(--color-ink-3); }
-  .egw-meta a { color: var(--accent-text); font-family: var(--font-sans); letter-spacing: 0; font-weight: 600; text-decoration: none; }
-  .egw-meta a:hover { color: var(--color-white); }
+  .egw-meta { display: grid; gap: 6px 20px; margin-top: 10px; font-size: var(--text-small); }
+  .egw-meta > div { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+  .egw-meta dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-2); padding-top: 2px; min-width: 9.5em; }
+  .egw-meta dd { color: var(--color-ink); }
+  .egw-meta a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+  .egw-meta a:hover, .egw-meta a:focus-visible { color: var(--color-white); text-decoration: underline; }
 
-  .egw-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; white-space: nowrap; border: 1px solid; }
+  .egw-badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; white-space: nowrap; border: 1px solid; }
   .egw-badge--established { color: var(--color-established); border-color: color-mix(in oklab, var(--color-established) 40%, transparent); }
   .egw-badge--integration { color: var(--color-integration); border-color: color-mix(in oklab, var(--color-integration) 40%, transparent); }
   .egw-badge--proposed { color: var(--color-proposed); border-color: color-mix(in oklab, var(--color-proposed) 40%, transparent); }
@@ -142,11 +160,11 @@ const { data } = Astro.props;
   .egw-outside li::before { content: '–  '; color: var(--color-ink-3); }
   .egw-caution { margin-top: 12px; padding: 14px 18px; border-radius: 14px; background: color-mix(in oklab, var(--color-warning) 8%, transparent); border: 1px solid color-mix(in oklab, var(--color-warning) 30%, transparent); font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
   .egw-caution b { color: var(--color-warning); }
-  .egw-note { margin-top: 12px; font-size: var(--text-small); color: var(--color-ink-3); }
+  .egw-note { margin-top: 12px; font-size: var(--text-small); color: var(--color-ink-2); }
   .egw-cta { margin-top: 18px; }
 
-  .egw-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 24px; font-size: var(--text-small); color: var(--color-ink-3); }
-  .egw-key .egw-badge:not(:first-child) { margin-left: 14px; }
+  .egw-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; font-size: var(--text-small); color: var(--color-ink-2); }
+  .egw-key > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
   @media (min-width: 1024px) { .egw-row { grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr); } }
 </style>

@@ -59,8 +59,16 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
   const shown = modules.filter(visible);
 
   const fromHash = useCallback(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (!/^m-/.test(id) || !modules.some((m) => m.id === id)) return;
+    const asked = decodeURIComponent(location.hash.slice(1));
+    if (!/^m-/.test(asked)) return;
+    // A merged module's old anchor opens the module it now lives in.
+    const id = modules.find((m) => m.id === asked || m.aliases?.includes(asked))?.id;
+    if (!id) return;
+    if (id !== asked) {
+      try {
+        history.replaceState(null, '', `#${id}`);
+      } catch {}
+    }
     setGroup('*');
     setQuery('');
     setOpenId(id);
@@ -250,7 +258,7 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
                         </p>
                       )}
                       {m.details && (
-                        <dl className="mt-4 grid gap-2.5 md:grid-cols-2">
+                        <dl className={`mt-4 grid gap-2.5 ${m.details.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
                           {m.details.map((d, i) => (
                             <div key={i} className="rounded-[10px] bg-bg-alt p-3.5">
                               <dt className="font-mono text-label uppercase tracking-[0.12em] text-[var(--accent-text)]">

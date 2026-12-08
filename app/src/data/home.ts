@@ -392,7 +392,7 @@ export const companyFacts = [
   ['1991', 'founded, headquartered in Hyderabad'],
   ['10', 'countries of presence'],
   ['BSE + NSE', 'listed · 539607 and BLUECLOUDS'],
-  ['ISO', '9001:2015 and 27001:2022'],
+  ['ISO', '9001:2015 and 27001:2022 company certifications'],
 ];
 
 export const engagement = [
