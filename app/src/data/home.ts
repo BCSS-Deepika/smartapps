@@ -23,23 +23,23 @@ export const platforms: {
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
     logoH: 44,
-    text: 'Connected AIoT and enterprise intelligence for safer, smarter operations.',
+    text: 'Operational analytics and real-time alerts from the cameras and sensors you already run.',
     accent: 'orange',
   },
   {
     slug: 'blura-saga',
-    logo: '/logos/blura-saga-on-dark.webp',
+    logo: '/logos/blura-saga.webp',
     alt: 'Blura SAGA',
     logoH: 52,
-    text: 'OSINT and digital intelligence for real-time insights, sentiment and risk monitoring.',
+    text: 'Digital signals, sentiment and risk from open sources, tracked as they happen.',
     accent: 'blue',
   },
   {
     slug: 'edugenie',
-    logo: '/logos/edugenie-on-dark.webp',
+    logo: '/logos/edugenie.webp',
     alt: 'EduGenie',
     logoH: 52,
-    text: 'Comprehensive education management and automation for institutions and learning ecosystems.',
+    text: 'Campus operations, learning, people and finance on one shared record.',
     accent: 'orange',
   },
   {
@@ -47,27 +47,27 @@ export const platforms: {
     logo: '/logos/garuda.webp',
     alt: 'GARUDA',
     logoH: 66,
-    text: 'An integrated digital governance ecosystem for public services and operational workflows.',
+    text: 'Cases, intelligence and field response for police, from first alert to closed case.',
     accent: 'blue',
   },
 ];
 
 /** Solutions: the four sectors. */
 export const solutions: { id: string; icon: 'shield' | 'file-check' | 'chart' | 'book'; title: string; text: string }[] = [
-  { id: 'public-safety', icon: 'shield', title: 'Public Safety', text: 'Investigation, prevention and operational intelligence.' },
-  { id: 'government', icon: 'file-check', title: 'Government', text: 'Digital services, governance and inter-departmental integration.' },
+  { id: 'public-safety', icon: 'shield', title: 'Public safety', text: 'Investigation, prevention and operational intelligence.' },
+  { id: 'government', icon: 'file-check', title: 'Government', text: 'Digital services, governance and joined-up departments.' },
   { id: 'enterprise', icon: 'chart', title: 'Enterprise', text: 'Operational intelligence, analytics and automation.' },
   { id: 'education', icon: 'book', title: 'Education', text: 'Campus management, academic operations and digital learning.' },
 ];
 
 /** Our technology: the six capabilities. */
 export const capabilities: { icon: 'cpu' | 'globe' | 'radio' | 'database' | 'workflow' | 'network'; title: string; text: string }[] = [
-  { icon: 'cpu', title: 'Artificial Intelligence & Machine Learning', text: 'Build, train and deploy AI for real-world impact.' },
-  { icon: 'globe', title: 'OSINT & Digital Intelligence', text: 'Monitor, analyse and act on open-source and social data.' },
-  { icon: 'radio', title: 'AIoT & Connected Systems', text: 'Unify devices, data and operations across the field.' },
-  { icon: 'database', title: 'Data Engineering & Analytics', text: 'Turn multi-source data into actionable intelligence.' },
-  { icon: 'workflow', title: 'Workflow Automation', text: 'Digitise, orchestrate and scale operational processes.' },
-  { icon: 'network', title: 'Enterprise Integration & Deployment', text: 'Secure, scalable and adaptable for complex environments.' },
+  { icon: 'cpu', title: 'AI and machine learning', text: 'Build, train and deploy AI for real-world impact.' },
+  { icon: 'globe', title: 'OSINT and digital intelligence', text: 'Monitor, analyse and act on open-source and social data.' },
+  { icon: 'radio', title: 'AIoT and connected systems', text: 'Unify devices, data and operations across the field.' },
+  { icon: 'database', title: 'Data engineering and analytics', text: 'Turn multi-source data into actionable intelligence.' },
+  { icon: 'workflow', title: 'Workflow automation', text: 'Digitise, orchestrate and scale operational processes.' },
+  { icon: 'network', title: 'Enterprise integration and deployment', text: 'Secure, scalable and adaptable for complex environments.' },
 ];
 
 export const pillars: { title: string; text: string; accent: Accent }[] = [

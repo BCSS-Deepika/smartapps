@@ -35,8 +35,9 @@ const waves = Array.from({ length: 26 }, (_, i) => {
 ---
 
 <MainLayout
-  title="SmartApps — Intelligence that moves the real world | Blue Cloud Softech Solutions"
-  description="SmartApps by Blue Cloud Softech Solutions: enterprise AI for public safety, digital intelligence, education and connected operations — Access Genie, Blura SAGA, EduGenie and GARUDA."
+  title="SMARTAPPS — Building AI that matters | Blue Cloud Softech Solutions"
+  description="SMARTAPPS by Blue Cloud Softech Solutions builds AI that matters: enterprise AI for public safety, digital intelligence, education and connected operations, through Access Genie, Blura SAGA, EduGenie and GARUDA."
+  image="/og/home.jpg"
 >
   <script is:inline>
     /* Links to sections the homepage used to carry go to where that content lives now. */
@@ -63,25 +64,25 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     })();
   </script>
 
-  <!-- ========== Hero (navy): SMARTAPPS and the tagline centred over the AI platform artwork ========== -->
+  <!-- ========== Hero (navy): one headline, "SMARTAPPS — Building AI that matters.", left of the AI platform artwork ========== -->
   <section id="top" data-title="SmartApps" class="hero-ai relative flex flex-col overflow-hidden bg-navy-deep text-[#fff]">
     <img class="hero-ai__img" src="/hero/ai-platform.webp"
       srcset="/hero/ai-platform-960.webp 960w, /hero/ai-platform.webp 1672w" sizes="(min-width: 1024px) 1672px, 100vw"
       width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
     <div class="hero-ai__scrim" aria-hidden="true"></div>
-    <div class="hero-ai__copy wrap relative flex flex-col items-center justify-start text-center" data-reveal>
-      <h1 class="whitespace-nowrap font-display text-[clamp(2.5rem,11vw,6.25rem)] font-bold leading-[0.92] tracking-[-0.03em] text-[#fff] lg:text-[clamp(3rem,7.6vw,6.25rem)]">
-        SMART<span class="apps-grad">APPS</span>
+    <div class="hero-ai__copy wrap relative" data-reveal>
+      <h1 class="font-display font-bold text-[#fff]">
+        <span class="hero-ai__mark">SMART<span class="apps-grad">APPS</span><span class="hero-ai__dash"> —</span></span>{' '}
+        <span class="hero-ai__line">Building AI that <span class="text-orange">matters.</span></span>
       </h1>
-      <p class="mt-4 font-display text-[clamp(1.5rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#fff]">
-        Building AI that <span class="text-orange">matters.</span>
-      </p>
-      <p class="mt-4 max-w-[560px] text-[1.0625rem] leading-relaxed text-balance text-[#c9d3e1]">
-        Enterprise AI for public safety, digital intelligence, education and connected operations.
-      </p>
-      <div class="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center">
-        <Button href="/#platforms" icon="arrow-right" class="w-full sm:w-auto">Explore our platforms</Button>
-        <Button href="/contact/" variant="secondary" class="hero-ai__btn2 w-full sm:w-auto">Talk to our team</Button>
+      <div class="hero-ai__group">
+        <p class="max-w-[34rem] text-[1.0625rem] leading-relaxed text-[#c9d3e1]">
+          Enterprise AI for public safety, digital intelligence, education and connected operations.
+        </p>
+        <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <Button href="/#platforms" icon="arrow-right" class="w-full sm:w-auto">Explore our platforms</Button>
+          <Button href="/contact/" variant="secondary" class="hero-ai__btn2 w-full sm:w-auto">Talk to our team</Button>
+        </div>
       </div>
     </div>
   </section>
@@ -91,7 +92,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     <div class="wrap">
       <div class="ed-head" data-reveal>
         <div>
-          <p class="ed-eyebrow">Our platforms</p>
+          <p class="ed-eyebrow"><span class="ed-num">01</span> Our platforms</p>
           <h2 class="ed-title">Four platforms. Distinct missions.<br />One technology partner.</h2>
         </div>
         <p class="ed-aside">
@@ -99,41 +100,33 @@ const waves = Array.from({ length: 26 }, (_, i) => {
           governance challenges.
         </p>
       </div>
-      <ul class="mt-[clamp(40px,5vw,64px)] grid gap-x-16 gap-y-12 lg:grid-cols-2">
-        {h.platforms.map((p) => (
-          <li class="grid items-center gap-6 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-8" data-reveal>
-            {(() => {
-              const Art = art[p.slug as keyof typeof art];
-              return (
-                <div class={`pf-photo pf-photo--${p.accent}`}>
-                  <div class="pf-art"><Art /></div>
-                </div>
-              );
-            })()}
-            <div>
-              <h3 class="flex items-center gap-3">
-                <span aria-hidden="true" class={`text-[2rem] font-light leading-none ${p.accent === 'orange' ? 'text-orange' : 'text-[#5b8ff0]'}`}>/</span>
-                <a href={productUrl(p.slug)} class="inline-flex no-underline">
-                  <img
-                    src={p.logo}
-                    alt={p.alt}
-                    width={logoWidth(p.logo, p.logoH)}
-                    height={p.logoH}
-                    style={`height:${p.logoH}px; width:${logoWidth(p.logo, p.logoH)}px`}
-                    class={`max-w-full object-contain object-left ${p.slug === 'garuda' ? '-ml-2 mix-blend-lighten' : ''}`}
-                    loading="lazy"
-                  />
-                </a>
-              </h3>
-              <p class="mt-4 text-ink-2">{p.text}</p>
-              <a href={productUrl(p.slug)} class="pf-link mt-5 inline-flex items-center gap-2 font-semibold text-white no-underline">
-                Explore {p.alt}
-                <Icon name="arrow-right" size={17} />
+      <!-- Four equal cards, 2×2 on wide screens and stacked on phones, each with the same order:
+           logo tile, name and purpose, the product's illustration (one aspect ratio and crop), and the
+           Explore link at the foot. The whole card is one link target. -->
+      <ul class="mt-[clamp(40px,5vw,64px)] grid gap-5 md:grid-cols-2 lg:gap-6">
+        {h.platforms.map((p) => {
+          const Art = art[p.slug as keyof typeof art];
+          return (
+            <li class="pf-card" data-reveal>
+              <span class="pf-tile" aria-hidden="true">
+                <img src={p.logo} alt="" width={logoWidth(p.logo, 44)} height={44} style={`width:${logoWidth(p.logo, 44)}px`} loading="lazy" />
+              </span>
+              <h3 class="mt-5 font-display text-[1.375rem] font-semibold leading-tight text-white">{p.alt}</h3>
+              <p class="mt-2 text-ink-2">{p.text}</p>
+              <div class="pf-frame"><Art /></div>
+              <a href={productUrl(p.slug)} class="pf-link">
+                <span class="pf-link__t">Explore {p.alt}</span>
+                <Icon name="arrow-right" size={17} class="pf-link__i" />
               </a>
-            </div>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
+
+      <a href="#solutions" class="ed-next" data-reveal>
+        <span>Each platform is configured for the sector it serves.</span>
+        <b>See the sectors <Icon name="arrow-right" size={16} /></b>
+      </a>
     </div>
   </section>
 
@@ -142,7 +135,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     <div class="wrap">
       <div class="ed-head" data-reveal>
         <div>
-          <p class="ed-eyebrow">Solutions</p>
+          <p class="ed-eyebrow"><span class="ed-num">02</span> Solutions</p>
           <h2 class="ed-title">Technology built around<br />real-world challenges.</h2>
         </div>
         <p class="ed-aside">
@@ -159,6 +152,11 @@ const waves = Array.from({ length: 26 }, (_, i) => {
           </li>
         ))}
       </ul>
+
+      <a href="#capabilities" class="ed-next" data-reveal>
+        <span>Every sector runs on the same engineering underneath.</span>
+        <b>See the technology <Icon name="arrow-right" size={16} /></b>
+      </a>
     </div>
   </section>
 
@@ -176,9 +174,10 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     </svg>
     <div class="wrap relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <div class="lg:border-r lg:border-white/10 lg:pb-32 lg:pr-12" data-reveal>
-        <p class="ed-eyebrow">Our technology</p>
+        <p class="ed-eyebrow"><span class="ed-num">03</span> Our technology</p>
         <h2 class="ed-title">The engineering<br />beneath the<br />intelligence.</h2>
       </div>
+      <div>
       <ul class="grid content-center gap-x-12 sm:grid-cols-2">
         {h.capabilities.map((c) => (
           <li class="flex gap-4 border-b border-white/10 py-6" data-reveal>
@@ -190,37 +189,49 @@ const waves = Array.from({ length: 26 }, (_, i) => {
           </li>
         ))}
       </ul>
+        <a href="#in-action" class="ed-next" data-reveal>
+          <span>That engineering is already at work in the field.</span>
+          <b>See it in action <Icon name="arrow-right" size={16} /></b>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ========== In action (paper) ========== -->
-  <section id="in-action" data-title="In action" class="paper relative flex flex-col overflow-hidden lg:block">
-    <div class="wrap relative">
-      <div class="flex max-w-[30rem] flex-col justify-center py-[clamp(56px,8vw,112px)] lg:min-h-[560px]" data-reveal>
-        <p class="ed-eyebrow">In action</p>
+  <!-- ========== In action (paper): the text beside the artwork, framed like the platform cards ========== -->
+  <section id="in-action" data-title="In action" class="paper section-y">
+    <div class="wrap grid items-center gap-[clamp(32px,4vw,56px)] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+      <div data-reveal>
+        <p class="ed-eyebrow"><span class="ed-num">04</span> In action</p>
         <h2 class="ed-title">Built to work<br />where it matters.</h2>
         <p class="mt-5 text-lede text-ink-2">
           Deployed in complex, high-impact environments to support safer communities, efficient
           governance and smarter institutions.
         </p>
+        <a href="#cta" class="ed-next ed-next--paper">
+          <span>Have a workflow like this one?</span>
+          <b>Talk to our team <Icon name="arrow-right" size={16} /></b>
+        </a>
       </div>
-    </div>
-    <div class="action-photo">
-      <OperationsArt />
+      <div class="ill-frame action-frame" data-reveal>
+        <OperationsArt />
+      </div>
     </div>
   </section>
 
   <!-- ========== Closing call to action (navy) ========== -->
   <section id="cta" data-title="Let’s build what matters" class="bg-navy">
-    <div class="wrap flex flex-col gap-6 py-[clamp(48px,6vw,80px)] lg:flex-row lg:items-center lg:gap-12" data-reveal>
+    <div class="wrap py-[clamp(48px,6vw,80px)]" data-reveal>
+      <p class="ed-eyebrow"><span class="ed-num">05</span> Contact</p>
+      <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12">
       <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight tracking-[-0.02em] lg:flex-none">
         Let’s build what matters.
       </h2>
       <span aria-hidden="true" class="hidden h-14 w-px bg-white/15 lg:block"></span>
       <p class="max-w-md text-ink-2 lg:flex-1">
-        Explore how our AI platforms can create impact for your organisation.
+        Tell us the workflow that matters most to you, and we’ll show you how our platforms handle it.
       </p>
       <Button href="/contact/" icon="arrow-right" class="self-start lg:self-auto">Request a demonstration</Button>
+      </div>
     </div>
   </section>
 </MainLayout>
@@ -255,6 +266,55 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     height: 2px;
     background: var(--color-orange);
   }
+  .ed-num {
+    color: var(--color-orange);
+  }
+  /* On paper the number takes the deeper orange, for AA contrast at this small size. */
+  .paper .ed-num {
+    color: #b3410f;
+  }
+  /* The line that closes a section and leads into the next one. */
+  .ed-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin-top: clamp(40px, 5vw, 56px);
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-ink-2);
+    text-decoration: none;
+  }
+  .ed-next b {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-white);
+    transition: color 0.2s ease, gap 0.2s ease;
+  }
+  .ed-next:hover b,
+  .ed-next:focus-visible b {
+    color: var(--color-orange);
+    gap: 12px;
+  }
+  .paper .ed-next {
+    border-top-color: var(--color-paper-line);
+  }
+  .paper .ed-next b {
+    color: var(--color-paper-ink);
+  }
+  .paper .ed-next:hover b,
+  .paper .ed-next:focus-visible b {
+    color: var(--color-orange-ink);
+  }
+  .ed-next--paper {
+    margin-top: 28px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ed-next b { transition: none; }
+    .ed-next:hover b, .ed-next:focus-visible b { gap: 8px; }
+  }
   .ed-title {
     margin-top: 16px;
     font-size: clamp(2rem, 3.7vw, 3.125rem);
@@ -270,36 +330,53 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   .bg-navy .ed-aside {
     border-color: rgba(255, 255, 255, 0.14);
   }
+  /* The wordmark's gradient stays within the warm accents: orange into deep orange, no blue. */
   .apps-grad {
-    background-image: linear-gradient(90deg, var(--color-orange), var(--color-blue));
+    background-image: linear-gradient(90deg, var(--color-orange), var(--color-orange-ink));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* ---------- Hero: the artwork fills the band on wide screens, the title sits in the open sky above
-     the platform; on phones the title comes first and the artwork follows at its own proportions ---------- */
+  /* ---------- Hero: one headline (the wordmark, then the statement), the description and the two
+     calls to action as one compact group. Wide screens: the copy holds the left of the band over a
+     dark field, and the artwork's bright centre sits to the right, clear of the text and buttons.
+     Phones and tablets: the copy comes first, the artwork follows at its own proportions. ---------- */
+  .hero-ai__copy {
+    padding-block: clamp(40px, 7vw, 64px) clamp(8px, 2vw, 16px);
+  }
+  .hero-ai__mark {
+    display: block;
+    white-space: nowrap;
+    font-size: clamp(2.5rem, 9.5vw, 4.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .hero-ai__dash {
+    font-weight: 300;
+    color: rgba(243, 107, 50, 0.7);
+  }
+  .hero-ai__line {
+    display: block;
+    margin-top: 0.4em;
+    font-size: clamp(1.625rem, 5.6vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .hero-ai__group {
+    margin-top: clamp(18px, 2.2vw, 24px);
+  }
   .hero-ai__img {
     order: 2;
     display: block;
     width: 100%;
     height: auto;
-    margin-top: -6%;
+    margin-top: -4%;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
     mask-image: linear-gradient(to bottom, transparent, #000 22%);
   }
   .hero-ai__scrim {
     display: none;
-  }
-  .hero-ai__copy {
-    padding-top: clamp(40px, 6.5vw, 76px);
-  }
-  /* Short laptop screens: the artwork drops by 90px (the decorative rings at its foot are cropped) so the
-     calls to action stay clear of the AI chip. */
-  @media (min-width: 1024px) and (max-height: 820px) {
-    .hero-ai .hero-ai__img {
-      height: calc(100% + 90px);
-    }
   }
   /* The secondary call to action reads over the artwork: a dark glass chip with a light edge. */
   .hero-ai :global(.hero-ai__btn2) {
@@ -315,8 +392,17 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   @media (min-width: 1024px) {
     .hero-ai {
-      min-height: clamp(560px, calc(100svh - var(--nav-h)), 900px);
+      justify-content: center;
+      min-height: clamp(540px, calc(100svh - var(--nav-h)), 860px);
     }
+    .hero-ai__copy {
+      width: 100%;
+      padding-block: 48px;
+    }
+    .hero-ai__copy > * {
+      max-width: min(560px, 44vw);
+    }
+    /* The artwork shifts right, so its glowing chip and screens sit beside the copy, not behind it. */
     .hero-ai__img {
       position: absolute;
       inset: 0;
@@ -324,44 +410,121 @@ const waves = Array.from({ length: 26 }, (_, i) => {
       margin: 0;
       object-fit: cover;
       object-position: 50% 100%;
+      transform: translateX(17%);
       -webkit-mask-image: none;
       mask-image: none;
     }
-    .hero-ai__copy {
-      /* The block starts about 18% down the screen, measured from the top of the window. */
-      padding-top: max(32px, calc(18svh - var(--nav-h)));
-    }
+    /* A dark field behind the copy, fading out before the artwork's centre. */
     .hero-ai__scrim {
       display: block;
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 46% 38% at 50% 22%, rgba(11, 23, 37, 0.72), rgba(11, 23, 37, 0) 100%);
+      background:
+        linear-gradient(90deg, rgba(11, 23, 37, 0.98) 0%, rgba(11, 23, 37, 0.94) 30%, rgba(11, 23, 37, 0.6) 46%, rgba(11, 23, 37, 0) 62%),
+        linear-gradient(0deg, rgba(11, 23, 37, 0.5), rgba(11, 23, 37, 0) 30%);
     }
   }
 
-  /* ---------- Platform illustrations: an angular crop with an accent stripe on the slanted edge ---------- */
-  .pf-photo {
-    display: block;
+  /* ---------- Platform cards: one hierarchy in every card. The logo sits on the same warm off-white tile
+     (the logos keep their colours); the illustration has one aspect ratio and crop, with the warm accent
+     edge shared with the "In action" artwork; the Explore link sits at the foot. ---------- */
+  .pf-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 2.4vw, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+  }
+  .pf-tile {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    width: 200px;
+    max-width: 100%;
+    height: 64px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--color-paper);
+  }
+  .pf-tile img {
+    height: 44px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .ill-frame,
+  .pf-frame {
     aspect-ratio: 16 / 10;
-    padding-left: 5px;
-    background: var(--color-orange);
-    clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+    overflow: hidden;
+    border-radius: 12px;
+    border-left: 4px solid var(--color-orange);
+    background: var(--color-navy-deep);
   }
-  .pf-photo--blue {
-    background: #5b8ff0;
+  .pf-frame {
+    margin-top: 22px;
   }
-  .pf-art {
+  .pf-frame :global(svg) {
+    display: block;
     width: 100%;
     height: 100%;
-    overflow: hidden;
-    clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+    transition: transform 0.5s ease;
   }
   .pf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+    font-weight: 600;
+    color: var(--color-white);
+    text-decoration: none;
     transition: color 0.2s ease, gap 0.2s ease;
   }
-  .pf-link:hover {
+  /* The link's hit area covers the whole card. */
+  .pf-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .pf-link__t {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .pf-card:hover,
+  .pf-card:focus-within {
+    border-color: rgba(243, 107, 50, 0.45);
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-3px);
+  }
+  .pf-card:hover .pf-frame :global(svg),
+  .pf-card:focus-within .pf-frame :global(svg) {
+    transform: scale(1.02);
+  }
+  .pf-card:hover .pf-link,
+  .pf-card:focus-within .pf-link {
     color: var(--color-orange);
     gap: 12px;
+  }
+  .pf-card:hover .pf-link__t,
+  .pf-card:focus-within .pf-link__t {
+    background-size: 100% 1px;
+  }
+  .pf-link:focus-visible {
+    outline: none;
+  }
+  .pf-link:focus-visible::after {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-card, .pf-frame :global(svg), .pf-link, .pf-link__t { transition: none; }
+    .pf-card:hover, .pf-card:focus-within,
+    .pf-card:hover .pf-frame :global(svg), .pf-card:focus-within .pf-frame :global(svg) { transform: none; }
+    .pf-card:hover .pf-link, .pf-card:focus-within .pf-link { gap: 8px; }
   }
 
   /* ---------- Technology: flowing lines along the bottom left ---------- */
@@ -388,18 +551,13 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
 
   /* ---------- In action: a wide illustration from the right edge, behind a slanted left edge ---------- */
-  .action-photo {
+  .action-frame {
     aspect-ratio: 900 / 560;
-    overflow: hidden;
   }
-  @media (min-width: 1024px) {
-    .action-photo {
-      position: absolute;
-      inset: 0 0 0 auto;
-      width: 60%;
-      aspect-ratio: auto;
-      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
-    }
+  .action-frame :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   /* ---------- Reveal on scroll: only once the script has marked the page, and never with reduced motion ---------- */

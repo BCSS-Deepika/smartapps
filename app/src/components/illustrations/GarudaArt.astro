@@ -1,11 +1,11 @@
 ---
-/* GARUDA: a command-centre view: a generic state outline with incident markers, the module tiles (case
-   management, intelligence, women safety, enforcement) and the graph joining them to GARUDA.
+/* GARUDA: a command-centre view: a generic state outline with incident markers, the module tiles for
+   cases and field response (case management, FIR drafting, field officers, dispatch) and the graph joining them to GARUDA.
    The outline is invented, not a real state. 16:10, inside the slanted frame's safe area. */
 import Media from './Media.astro';
 ---
 <svg class="ill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img"
-  aria-label="GARUDA illustration: a command-centre map with incident markers, linked to case management, intelligence, women safety and enforcement modules">
+  aria-label="GARUDA illustration: a command-centre map with incident markers, linked to case management, FIR drafting, field officers and dispatch">
   <rect class="bg" width="320" height="200" />
   <!-- map -->
   <rect class="pn" x="56" y="12" width="118" height="126" rx="6" />
@@ -26,13 +26,13 @@ import Media from './Media.astro';
     <text class="tx" x="206" y="26" font-size="8">Case mgmt</text>
     <rect class="pn" x="186" y="39" width="80" height="22" rx="5" />
     <rect class="lb" x="193" y="46" width="8" height="8" rx="2" />
-    <text class="tx" x="206" y="53" font-size="8">Intelligence</text>
+    <text class="tx" x="206" y="53" font-size="8">FIR drafting</text>
     <rect class="pn" x="186" y="66" width="80" height="22" rx="5" />
     <rect class="o" x="193" y="73" width="8" height="8" rx="2" />
-    <text class="tx" x="206" y="80" font-size="8">Women safety</text>
+    <text class="tx" x="206" y="80" font-size="8">Field officers</text>
     <rect class="pn" x="186" y="93" width="74" height="22" rx="5" />
     <rect class="lb" x="193" y="100" width="8" height="8" rx="2" />
-    <text class="tx" x="206" y="107" font-size="8">Enforcement</text>
+    <text class="tx" x="206" y="107" font-size="8">Dispatch</text>
   </g>
   <!-- graph to the GARUDA hub -->
   <g class="slb" stroke-width="1">
