@@ -96,11 +96,6 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
       <p class="eyebrow mt-5">{h.tag}</p>
       <h1 class="agh-h1"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
       <p class="agh-lede">{h.lede}</p>
-      <ol class="agh-chain" aria-label="What Access Genie does">
-        <li>Connect</li>
-        <li>Analyse</li>
-        <li>Dashboard</li>
-      </ol>
       <div class="agh-act">
         {actions.map((a) => (
           <Button href={a.href} variant={a.primary ? 'primary' : 'secondary'} icon={a.href.startsWith('#') ? 'chevron-down' : 'arrow-right'} class={a.primary ? '' : 'agh-btn2'}>
@@ -302,8 +297,6 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
   .agh-logo img { height: 34px; width: auto; }
   .agh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
   .agh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #e4e0d8; }
-  .agh-chain { display: flex; flex-wrap: wrap; gap: 6px 0; margin-top: 18px; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: #e58a66; }
-  .agh-chain li + li::before { content: '→'; margin: 0 10px; color: #aeaaa1; }
   .agh-act { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
   .agh :global(.agh-btn2) { background: rgba(23, 26, 24, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .agh :global(.agh-btn2:hover) { background: rgba(23, 26, 24, 0.8); border-color: rgba(255, 255, 255, 0.7); }
@@ -311,7 +304,8 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
   @media (min-width: 1024px) {
     .agh { justify-content: center; min-height: clamp(560px, calc(100svh - var(--nav-h)), 820px); }
     .agh-pic { position: absolute; inset: 0; z-index: -2; }
-    .agh-img { height: 100%; object-fit: cover; object-position: 70% 50%; }
+    /* Anchored to the bottom so the row of devices stays whole when the hero is shorter than the image. */
+    .agh-img { height: 100%; object-fit: cover; object-position: 70% 100%; }
     /* The image's own dark left side carries the copy; the scrim only deepens it for contrast. */
     .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(23, 26, 24, 0.95) 0%, rgba(23, 26, 24, 0.88) 34%, rgba(23, 26, 24, 0.4) 48%, rgba(23, 26, 24, 0) 60%); }
     .agh-copy { width: 100%; }
@@ -326,7 +320,7 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
   .ag-facts b { display: block; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 650; line-height: 1; color: var(--color-orange-ink); }
   .ag-facts dd > span { display: block; margin-top: 8px; font-size: var(--text-small); line-height: 1.45; color: var(--color-ink-2); }
   @media (min-width: 900px) {
-    .ag-facts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ag-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .ag-facts > div { border-top: 0; padding: 28px 22px; border-left: 1px solid var(--color-line-soft); }
     .ag-facts > div:first-child { border-left: 0; padding-left: 0; }
   }

@@ -16,8 +16,8 @@
   ],
   "tag": "Master AIoT platform",
   "h1": "Access Genie",
-  "tagline": "Connect every device. Analyse what it sees. Act from one dashboard.",
-  "lede": "Access Genie connects cameras, IoT sensors and other devices, analyses their data, and presents the insights and the workflows that follow through unified dashboards, across industries.",
+  "tagline": "One platform. Every connected device.",
+  "lede": "Access Genie connects cameras, IoT sensors, radar and other devices, analyses every signal they send, and turns that data into unified dashboards and workflows, across industries.",
   "chips": [],
   "actions": [
    {
@@ -42,10 +42,6 @@
    {
     "value": "3",
     "label": "core modules"
-   },
-   {
-    "value": "13",
-    "label": "policing products on GARUDA"
    },
    {
     "value": "8",
@@ -335,7 +331,7 @@
  "pager": [],
  "cta": {
   "title": "See Access Genie running on your own data.",
-  "text": "We start with your cameras, your stations and the problems your teams face today — not with a platform rollout. Tell us what you are trying to change.",
+  "text": "We start with the devices, systems and operational needs you already have, not with a platform rollout. Tell us what you are trying to change.",
   "subject": "Access Genie demonstration request"
  },
  "theme": "access-genie",
@@ -358,10 +354,6 @@
     {
      "value": "{enterprise}",
      "label": "enterprise and industry areas, from retail to education"
-    },
-    {
-     "value": "13",
-     "label": "connected policing products in GARUDA, which Access Genie feeds"
     }
    ]
   },
@@ -468,7 +460,7 @@
     },
     {
      "name": "Hybrid",
-     "text": "Inference at the edge with central correlation and reporting. Only metadata, vectors and alert snapshots cross the network, not video."
+     "text": "Inference at the edge, with central correlation and reporting. What crosses the network, whether metadata, alert snapshots or video, is agreed for each deployment."
     }
    ],
    "note": "For most government deployments, video, records and evidence are processed and stored on infrastructure the department owns.",
