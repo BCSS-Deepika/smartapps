@@ -42,6 +42,7 @@ const statuses = (w: World) => ORDER.filter((k) => w.stages.some((s) => s.maturi
         </div>
 
         <div class="egw-main">
+          <p class="egw-kind">Industry workflow · {w.subject} journey</p>
           <h3 class="eg-h3">{w.headline}</h3>
           <p class="egw-scn">{w.scenario}</p>
           <ol class="egw-path" aria-label={`${INDUSTRIES[w.industry].label} workflow stages`}>
@@ -108,6 +109,7 @@ const statuses = (w: World) => ORDER.filter((k) => w.stages.some((s) => s.maturi
 <style>
   .egw-list { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--color-line); }
   .egw-row { display: grid; gap: 20px 48px; padding-block: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--color-line); scroll-margin-top: calc(var(--nav-h) + 16px); }
+  .egw-kind { margin-bottom: 8px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--et, var(--color-ink-3)); }
   .egw-side { display: flex; align-items: flex-start; gap: 18px; }
   .egw-side .eg-idx { padding-top: 12px; }
   .egw-ind { display: flex; align-items: center; gap: 14px; }

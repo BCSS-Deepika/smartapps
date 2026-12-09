@@ -16,11 +16,12 @@
   ],
   "tag": "Enterprise operations platform",
   "h1": "EduGenie",
-  "lede": "EduGenie keeps people, processes, finance and customers on one shared record, configured for hospitals, government departments, education institutions and enterprises.",
+  "lede": "Four engines, an LMS, HRMS, ERP and CRM, work on one shared record, configured for education institutions, hospitals, government departments and enterprises.",
   "logo": "/logos/edugenie-on-dark.webp",
   "statement": [
-   "One platform for the work",
-   "behind every organisation."
+   "Connect learning, people,",
+   "finance and customer operations",
+   "across industries."
   ],
   "action": {
    "label": "Book a walkthrough"
@@ -29,7 +30,6 @@
    "label": "Watch the 40-second overview",
    "href": "#overview"
   },
-  "scroll": "Scroll",
   "art": "/og/edugenie.jpg"
  },
  "modules": {
@@ -1133,12 +1133,12 @@
    "id": "platform",
    "component": "edugenie-engines",
    "data": {
-    "eyebrow": "The platform",
+    "eyebrow": "The platform: four engines",
     "title": [
      "Four engines.",
      "One shared record."
     ],
-    "lede": "Every workflow runs on the same four engines, reading and writing the same records. Each role sees only the view it needs.",
+    "lede": "LMS, HRMS, ERP and CRM are the product. Every workflow runs on these four engines, reading and writing the same records, and each role sees only the view it needs.",
     "engines": [
      {
       "key": "lms",
@@ -1161,9 +1161,28 @@
       "text": "Leads from every channel, proposals and contracts, invoices and payment links, a client portal, support tickets and SLA alerts."
      }
     ],
-    "coe": "-part CoE programme",
+    "coe": "-part Centre of Excellence programme, offered alongside the engines; it is not a fifth engine",
     "catalogue": "Browse the module catalogue",
-    "flow": "How the record is shared: when a learner finishes a lesson or a quiz in the LMS, the result is written to the same student record the ERP keeps admissions, attendance, fees and exams on. Teachers, the exam office and parents read it from there; nobody re-enters it."
+    "record": {
+     "shared": {
+      "title": "What the four engines share",
+      "items": [
+       "One student record. The LMS writes lesson and quiz results to it, and the ERP keeps admissions, attendance, fees and exams on it. Teachers, the exam office and parents read it from there; nobody re-enters it.",
+       "One customer record, shared by the ERP and the CRM, so sales, finance and service work from the same account.",
+       "One profile per person in the HRMS, for documents, attendance, leave and payroll."
+      ]
+     },
+     "separate": {
+      "title": "What stays in its own system, and connects",
+      "items": [
+       "Clinical records, prescriptions and the hospital information system",
+       "Public finance (IFMIS), e-procurement and treasury",
+       "Country accounting and tax systems, such as Tally",
+       "Student information systems and national or state registries already in use"
+      ],
+      "note": "Connected by scoped integration, not replaced."
+     }
+    }
    }
   },
   {
@@ -1172,12 +1191,12 @@
    "id": "industries",
    "component": "edugenie-worlds",
    "data": {
-    "eyebrow": "Industries",
+    "eyebrow": "Four industry workflows",
     "title": [
-     "Configured for your world.",
+     "Configured for your industry.",
      "Not rebuilt for it."
     ],
-    "lede": "The same engines, set up around the workflow each industry actually runs. Open one to see it stage by stage.",
+    "lede": "Education, Healthcare, Government and Enterprise are configurations of the same four engines, not separate products. Each follows one journey, stage by stage: a student, a patient, an employee or a customer.",
     "worlds": [
      {
       "id": "education",
@@ -1565,6 +1584,10 @@
    }
   },
   {
+   "kind": "modules",
+   "title": "Modules"
+  },
+  {
    "kind": "component",
    "title": "Approach",
    "id": "approach",
@@ -1836,10 +1859,6 @@
      "note": "Certifications: Blue Cloud Softech holds ISO 9001:2015 and ISO 27001:2022 as company-level certifications. They are not certifications of EduGenie as a product."
     }
    }
-  },
-  {
-   "kind": "modules",
-   "title": "Modules"
   }
  ],
  "demo": null,
