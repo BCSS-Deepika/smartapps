@@ -4,7 +4,7 @@
  * sensors and other devices, analyses their data, and presents insights and workflows through unified
  * dashboards, across industries. Order: hero, platform at a glance, how it works, what the platform
  * enables, where it applies, the module explorer (#modules, unchanged data, search, filters and #m-…
- * anchors), deployment and safeguards, then the demonstration request and related products.
+ * anchors), deployment and safeguards, then the demonstration request.
  * Light first: ivory sections, with deep charcoal for the hero, the policing division card and the
  * closing call to action. Every claim comes from the product's existing, verified content.
  */
@@ -14,7 +14,6 @@ import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import ProductMark from '@/components/product/ProductMark.astro';
 import ModuleExplorer from '@/components/module/ModuleExplorer';
 import { accentStyle } from '@/lib/accent';
-import { bySlug, productUrl } from '@/data/products';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
 
 interface Item { name: string; text: string }
@@ -56,7 +55,6 @@ interface Props {
       };
     };
     demo: { kicker: string; heading: string; text: string; button: string; href: string } | null;
-    related: { title: string; slugs: string[]; lines: string[] } | null;
     cta: { title: string; text: string; subject?: string; body?: string } | null;
   };
 }
@@ -256,7 +254,7 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
     </div>
   </section>
 
-  <!-- ========== 8 · Demonstration and related products ========== -->
+  <!-- ========== 8 · Demonstration request ========== -->
   {c.cta && (
     <section data-title="Request a demonstration" class="ag-cta dark">
       <div class="wrap">
@@ -282,37 +280,6 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
       </div>
     </section>
   )}
-
-  {c.related && c.related.slugs.length > 0 && (
-    <section data-title="Related products" class="ag-sec ag-alt ag-related">
-      <div class="wrap">
-        <h2 class="mb-5 text-[clamp(1.1rem,1.9vw,1.4rem)]">{c.related.title}</h2>
-        <ul class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {c.related.slugs.map((s, i) => {
-            const r = bySlug(s);
-            return (
-              <li>
-                <a
-                  href={productUrl(s)}
-                  style={accentStyle(r.accent)}
-                  class="group flex h-full items-center gap-3 rounded-card border border-line bg-surface p-3 no-underline transition hover:border-[var(--accent)]"
-                >
-                  <span class="flex w-24 flex-none justify-center">
-                    <ProductMark slug={s} size={r.logo ? 26 : 22} />
-                  </span>
-                  <span class="min-w-0 flex-1">
-                    <b class="block text-small font-semibold text-white">{r.name}</b>
-                    <span class="block text-label leading-snug text-ink-3">{c.related!.lines[i] || r.line}</span>
-                  </span>
-                  <Icon name="chevron-right" size={16} class="flex-none text-ink-3 group-hover:text-[var(--accent-text)]" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  )}
 </div>
 
 <style>
@@ -331,8 +298,8 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
   .agh-img { display: block; width: 100%; height: auto; }
   .agh-scrim { display: none; }
   .agh-copy { position: relative; padding-block: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 32px); }
-  .agh-logo { display: inline-flex; align-items: center; margin-top: 24px; padding: 8px 12px; border-radius: 10px; background: var(--color-paper); }
-  .agh-logo img { height: 30px; width: auto; }
+  .agh-logo { display: inline-flex; align-items: center; margin-top: 24px; }
+  .agh-logo img { height: 34px; width: auto; }
   .agh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
   .agh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #e4e0d8; }
   .agh-chain { display: flex; flex-wrap: wrap; gap: 6px 0; margin-top: 18px; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: #e58a66; }
@@ -444,7 +411,6 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
   .ag-demo-t { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
   .ag-demo-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 600; color: var(--color-white); }
   @media (min-width: 1024px) { .ag-cta-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; } }
-  .ag-related { padding-block: clamp(36px, 5vw, 64px); }
 
   @media (prefers-reduced-motion: reduce) {
     .ag-more, .ag-areas :global(.ag-areas-i), .ag-demo { transition: none; }

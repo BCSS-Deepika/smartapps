@@ -332,47 +332,7 @@
   "button": "Open the dashboard →",
   "href": "/demos/traffic-analytics/"
  },
- "related": {
-  "title": "Elsewhere in the portfolio",
-  "slugs": [
-   "garuda",
-   "blura-saga",
-   "geo-intelligence",
-   "drug-offender-portal",
-   "women-safety-portal",
-   "bluflow",
-   "digital-forensics",
-   "trap-case-management",
-   "ai-copwriter",
-   "fir-automation",
-   "memo-generator",
-   "smartcop",
-   "grievance-management",
-   "bluvaani",
-   "access-genie-retail",
-   "blugo",
-   "edugenie"
-  ],
-  "lines": [
-   "Blue Cloud's Policing Operational Ecosystem",
-   "Digital intelligence",
-   "One map for every product",
-   "Narcotics offender register",
-   "Registry & controlled disclosure",
-   "Financial intelligence",
-   "Device & media evidence",
-   "Anti-corruption trap cases",
-   "Voice to structured complaint",
-   "Complaint to registered report",
-   "Supervision memos",
-   "Officer mobile platform",
-   "Citizen grievances to closure",
-   "The sovereign AI call dispatcher",
-   "Retail vertical",
-   "Logistics & mobility",
-   "Education ecosystem"
-  ]
- },
+ "related": null,
  "pager": [],
  "cta": {
   "title": "See Access Genie running on your own data.",
