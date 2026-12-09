@@ -1,0 +1,415 @@
+---
+/*
+ * Blura SAGA's own page, built around one message: one engine, four intelligence workspaces.
+ * Order: hero, the four workspaces (who each serves, its signals, what analysts do, what they get) with the
+ * shared engine beneath them and the source and review boundaries beside them, why SAGA exists, the module
+ * explorer (#modules, unchanged data, search, filters and #m-… anchors), collection depth, the technical
+ * details grouped so each key point shows and the detail opens on demand, then the demonstration request.
+ * The workspace images are concept visuals and are labelled as such. Every claim comes from the product's
+ * existing content.
+ */
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ModuleExplorer from '@/components/module/ModuleExplorer';
+import { accentStyle } from '@/lib/accent';
+import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
+
+interface Workspace {
+  key: string;
+  group: string;
+  name: string;
+  context: string;
+  serves: string;
+  signals: string;
+  does: string;
+  output: string;
+  note?: { text: string; href: string; label: string };
+  alt: string;
+}
+interface Tech { id: string; title: string; key: string; lede: string; html: string }
+interface Props {
+  productName: string;
+  c: {
+    slug: string;
+    accent: Accent;
+    hero: {
+      crumbs: { label: string; href: string | null }[];
+      tag: string;
+      h1: string;
+      tagline: string;
+      lede: string;
+      actions: { label: string; href: string; primary: boolean }[];
+      logo: string | null;
+    };
+    modules: { title: string; groups: ModuleGroup[]; items: ModuleItem[] };
+    page: {
+      workspaces: {
+        eyebrow: string;
+        title: string;
+        lede: string;
+        items: Workspace[];
+        engine: { eyebrow: string; title: string; text: string };
+        sources: { title: string; items: string[] };
+        review: { title: string; items: string[] };
+        concept: string;
+      };
+      why: { eyebrow: string; title: string; lede: string; items: { name: string; text: string }[] };
+      explorer: { eyebrow: string; lede: string };
+      collection: { eyebrow: string; title: string; lede: string; html: string };
+      tech: { eyebrow: string; title: string; lede: string; items: Tech[] };
+    };
+    demo: { kicker: string; heading: string; text: string; button: string; href: string } | null;
+    cta: { title: string; text: string; subject?: string; body?: string } | null;
+  };
+}
+const { c, productName } = Astro.props;
+const { hero: h, page: pg, modules: mods } = c;
+const ws = pg.workspaces;
+
+// Counts come from the module data, so the 33 + 10 = 43 line cannot drift from the explorer.
+const ENGINE = 'Shared engine';
+const engine = mods.items.filter((m) => m.group === ENGINE);
+const inWorkspaces = mods.items.length - engine.length;
+const countIn = (g: string) => mods.items.filter((m) => m.group === g).length;
+const groupId = (g: string) => mods.groups.find((x) => x.name === g)?.id ?? 'modules';
+
+const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
+const mail = c.cta
+  ? `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(c.cta.subject ?? '')}${c.cta.body ? `&body=${encodeURIComponent(c.cta.body)}` : ''}`
+  : '/contact/';
+const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.webp`;
+---
+
+<div class="sg" style={accentStyle(c.accent)}>
+  <!-- ========== 1 · Hero: the copy over the image's dark wall, the analyst and screen on the right ========== -->
+  <section data-title={h.h1} class="sgh dark">
+    <picture class="sgh-pic">
+      <source type="image/webp" srcset="/images/products/blura-saga-hero-960.webp 960w, /images/products/blura-saga-hero-1672.webp 1672w" sizes="100vw" />
+      <img class="sgh-img" src="/images/products/blura-saga-hero.jpg" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="sgh-scrim" aria-hidden="true"></div>
+    <div class="wrap sgh-copy">
+      <Breadcrumbs items={crumbs} />
+      {h.logo && <span class="sgh-logo"><img src={h.logo} alt="" width="400" height="150" /></span>}
+      <p class="eyebrow mt-5">{h.tag}</p>
+      <h1 class="sgh-h1"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
+      <p class="sgh-lede">{h.lede}</p>
+      <div class="sgh-act">
+        {h.actions.map((a) => (
+          <Button href={a.href} variant={a.primary ? 'primary' : 'secondary'} icon={a.href.startsWith('#') ? 'chevron-down' : 'arrow-right'} class={a.primary ? '' : 'sgh-btn2'}>
+            {a.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2 · Four workspaces, the shared engine, and the boundaries around both ========== -->
+  <section id="workspaces" data-title={ws.eyebrow} class="sg-sec">
+    <div class="wrap">
+      <header class="sg-head">
+        <p class="eyebrow">{ws.eyebrow}</p>
+        <h2 class="sg-title">{ws.title}</h2>
+        <p class="sg-lede">{ws.lede}</p>
+      </header>
+
+      <ol class="sg-ws">
+        {ws.items.map((w, i) => (
+          <li class="sg-w" aria-labelledby={`sg-w-${w.key}`}>
+            <figure class="sg-w-fig">
+              <picture>
+                <source type="image/webp" srcset={`${img(w.key, 760)} 760w, ${img(w.key, 1200)} 1200w`} sizes="(min-width: 1024px) 560px, 100vw" />
+                <img src={img(w.key, 1200)} alt={w.alt} width="1200" height="675" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption class="sg-w-cap">Concept visual</figcaption>
+            </figure>
+            <div class="sg-w-body">
+              <p class="sg-w-k">Workspace {String(i + 1).padStart(2, '0')} · {countIn(w.group)} modules</p>
+              <h3 id={`sg-w-${w.key}`}>{w.name}</h3>
+              <p class="sg-w-ctx">{w.context}</p>
+              <dl class="sg-w-dl">
+                <div><dt>Serves</dt><dd>{w.serves}</dd></div>
+                <div><dt>Signals</dt><dd>{w.signals}</dd></div>
+                <div><dt>Analysts can</dt><dd>{w.does}</dd></div>
+                <div class="sg-w-out"><dt>What the analyst gets</dt><dd>{w.output}</dd></div>
+              </dl>
+              <div class="sg-w-links">
+                <a href={`#${groupId(w.group)}`}>See the {countIn(w.group)} {w.name} modules <Icon name="arrow-right" size={16} /></a>
+                {w.note && <a href={w.note.href} class="sg-w-note">{w.note.text} <span>{w.note.label}</span></a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="sg-engine dark" aria-labelledby="sg-engine-h">
+        <div class="sg-engine-top">
+          <div>
+            <p class="eyebrow">{ws.engine.eyebrow}</p>
+            <h3 id="sg-engine-h" class="sg-engine-h">{ws.engine.title}</h3>
+            <p class="sg-engine-t">{ws.engine.text}</p>
+          </div>
+          <p class="sg-sum" aria-label={`${inWorkspaces} workspace modules plus ${engine.length} shared engine capabilities makes ${mods.items.length} modules in total`}>
+            <span><b>{inWorkspaces}</b> workspace modules</span>
+            <i aria-hidden="true">+</i>
+            <span><b>{engine.length}</b> shared engine capabilities</span>
+            <i aria-hidden="true">=</i>
+            <span class="sg-sum-t"><b>{mods.items.length}</b> modules</span>
+          </p>
+        </div>
+        <ul class="sg-caps">
+          {engine.map((m) => (
+            <li><a href={`#${m.id}`}>{m.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sg-trust">
+        <div>
+          <h3><Icon name="search" size={18} class="sg-trust-i" /> {ws.sources.title}</h3>
+          <ul>{ws.sources.items.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div>
+          <h3><Icon name="shield" size={18} class="sg-trust-i" /> {ws.review.title}</h3>
+          <ul>{ws.review.items.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+      <p class="sg-concept">{ws.concept}</p>
+    </div>
+  </section>
+
+  <!-- ========== 3 · Why SAGA: the problem, briefly ========== -->
+  <section data-title={pg.why.eyebrow} class="sg-sec sg-alt">
+    <div class="wrap">
+      <header class="sg-head">
+        <p class="eyebrow">{pg.why.eyebrow}</p>
+        <h2 class="sg-title">{pg.why.title}</h2>
+        <p class="sg-lede">{pg.why.lede}</p>
+      </header>
+      <ul class="sg-why">
+        {pg.why.items.map((x, i) => (
+          <li>
+            <span class="sg-why-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{x.name}</h3>
+            <p>{x.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 4 · Module explorer: the same data, search, filters and #m-… anchors ========== -->
+  <section id="modules" data-title="Modules" class="sg-sec">
+    <div class="wrap">
+      <header class="sg-head">
+        <p class="eyebrow">{pg.explorer.eyebrow}</p>
+        <h2 class="sg-title">{mods.title}</h2>
+        <p class="sg-lede">{pg.explorer.lede}</p>
+      </header>
+      <ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" />
+    </div>
+  </section>
+
+  <!-- ========== 5 · Collection depth ========== -->
+  <section id="collection" data-title={pg.collection.eyebrow} class="sg-sec sg-alt">
+    <div class="wrap">
+      <header class="sg-head">
+        <p class="eyebrow">{pg.collection.eyebrow}</p>
+        <h2 class="sg-title">{pg.collection.title}</h2>
+        <p class="sg-lede">{pg.collection.lede}</p>
+      </header>
+      <div class="pc" set:html={pg.collection.html} />
+    </div>
+  </section>
+
+  <!-- ========== 6 · Technical details: each key point visible, the detail on demand ========== -->
+  <section id="technical" data-title={pg.tech.eyebrow} class="sg-sec">
+    <div class="wrap">
+      <header class="sg-head">
+        <p class="eyebrow">{pg.tech.eyebrow}</p>
+        <h2 class="sg-title">{pg.tech.title}</h2>
+        <p class="sg-lede">{pg.tech.lede}</p>
+      </header>
+      <div class="sg-tech">
+        {pg.tech.items.map((t) => (
+          <details id={t.id} class="sg-t">
+            <summary>
+              <span class="sg-t-k">{t.title}</span>
+              <span class="sg-t-key" set:html={t.key} />
+              {t.lede && <span class="sg-t-lede" set:html={t.lede} />}
+              <Icon name="chevron-down" size={20} class="sg-t-i" />
+            </summary>
+            <div class="pc sg-t-body" set:html={t.html} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7 · Demonstration request ========== -->
+  {c.cta && (
+    <section data-title="Request a demonstration" class="sg-cta dark">
+      <div class="wrap">
+        <div class="sg-cta-in">
+          <div>
+            <p class="eyebrow">Request a demonstration</p>
+            <h2 class="sg-title">{c.cta.title}</h2>
+            <p class="sg-lede">{c.cta.text}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <Button href={mail} icon="mail">Request a demonstration</Button>
+              <Button href="/contact/" variant="secondary">Full enquiry form</Button>
+            </div>
+            <a class="sg-all" href="/#platforms">All SMARTAPPS platforms <Icon name="arrow-right" size={16} /></a>
+          </div>
+          {c.demo && (
+            <a class="sg-demo" href={c.demo.href}>
+              <span class="sg-demo-k"><Icon name="play" size={16} /> {c.demo.kicker}</span>
+              <b>{c.demo.heading}</b>
+              <span class="sg-demo-t">{c.demo.text}</span>
+              <span class="sg-demo-go">{c.demo.button.replace(/\s*→$/, '')} <Icon name="arrow-right" size={16} /></span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+</div>
+
+<script>
+  // A link to a technical area (#data-protection, #roles…) opens its panel.
+  const open = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  open();
+  addEventListener('hashchange', open);
+</script>
+
+<style>
+  /* ---------- Shared ---------- */
+  .sg-sec { padding-block: var(--section-y); background: var(--color-bg); }
+  .sg-alt { background: var(--color-bg-alt); }
+  .sg-head { max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
+  .sg-title { margin-top: 12px; font-size: clamp(1.75rem, 3.2vw, 2.625rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.024em; }
+  .sg-lede { margin-top: 14px; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+
+  /* ---------- 1 · Hero ---------- */
+  .sgh { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: var(--color-navy); color: #fff; }
+  .sgh-pic { order: 2; display: block; }
+  .sgh-img { display: block; width: 100%; height: auto; }
+  .sgh-scrim { display: none; }
+  .sgh-copy { position: relative; padding-block: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 32px); }
+  .sgh-logo { display: inline-flex; margin-top: 24px; }
+  .sgh-logo img { height: 52px; width: auto; }
+  .sgh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
+  .sgh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #e4e0d8; }
+  .sgh-act { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .sgh :global(.sgh-btn2) { background: rgba(23, 26, 24, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .sgh :global(.sgh-btn2:hover) { background: rgba(23, 26, 24, 0.8); border-color: rgba(255, 255, 255, 0.7); }
+  @media (min-width: 640px) { .sgh-act { flex-direction: row; flex-wrap: wrap; } }
+  @media (min-width: 1024px) {
+    .sgh { justify-content: center; min-height: clamp(560px, calc(100svh - var(--nav-h)), 820px); }
+    .sgh-pic { position: absolute; inset: 0; z-index: -2; }
+    /* Anchored right so the analyst and screen stay in view; the dark wall on the left carries the copy. */
+    .sgh-img { height: 100%; object-fit: cover; object-position: 80% 50%; }
+    .sgh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(23, 26, 24, 0.92) 0%, rgba(23, 26, 24, 0.8) 32%, rgba(23, 26, 24, 0.3) 46%, rgba(23, 26, 24, 0) 56%); }
+    .sgh-copy { width: 100%; }
+    .sgh-copy > * { max-width: min(540px, 40vw); }
+  }
+
+  /* ---------- 2 · Workspaces: image beside text, alternating sides on wide screens ---------- */
+  .sg-ws { display: grid; gap: clamp(36px, 5vw, 64px); margin: 0; padding: 0; list-style: none; }
+  .sg-w { display: grid; gap: 22px; align-items: center; }
+  .sg-w-fig { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-navy); }
+  .sg-w-fig img { display: block; width: 100%; height: auto; }
+  .sg-w-cap { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(17, 19, 17, 0.82); color: #f1ede5; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .sg-w-k { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-orange-ink); }
+  .sg-w h3 { margin-top: 8px; font-size: clamp(1.375rem, 2.3vw, 1.75rem); }
+  .sg-w-ctx { margin-top: 6px; font-size: 1.0625rem; line-height: 1.5; color: var(--color-ink-2); }
+  .sg-w-dl { display: grid; gap: 0; margin: 18px 0 0; }
+  .sg-w-dl > div { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--color-line-soft); }
+  .sg-w-dl dt { font-size: var(--text-label); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-3); }
+  .sg-w-dl dd { margin: 0; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .sg-w-dl .sg-w-out { margin-top: 6px; padding: 12px 14px; border: 0; border-left: 3px solid var(--color-orange); border-radius: 0 var(--radius-card) var(--radius-card) 0; background: color-mix(in oklab, var(--color-orange) 7%, var(--color-surface)); }
+  .sg-w-dl .sg-w-out dt { color: var(--color-orange-ink); }
+  .sg-w-dl .sg-w-out dd { color: var(--color-white); font-weight: 500; }
+  .sg-w-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; }
+  .sg-w-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--text-small); font-weight: 600; color: var(--color-orange-ink); text-decoration: none; }
+  .sg-w-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .sg-w-links .sg-w-note { font-weight: 400; color: var(--color-ink-2); }
+  .sg-w-links .sg-w-note span { font-weight: 600; color: var(--color-orange-ink); }
+  @media (min-width: 1024px) {
+    .sg-w { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); }
+    .sg-w:nth-child(even) .sg-w-fig { order: 2; }
+  }
+
+  /* The shared engine: the foundation beneath all four */
+  .sg-engine { margin-top: clamp(40px, 6vw, 72px); padding: clamp(22px, 3.5vw, 36px); border-radius: var(--radius-panel); background: var(--color-navy); }
+  .sg-engine-top { display: grid; gap: 22px; align-items: end; }
+  .sg-engine-h { margin-top: 8px; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .sg-engine-t { margin-top: 10px; max-width: 52ch; font-size: 0.96875rem; line-height: 1.6; color: var(--color-ink-2); }
+  .sg-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: var(--text-small); color: var(--color-ink-2); }
+  .sg-sum b { margin-right: 6px; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 650; line-height: 1; color: var(--color-white); }
+  .sg-sum i { font-style: normal; font-size: 1.25rem; color: var(--color-ink-3); }
+  .sg-sum-t b { color: var(--color-orange-ink); }
+  .sg-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--color-line); }
+  .sg-caps a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid var(--color-line); border-radius: 999px; font-size: var(--text-small); color: var(--color-ink-2); text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease; }
+  .sg-caps a:hover { border-color: var(--color-orange); color: var(--color-white); }
+  @media (min-width: 1024px) { .sg-engine-top { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; } }
+
+  /* Source boundaries and human review, next to the workspaces */
+  .sg-trust { display: grid; gap: 16px; margin-top: 16px; }
+  .sg-trust > div { padding: 22px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+  .sg-trust h3 { display: flex; align-items: center; gap: 8px; font-size: 1.0625rem; }
+  .sg-trust :global(.sg-trust-i) { color: var(--color-blue); }
+  .sg-trust ul { display: grid; gap: 10px; margin-top: 14px; padding: 0; list-style: none; }
+  .sg-trust li { position: relative; padding-left: 22px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .sg-trust li::before { content: ''; position: absolute; left: 2px; top: 0.45em; width: 10px; height: 6px; border-left: 2px solid var(--color-blue); border-bottom: 2px solid var(--color-blue); transform: rotate(-45deg); }
+  .sg-concept { margin-top: 14px; font-size: var(--text-label); color: var(--color-ink-3); }
+  @media (min-width: 900px) { .sg-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* ---------- 3 · Why ---------- */
+  .sg-why { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .sg-why li { padding: 22px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+  .sg-why-n { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; color: var(--color-orange-ink); }
+  .sg-why h3 { margin-top: 8px; font-size: 1.125rem; }
+  .sg-why p { margin-top: 6px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  @media (min-width: 900px) { .sg-why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* ---------- 6 · Technical details ---------- */
+  .sg-tech { display: grid; border-top: 1px solid var(--color-line); }
+  .sg-t { border-bottom: 1px solid var(--color-line); scroll-margin-top: calc(var(--nav-h) + 16px); }
+  .sg-t summary { position: relative; display: grid; gap: 4px; padding: 20px 44px 20px 0; cursor: pointer; list-style: none; }
+  .sg-t summary::-webkit-details-marker { display: none; }
+  .sg-t summary:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 4px; border-radius: 6px; }
+  .sg-t-k { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-orange-ink); }
+  .sg-t-key { font-family: var(--font-display); font-size: clamp(1.0625rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--color-white); }
+  .sg-t-lede { max-width: 80ch; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .sg-t summary :global(.sg-t-i) { position: absolute; right: 8px; top: 24px; color: var(--color-ink-3); transition: transform 0.2s ease; }
+  .sg-t[open] summary :global(.sg-t-i) { transform: rotate(180deg); }
+  .sg-t summary:hover .sg-t-key { color: var(--color-orange-ink); }
+  .sg-t-body { padding: 4px 0 28px; }
+  @media (min-width: 900px) {
+    .sg-t summary { grid-template-columns: 200px minmax(0, 1fr); column-gap: 24px; }
+    .sg-t-k { grid-row: span 2; padding-top: 4px; }
+    .sg-t-lede { grid-column: 2; }
+  }
+
+  /* ---------- 7 · Call to action ---------- */
+  .sg-cta { padding-block: clamp(48px, 7vw, 88px); background: var(--color-navy); }
+  .sg-cta-in { display: grid; gap: 28px; align-items: center; }
+  .sg-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; font-size: var(--text-small); font-weight: 600; color: var(--color-ink-2); text-decoration: none; }
+  .sg-all:hover { color: var(--color-white); text-decoration: underline; text-underline-offset: 4px; }
+  .sg-demo { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); text-decoration: none; transition: border-color 0.2s ease; }
+  .sg-demo:hover { border-color: var(--color-orange); }
+  .sg-demo-k { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-orange-ink); }
+  .sg-demo b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--color-white); }
+  .sg-demo-t { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .sg-demo-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 600; color: var(--color-white); }
+  @media (min-width: 1024px) { .sg-cta-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sg-caps a, .sg-demo, .sg-t summary :global(.sg-t-i) { transition: none; }
+  }
+</style>
