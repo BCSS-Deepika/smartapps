@@ -104,7 +104,7 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
     <EduGeniePage c={c as unknown as ComponentProps<typeof EduGeniePage>['c']} productName={p.name} />
   ) : (
   <div style={accentStyle(accent)}>
-    <section data-title={h.h1} class="relative overflow-hidden bg-deep">
+    <section data-title={h.h1} class="dark relative overflow-hidden bg-deep">
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_88%_15%,color-mix(in_oklab,var(--accent)_26%,transparent),transparent_70%)]"

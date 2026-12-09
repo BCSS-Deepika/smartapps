@@ -129,8 +129,8 @@
 .pc .rule-h { margin-bottom: 10px; }
 .pc .rule-h b { display: block; margin-top: 10px; font-size: 1.0625rem; }
 .pc .rule-box > p { font-size: var(--text-small); margin-bottom: 14px; }
-.pc .limit-box, .pc .limits { margin-top: 16px; border-radius: var(--radius-card); padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--color-line); background: var(--color-deep); }
-.pc .limits { border-color: color-mix(in oklab, var(--color-saga) 35%, transparent); background: color-mix(in oklab, var(--color-saga) 8%, var(--color-deep)); }
+.pc .limit-box, .pc .limits { margin-top: 16px; border-radius: var(--radius-card); padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--color-line); background: var(--color-surface-2); }
+.pc .limits { border-color: color-mix(in oklab, var(--color-saga) 35%, transparent); background: color-mix(in oklab, var(--color-saga) 8%, var(--color-surface)); }
 .pc .limit-box > b, .pc .limits > b { display: block; font-size: 1.0625rem; margin-bottom: 10px; }
 .pc .limit-box p, .pc .limits p { font-size: var(--text-small); max-width: 80ch; margin-top: 10px; }
 .pc .limit-box strong { color: var(--color-brand-soft); }
@@ -160,7 +160,7 @@
   border-radius: 999px; padding: 8px 16px; font-size: var(--text-small); font-weight: 600; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 .pc .sw-tab:hover { color: var(--color-white); border-color: var(--color-ink-3); }
-.pc .sw-tab[aria-selected='true'] { background: var(--c); border-color: var(--c); color: var(--color-white); }
+.pc .sw-tab[aria-selected='true'] { background: var(--c); border-color: var(--c); color: var(--color-bg); }
 /* white on the EduGenie blue is 3.4:1, so the selected tab takes dark text (7:1) */
 .pc .sw-panel { margin-top: 12px; border: 1px solid var(--color-line); border-top: 3px solid var(--c); border-radius: var(--radius-card); background: var(--color-surface); padding: clamp(18px, 2.4vw, 26px); }
 .pc .swp-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 18px; }

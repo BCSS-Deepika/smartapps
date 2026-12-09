@@ -1,15 +1,19 @@
 @import 'tailwindcss';
 
 /* =====================================================================
-   SmartApps design tokens · one warm palette, sitewide (dark first)
-   Warm near-black and charcoal surfaces, ivory text, warm off-white
-   paper bands; Blue Cloud rust as the call-to-action colour, orange as
-   the signature accent, brass and sage as quiet accents. No blue: the
-   token names navy, blue, cloud and sky are kept so components need no
-   change, but they now hold charcoal, brass and sand values. Product
-   logos keep their own colours. Every page uses these and nothing else.
-   Checked: text >= 6.8:1 and line-strong >= 3.5:1 on every surface;
-   white on brand 6.2:1.
+   SmartApps design tokens · one palette, light first
+   Warm ivory pages and charcoal text; deep charcoal only for the
+   high-contrast bands (heroes, feature bands, the closing call to action,
+   the footer). Terracotta is the one primary accent and the colour of
+   every primary action; muted sage is the secondary cue for status and
+   category. Stone shades and labels do the rest: no other accent colours.
+   Product logos keep their own colours.
+     ivory #F5F1E9 · charcoal #202321 · stone #62645F · deep charcoal #171A18
+     terracotta #C65B36 · sage #78856B · soft stone #D9D3C9
+   Terracotta and sage are deepened where they carry small text or sit
+   under white text, and lightened on charcoal, so text stays >= 4.5:1.
+   The token names (navy, blue, sky, cloud, edu, garuda...) are kept so
+   components need no change; their values follow this palette.
    ===================================================================== */
 
 @font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
@@ -26,86 +30,74 @@
   /* reset Tailwind's default palette so only these colours exist */
   --color-*: initial;
 
-  /* surfaces, darkest to lightest */
-  --color-deep: #0a0806;      /* hero and closing bands */
-  --color-bg: #0e0b09;        /* page (Blue Cloud background) */
-  --color-band: #120e0c;      /* feature band */
-  --color-bg-alt: #16120f;    /* alternate band, inputs */
-  --color-surface: #1c1714;   /* cards */
-  --color-surface-2: #241e1a; /* raised, table header */
-  --color-line: #2e2722;
-  --color-line-soft: #221c18;
-  --color-line-strong: #7d7166; /* 3:1 non-text contrast (WCAG 1.4.11) for form fields and bordered controls */
+  /* surfaces: ivory pages, white-warm cards, deep charcoal bands */
+  --color-deep: #171a18;      /* deep charcoal: heroes and closing bands (dark) */
+  --color-bg: #f5f1e9;        /* page: warm ivory */
+  --color-band: #1d201e;      /* feature band (dark) */
+  --color-bg-alt: #efeae0;    /* alternate ivory band, inputs */
+  --color-surface: #fffdf8;   /* cards */
+  --color-surface-2: #eae4d9; /* raised, table header */
+  --color-line: #d9d3c9;      /* soft stone */
+  --color-line-soft: #e4ded4;
+  --color-line-strong: #8c877e; /* 3:1 non-text contrast (WCAG 1.4.11) for form fields and bordered controls */
 
   /* text */
-  --color-ink: #f5efe6;
-  --color-ink-2: #d2c9bc;
-  --color-ink-3: #b0a698;     /* quiet text */
-  /* The editorial system: warm off-white and charcoal bands, orange as the signature accent. */
-  --color-paper: #f4f1ec;
-  --color-paper-ink: #241e1a;   /* body text on paper and white: 13:1 */
-  --color-paper-ink-2: #4b433c;
-  --color-paper-ink-3: #62584f; /* 5.4:1 on paper */
-  --color-paper-line: #dcd5ca;
-  --color-navy: #1c1714;       /* named navy for history: the charcoal band */
-  --color-navy-deep: #15110e;  /* the deeper charcoal: hero and footer */
-  --color-orange: #f36b32;      /* accents, icons and words on charcoal */
-  --color-orange-ink: #d9531f;  /* large orange words on paper (3.4:1, large text) */
-  --color-cta: #c94b17;         /* button fill: white text 4.7:1 */
-  --color-cta-hover: #b3410f;
-  --color-blue: #c6a15b;        /* brass (was blue) */
-  --color-white: #ffffff;
+  --color-ink: #202321;       /* charcoal */
+  --color-ink-2: #4f524d;
+  --color-ink-3: #575954;     /* stone, deepened a touch for small labels on tinted chips */
+  --color-white: #202321;     /* headings: "white" is the strongest ink, charcoal on ivory and white on charcoal */
+  --color-paper: #f5f1e9;
+  --color-paper-ink: #202321;
+  --color-paper-ink-2: #4f524d;
+  --color-paper-ink-3: #575954;
+  --color-paper-line: #d9d3c9;
+  --color-navy: #171a18;       /* named navy for history: the deep charcoal band */
+  --color-navy-deep: #111311;  /* the deepest charcoal: footer */
 
-  /* brand: Blue Cloud rust is the call-to-action colour; the brand gradient runs rust to deep brass */
-  --color-brand: #a93e17;
-  --color-brand-hover: #c04a1e;
-  --color-brand-soft: #f08a5d; /* rust tint for eyebrows, stats and words on dark */
-  --color-brand-ink: #ffffff;  /* text on brand fills */
-  --color-cloud: #7a5a22;     /* deep brass: fills, glows, gradients */
-  --color-sky: #e8bf8f;       /* warm sand for links and info on dark */
+  /* accents: terracotta and sage */
+  --color-orange: #c65b36;      /* terracotta: icons, rules, large words */
+  --color-orange-ink: #8f3d21;  /* terracotta for words on ivory */
+  --color-cta: #b3502d;         /* button fill: white text 4.9:1 */
+  --color-cta-hover: #9e4527;
+  --color-blue: #78856b;        /* sage (was blue) */
+  --color-brand: #b3502d;       /* terracotta fill, white text on it */
+  --color-brand-hover: #9e4527;
+  --color-brand-soft: #8f3d21;  /* terracotta for eyebrows and words */
+  --color-brand-ink: #ffffff;   /* text on brand fills */
+  --color-cloud: #8e3f22;       /* deep terracotta: the brand gradient's end */
+  --color-sky: #8f3d21;         /* links */
 
-  /* product accents, from each product's logo */
-  --color-ag: #f58120;
-  --color-saga: #f15b26;
-  --color-edu: #8fb08a;
-  --color-garuda: #e0b04a;
-  --color-smartcop: #f58120;
-  --color-bluvaani: #d98b6a;
-  --color-bluflow: #7fbf8f;
-  --color-blugo: #b5b35e;
-  /* lighter tints for words set in an accent on dark (from the live --dct values) */
-  --color-ag-text: #ffb27a;
-  --color-saga-text: #ff9a6b;
-  --color-edu-text: #c3d9bd;
-  --color-garuda-text: #f0d391;
-  --color-smartcop-text: #ffb27a;
-  --color-bluvaani-text: #f0bda6;
-  --color-bluflow-text: #bfe3c6;
-  --color-blugo-text: #dedc9e;
+  /* product accents: terracotta or sage (logos keep their own colours) */
+  --color-ag: #b3502d;  --color-ag-text: #8f3d21;
+  --color-saga: #b3502d;  --color-saga-text: #8f3d21;
+  --color-edu: #5e6a52;  --color-edu-text: #4f5a45;
+  --color-garuda: #5e6a52;  --color-garuda-text: #4f5a45;
+  --color-smartcop: #b3502d;  --color-smartcop-text: #8f3d21;
+  --color-bluvaani: #5e6a52;  --color-bluvaani-text: #4f5a45;
+  --color-bluflow: #5e6a52;  --color-bluflow-text: #4f5a45;
+  --color-blugo: #5e6a52;  --color-blugo-text: #4f5a45;
 
-  /* GARUDA divisions: hue for dots and rules, -text for words on dark */
-  --color-watch: #8a6a2c;  --color-watch-text: #e6c98f;
-  --color-invest: #de6c0e; --color-invest-text: #ffb27a;
-  --color-draft: #a35a45;  --color-draft-text: #eab4a0;
-  --color-field: #1e7f4f;  --color-field-text: #7fe0b0;
+  /* GARUDA divisions: told apart by terracotta, sage and two stones, always with their names */
+  --color-watch: #3e413d;  --color-watch-text: #3e413d;
+  --color-invest: #b3502d; --color-invest-text: #8f3d21;
+  --color-draft: #575954;  --color-draft-text: #575954;
+  --color-field: #5e6a52;  --color-field-text: #4f5a45;
 
-  /* EduGenie industries: hue for markers, rules and icons; -text tint for words on dark.
-     One colour per industry, used only to identify it. Checked: tints >= 8.8:1 and
-     hues >= 4.7:1 on bg, surface and surface-2. */
-  --color-ind-health: #8fb38a; --color-ind-health-text: #c5dcc0;
-  --color-ind-gov: #d07a5a;    --color-ind-gov-text: #f0b9a3;
-  --color-ind-edu: #c98fa6;    --color-ind-edu-text: #e8c3d1;
-  --color-ind-ent: #e7b75a;    --color-ind-ent-text: #f2d49a;
+  /* EduGenie industries: the same four, always labelled */
+  --color-ind-health: #5e6a52; --color-ind-health-text: #4f5a45;
+  --color-ind-gov: #b3502d;    --color-ind-gov-text: #8f3d21;
+  --color-ind-edu: #575954;    --color-ind-edu-text: #575954;
+  --color-ind-ent: #3e413d;    --color-ind-ent-text: #3e413d;
 
   /* integration maturity, so a proposed link never reads as live */
-  --color-established: #8fe6bc;
-  --color-integration: #e6d3a3;
-  --color-proposed: #ffb27a;
+  --color-established: #4f5a45;
+  --color-integration: #575954;
+  --color-proposed: #8f3d21;
 
   /* status */
-  --color-success: #7fe0b0;
-  --color-warning: #ffd27a;
-  --color-error: #ff9aae;
+  --color-success: #4f5a45;
+  --color-warning: #8f3d21;
+  --color-error: #a3271b;
 
   /* type */
   --font-display: 'Poppins', 'Segoe UI', Arial, sans-serif;
@@ -139,7 +131,7 @@
   --radius-panel: 22px;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 26px rgba(0, 0, 0, 0.28);
   --shadow-raised: 0 2px 6px rgba(0, 0, 0, 0.4), 0 22px 56px rgba(0, 0, 0, 0.42);
-  --shadow-brand: 0 4px 18px rgba(169, 62, 23, 0.38);
+  --shadow-brand: 0 4px 18px rgba(179, 80, 45, 0.35);
 
   /* layout */
   --container-page: 1280px;
@@ -150,7 +142,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --nav-h: 58px;
     --section-y: clamp(48px, 8vw, 104px);
     --gutter: clamp(16px, 4vw, 32px);
@@ -169,7 +161,7 @@
   p { text-wrap: pretty; }
   a { color: var(--color-sky); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--color-brand-soft); outline-offset: 2px; border-radius: 4px; }
-  ::selection { background: rgba(169, 62, 23, 0.6); color: var(--color-white); }
+  ::selection { background: rgba(198, 91, 54, 0.3); color: var(--color-ink); }
   img, svg, video { max-width: 100%; }
   [hidden] { display: none !important; }
 }
@@ -177,6 +169,26 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Accents (lib/accent.ts) resolve on every element, so a product's accent set once at the top of a page
+   still turns light-on-charcoal inside a dark band below it. --dk-* are each accent's dark-band values. */
+:root {
+  --dk-ag: #d4693f; --dk-ag-text: #e58a66;
+  --dk-saga: #d4693f; --dk-saga-text: #e58a66;
+  --dk-smartcop: #d4693f; --dk-smartcop-text: #e58a66;
+  --dk-edu: #8e9b80; --dk-edu-text: #a9b59b;
+  --dk-garuda: #8e9b80; --dk-garuda-text: #a9b59b;
+  --dk-bluvaani: #8e9b80; --dk-bluvaani-text: #a9b59b;
+  --dk-bluflow: #8e9b80; --dk-bluflow-text: #a9b59b;
+  --dk-blugo: #8e9b80; --dk-blugo-text: #a9b59b;
+  --dk-watch: #9a9d95; --dk-watch-text: #cfcbc2;
+  --dk-invest: #d4693f; --dk-invest-text: #e58a66;
+  --dk-draft: #8a8d86; --dk-draft-text: #aeaaa1;
+  --dk-field: #8e9b80; --dk-field-text: #a9b59b;
+}
+* { --accent: var(--acc); --accent-text: var(--acc-text); }
+.dark, .dark * { --accent: var(--acc-dk, var(--acc)); --accent-text: var(--acc-text-dk, var(--acc-text)); }
+.dark .paper, .dark .paper *, .dark .light, .dark .light * { --accent: var(--acc); --accent-text: var(--acc-text); }
 
 @utility wrap {
   width: 100%;
@@ -187,7 +199,7 @@
 @utility section-y {
   padding-block: var(--section-y);
 }
-/* The Blue Cloud gradient, rust to royal blue: on fills (white text reads on both ends) and,
+/* The brand gradient, terracotta to deep terracotta: on fills (white text reads on both ends) and,
    with the tints, on words. */
 @utility bg-brand-grad {
   background-image: linear-gradient(90deg, var(--color-brand), var(--color-cloud));
@@ -198,15 +210,14 @@
   background-clip: text;
   color: transparent;
 }
-/* The warm gradient of the homepage headline: Access Genie orange into coral. */
+/* The warm gradient for headline words: terracotta into its deeper tone. */
 @utility text-grad-warm {
-  background-image: linear-gradient(90deg, var(--color-ag), var(--color-brand-soft) 55%, #ec6a5c);
+  background-image: linear-gradient(90deg, var(--color-orange), var(--color-orange-ink));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-/* A warm-paper band: the ink and line tokens flip, so headings, text and borders inside follow.
-   Accents on paper use the rust brand colour (8:1 on paper). */
+/* An ivory band: the default now, kept so sections can say so explicitly inside a dark area. */
 @utility paper {
   background: var(--color-paper);
   color: var(--color-paper-ink);
@@ -215,16 +226,14 @@
   --color-ink-2: var(--color-paper-ink-2);
   --color-ink-3: var(--color-paper-ink-3);
   --color-line: var(--color-paper-line);
-  --color-line-soft: var(--color-paper-line);
-  --color-line-strong: #93887c;
-  --color-surface: #ffffff;
-  --color-surface-2: #f1ede6;
+  --color-line-soft: #e4ded4;
+  --color-line-strong: #8c877e;
+  --color-surface: #fffdf8;
+  --color-surface-2: #eae4d9;
   --color-bg: var(--color-paper);
-  --color-bg-alt: #faf8f4;
-  --color-brand-soft: var(--color-brand);
-  --color-sky: var(--color-brand);
+  --color-bg-alt: #efeae0;
 }
-/* The white header, menus and drawer: the same flip, on white. */
+/* The white header, menus and drawer. */
 @utility light {
   background: #ffffff;
   color: var(--color-paper-ink);
@@ -234,14 +243,53 @@
   --color-ink-3: var(--color-paper-ink-3);
   --color-line: #e6e1d8;
   --color-line-soft: #ece8e0;
-  --color-line-strong: #93887c;
+  --color-line-strong: #8c877e;
   --color-surface: #ffffff;
   --color-surface-2: #f6f3ee;
   --color-bg: #ffffff;
   --color-bg-alt: #f7f4ef;
-  --color-deep: #15110e;
-  --color-brand-soft: var(--color-brand);
-  --color-sky: var(--color-brand);
+}
+/* Deep charcoal bands (heroes, feature bands, the call to action, the footer) and dark cards:
+   the tokens flip to light on charcoal, with terracotta and sage lightened for text. */
+@utility dark {
+  color: #f3efe7;
+  color-scheme: dark;
+  --color-white: #ffffff;
+  --color-ink: #f3efe7;
+  --color-ink-2: #cfcbc2;
+  --color-ink-3: #aeaaa1;
+  --color-line: #343834;
+  --color-line-soft: #282b28;
+  --color-line-strong: #7e817a;
+  --color-surface: #1f2220;
+  --color-surface-2: #282b28;
+  --color-bg: #171a18;
+  --color-bg-alt: #1b1e1c;
+  --color-orange: #d4693f;
+  --color-orange-ink: #e58a66;
+  --color-brand-soft: #e58a66;
+  --color-sky: #e58a66;
+  --color-blue: #8e9b80;
+  --color-ag-text: #e58a66; --color-saga-text: #e58a66; --color-smartcop-text: #e58a66;
+  --color-edu: #8e9b80; --color-edu-text: #a9b59b;
+  --color-garuda: #8e9b80; --color-garuda-text: #a9b59b;
+  --color-bluvaani: #8e9b80; --color-bluvaani-text: #a9b59b;
+  --color-bluflow: #8e9b80; --color-bluflow-text: #a9b59b;
+  --color-blugo: #8e9b80; --color-blugo-text: #a9b59b;
+  --color-watch: #9a9d95; --color-watch-text: #cfcbc2;
+  --color-invest: #d4693f; --color-invest-text: #e58a66;
+  --color-draft: #8a8d86; --color-draft-text: #aeaaa1;
+  --color-field: #8e9b80; --color-field-text: #a9b59b;
+  --color-ind-health: #8e9b80; --color-ind-health-text: #a9b59b;
+  --color-ind-gov-text: #e58a66;
+  --color-ind-edu: #7e817a; --color-ind-edu-text: #aeaaa1;
+  --color-ind-ent: #9a9d95; --color-ind-ent-text: #cfcbc2;
+  --color-established: #a9b59b;
+  --color-integration: #cfcbc2;
+  --color-proposed: #e58a66;
+  --color-success: #a9b59b;
+  --color-warning: #e58a66;
+  --color-error: #f2a091;
 }
 @utility eyebrow {
   font-family: var(--font-mono);
@@ -269,53 +317,4 @@
   .rich b, .rich strong { color: var(--color-white); font-weight: 600; }
 }
 
-/* Homepage illustrations (src/components/illustrations): inline SVG drawn only from the palette
-   tokens. Fills and strokes are classes because SVG attributes cannot read CSS variables. */
-@layer components {
-  .ill { display: block; width: 100%; height: 100%; font-family: var(--font-mono); }
-  .ill .bg { fill: var(--color-navy-deep); }
-  .ill .pn { fill: var(--color-navy); stroke: rgb(255 255 255 / 0.1); }
-  .ill .o { fill: var(--color-orange); }
-  .ill .b { fill: var(--color-blue); }
-  .ill .lb { fill: color-mix(in oklab, var(--color-blue) 55%, #fff); }
-  .ill .p { fill: var(--color-paper); }
-  .ill .w05 { fill: rgb(255 255 255 / 0.05); }
-  .ill .w10 { fill: rgb(255 255 255 / 0.1); }
-  .ill .w20 { fill: rgb(255 255 255 / 0.2); }
-  .ill .so { fill: none; stroke: var(--color-orange); }
-  .ill .sb { fill: none; stroke: var(--color-blue); }
-  .ill .slb { fill: none; stroke: color-mix(in oklab, var(--color-blue) 55%, #fff); }
-  .ill .sw { fill: none; stroke: rgb(255 255 255 / 0.12); }
-  .ill .sw2 { fill: none; stroke: rgb(255 255 255 / 0.28); }
-  .ill .tx { fill: var(--color-paper); }
-  .ill .td { fill: rgb(244 241 236 / 0.62); }
-  .ill .tn { fill: var(--color-navy-deep); font-weight: 600; }
-  .ill .th { font-family: var(--font-sans); font-weight: 600; }
-  .ill .pulse { transform-box: fill-box; transform-origin: center; animation: ill-pulse 2.6s ease-in-out infinite; }
-  .ill .pulse.d1 { animation-delay: 0.6s; }
-  .ill .pulse.d2 { animation-delay: 1.2s; }
-  .ill .pulse.d3 { animation-delay: 1.8s; }
-  .ill .scan { animation: ill-scan 4.5s linear infinite; }
-  .ill .flow { stroke-dasharray: 4 6; animation: ill-flow 1.6s linear infinite; }
-}
-/* Sample media inside the illustrations (Media.astro): a muted, navy-tinted feed so every source
-   matches the palette and none reads as raw stock. */
-@layer components {
-  .ill-media { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--color-navy-deep); }
-  .ill-media video,
-  .ill-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.35) contrast(1.06) brightness(1); }
-  .ill-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(150deg, var(--color-navy), color-mix(in oklab, var(--color-blue) 55%, var(--color-navy)));
-    mix-blend-mode: multiply;
-    opacity: calc(0.15 + 0.6 * var(--tint, 0.38));
-  }
-}
-@keyframes ill-pulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
-@keyframes ill-scan { from { transform: translateY(0); } to { transform: translateY(var(--scan, 100px)); } }
-@keyframes ill-flow { to { stroke-dashoffset: -20; } }
-@media (prefers-reduced-motion: reduce) {
-  .ill .pulse, .ill .scan, .ill .flow { animation: none; }
-}
+
