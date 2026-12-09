@@ -89,6 +89,9 @@ export interface World {
   scenario: string;
   outcome: string;
   note?: string;
+  /** A concept visual of the workspace, shown when the workflow is opened. key names
+      /images/products/edugenie-ws-{key}-{760|1200}.webp; caption is shown beneath it. */
+  visual?: { key: string; alt: string; caption: string };
   stages: Stage[];
   more?: {
     outside?: { title: string; items: string[] };

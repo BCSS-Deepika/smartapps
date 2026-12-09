@@ -1,8 +1,9 @@
 ---
 /* The EduGenie product page, built from src/content/products/edugenie.json: a short editorial story
-   on the site's own tokens. Hero, the 40-second overview, the platform (four engines and the shared
-   record), the four industry workflows, the module catalogue (behind a "browse" step), approach,
-   implementation details with scope and boundaries, and the close. The order follows the content's
+   on the site's own tokens. Hero, the platform (four engines and the shared record), the four industry
+   workflows (each with its workspace visual inside the opened workflow), the module catalogue (behind a "browse" step), approach,
+   implementation details with scope and boundaries, and the close. The 40-second overview opens in a
+   dialog from the hero's button (it shows in the page without JavaScript). The order follows the content's
    sections list. Every section is a plain, titled <section>, so presentation mode walks it, and
    everything works without JavaScript. */
 import type { ComponentProps } from 'astro/types';
@@ -47,6 +48,11 @@ const worlds = c.sections.flatMap((s) => (s.kind === 'component' && s.component 
 const logo = c.hero.logo ?? '';
 const n = moduleCounts(c.modules.items);
 const catLede = c.modules.lede.replace('{core}', String(n.core)).replace('{coe}', String(n.coe));
+// The 40-second overview opens in a dialog from the hero's button instead of taking a place in the flow.
+const film = c.sections.find((s) => s.kind === 'component' && s.component === 'edugenie-film') as
+  | Extract<Section, { component: 'edugenie-film' }>
+  | undefined;
+const flow = c.sections.filter((s) => s !== film);
 ---
 
 <script is:inline>document.documentElement.classList.add('eg-js');</script>
@@ -55,7 +61,7 @@ const catLede = c.modules.lede.replace('{core}', String(n.core)).replace('{coe}'
   <EduGenieHero hero={c.hero} industries={worlds} />
 
   {
-    c.sections.map((s) =>
+    flow.map((s) =>
       s.kind === 'modules' ? (
         <section id="modules" data-title={s.title} class="eg-sec">
           <div class="wrap">
@@ -94,6 +100,22 @@ const catLede = c.modules.lede.replace('{core}', String(n.core)).replace('{coe}'
   }
 
   {
+    film && (
+      <dialog id={film.id} class="eg-dlg" aria-labelledby="eg-dlg-h" data-title={film.title}>
+        <div class="eg-dlg-in">
+          <div class="eg-dlg-bar">
+            <p id="eg-dlg-h" class="eg-dlg-h">{film.title}</p>
+            <button type="button" class="eg-dlg-x" data-dlg-close aria-label="Close the overview">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+          <EduGenieFilm data={film.data} modules={c.modules.items} worlds={worlds} logo={logo} />
+        </div>
+      </dialog>
+    )
+  }
+
+  {
     c.cta && (
       <section data-title="Request a walkthrough" class="eg-sec">
         <div class="wrap">
@@ -123,6 +145,32 @@ const catLede = c.modules.lede.replace('{core}', String(n.core)).replace('{coe}'
       const a = (e.target as Element).closest?.('a[href^="#"]');
       if (a && wants(a.getAttribute('href')!)) cat.open = true;
     }, true);
+  }
+
+  /* The overview dialog: links to #overview open it on this page; Escape, the close button or a click on
+     the backdrop close it, and focus returns to the button that opened it. The film pauses itself when
+     the dialog closes, because it leaves the viewport. */
+  const dlg = document.getElementById('overview') as HTMLDialogElement | null;
+  if (dlg && typeof dlg.showModal === 'function') {
+    let opener: HTMLElement | null = null;
+    const openDlg = (from?: HTMLElement | null) => {
+      opener = from ?? null;
+      if (!dlg.open) dlg.showModal();
+      dlg.querySelector<HTMLButtonElement>('[data-egf-big]')?.focus();
+    };
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.('a[href="#overview"]') as HTMLElement | null;
+      if (!a) return;
+      e.preventDefault();
+      openDlg(a);
+    });
+    dlg.querySelector('[data-dlg-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      if (location.hash === '#overview') history.replaceState(null, '', location.pathname + location.search);
+      opener?.focus();
+    });
+    if (location.hash === '#overview') openDlg();
   }
 
   /* Reveal on scroll, once. */
