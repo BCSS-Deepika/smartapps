@@ -60,7 +60,7 @@ export const products: ProductSummary[] = [
     line: "Blue Cloud's Policing Operational Ecosystem",
     family: 'garuda',
     accent: 'garuda',
-    logo: '/logos/garuda.webp',
+    logo: '/logos/garuda-tile.webp',
     legacy: '/products/garuda.html',
     demo: '/demos/garuda/',
   },

@@ -19,38 +19,38 @@ import smartcop from '@/data/modules/smartcop.json';
 import type { ModuleItem } from '@/types/product';
 
 const surfaces = [
-  ['deep', '#030303', 'Hero, closing bands, footer'],
-  ['bg', '#060606', 'Page'],
-  ['band', '#0A0A0B', 'Feature band'],
-  ['bg-alt', '#0E0E10', 'Alternate band, inputs'],
-  ['surface', '#131316', 'Cards'],
-  ['surface-2', '#1B1B1F', 'Raised, table headers'],
-  ['line', '#26262B', 'Borders'],
+  ['bg', '#F5F1E9', 'Page: warm ivory'],
+  ['bg-alt', '#EFEAE0', 'Alternate band, inputs'],
+  ['surface', '#FFFDF8', 'Cards'],
+  ['surface-2', '#EAE4D9', 'Raised, table headers'],
+  ['line', '#D9D3C9', 'Borders: soft stone'],
+  ['navy', '#171A18', 'Deep charcoal: high-contrast bands'],
+  ['navy-deep', '#111311', 'Footer'],
 ];
-/** The card colour: text contrast is measured against it, the lightest surface that carries text. */
-const CARD = '#131316';
+/** The card colour: text contrast is measured against it. */
+const CARD = '#FFFDF8';
 const texts = [
-  ['ink', '#F2F3F7', 'Body text'],
-  ['ink-2', '#C2C4D0', 'Secondary text'],
-  ['ink-3', '#A7AABB', 'Labels, metadata'],
-  ['sky', '#93ABF2', 'Links'],
-  ['brand-soft', '#F08A5D', 'Eyebrows, stats'],
+  ['ink', '#202321', 'Body text: charcoal'],
+  ['ink-2', '#4F524D', 'Secondary text'],
+  ['ink-3', '#575954', 'Labels, metadata: stone'],
+  ['sky', '#8F3D21', 'Links: terracotta'],
+  ['brand-soft', '#8F3D21', 'Eyebrows, stats'],
 ];
 const accents = [
-  ['Access Genie', 'ag', '#F58120', '#FFB27A'],
-  ['Blura SAGA', 'saga', '#F15B26', '#FF9A6B'],
-  ['EduGenie', 'edu', '#4A8DE8', '#8CC2F5'],
-  ['GARUDA', 'garuda', '#22D3EE', '#67E8F9'],
-  ['SmartCOP', 'smartcop', '#F58120', '#FFB27A'],
-  ['BluVaani', 'bluvaani', '#3EA0FF', '#8CC2F5'],
-  ['BluFlow', 'bluflow', '#1ED89A', '#7FE8C0'],
-  ['BluGo', 'blugo', '#14B8A6', '#5EEAD4'],
+  ['Access Genie', 'ag', '#B3502D', '#8F3D21'],
+  ['Blura SAGA', 'saga', '#B3502D', '#8F3D21'],
+  ['EduGenie', 'edu', '#5E6A52', '#4F5A45'],
+  ['GARUDA', 'garuda', '#5E6A52', '#4F5A45'],
+  ['SmartCOP', 'smartcop', '#B3502D', '#8F3D21'],
+  ['BluVaani', 'bluvaani', '#5E6A52', '#4F5A45'],
+  ['BluFlow', 'bluflow', '#5E6A52', '#4F5A45'],
+  ['BluGo', 'blugo', '#5E6A52', '#4F5A45'],
 ] as const;
 const divs = [
-  ['watch', '#2070B3', '#8CC2F5'],
-  ['invest', '#DE6C0E', '#FFB27A'],
-  ['draft', '#5B3FA8', '#C7B6F5'],
-  ['field', '#1E7F4F', '#7FE0B0'],
+  ['watch', '#3E413D', '#3E413D'],
+  ['invest', '#B3502D', '#8F3D21'],
+  ['draft', '#575954', '#575954'],
+  ['field', '#5E6A52', '#4F5A45'],
 ] as const;
 const typeScale = [
   ['Hero', 'text-hero', 'Poppins 650 · 40–66px', 'Building AI that matters.'],
@@ -72,7 +72,7 @@ const flagships = products.filter((p) => p.flagship);
       <Breadcrumbs items={[{ label: 'SmartApps', href: '/' }, { label: 'Design system' }]} />
       <p class="eyebrow mb-3 mt-8">SmartApps 2.0 · Gate 2</p>
       <h1 class="text-hero max-w-4xl">One look for every platform.</h1>
-      <p class="mt-5 max-w-2xl text-lede text-ink-2">The Blue Cloud palette, type, components and rules every SmartApps page is built from. Dark only, after bluecloudsoftech.com. Each product keeps its own logo colour as an accent; Blue Cloud rust, with its rust-to-blue gradient, is the one call-to-action colour.</p>
+      <p class="mt-5 max-w-2xl text-lede text-ink-2">The palette, type, components and rules every SmartApps page is built from: warm ivory pages, deep charcoal for high-contrast bands, terracotta for every primary action and highlight, and muted sage for secondary status and category cues. No other accent colours; each product's logo keeps its own.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <Button href="#colour" icon="arrow-right">Explore the tokens</Button>
         <Button href="#modules" variant="secondary">See the module explorer</Button>
@@ -81,8 +81,8 @@ const flagships = products.filter((p) => p.flagship);
   </Section>
 
   <Section id="colour" title="Colour">
-    <SectionHeading eyebrow="01 · Colour" title="Near-black surfaces, one rust-to-blue brand, a colour per product.">
-      Surfaces step from near-black to the card colour. Text contrast is measured against the card colour, the lightest surface that carries text.
+    <SectionHeading eyebrow="01 · Colour" title="Ivory pages, charcoal bands, terracotta and sage.">
+      Pages are ivory and cards a lighter warm white; deep charcoal marks the bands where contrast matters. Text contrast is measured against the card colour. Inside a charcoal band the same tokens turn light.
     </SectionHeading>
     <h3 class="mb-4 text-card">Surfaces</h3>
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
@@ -104,13 +104,13 @@ const flagships = products.filter((p) => p.flagship);
       ))}
       <div class="flex items-center gap-4 rounded-card border border-line bg-surface p-4">
         <span class="grid h-10 w-16 place-items-center rounded-btn bg-brand-grad font-semibold text-brand-ink">Go</span>
-        <span class="flex-1"><b class="block font-mono text-label text-white">brand · #A93E17 → cloud · #15399A</b><span class="text-small text-ink-3">Primary buttons only, as a rust-to-blue gradient. Text on it is white.</span></span>
-        <span class="rounded-md bg-bg-alt px-2 py-1 font-mono text-label text-ink-2">{contrast('#FFFFFF', '#A93E17')}:1</span>
+        <span class="flex-1"><b class="block font-mono text-label text-white">brand · #B3502D → cloud · #8E3F22</b><span class="text-small text-ink-3">Primary buttons only, as a terracotta gradient. Text on it is white.</span></span>
+        <span class="rounded-md bg-bg-alt px-2 py-1 font-mono text-label text-ink-2">{contrast('#FFFFFF', '#B3502D')}:1</span>
       </div>
     </div>
 
     <h3 class="mb-2 mt-10 text-card">Product accents</h3>
-    <p class="mb-4 max-w-2xl text-small text-ink-3">Taken from each logo. The strong tone draws rules, dots and borders; the tint sets words, so labels stay readable on dark.</p>
+    <p class="mb-4 max-w-2xl text-small text-ink-3">Terracotta or sage only; the logos keep their own colours. The strong tone draws rules, dots and borders; the deeper tone sets words, so labels stay readable on ivory. In charcoal bands both lighten.</p>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {accents.map(([name, key, hex, text]) => (
         <div style={accentStyle(key)} class="rounded-card border border-line bg-surface p-4">
@@ -255,7 +255,7 @@ const flagships = products.filter((p) => p.flagship);
         ['Shape', 'Buttons 10px, cards 14px, feature panels 22px. Borders before shadows; shadows only on hover or raised menus.'],
         ['Motion', '150–250ms on hover and open. No autoplay carousels, parallax or scroll-jacking. Reduced-motion turns transitions off.'],
         ['Bands', 'Page, alternate and feature bands step through the near-black scale. The deepest band marks heroes, proof and contact, never every other section.'],
-        ['Touch and keys', 'Every control is at least 40px, works by keyboard and shows a rust-tint focus ring. Nothing depends on hover.'],
+        ['Touch and keys', 'Every control is at least 40px, works by keyboard and shows a terracotta focus ring. Nothing depends on hover.'],
         ['Phones', 'Single column under 640px, no sideways scrolling, menus in a drawer that locks the page behind it.'],
       ].map(([h, t]) => (
         <div class="rounded-card border border-line bg-surface/60 p-5"><p class="flex items-center gap-2 font-semibold text-white"><Icon name="check" size={16} class="text-brand-soft" />{h}</p><p class="mt-2 text-small text-ink-2">{t}</p></div>

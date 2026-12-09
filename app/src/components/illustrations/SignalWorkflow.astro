@@ -2,7 +2,7 @@
 /* From signal to action: four steps (Signal, Review, Action, Outcome) on a dark, warm panel,
    joined by one continuous line. A row on wide screens, a stacked list in order below 900px.
    Colours are literal because the panel sits inside a `paper` section, which remaps the ink tokens:
-   charcoal, ivory, rust, muted brass and a restrained sage, with no blue. */
+   charcoal, ivory, terracotta and a restrained sage, with no blue. */
 const steps = [
   {
     name: 'Signal',
@@ -68,17 +68,17 @@ const steps = [
 
 <style>
   .sw-panel {
-    --sw-charcoal: var(--color-char);
+    --sw-charcoal: var(--color-navy);
     --sw-ivory: #f3ebdd;
-    --sw-rust: #c4552a;
-    --sw-brass: #c6a15b;
-    --sw-sage: #7d9470;
+    --sw-rust: #c65b36;
+    --sw-num: #e58a66;
+    --sw-sage: #78856b;
     position: relative;
     overflow: hidden;
     padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4vw, 56px);
     border-radius: 20px;
     background:
-      radial-gradient(70% 90% at 30% 0%, rgba(198, 161, 91, 0.1), transparent 65%),
+      radial-gradient(70% 90% at 30% 0%, rgba(198, 91, 54, 0.08), transparent 65%),
       var(--sw-charcoal);
     color: var(--sw-ivory);
   }
@@ -100,8 +100,8 @@ const steps = [
     bottom: calc(var(--card) / 2);
     width: 2px;
     border-radius: 2px;
-    background: linear-gradient(180deg, var(--sw-rust), var(--sw-brass) 55%, var(--sw-sage));
-    box-shadow: 0 0 12px rgba(198, 161, 91, 0.45);
+    background: linear-gradient(180deg, var(--sw-rust), var(--sw-sage));
+    box-shadow: 0 0 12px rgba(198, 91, 54, 0.4);
   }
   .sw-step {
     position: relative;
@@ -133,7 +133,7 @@ const steps = [
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.14em;
-    color: var(--sw-brass);
+    color: var(--sw-num);
   }
   .sw-name {
     margin-top: 4px;
@@ -164,7 +164,7 @@ const steps = [
       bottom: auto;
       width: auto;
       height: 2px;
-      background: linear-gradient(90deg, var(--sw-rust), var(--sw-brass) 55%, var(--sw-sage));
+      background: linear-gradient(90deg, var(--sw-rust), var(--sw-sage));
     }
     .sw-step {
       grid-template-columns: none;
@@ -184,15 +184,15 @@ const steps = [
   .sw-card :global(.sw-rust-s) { stroke: var(--sw-rust); stroke-width: 3; }
   .sw-card :global(.sw-ivory-f) { fill: var(--sw-ivory); }
   .sw-card :global(.sw-ivory-s) { stroke: var(--sw-ivory); stroke-width: 3.5; }
-  .sw-card :global(.sw-brass-f) { fill: var(--sw-brass); }
+  .sw-card :global(.sw-brass-f) { fill: var(--sw-sage); }
   .sw-card :global(.sw-sage-f) { fill: var(--sw-sage); }
   .sw-card :global(.sw-sheet) { fill: #fffaf1; stroke: #cbbca4; stroke-width: 2; }
   .sw-card :global(.sw-fold) { fill: #e6d9c4; stroke: #cbbca4; stroke-width: 2; }
   .sw-card :global(.sw-map) { fill: #ddd0bb; }
   .sw-card :global(.sw-street) { stroke: #f6efe3; stroke-width: 4; }
-  .sw-card :global(.sw-route) { stroke: var(--sw-brass); stroke-width: 3.5; stroke-dasharray: 2 6; }
+  .sw-card :global(.sw-route) { stroke: var(--sw-sage); stroke-width: 3.5; stroke-dasharray: 2 6; }
   .sw-card :global(.sw-line) { stroke: #bfae94; stroke-width: 4; }
-  .sw-card :global(.sw-lens) { fill: rgba(255, 250, 241, 0.35); stroke: var(--sw-brass); stroke-width: 5; }
+  .sw-card :global(.sw-lens) { fill: rgba(255, 250, 241, 0.35); stroke: #62645f; stroke-width: 5; }
   .sw-card :global(.sw-handle) { stroke: var(--sw-rust); stroke-width: 7; }
   .sw-card :global(.sw-check) { stroke: var(--sw-ivory); stroke-width: 4; }
 

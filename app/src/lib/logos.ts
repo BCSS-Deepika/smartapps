@@ -19,4 +19,4 @@ export const logoSize: Record<string, [number, number]> = {
 
 /** Logos drawn for dark backgrounds (their edges fade to transparent), shown without the white plate.
     garuda.webp is built by scripts/logos/garuda.cjs. */
-export const onDark = new Set(['/logos/garuda.webp']);
+export const onDark = new Set(['/logos/garuda.webp', '/logos/garuda-tile.webp']);

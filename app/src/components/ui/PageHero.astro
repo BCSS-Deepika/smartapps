@@ -12,7 +12,7 @@ const { eyebrow, title, crumb, parent } = Astro.props;
 const crumbs = [{ label: 'SmartApps', href: '/' }, ...(parent ? [parent] : []), { label: crumb }];
 ---
 
-<section data-title={title} class="relative overflow-hidden bg-deep">
+<section data-title={title} class="dark relative overflow-hidden bg-deep">
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_80%_at_85%_0%,color-mix(in_oklab,var(--color-cloud)_34%,transparent),transparent_70%)]"

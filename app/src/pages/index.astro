@@ -7,7 +7,6 @@ import MainLayout from '@/layouts/MainLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
-import PlatformArt from '@/components/illustrations/PlatformArt.astro';
 import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
 import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
@@ -59,7 +58,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   </script>
 
   <!-- ========== Hero (deep charcoal): one headline, "SMARTAPPS — Building AI that matters.", left of the AI platform artwork ========== -->
-  <section id="top" data-title="SmartApps" class="hero-ai relative flex flex-col overflow-hidden bg-navy-deep text-[#fff]">
+  <section id="top" data-title="SmartApps" class="hero-ai dark relative flex flex-col overflow-hidden bg-navy-deep text-[#fff]">
     <img class="hero-ai__img" src="/hero/ai-platform.webp"
       srcset="/hero/ai-platform-960.webp 960w, /hero/ai-platform.webp 1672w" sizes="(min-width: 1024px) 1672px, 100vw"
       width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
@@ -70,7 +69,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
         <span class="hero-ai__line">Building AI that <span class="text-orange">matters.</span></span>
       </h1>
       <div class="hero-ai__group">
-        <p class="max-w-[34rem] text-[1.0625rem] leading-relaxed text-[#ddd4c7]">
+        <p class="max-w-[34rem] text-[1.0625rem] leading-relaxed text-[#d9d5cc]">
           Enterprise AI for public safety, digital intelligence, education and connected operations.
         </p>
         <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -95,8 +94,8 @@ const waves = Array.from({ length: 26 }, (_, i) => {
         </p>
       </div>
       <!-- Four equal cards: one row on wide screens, two on tablets, one on phones. Each has the same
-           order: the logo (which names the product) on a neutral tile, the purpose, a restrained
-           illustration and the Explore link. The whole card is one link target. -->
+           order: the logo (which names the product) on a neutral tile, the purpose, a photograph of
+           the product in its setting (one crop for all four) and the Explore link. The whole card is one link target. -->
       <ul class="pf-grid">
         {h.platforms.map((p) => (
           <li class="pf-card" data-reveal>
@@ -104,7 +103,12 @@ const waves = Array.from({ length: 26 }, (_, i) => {
               <img src={p.logo} alt={p.alt} width={logoWidth(p.logo, 44)} height={44} loading="lazy" decoding="async" />
             </h3>
             <p class="pf-text">{p.text}</p>
-            <div class="pf-frame"><PlatformArt slug={p.slug as 'access-genie'} /></div>
+            <div class="pf-frame">
+              <img src={`/images/products/${p.slug}-card-640.webp`}
+                srcset={`/images/products/${p.slug}-card-640.webp 640w, /images/products/${p.slug}-card-960.webp 960w`}
+                sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
+                alt="" width="640" height="400" loading="lazy" decoding="async" />
+            </div>
             <a href={productUrl(p.slug)} class="pf-link">
               <span class="pf-link__t">Explore<span class="sr-only"> {p.alt}</span></span>
               <Icon name="arrow-right" size={16} class="pf-link__i" />
@@ -151,12 +155,12 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   </section>
 
   <!-- ========== Our technology (charcoal) ========== -->
-  <section id="capabilities" data-title="Our technology" class="section-y relative overflow-hidden bg-navy">
+  <section id="capabilities" data-title="Our technology" class="dark section-y relative overflow-hidden bg-navy">
     <svg aria-hidden="true" class="ed-waves" viewBox="0 0 640 320" preserveAspectRatio="none">
       <defs>
         <linearGradient id="waveGrad" x1="0" x2="1">
-          <stop offset="0" stop-color="#c6a15b" stop-opacity="0.08" />
-          <stop offset="0.55" stop-color="#c6a15b" stop-opacity="0.4" />
+          <stop offset="0" stop-color="#8e9b80" stop-opacity="0.1" />
+          <stop offset="0.55" stop-color="#8e9b80" stop-opacity="0.45" />
           <stop offset="1" stop-color="var(--color-orange)" stop-opacity="0.75" />
         </linearGradient>
       </defs>
@@ -213,7 +217,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   </section>
 
   <!-- ========== Closing call to action (charcoal) ========== -->
-  <section id="cta" data-title="Let’s build what matters" class="bg-navy">
+  <section id="cta" data-title="Let’s build what matters" class="dark bg-navy">
     <div class="wrap py-[clamp(48px,6vw,80px)]" data-reveal>
       <p class="ed-eyebrow"><span class="ed-num">05</span> Contact</p>
       <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12">
@@ -229,20 +233,6 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     </div>
   </section>
 </MainLayout>
-
-<style is:global>
-  /* One palette for the whole landing page, header and footer included: the shared navy bands take
-     the warm charcoal, and the text greys and paper inks lose their blue cast. Other pages keep theirs. */
-  html {
-    --color-navy: var(--color-char);
-    --color-navy-deep: var(--color-char-deep);
-    --color-ink-2: #d2c9bc;
-    --color-ink-3: #b0a698;
-    --color-paper-ink: #241e1a;
-    --color-paper-ink-2: #4b433c;
-    --color-paper-ink-3: #62584f;
-  }
-</style>
 
 <style>
   /* ---------- Shared editorial type ---------- */
@@ -274,12 +264,9 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     height: 2px;
     background: var(--color-orange);
   }
+  /* Terracotta deepened on ivory and lightened on charcoal (the token flips), for AA at this size. */
   .ed-num {
-    color: var(--color-orange);
-  }
-  /* On paper the number takes the deeper orange, for AA contrast at this small size. */
-  .paper .ed-num {
-    color: #b3410f;
+    color: var(--color-orange-ink);
   }
   /* The line that closes a section and leads into the next one. */
   .ed-next {
@@ -289,7 +276,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     gap: 6px 16px;
     margin-top: clamp(40px, 5vw, 56px);
     padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--color-line);
     color: var(--color-ink-2);
     text-decoration: none;
   }
@@ -303,18 +290,8 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   .ed-next:hover b,
   .ed-next:focus-visible b {
-    color: var(--color-orange);
-    gap: 12px;
-  }
-  .paper .ed-next {
-    border-top-color: var(--color-paper-line);
-  }
-  .paper .ed-next b {
-    color: var(--color-paper-ink);
-  }
-  .paper .ed-next:hover b,
-  .paper .ed-next:focus-visible b {
     color: var(--color-orange-ink);
+    gap: 12px;
   }
   .ed-next--paper {
     margin-top: 28px;
@@ -362,7 +339,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   .hero-ai__dash {
     font-weight: 300;
-    color: rgba(243, 107, 50, 0.7);
+    color: rgba(198, 91, 54, 0.85);
   }
   .hero-ai__line {
     display: block;
@@ -388,14 +365,14 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   /* The secondary call to action reads over the artwork: a dark glass chip with a light edge. */
   .hero-ai :global(.hero-ai__btn2) {
-    background: rgba(28, 23, 20, 0.6);
+    background: rgba(23, 26, 24, 0.6);
     border-color: rgba(255, 255, 255, 0.4);
     color: #fff;
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
   .hero-ai :global(.hero-ai__btn2:hover) {
-    background: rgba(28, 23, 20, 0.78);
+    background: rgba(23, 26, 24, 0.78);
     border-color: rgba(255, 255, 255, 0.6);
   }
   @media (min-width: 1024px) {
@@ -428,23 +405,16 @@ const waves = Array.from({ length: 26 }, (_, i) => {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(21, 17, 14, 0.98) 0%, rgba(21, 17, 14, 0.94) 30%, rgba(21, 17, 14, 0.6) 46%, rgba(21, 17, 14, 0) 62%),
-        linear-gradient(0deg, rgba(21, 17, 14, 0.5), rgba(21, 17, 14, 0) 30%);
+        linear-gradient(90deg, rgba(17, 19, 17, 0.98) 0%, rgba(17, 19, 17, 0.94) 30%, rgba(17, 19, 17, 0.6) 46%, rgba(17, 19, 17, 0) 62%),
+        linear-gradient(0deg, rgba(17, 19, 17, 0.5), rgba(17, 19, 17, 0) 30%);
     }
   }
 
-  /* ---------- Our platforms: a warm charcoal band (no blue), closer to the hero, and four compact
-     cards with one hierarchy: logo tile, purpose, illustration, Explore. ---------- */
+  /* ---------- Our platforms: an ivory band close under the hero, and four compact cards with one
+     hierarchy: logo tile, purpose, photograph, Explore. ---------- */
   .pf-band {
-    --color-ink-2: rgba(243, 235, 221, 0.78);
     padding-block: clamp(40px, 5vw, 64px) var(--section-y);
-    background: var(--color-char);
-  }
-  .pf-band .ed-aside {
-    border-color: rgba(243, 235, 221, 0.16);
-  }
-  .pf-band .ed-next {
-    border-top-color: rgba(243, 235, 221, 0.12);
+    background: var(--color-bg-alt);
   }
   .pf-grid {
     display: grid;
@@ -462,9 +432,9 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     display: flex;
     flex-direction: column;
     padding: 18px;
-    border: 1px solid rgba(243, 235, 221, 0.12);
+    border: 1px solid var(--color-line);
     border-radius: 14px;
-    background: rgba(243, 235, 221, 0.03);
+    background: var(--color-surface);
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
   /* The same neutral tile for every logo; the logos keep their own colours. */
@@ -475,7 +445,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     height: 68px;
     padding: 0 16px;
     border-radius: 10px;
-    background: #f3ede3;
+    background: var(--color-bg);
   }
   .pf-tile img {
     width: auto;
@@ -483,7 +453,9 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     max-width: 100%;
     object-fit: contain;
   }
+  /* The purpose line takes any spare height, so the photographs line up across a row. */
   .pf-text {
+    flex: 1;
     margin-top: 14px;
     font-size: var(--text-small);
     line-height: 1.55;
@@ -491,10 +463,26 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   .pf-frame {
     margin-top: 16px;
-    aspect-ratio: 240 / 136;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
     border-radius: 10px;
-    border: 1px solid rgba(243, 235, 221, 0.08);
-    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--color-line-soft);
+    background: var(--color-surface-2);
+  }
+  .pf-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .pf-card:hover .pf-frame img,
+  .pf-card:focus-within .pf-frame img {
+    transform: scale(1.03);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-frame img { transition: none; }
+    .pf-card:hover .pf-frame img, .pf-card:focus-within .pf-frame img { transform: none; }
   }
   .pf-link {
     display: inline-flex;
@@ -504,7 +492,7 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     padding-top: 16px;
     font-size: var(--text-small);
     font-weight: 600;
-    color: #f3ebdd;
+    color: var(--color-white);
     text-decoration: none;
     transition: color 0.2s ease, gap 0.2s ease;
   }
@@ -521,12 +509,12 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   .pf-card:hover,
   .pf-card:focus-within {
-    border-color: rgba(212, 104, 58, 0.5);
-    background: rgba(243, 235, 221, 0.05);
+    border-color: rgba(198, 91, 54, 0.55);
+    background: var(--color-surface);
   }
   .pf-card:hover .pf-link,
   .pf-card:focus-within .pf-link {
-    color: var(--color-orange);
+    color: var(--color-orange-ink);
     gap: 11px;
   }
   .pf-card:hover .pf-link__t,
@@ -604,21 +592,6 @@ const waves = Array.from({ length: 26 }, (_, i) => {
 </style>
 
 <script>
-  /* Sample video in the illustrations plays only while on screen, and never with reduced motion: the
-     poster frame shows instead. preload="none" means nothing downloads until a video first plays. */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const vio = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting) v.play().catch(() => {});
-          else v.pause();
-        }),
-      { threshold: 0.25 },
-    );
-    document.querySelectorAll<HTMLVideoElement>('video.ill-video').forEach((v) => vio.observe(v));
-  }
-
   /* Sections ease in as they reach the viewport. Without the script, or with reduced motion, they simply show. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const items = document.querySelectorAll<HTMLElement>('[data-reveal]');

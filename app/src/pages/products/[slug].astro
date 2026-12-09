@@ -12,6 +12,7 @@ import Icon from '@/components/ui/Icon.astro';
 import ProductMark from '@/components/product/ProductMark.astro';
 import ModuleExplorer from '@/components/module/ModuleExplorer';
 import EduGeniePage from '@/components/edugenie/EduGeniePage.astro';
+import AccessGeniePage from '@/components/access-genie/AccessGeniePage.astro';
 import { BADGE, BADGE_MEANS, PILOT } from '@/components/edugenie/engines';
 import { accentStyle } from '@/lib/accent';
 import { bySlug, productUrl } from '@/data/products';
@@ -32,8 +33,8 @@ interface Content {
   title: string;
   description: string;
   accent: Accent;
-  /** "edugenie": the page is EduGenie's own (EduGeniePage), built from its own content shape. */
-  theme?: 'edugenie';
+  /** "edugenie" / "access-genie": the product has its own page component, built from its own content shape. */
+  theme?: 'edugenie' | 'access-genie';
   hero: {
     crumbs: { label: string; href: string | null }[];
     tag: string;
@@ -102,9 +103,11 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
 <MainLayout title={c.title} description={c.description} image={h.art} footerNote={c.theme === 'edugenie' ? egNote : undefined}>
   {c.theme === 'edugenie' ? (
     <EduGeniePage c={c as unknown as ComponentProps<typeof EduGeniePage>['c']} productName={p.name} />
+  ) : c.theme === 'access-genie' ? (
+    <AccessGeniePage c={c as unknown as ComponentProps<typeof AccessGeniePage>['c']} productName={p.name} />
   ) : (
   <div style={accentStyle(accent)}>
-    <section data-title={h.h1} class="relative overflow-hidden bg-deep">
+    <section data-title={h.h1} class="dark relative overflow-hidden bg-deep">
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_88%_15%,color-mix(in_oklab,var(--accent)_26%,transparent),transparent_70%)]"

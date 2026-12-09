@@ -26,7 +26,7 @@ const crumbs = hero.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefin
 const last = hero.statement.length - 1;
 ---
 
-<section data-title={hero.h1} class="egh">
+<section data-title={hero.h1} class="egh dark">
   <canvas class="egh-field" aria-hidden="true" data-egh-field data-engines={ENGINE_KEYS.map((k) => ENGINES[k].name).join(',')}></canvas>
   <div class="egh-fade" aria-hidden="true"></div>
   <div class="wrap egh-inner">
