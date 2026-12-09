@@ -1298,6 +1298,11 @@
          "Scholarship and grant systems"
         ]
        }
+      },
+      "visual": {
+       "key": "education",
+       "alt": "Concept visual of an EduGenie Education workspace: a student record with the student lifecycle, details, timetable, learning progress, fees and the records linked across LMS, HRMS, ERP and CRM.",
+       "caption": "Illustrative EduGenie workspace — Education. Sample names and figures, not live data."
       }
      },
      {
@@ -1394,6 +1399,11 @@
         "title": "Clinical data needs an approved design.",
         "text": "Holding health information in the CRM requires consent, access controls, retention and a lawful basis for any cross-border transfer. No HIPAA or NABH compliance is claimed."
        }
+      },
+      "visual": {
+       "key": "healthcare",
+       "alt": "Concept visual of an EduGenie Healthcare workspace: appointment coordination and patient enquiries, staff rota, billing workflow, learning and compliance, and a service follow-up queue.",
+       "caption": "Illustrative EduGenie workspace — Healthcare. Sample names and figures, not live data."
       }
      },
      {
@@ -1484,6 +1494,11 @@
          "Jurisdiction-specific service rules"
         ]
        }
+      },
+      "visual": {
+       "key": "government",
+       "alt": "Concept visual of an EduGenie Government workspace: the four engines on a shared record, the department employee lifecycle, open positions and a citizen enquiry follow-up queue.",
+       "caption": "Illustrative EduGenie workspace — Government. Sample names and figures, not live data."
       }
      },
      {
@@ -1578,6 +1593,11 @@
         "title": "Local rules.",
         "text": "Indian statutory compliance (GST, TDS, PF/ESI) is built in. Tax and statutory rules for other countries, such as VAT in the UAE and the UK, are scoped per deployment."
        }
+      },
+      "visual": {
+       "key": "enterprise",
+       "alt": "Concept visual of an EduGenie Enterprise workspace: an account profile with a service case, assigned team, finance approval and compliance training linked on one shared record.",
+       "caption": "Illustrative EduGenie workspace — Enterprise. Sample names and figures, not live data."
       }
      }
     ]

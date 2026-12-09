@@ -61,6 +61,15 @@ const statuses = (w: World) => ORDER.filter((k) => w.stages.some((s) => s.maturi
               <span class="egw-more-off">Close the workflow</span>
               <span class="egw-chev" aria-hidden="true" />
             </summary>
+            {w.visual && (
+              <figure class="egw-vis">
+                <picture>
+                  <source type="image/webp" srcset={`/images/products/edugenie-ws-${w.visual.key}-760.webp 760w, /images/products/edugenie-ws-${w.visual.key}-1200.webp 1200w`} sizes="(min-width: 1180px) 820px, 100vw" />
+                  <img src={`/images/products/edugenie-ws-${w.visual.key}-1200.webp`} alt={w.visual.alt} width="1200" height="751" loading="lazy" decoding="async" />
+                </picture>
+                <figcaption><span class="egw-vis-tag">Concept</span> {w.visual.caption}</figcaption>
+              </figure>
+            )}
             <ol class="egw-stages">
               {w.stages.map((s, k) => (
                 <li>
@@ -130,6 +139,11 @@ const statuses = (w: World) => ORDER.filter((k) => w.stages.some((s) => s.maturi
   .egw-out span { margin-right: 8px; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--et); }
 
   .egw-more { margin-top: 20px; }
+  /* One workspace visual per workflow, the same 16:10 frame for all four, uncropped. */
+  .egw-vis { margin: 8px 0 24px; }
+  .egw-vis img { display: block; width: 100%; height: auto; aspect-ratio: 1586 / 992; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-navy); }
+  .egw-vis figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: var(--text-label); color: var(--color-ink-3); }
+  .egw-vis-tag { padding: 2px 8px; border: 1px solid var(--color-line); border-radius: 999px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-2); }
   .egw-more > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-size: var(--text-small); font-weight: 600; color: var(--color-brand-soft); }
   .egw-more > summary::-webkit-details-marker { display: none; }
   .egw-more > summary:hover { color: var(--color-white); }
