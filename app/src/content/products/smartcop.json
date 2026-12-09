@@ -282,37 +282,6 @@
   "button": "Open the demo →",
   "href": "/demos/smartcop/"
  },
- "related": {
-  "title": "Other products in the GARUDA ecosystem",
-  "slugs": [
-   "blura-saga",
-   "geo-intelligence",
-   "drug-offender-portal",
-   "women-safety-portal",
-   "bluflow",
-   "digital-forensics",
-   "trap-case-management",
-   "ai-copwriter",
-   "fir-automation",
-   "memo-generator",
-   "grievance-management",
-   "bluvaani"
-  ],
-  "lines": [
-   "Digital intelligence",
-   "One map for every product",
-   "Narcotics offender register",
-   "Registry & controlled disclosure",
-   "Financial intelligence",
-   "Device & media evidence",
-   "Anti-corruption trap cases",
-   "Voice to structured complaint",
-   "Complaint to registered report",
-   "Supervision memos",
-   "Citizen grievances to closure",
-   "The sovereign AI call dispatcher"
-  ]
- },
  "pager": [
   {
    "label": "Compliant Memo Generator",

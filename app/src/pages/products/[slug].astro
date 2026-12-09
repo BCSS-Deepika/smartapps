@@ -15,7 +15,7 @@ import EduGeniePage from '@/components/edugenie/EduGeniePage.astro';
 import AccessGeniePage from '@/components/access-genie/AccessGeniePage.astro';
 import { BADGE, BADGE_MEANS, PILOT } from '@/components/edugenie/engines';
 import { accentStyle } from '@/lib/accent';
-import { bySlug, productUrl } from '@/data/products';
+import { bySlug } from '@/data/products';
 import type { ComponentProps } from 'astro/types';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
 import '@/styles/product-content.css';
@@ -66,7 +66,6 @@ interface Content {
     button: string;
     href: string;
   } | null;
-  related: { title: string; slugs: string[]; lines: string[] } | null;
   pager: { label: string; href: string; kind: 'prev' | 'all' | 'next' }[];
   cta: {
     title: string;
@@ -259,39 +258,6 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
           ))}
         </div>
       </nav>
-    )}
-
-    {c.related && c.related.slugs.length > 0 && (
-      <Section tone="alt" rule title="Related products" class="!py-[clamp(32px,5vw,64px)]">
-        <h2 class="mb-5 text-[clamp(1.1rem,1.9vw,1.4rem)]">{c.related.title}</h2>
-        <ul class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {c.related.slugs.map((s, i) => {
-            const r = bySlug(s);
-            return (
-              <li>
-                <a
-                  href={productUrl(s)}
-                  style={accentStyle(r.accent)}
-                  class="group flex h-full items-center gap-3 rounded-card border border-line bg-surface p-3 no-underline transition hover:border-[var(--accent)]"
-                >
-                  <span class="flex w-24 flex-none justify-center">
-                    <ProductMark slug={s} size={r.logo ? 26 : 22} />
-                  </span>
-                  <span class="min-w-0 flex-1">
-                    <b class="block text-small font-semibold text-white">{r.name}</b>
-                    <span class="block text-label leading-snug text-ink-3">{c.related!.lines[i] || r.line}</span>
-                  </span>
-                  <Icon
-                    name="chevron-right"
-                    size={16}
-                    class="flex-none text-ink-3 group-hover:text-[var(--accent-text)]"
-                  />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
     )}
 
     {c.cta && (

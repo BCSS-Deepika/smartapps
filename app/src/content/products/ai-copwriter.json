@@ -172,37 +172,6 @@
   "button": "Open the demo →",
   "href": "/demos/ai-copwriter/"
  },
- "related": {
-  "title": "Other products in the GARUDA ecosystem",
-  "slugs": [
-   "blura-saga",
-   "geo-intelligence",
-   "drug-offender-portal",
-   "women-safety-portal",
-   "bluflow",
-   "digital-forensics",
-   "trap-case-management",
-   "fir-automation",
-   "memo-generator",
-   "smartcop",
-   "grievance-management",
-   "bluvaani"
-  ],
-  "lines": [
-   "Digital intelligence",
-   "One map for every product",
-   "Narcotics offender register",
-   "Registry & controlled disclosure",
-   "Financial intelligence",
-   "Device & media evidence",
-   "Anti-corruption trap cases",
-   "Complaint to registered report",
-   "Supervision memos",
-   "Officer mobile platform",
-   "Citizen grievances to closure",
-   "The sovereign AI call dispatcher"
-  ]
- },
  "pager": [
   {
    "label": "Trap Case Management",

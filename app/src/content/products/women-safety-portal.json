@@ -438,37 +438,6 @@
   "button": "Open the demo →",
   "href": "/demos/women-safety-portal/"
  },
- "related": {
-  "title": "Other products in the GARUDA ecosystem",
-  "slugs": [
-   "blura-saga",
-   "geo-intelligence",
-   "drug-offender-portal",
-   "bluflow",
-   "digital-forensics",
-   "trap-case-management",
-   "ai-copwriter",
-   "fir-automation",
-   "memo-generator",
-   "smartcop",
-   "grievance-management",
-   "bluvaani"
-  ],
-  "lines": [
-   "Digital intelligence",
-   "One map for every product",
-   "Narcotics offender register",
-   "Financial intelligence",
-   "Device & media evidence",
-   "Anti-corruption trap cases",
-   "Voice to structured complaint",
-   "Complaint to registered report",
-   "Supervision memos",
-   "Officer mobile platform",
-   "Citizen grievances to closure",
-   "The sovereign AI call dispatcher"
-  ]
- },
  "pager": [
   {
    "label": "Drug Offender Portal",
