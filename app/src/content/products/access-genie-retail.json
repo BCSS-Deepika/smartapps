@@ -552,19 +552,6 @@
   "button": "Open the demo →",
   "href": "/demos/access-genie-retail/"
  },
- "related": {
-  "title": "Elsewhere in Access Genie",
-  "slugs": [
-   "blugo",
-   "access-genie",
-   "garuda"
-  ],
-  "lines": [
-   "Logistics & mobility",
-   "Multi-industry platform",
-   "Blue Cloud's Policing Operational Ecosystem"
-  ]
- },
  "pager": [],
  "cta": {
   "title": "See Access Genie Retail running on your own data.",

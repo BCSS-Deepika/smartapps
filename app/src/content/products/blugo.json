@@ -240,19 +240,6 @@
   }
  ],
  "demo": null,
- "related": {
-  "title": "Elsewhere in Access Genie",
-  "slugs": [
-   "access-genie-retail",
-   "access-genie",
-   "garuda"
-  ],
-  "lines": [
-   "Retail vertical",
-   "Multi-industry platform",
-   "Blue Cloud's Policing Operational Ecosystem"
-  ]
- },
  "pager": [],
  "cta": {
   "title": "See BluGo running on your own data.",
