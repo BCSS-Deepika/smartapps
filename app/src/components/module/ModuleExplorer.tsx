@@ -6,6 +6,9 @@ interface Props {
   /** Group order as shown on the filter chips; an object adds the group's one-line description. */
   groups: (string | ModuleGroup)[];
   productName: string;
+  /** "columns": each group under a clear header, its modules in two columns on wider screens; an open
+      module spans both. Same search, filters, anchors and links as the default list. */
+  layout?: 'list' | 'columns';
 }
 
 const norm = (s: string) => s.toLowerCase();
@@ -23,7 +26,8 @@ const matColor = {
   proposed: 'var(--color-proposed)',
 };
 
-export default function ModuleExplorer({ modules, groups: groupList, productName }: Props) {
+export default function ModuleExplorer({ modules, groups: groupList, productName, layout = 'list' }: Props) {
+  const cols = layout === 'columns';
   const groupInfo = groupList.map((g) => (typeof g === 'string' ? { name: g } : g));
   const groups = groupInfo.map((g) => g.name);
   const [group, setGroup] = useState<string>('*');
@@ -165,17 +169,27 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
         const items = modules.filter((m) => m.group === g && visible(m));
         if (!items.length) return null;
         return (
-          <section key={g} id={gid} className="mb-8 scroll-mt-[calc(var(--nav-h)+16px)] last:mb-0">
-            <h3 className="mb-3 flex items-baseline gap-3 font-mono font-medium text-label uppercase tracking-[0.12em] text-[var(--accent-text)]">
-              {g}
-              <span className="text-ink-3">{items.length}</span>
-              {sub && (
-                <span className="font-sans text-small normal-case tracking-normal text-ink-3">
-                  {sub}
+          <section key={g} id={gid} className={`scroll-mt-[calc(var(--nav-h)+16px)] last:mb-0 ${cols ? 'mb-10' : 'mb-8'}`}>
+            {cols ? (
+              <h3 className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3">
+                <span className="font-display text-[1.125rem] font-semibold text-white">{g}</span>
+                <span className="rounded-full bg-surface-2 px-2 py-0.5 font-mono text-label text-ink-2">
+                  {items.length} {items.length === 1 ? 'module' : 'modules'}
                 </span>
-              )}
-            </h3>
-            <div className="grid gap-2.5">
+                {sub && <span className="basis-full text-small font-normal text-ink-3 sm:basis-auto">{sub}</span>}
+              </h3>
+            ) : (
+              <h3 className="mb-3 flex items-baseline gap-3 font-mono font-medium text-label uppercase tracking-[0.12em] text-[var(--accent-text)]">
+                {g}
+                <span className="text-ink-3">{items.length}</span>
+                {sub && (
+                  <span className="font-sans text-small normal-case tracking-normal text-ink-3">
+                    {sub}
+                  </span>
+                )}
+              </h3>
+            )}
+            <div className={`grid gap-2.5 ${cols ? 'md:grid-cols-2' : ''}`}>
               {items.map((m) => {
                 const open = openId === m.id;
                 const n = m.n || String(modules.indexOf(m) + 1).padStart(2, '0');
@@ -183,7 +197,7 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
                   <article
                     key={m.id}
                     id={m.id}
-                    className={`scroll-mt-[calc(var(--nav-h)+16px)] rounded-card border bg-surface transition-[border-color,box-shadow] duration-200 ${open ? 'border-[var(--accent)] shadow-card' : 'border-line hover:border-ink-3/50'} ${flash === m.id ? 'ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-bg' : ''}`}
+                    className={`scroll-mt-[calc(var(--nav-h)+16px)] rounded-card border bg-surface transition-[border-color,box-shadow] duration-200 ${cols && open ? 'md:col-span-2' : ''} ${open ? 'border-[var(--accent)] shadow-card' : 'border-line hover:border-ink-3/50'} ${flash === m.id ? 'ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-bg' : ''}`}
                   >
                     <h4 className="font-sans font-normal">
                       <button

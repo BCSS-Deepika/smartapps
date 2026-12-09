@@ -1,0 +1,454 @@
+---
+/*
+ * Access Genie's own page, built around one message: a master AIoT platform that connects cameras, IoT
+ * sensors and other devices, analyses their data, and presents insights and workflows through unified
+ * dashboards, across industries. Order: hero, platform at a glance, how it works, what the platform
+ * enables, where it applies, the module explorer (#modules, unchanged data, search, filters and #m-…
+ * anchors), deployment and safeguards, then the demonstration request and related products.
+ * Light first: ivory sections, with deep charcoal for the hero, the policing division card and the
+ * closing call to action. Every claim comes from the product's existing, verified content.
+ */
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import ProductMark from '@/components/product/ProductMark.astro';
+import ModuleExplorer from '@/components/module/ModuleExplorer';
+import { accentStyle } from '@/lib/accent';
+import { bySlug, productUrl } from '@/data/products';
+import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
+
+interface Item { name: string; text: string }
+interface Props {
+  productName: string;
+  c: {
+    slug: string;
+    accent: Accent;
+    hero: {
+      crumbs: { label: string; href: string | null }[];
+      tag: string;
+      h1: string;
+      tagline: string;
+      lede: string;
+      actions: { label: string; href: string; primary: boolean }[];
+      logo: string | null;
+    };
+    modules: { groups: ModuleGroup[]; items: ModuleItem[] };
+    page: {
+      glance: { title: string; items: { value: string; label: string }[] };
+      how: { eyebrow: string; title: string; lede: string; steps: Item[] };
+      enables: { eyebrow: string; title: string; lede: string; items: (Item & { icon: string })[] };
+      where: {
+        eyebrow: string;
+        title: string;
+        lede: string;
+        policing: { k: string; name: string; text: string; links: { label: string; href: string }[] };
+        enterprise: { k: string; name: string; text: string; link: { label: string; href: string } };
+      };
+      explorer: { eyebrow: string; title: string; lede: string };
+      deploy: {
+        eyebrow: string;
+        title: string;
+        options: Item[];
+        note: string;
+        existing: { title: string; items: string[] };
+        safeguards: { title: string; items: string[] };
+        more: { label: string; href: string };
+      };
+    };
+    demo: { kicker: string; heading: string; text: string; button: string; href: string } | null;
+    related: { title: string; slugs: string[]; lines: string[] } | null;
+    cta: { title: string; text: string; subject?: string; body?: string } | null;
+  };
+}
+const { c, productName } = Astro.props;
+const { hero: h, page: pg, modules: mods } = c;
+
+// The facts strip: counts come from the module data, so they cannot drift from the explorer.
+const byGroup = (g: string) => mods.items.filter((m) => m.group === g);
+const core = byGroup('Core platform');
+const enterprise = byGroup('Enterprise & industry');
+const fill = (v: string) =>
+  v.replace('{modules}', String(mods.items.length)).replace('{core}', String(core.length)).replace('{enterprise}', String(enterprise.length));
+const glance = pg.glance.items.map((x) => ({ ...x, value: fill(x.value) }));
+const actions = h.actions.map((a) => ({ ...a, label: fill(a.label) }));
+
+const ICON: Record<string, IconName> = { device: 'radio', chart: 'cpu', grid: 'layers', bell: 'bell', flow: 'workflow' };
+const STEP_ICON: IconName[] = ['radio', 'cpu', 'layers', 'workflow'];
+const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
+const mail = c.cta
+  ? `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(c.cta.subject ?? '')}${c.cta.body ? `&body=${encodeURIComponent(c.cta.body)}` : ''}`
+  : '/contact/';
+// Enterprise areas link to their own page where one exists, otherwise to their module below.
+const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.go.href : `#${m.id}`);
+---
+
+<div class="ag" style={accentStyle(c.accent)}>
+  <!-- ========== 1 · Hero: the copy over the image's dark left side, the devices and dashboard on the right ========== -->
+  <section data-title={h.h1} class="agh dark">
+    <picture class="agh-pic">
+      <source type="image/webp" srcset="/images/products/access-genie-hero-960.webp 960w, /images/products/access-genie-hero-1672.webp 1672w" sizes="(min-width: 1024px) 100vw, 100vw" />
+      <img class="agh-img" src="/images/products/access-genie-hero.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="agh-scrim" aria-hidden="true"></div>
+    <div class="wrap agh-copy">
+      <Breadcrumbs items={crumbs} />
+      {h.logo && (
+        <span class="agh-logo"><img src={h.logo} alt="" width="146" height="45" /></span>
+      )}
+      <p class="eyebrow mt-5">{h.tag}</p>
+      <h1 class="agh-h1"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
+      <p class="agh-lede">{h.lede}</p>
+      <ol class="agh-chain" aria-label="What Access Genie does">
+        <li>Connect</li>
+        <li>Analyse</li>
+        <li>Dashboard</li>
+      </ol>
+      <div class="agh-act">
+        {actions.map((a) => (
+          <Button href={a.href} variant={a.primary ? 'primary' : 'secondary'} icon={a.href.startsWith('#') ? 'chevron-down' : 'arrow-right'} class={a.primary ? '' : 'agh-btn2'}>
+            {a.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2 · Platform at a glance: verified counts only ========== -->
+  <section data-title={pg.glance.title} class="ag-glance" aria-labelledby="ag-glance-h">
+    <div class="wrap">
+      <h2 id="ag-glance-h" class="sr-only">{pg.glance.title}</h2>
+      <dl class="ag-facts">
+        {glance.map((f) => (
+          <div>
+            <dt class="sr-only">{f.label}</dt>
+            <dd>
+              <b aria-hidden="true">{f.value}</b>
+              <span><span class="sr-only">{f.value} </span>{f.label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ========== 3 · How it works: one connected sequence ========== -->
+  <section data-title={pg.how.eyebrow} class="ag-sec">
+    <div class="wrap">
+      <header class="ag-head">
+        <p class="eyebrow">{pg.how.eyebrow}</p>
+        <h2 class="ag-title">{pg.how.title}</h2>
+        <p class="ag-lede">{pg.how.lede}</p>
+      </header>
+      <ol class="ag-flow">
+        {pg.how.steps.map((s, i) => (
+          <li>
+            <span class="ag-flow-ic" aria-hidden="true"><Icon name={STEP_ICON[i]} size={22} /></span>
+            <span class="ag-flow-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== 4 · What the platform enables: five distinct capabilities ========== -->
+  <section data-title={pg.enables.eyebrow} class="ag-sec ag-alt">
+    <div class="wrap">
+      <header class="ag-head">
+        <p class="eyebrow">{pg.enables.eyebrow}</p>
+        <h2 class="ag-title">{pg.enables.title}</h2>
+        <p class="ag-lede">{pg.enables.lede}</p>
+      </header>
+      <ul class="ag-caps">
+        {pg.enables.items.map((x) => (
+          <li>
+            <span class="ag-cap-ic" aria-hidden="true"><Icon name={ICON[x.icon] ?? 'layers'} size={22} /></span>
+            <h3>{x.name}</h3>
+            <p>{x.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 5 · Where it applies: the two divisions ========== -->
+  <section id="where" data-title={pg.where.eyebrow} class="ag-sec">
+    <div class="wrap">
+      <header class="ag-head">
+        <p class="eyebrow">{pg.where.eyebrow}</p>
+        <h2 class="ag-title">{pg.where.title}</h2>
+        <p class="ag-lede">{pg.where.lede}</p>
+      </header>
+      <div class="ag-divs">
+        <article class="ag-div ag-div--police dark" aria-labelledby="ag-div-p">
+          <p class="ag-div-k">{pg.where.policing.k}</p>
+          <h3 id="ag-div-p">{pg.where.policing.name}</h3>
+          <span class="ag-div-mark"><ProductMark slug="garuda" size={40} /></span>
+          <p class="ag-div-t">{pg.where.policing.text}</p>
+          <ul class="ag-div-links">
+            {pg.where.policing.links.map((l) => (
+              <li><a href={l.href}>{l.label} <Icon name="arrow-right" size={16} /></a></li>
+            ))}
+          </ul>
+        </article>
+        <article class="ag-div" aria-labelledby="ag-div-e">
+          <p class="ag-div-k">{pg.where.enterprise.k}</p>
+          <h3 id="ag-div-e">{pg.where.enterprise.name}</h3>
+          <p class="ag-div-t">{pg.where.enterprise.text}</p>
+          <ul class="ag-areas">
+            {enterprise.map((m) => (
+              <li>
+                <a href={areaHref(m)}>
+                  <b>{m.name}</b>
+                  <span>{m.tag}</span>
+                  <Icon name="chevron-right" size={16} class="ag-areas-i" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="ag-more" href={pg.where.enterprise.link.href}>{pg.where.enterprise.link.label} <Icon name="arrow-right" size={16} /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6 · Module explorer: the same data, search, filters and #m-… anchors ========== -->
+  <section id="modules" data-title="Modules" class="ag-sec ag-alt">
+    <div class="wrap">
+      <header class="ag-head">
+        <p class="eyebrow">{pg.explorer.eyebrow}</p>
+        <h2 class="ag-title">{pg.explorer.title}</h2>
+        <p class="ag-lede">{pg.explorer.lede}</p>
+      </header>
+      <ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" />
+    </div>
+  </section>
+
+  <!-- ========== 7 · Deployment and safeguards ========== -->
+  <section data-title={pg.deploy.eyebrow} class="ag-sec">
+    <div class="wrap">
+      <header class="ag-head">
+        <p class="eyebrow">{pg.deploy.eyebrow}</p>
+        <h2 class="ag-title">{pg.deploy.title}</h2>
+      </header>
+      <ul class="ag-opts">
+        {pg.deploy.options.map((o, i) => (
+          <li>
+            <span class="ag-opt-n">Option {String(i + 1).padStart(2, '0')}</span>
+            <h3>{o.name}</h3>
+            <p>{o.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="ag-note">{pg.deploy.note}</p>
+      <div class="ag-lists">
+        <div>
+          <h3>{pg.deploy.existing.title}</h3>
+          <ul>{pg.deploy.existing.items.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div>
+          <h3><Icon name="shield" size={18} class="ag-lists-i" /> {pg.deploy.safeguards.title}</h3>
+          <ul>{pg.deploy.safeguards.items.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+      <a class="ag-more" href={pg.deploy.more.href}>{pg.deploy.more.label} <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+
+  <!-- ========== 8 · Demonstration and related products ========== -->
+  {c.cta && (
+    <section data-title="Request a demonstration" class="ag-cta dark">
+      <div class="wrap">
+        <div class="ag-cta-in">
+          <div>
+            <p class="eyebrow">Request a demonstration</p>
+            <h2 class="ag-title">{c.cta.title}</h2>
+            <p class="ag-lede">{c.cta.text}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <Button href={mail} icon="mail">Request a demonstration</Button>
+              <Button href="/contact/" variant="secondary">Full enquiry form</Button>
+            </div>
+          </div>
+          {c.demo && (
+            <a class="ag-demo" href={c.demo.href}>
+              <span class="ag-demo-k"><Icon name="play" size={16} /> {c.demo.kicker}</span>
+              <b>{c.demo.heading}</b>
+              <span class="ag-demo-t">{c.demo.text}</span>
+              <span class="ag-demo-go">{c.demo.button.replace(/\s*→$/, '')} <Icon name="arrow-right" size={16} /></span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {c.related && c.related.slugs.length > 0 && (
+    <section data-title="Related products" class="ag-sec ag-alt ag-related">
+      <div class="wrap">
+        <h2 class="mb-5 text-[clamp(1.1rem,1.9vw,1.4rem)]">{c.related.title}</h2>
+        <ul class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {c.related.slugs.map((s, i) => {
+            const r = bySlug(s);
+            return (
+              <li>
+                <a
+                  href={productUrl(s)}
+                  style={accentStyle(r.accent)}
+                  class="group flex h-full items-center gap-3 rounded-card border border-line bg-surface p-3 no-underline transition hover:border-[var(--accent)]"
+                >
+                  <span class="flex w-24 flex-none justify-center">
+                    <ProductMark slug={s} size={r.logo ? 26 : 22} />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <b class="block text-small font-semibold text-white">{r.name}</b>
+                    <span class="block text-label leading-snug text-ink-3">{c.related!.lines[i] || r.line}</span>
+                  </span>
+                  <Icon name="chevron-right" size={16} class="flex-none text-ink-3 group-hover:text-[var(--accent-text)]" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+</div>
+
+<style>
+  /* ---------- Shared ---------- */
+  .ag-sec { padding-block: var(--section-y); background: var(--color-bg); }
+  .ag-alt { background: var(--color-bg-alt); }
+  .ag-head { max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
+  .ag-title { margin-top: 12px; font-size: clamp(1.75rem, 3.2vw, 2.625rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.024em; }
+  .ag-lede { margin-top: 14px; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+  .ag-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; font-weight: 600; color: var(--color-orange-ink); text-decoration: none; transition: gap 0.2s ease; }
+  .ag-more:hover { gap: 12px; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- 1 · Hero ---------- */
+  .agh { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: var(--color-navy); color: #fff; }
+  .agh-pic { order: 2; display: block; }
+  .agh-img { display: block; width: 100%; height: auto; }
+  .agh-scrim { display: none; }
+  .agh-copy { position: relative; padding-block: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 32px); }
+  .agh-logo { display: inline-flex; align-items: center; margin-top: 24px; padding: 8px 12px; border-radius: 10px; background: var(--color-paper); }
+  .agh-logo img { height: 30px; width: auto; }
+  .agh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
+  .agh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #e4e0d8; }
+  .agh-chain { display: flex; flex-wrap: wrap; gap: 6px 0; margin-top: 18px; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: #e58a66; }
+  .agh-chain li + li::before { content: '→'; margin: 0 10px; color: #aeaaa1; }
+  .agh-act { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .agh :global(.agh-btn2) { background: rgba(23, 26, 24, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .agh :global(.agh-btn2:hover) { background: rgba(23, 26, 24, 0.8); border-color: rgba(255, 255, 255, 0.7); }
+  @media (min-width: 640px) { .agh-act { flex-direction: row; flex-wrap: wrap; } }
+  @media (min-width: 1024px) {
+    .agh { justify-content: center; min-height: clamp(560px, calc(100svh - var(--nav-h)), 820px); }
+    .agh-pic { position: absolute; inset: 0; z-index: -2; }
+    .agh-img { height: 100%; object-fit: cover; object-position: 70% 50%; }
+    /* The image's own dark left side carries the copy; the scrim only deepens it for contrast. */
+    .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(23, 26, 24, 0.95) 0%, rgba(23, 26, 24, 0.88) 34%, rgba(23, 26, 24, 0.4) 48%, rgba(23, 26, 24, 0) 60%); }
+    .agh-copy { width: 100%; }
+    .agh-copy > * { max-width: min(540px, 42vw); }
+  }
+
+  /* ---------- 2 · At a glance ---------- */
+  .ag-glance { border-bottom: 1px solid var(--color-line); background: var(--color-surface); }
+  .ag-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; }
+  .ag-facts > div { padding: 22px 18px 22px 0; border-top: 1px solid var(--color-line-soft); }
+  .ag-facts dd { margin: 0; }
+  .ag-facts b { display: block; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 650; line-height: 1; color: var(--color-orange-ink); }
+  .ag-facts dd > span { display: block; margin-top: 8px; font-size: var(--text-small); line-height: 1.45; color: var(--color-ink-2); }
+  @media (min-width: 900px) {
+    .ag-facts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ag-facts > div { border-top: 0; padding: 28px 22px; border-left: 1px solid var(--color-line-soft); }
+    .ag-facts > div:first-child { border-left: 0; padding-left: 0; }
+  }
+
+  /* ---------- 3 · How it works: one line through four steps ---------- */
+  .ag-flow { position: relative; display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+  .ag-flow::before { content: ''; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; background: linear-gradient(180deg, var(--color-orange), var(--color-blue)); border-radius: 2px; }
+  .ag-flow li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 18px; }
+  .ag-flow-ic { grid-row: span 3; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--color-orange-ink); background: var(--color-surface); border: 1.5px solid var(--color-orange); box-shadow: 0 0 0 6px var(--color-bg); }
+  .ag-flow-n { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; color: var(--color-ink-3); }
+  .ag-flow h3 { margin-top: 2px; font-size: 1.1875rem; }
+  .ag-flow p { margin-top: 6px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); max-width: 40ch; }
+  @media (min-width: 900px) {
+    .ag-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+    .ag-flow::before { left: 24px; right: calc(25% - 24px); top: 23px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--color-orange), var(--color-blue)); }
+    .ag-flow li { grid-template-columns: none; }
+    .ag-flow-ic { grid-row: auto; margin-bottom: 16px; }
+  }
+
+  /* ---------- 4 · Capabilities: one row each, name beside what it does ---------- */
+  .ag-caps { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
+  .ag-caps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--color-line); }
+  .ag-cap-ic { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--color-orange-ink); background: color-mix(in oklab, var(--color-orange) 10%, var(--color-surface)); }
+  .ag-caps h3 { font-size: 1.125rem; }
+  .ag-caps p { margin-top: 6px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); max-width: 70ch; }
+  @media (min-width: 900px) {
+    .ag-caps li { grid-template-columns: 44px minmax(0, 0.8fr) minmax(0, 2fr); align-items: start; column-gap: 24px; }
+    .ag-cap-ic { grid-row: auto; }
+    .ag-caps h3 { padding-top: 10px; }
+    .ag-caps p { margin-top: 0; padding-top: 10px; font-size: 0.96875rem; }
+  }
+
+  /* ---------- 5 · Divisions ---------- */
+  .ag-divs { display: grid; gap: 16px; }
+  .ag-div { position: relative; display: flex; flex-direction: column; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); }
+  .ag-div--police { border-color: transparent; background: var(--color-navy); }
+  .ag-div-k { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-orange-ink); }
+  .ag-div h3 { margin-top: 10px; font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
+  .ag-div-mark { margin-top: 18px; }
+  .ag-div-t { margin-top: 14px; font-size: 0.96875rem; line-height: 1.6; color: var(--color-ink-2); }
+  .ag-div-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: auto; padding: 18px 0 0; list-style: none; }
+  .ag-div-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--color-white); text-decoration: none; }
+  .ag-div-links a:hover { color: var(--color-orange-ink); text-decoration: underline; text-underline-offset: 4px; }
+  .ag-areas { display: grid; gap: 0 24px; margin-top: 18px; padding: 0; list-style: none; }
+  .ag-areas a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--color-line-soft); text-decoration: none; }
+  .ag-areas b { font-size: 0.96875rem; font-weight: 600; color: var(--color-white); }
+  .ag-areas span { grid-column: 1; font-size: var(--text-label); color: var(--color-ink-3); }
+  .ag-areas :global(.ag-areas-i) { grid-column: 2; grid-row: 1 / span 2; color: var(--color-ink-3); transition: transform 0.2s ease, color 0.2s ease; }
+  .ag-areas a:hover b { color: var(--color-orange-ink); }
+  .ag-areas a:hover :global(.ag-areas-i) { color: var(--color-orange-ink); transform: translateX(3px); }
+  @media (min-width: 640px) { .ag-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .ag-divs { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+
+  /* ---------- 7 · Deployment ---------- */
+  .ag-opts { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .ag-opts li { padding: 22px; border: 1px solid var(--color-line); border-top: 3px solid var(--color-orange); border-radius: var(--radius-card); background: var(--color-surface); }
+  .ag-opts li:nth-child(2) { border-top-color: var(--color-blue); }
+  .ag-opts li:nth-child(3) { border-top-color: var(--color-ink-3); }
+  .ag-opt-n { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; color: var(--color-ink-3); }
+  .ag-opts h3 { margin-top: 6px; font-size: 1.1875rem; }
+  .ag-opts p { margin-top: 6px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .ag-note { margin-top: 18px; padding-left: 14px; border-left: 3px solid var(--color-blue); font-size: 0.96875rem; line-height: 1.6; color: var(--color-ink-2); max-width: 70ch; }
+  .ag-lists { display: grid; gap: 16px; margin-top: 28px; }
+  .ag-lists > div { padding: 22px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+  .ag-lists h3 { display: flex; align-items: center; gap: 8px; font-size: 1.0625rem; }
+  .ag-lists :global(.ag-lists-i) { color: var(--color-blue); }
+  .ag-lists ul { display: grid; gap: 10px; margin-top: 14px; padding: 0; list-style: none; }
+  .ag-lists li { position: relative; padding-left: 22px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .ag-lists li::before { content: ''; position: absolute; left: 2px; top: 0.45em; width: 10px; height: 6px; border-left: 2px solid var(--color-blue); border-bottom: 2px solid var(--color-blue); transform: rotate(-45deg); }
+  @media (min-width: 900px) {
+    .ag-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ag-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* ---------- 8 · Call to action ---------- */
+  .ag-cta { padding-block: clamp(48px, 7vw, 88px); background: var(--color-navy); }
+  .ag-cta-in { display: grid; gap: 28px; align-items: center; }
+  .ag-demo { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); text-decoration: none; transition: border-color 0.2s ease; }
+  .ag-demo:hover { border-color: var(--color-orange); }
+  .ag-demo-k { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-orange-ink); }
+  .ag-demo b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--color-white); }
+  .ag-demo-t { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .ag-demo-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 600; color: var(--color-white); }
+  @media (min-width: 1024px) { .ag-cta-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; } }
+  .ag-related { padding-block: clamp(36px, 5vw, 64px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ag-more, .ag-areas :global(.ag-areas-i), .ag-demo { transition: none; }
+    .ag-more:hover { gap: 8px; }
+    .ag-areas a:hover :global(.ag-areas-i) { transform: none; }
+  }
+</style>
