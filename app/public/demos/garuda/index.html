@@ -707,10 +707,10 @@ const P=[
   g:{s:'Grievance trends by station and category',u:'Station and officer directory',o:'Alerts → “Grievances”'},
   wf:{t:'kanban',title:'Grievances · Board',cols:[['New',3],['Review',2],['In progress',2],['Resolved',1]]}},
  {id:'bluvaani',cl:'field',name:'BluVaani',tag:'The sovereign AI call dispatcher',
-  line:'Sovereign AI that answers and understands citizen calls in the Indian languages configured for each deployment, then dispatches each call to the right station, unit or product, with a transcript.',
+  line:'Sovereign AI that answers and understands citizen calls in Indian languages, regional ones included, and in international languages, then dispatches each call to the right station, unit or product, with a transcript.',
   users:['Dial 100 / 112 call centres','Control room','Station desks','Citizens'],
   flow:[['Answer','Citizen call picked up in a configured Indian language'],['Transcribe','Speech to text, with speakers separated'],['Understand','Intent, urgency, place and names'],['Dispatch','Routed to the right station, unit or patrol'],['Hand off','Complaint to AI Cop Writer, grievance or a Smart Cop task']],
-  feat:['Configured Indian languages, including mixed speech','Urgency scoring so emergencies jump the queue','Automatic routing to station, unit or patrol','Transcript and summary attached to every call','Hands complaints to AI Cop Writer and Grievance','Speech engine reused by other products'],
+  feat:['Indian, regional and international languages, including mixed speech','Urgency scoring so emergencies jump the queue','Automatic routing to station, unit or patrol','Transcript and summary attached to every call','Hands complaints to AI Cop Writer and Grievance','Speech engine reused by other products'],
   g:{s:'Call records, transcripts and dispatch decisions',u:'Station jurisdiction and unit availability',o:'Apps → BluVaani'},
   wf:{t:'voice',title:'BluVaani · Live Call'}}
 ];
