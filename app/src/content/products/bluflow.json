@@ -223,19 +223,19 @@
   },
   {
    "kind": "html",
-   "title": "GARUDA links",
-   "id": null,
-   "tone": "base",
-   "tight": true,
-   "html": "<div class=\"card\"><h4>How it connects to GARUDA</h4><div class=\"tbl-w\" tabindex=\"0\"><table><tbody><tr><td><b>Sends to GARUDA</b></td><td>Flagged accounts and money links into the network graph</td></tr><tr><td><b>Uses from GARUDA</b></td><td>Bank data received under authorisation</td></tr><tr><td><b>Opened from</b></td><td>Subject → Financial tab → “Analyse in BluFlow”</td></tr></tbody></table></div></div>"
-  },
-  {
-   "kind": "html",
    "title": "Safeguards",
    "id": null,
    "tone": "alt",
    "tight": false,
    "html": "<div class=\"eyebrow\">Safeguards</div><h2>What it will not do, and what it always keeps.</h2><ul class=\"ticks\"><li>All investigation data, documents and reports remain the client's property.</li><li>Role-based access, encryption and a full audit trail.</li><li>Summaries prepared for court reference the source transaction.</li></ul>"
+  },
+  {
+   "kind": "html",
+   "title": "GARUDA links",
+   "id": null,
+   "tone": "base",
+   "tight": true,
+   "html": "<div class=\"card\"><h4>How it connects to GARUDA</h4><div class=\"tbl-w\" tabindex=\"0\"><table><tbody><tr><td><b>Sends to GARUDA</b></td><td>Flagged accounts and money links into the network graph</td></tr><tr><td><b>Uses from GARUDA</b></td><td>Bank data received under authorisation</td></tr><tr><td><b>Opened from</b></td><td>Subject → Financial tab → “Analyse in BluFlow”</td></tr></tbody></table></div></div>"
   }
  ],
  "demo": {

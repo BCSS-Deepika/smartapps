@@ -3,6 +3,8 @@
  * Product pages, one per product, built from src/content/products/<slug>.json.
  * The content was copied from the live pages by scripts/migrate/extract_products.py.
  * Module anchors (#m-…) are unchanged, so every old module link still lands on its module.
+ * Section order, the same on every product page: problem → how it works → modules → safeguards →
+ * links to other products → demo → pager → request a demonstration. Keep new content JSON in this order.
  */
 import MainLayout from '@/layouts/MainLayout.astro';
 import Section from '@/components/ui/Section.astro';
