@@ -8,6 +8,7 @@ import Hero from '@/components/home/Hero.astro';
 import Problem from '@/components/home/Problem.astro';
 import HowItWorks from '@/components/home/HowItWorks.astro';
 import PlatformCards from '@/components/home/PlatformCards.astro';
+import StatsStrip from '@/components/home/StatsStrip.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import * as h from '@/data/home';
@@ -50,33 +51,7 @@ import * as h from '@/data/home';
 
   <PlatformCards />
 
-  <!-- ========== 02 · Proof: four reference figures from live deployments, each with its area ========== -->
-  <section id="proof" data-title="Proof" class="paper section-y">
-    <div class="wrap">
-      <div class="ed-head" data-reveal>
-        <div>
-          <p class="ed-eyebrow"><span class="ed-num">02</span> Proof</p>
-          <h2 class="ed-title">Already running in the field.</h2>
-        </div>
-        <p class="ed-aside">Figures from deployments running today. Client names are available under a confidentiality agreement.</p>
-      </div>
-      <dl class="pr-grid" data-reveal>
-        {h.homeProof.map((x) => (
-          <div>
-            <dt class="pr-area">{x.area}</dt>
-            <dd>
-              <b>{x.value}</b>
-              <span>{x.label}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p class="pr-note" data-reveal>
-        Reference deployment figures, not guarantees: what another customer sees depends on their own sites, records and scope.
-        <a href="/about/#proof">All figures, and before and after <Icon name="arrow-right" size={14} /></a>
-      </p>
-    </div>
-  </section>
+  <StatsStrip />
 
   <!-- ========== 03 · Go deeper: sectors, technology and workflows, each a short introduction and its own page ========== -->
   <section id="solutions" data-title="Go deeper" class="mo-band section-y">
@@ -217,60 +192,6 @@ import * as h from '@/data/home';
     color: transparent;
   }
 
-  /* ---------- Proof: four figures, each under the area it comes from ---------- */
-  .pr-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 24px;
-    margin: clamp(28px, 3.5vw, 44px) 0 0;
-    padding: clamp(22px, 3vw, 32px);
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-    background: var(--color-surface);
-  }
-  @media (min-width: 900px) {
-    .pr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
-  .pr-area {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-  .pr-grid dd { margin: 8px 0 0; }
-  .pr-grid b {
-    display: block;
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1;
-    color: var(--color-orange-ink);
-  }
-  .pr-grid dd span {
-    display: block;
-    margin-top: 8px;
-    font-size: var(--text-small);
-    line-height: 1.5;
-    color: var(--color-ink-2);
-  }
-  .pr-note {
-    max-width: 72ch;
-    margin-top: 16px;
-    font-size: var(--text-small);
-    line-height: 1.6;
-    color: var(--color-ink-3);
-  }
-  .pr-note a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 4px;
-    font-weight: 600;
-    color: var(--color-orange-ink);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
   /* ---------- Go deeper: three short cards, two of them links to their own page ---------- */
   .mo-band {
     background: var(--color-bg-alt);
