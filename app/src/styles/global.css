@@ -113,6 +113,9 @@
   --text-hero: clamp(2.5rem, 5.2vw, 4.25rem);
   --text-hero--line-height: 1.04;
   --text-hero--letter-spacing: -0.025em;
+  --text-home: clamp(2.25rem, 4vw, 2.75rem);   /* homepage H2s, about 40px */
+  --text-home--line-height: 1.1;
+  --text-home--letter-spacing: -0.022em;
   --text-page: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   --text-page--line-height: 1.12;
   --text-page--letter-spacing: -0.02em;

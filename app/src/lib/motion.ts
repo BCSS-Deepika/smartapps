@@ -5,6 +5,7 @@
  *   data-reveal="scale"         scroll-in scale for mockups (0.9 → 1, fade in)
  *   data-split                  split the text into words and reveal them one by one
  *   data-stagger                reveal the direct children one after another (80–120 ms apart)
+ *   data-threshold="0.2"          trigger when this share of the element is in view (default 0.08)
  *   data-count="1250"           count from 0 to the value when in view; keeps any prefix/suffix
  *                               in data-prefix / data-suffix, and decimals from the value
  *
@@ -68,7 +69,7 @@ export function counter(el: HTMLElement, ms = 1400): void {
 }
 
 /** Watch elements and call `fn` once each enters the viewport. */
-function once(els: Iterable<Element>, fn: (el: HTMLElement) => void, margin = '0px 0px -12% 0px'): void {
+export function once(els: Iterable<Element>, fn: (el: HTMLElement) => void, threshold = 0.08, margin = '0px 0px -8% 0px'): void {
   const list = [...els] as HTMLElement[];
   if (!list.length) return;
   if (prefersReduced() || !('IntersectionObserver' in window)) {
@@ -82,7 +83,7 @@ function once(els: Iterable<Element>, fn: (el: HTMLElement) => void, margin = '0
         io.unobserve(e.target);
         fn(e.target as HTMLElement);
       }),
-    { rootMargin: margin, threshold: 0.08 },
+    { rootMargin: margin, threshold },
   );
   list.forEach((el) => io.observe(el));
 }
@@ -92,14 +93,24 @@ export function initMotion(root: ParentNode = document): void {
   if (typeof window === 'undefined') return;
   root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => splitWords(el));
   root.querySelectorAll<HTMLElement>('[data-stagger]').forEach((el) => stagger(el, Number(el.dataset.stagger) || STAGGER));
-  once(root.querySelectorAll('[data-reveal]:not(.is-in), [data-split]:not(.is-in), [data-stagger]:not(.is-in)'), (el) =>
-    el.classList.add('is-in'),
-  );
+  // Each target can set its own trigger point with data-threshold (share of it in view), e.g. 0.2.
+  const groups = new Map<number, HTMLElement[]>();
+  root
+    .querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in), [data-split]:not(.is-in), [data-stagger]:not(.is-in)')
+    .forEach((el) => {
+      const t = Number(el.dataset.threshold) || 0.08;
+      groups.set(t, [...(groups.get(t) ?? []), el]);
+    });
+  groups.forEach((els, t) => once(els, (el) => el.classList.add('is-in'), t));
   const counts = root.querySelectorAll<HTMLElement>('[data-count]:not([data-counted])');
   if (!prefersReduced()) counts.forEach((el) => (el.textContent = (el.dataset.prefix ?? '') + '0' + (el.dataset.suffix ?? '')));
-  once(counts, (el) => {
-    el.dataset.counted = '1';
-    counter(el);
-  });
+  once(
+    counts,
+    (el) => {
+      el.dataset.counted = '1';
+      counter(el);
+    },
+    0.3,
+  );
   (window as unknown as { __motion?: boolean }).__motion = true;
 }

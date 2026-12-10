@@ -1,0 +1,40 @@
+---
+/* Problem lead-in: what organisations already have, and what is missing. The heading reveals word by
+   word (80 ms apart, once, at 20% in view); three pain points sit in a row on desktop and stack on
+   phones. All copy is existing approved wording (data/home.ts → problem). */
+import * as h from '@/data/home';
+const pains = h.problem.pains.map((i) => h.beforeAfter[i]);
+---
+<section id="problem" class="pb-section section-y" aria-labelledby="problem-h" data-title="What we solve">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>{h.problem.eyebrow}</p>
+    <h2 id="problem-h" class="mt-4 max-w-[22ch] text-home font-semibold text-white md:max-w-[26ch]" data-split data-threshold="0.2">
+      {h.problem.title}
+    </h2>
+    <p class="mt-6 max-w-2xl text-lede text-ink-2" data-reveal>{h.problem.text}</p>
+    <ul class="pb-grid mt-12" data-stagger>
+      {pains.map(([area, before]) => (
+        <li class="pb-card">
+          <p class="eyebrow !text-ink-3">{area}</p>
+          <p class="mt-3 text-[1.0625rem] leading-snug text-white">{before}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pb-grid {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 900px) {
+    .pb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  }
+  .pb-card {
+    padding: 24px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+  }
+</style>
