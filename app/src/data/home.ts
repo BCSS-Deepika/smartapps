@@ -15,6 +15,8 @@ export const platforms: {
   alt: string;
   /** Logo height in px: GARUDA's edges fade out, so it is drawn taller to match the others. */
   logoH: number;
+  /** Who the platform is for, in a few words: the card's first line. */
+  for: string;
   text: string;
   accent: 'orange' | 'blue';
 }[] = [
@@ -23,6 +25,7 @@ export const platforms: {
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
     logoH: 44,
+    for: 'Teams running cameras, sensors and connected sites',
     text: 'One AIoT platform for cameras, sensors and other connected devices: analysis, alerts and dashboards, across industries.',
     accent: 'orange',
   },
@@ -31,6 +34,7 @@ export const platforms: {
     logo: '/logos/blura-saga.webp',
     alt: 'Blura SAGA',
     logoH: 52,
+    for: 'Police, political, brand and reputation teams',
     text: 'Digital signals, sentiment and risk from open sources, tracked as they happen.',
     accent: 'blue',
   },
@@ -39,6 +43,7 @@ export const platforms: {
     logo: '/logos/edugenie.webp',
     alt: 'EduGenie',
     logoH: 52,
+    for: 'Institutions and businesses running their operations',
     text: 'Learning, people, finance and customer operations on one shared record, for education, healthcare, government and enterprise.',
     accent: 'orange',
   },
@@ -47,7 +52,8 @@ export const platforms: {
     logo: '/logos/garuda-tile.webp',
     alt: 'GARUDA',
     logoH: 66,
-    text: 'Cases, intelligence and field response for police, from first alert to closed case.',
+    for: 'Police forces',
+    text: "Blue Cloud's Policing Operating Ecosystem: cases, intelligence and field response, from first alert to closed case.",
     accent: 'blue',
   },
 ];
@@ -355,6 +361,16 @@ export const proof = [
   ['24', 'districts covered by statewide traffic enforcement on existing CCTV'],
 ];
 
+/** The homepage's proof: four of the figures above, each with the area it comes from. */
+export const homeProof: { value: string; label: string; area: string }[] = (
+  [
+    [0, 'Policing'],
+    [2, 'Traffic enforcement'],
+    [3, 'Citizen helpline'],
+    [5, 'Retail'],
+  ] as const
+).map(([i, area]) => ({ value: proof[i][0], label: proof[i][1], area }));
+
 export const beforeAfter = [
   [
     'Road coverage',
@@ -492,7 +508,7 @@ export const demos: { path: string; slug: string; title: string; line: string }[
  * eight products. GARUDA is now its own option and every product is listed; existing labels are kept.
  */
 export const enquiryOptions = [
-  "GARUDA – Blue Cloud's Policing Operational Ecosystem",
+  "GARUDA – Blue Cloud's Policing Operating Ecosystem",
   'Access Genie — retail',
   'Access Genie — another industry',
   'BluGo',

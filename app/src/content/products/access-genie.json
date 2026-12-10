@@ -237,9 +237,9 @@
     "id": "m-garuda",
     "n": "06",
     "name": "GARUDA",
-    "tag": "Blue Cloud's Policing Operational Ecosystem",
+    "tag": "Blue Cloud's Policing Operating Ecosystem",
     "group": "Policing & public safety",
-    "summary": "Access Genie's video AI and operational products reach police forces through GARUDA, Blue Cloud's Policing Operational Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login.",
+    "summary": "Access Genie's video AI and operational products reach police forces through GARUDA, Blue Cloud's Policing Operating Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login.",
     "go": {
      "label": "Open the GARUDA page →",
      "href": "/products/garuda/"
@@ -419,7 +419,7 @@
    "policing": {
     "k": "Division · Policing and public safety",
     "name": "Delivered through GARUDA",
-    "text": "Access Genie’s video AI and operational products reach police forces through GARUDA, Blue Cloud’s Policing Operational Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login. Those thirteen are GARUDA’s products, not Access Genie modules, so they are not part of the count above. Traffic enforcement runs alongside it.",
+    "text": "Access Genie’s video AI and operational products reach police forces through GARUDA, Blue Cloud’s Policing Operating Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login. Those thirteen are GARUDA’s products, not Access Genie modules, so they are not part of the count above. Traffic enforcement runs alongside it.",
     "links": [
      {
       "label": "Open GARUDA",
