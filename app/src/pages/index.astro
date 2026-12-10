@@ -4,6 +4,7 @@
    figures), and what to do next (one demonstration request). Sectors, technology and workflows get a
    short introduction each and a link to their own page. */
 import MainLayout from '@/layouts/MainLayout.astro';
+import Hero from '@/components/home/Hero.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
@@ -46,27 +47,8 @@ const logoWidth = (src: string, height: number) => {
     })();
   </script>
 
-  <!-- ========== Hero (deep charcoal): one headline, "SMARTAPPS — Building AI that matters.", left of the AI platform artwork ========== -->
-  <section id="top" data-title="SmartApps" class="hero-ai dark relative flex flex-col overflow-hidden bg-navy-deep text-[#fff]">
-    <img class="hero-ai__img" src="/hero/ai-platform.webp"
-      srcset="/hero/ai-platform-960.webp 960w, /hero/ai-platform.webp 1672w" sizes="(min-width: 1024px) 1672px, 100vw"
-      width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
-    <div class="hero-ai__scrim" aria-hidden="true"></div>
-    <div class="hero-ai__copy wrap relative" data-reveal>
-      <h1 class="font-display font-bold text-[#fff]">
-        <span class="hero-ai__mark">SMART<span class="apps-grad">APPS</span><span class="hero-ai__dash"> —</span></span>{' '}
-        <span class="hero-ai__line">Building AI that <span class="text-orange">matters.</span></span>
-      </h1>
-      <div class="hero-ai__group">
-        <p class="max-w-[30rem] text-[1.0625rem] leading-relaxed text-[#d9d5cc]">
-          Four AI platforms for connected devices, digital intelligence, operations and policing.
-        </p>
-        <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button href="/#platforms" icon="arrow-right" class="w-full sm:w-auto">Find the right platform</Button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ========== Hero: the edge-hub artwork with live copy and a light motion overlay ========== -->
+  <Hero />
 
   <!-- ========== 01 · Which platform fits: four cards, each with who it is for, what it does and its own screen ========== -->
   <section id="platforms" data-title="Our platforms" class="pf-band">
@@ -271,83 +253,6 @@ const logoWidth = (src: string, height: number) => {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-  }
-
-  /* ---------- Hero: one headline (the wordmark, then the statement), the description and the two
-     calls to action as one compact group. Wide screens: the copy holds the left of the band over a
-     dark field, and the artwork's bright centre sits to the right, clear of the text and buttons.
-     Phones and tablets: the copy comes first, the artwork follows at its own proportions. ---------- */
-  .hero-ai {
-    padding-top: var(--nav-h);
-  }
-  .hero-ai__copy {
-    padding-block: clamp(40px, 7vw, 64px) clamp(8px, 2vw, 16px);
-  }
-  .hero-ai__mark {
-    display: block;
-    white-space: nowrap;
-    font-size: clamp(2.5rem, 9.5vw, 4.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-  }
-  .hero-ai__dash {
-    font-weight: 300;
-    color: rgba(198, 91, 54, 0.85);
-  }
-  .hero-ai__line {
-    display: block;
-    margin-top: 0.4em;
-    font-size: clamp(1.625rem, 5.6vw, 2.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-  }
-  .hero-ai__group {
-    margin-top: clamp(18px, 2.2vw, 24px);
-  }
-  .hero-ai__img {
-    order: 2;
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: -4%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
-    mask-image: linear-gradient(to bottom, transparent, #000 22%);
-  }
-  .hero-ai__scrim {
-    display: none;
-  }
-  @media (min-width: 1024px) {
-    .hero-ai {
-      justify-content: center;
-      min-height: clamp(540px, calc(100svh - var(--nav-h)), 860px);
-    }
-    .hero-ai__copy {
-      width: 100%;
-      padding-block: 48px;
-    }
-    .hero-ai__copy > * {
-      max-width: min(560px, 44vw);
-    }
-    /* The photo's subject, the desk of connected devices, sits right of centre; its dark left side carries the copy. */
-    .hero-ai__img {
-      position: absolute;
-      inset: 0;
-      height: 100%;
-      margin: 0;
-      object-fit: cover;
-      object-position: 72% 60%;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    /* A dark field behind the copy, fading out before the artwork's centre. */
-    .hero-ai__scrim {
-      display: block;
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(17, 19, 17, 0.98) 0%, rgba(17, 19, 17, 0.94) 30%, rgba(17, 19, 17, 0.6) 46%, rgba(17, 19, 17, 0) 62%),
-        linear-gradient(0deg, rgba(17, 19, 17, 0.5), rgba(17, 19, 17, 0) 30%);
-    }
   }
 
   /* ---------- Our platforms: an ivory band close under the hero, and four compact cards with one
