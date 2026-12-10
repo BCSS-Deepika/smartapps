@@ -66,7 +66,12 @@ const byGroup = (g: string) => mods.items.filter((m) => m.group === g);
 const core = byGroup('Core platform');
 const enterprise = byGroup('Enterprise & industry');
 const fill = (v: string) =>
-  v.replace('{modules}', String(mods.items.length)).replace('{core}', String(core.length)).replace('{enterprise}', String(enterprise.length));
+  v
+    .replace('{modules}', String(mods.items.length))
+    .replace('{core}', String(core.length))
+    .replace('{hardware}', String(byGroup('Hardware').length))
+    .replace('{policing}', String(byGroup('Policing & public safety').length))
+    .replace('{enterprise}', String(enterprise.length));
 const glance = pg.glance.items.map((x) => ({ ...x, value: fill(x.value) }));
 const actions = h.actions.map((a) => ({ ...a, label: fill(a.label) }));
 
@@ -212,7 +217,7 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
       <header class="ag-head">
         <p class="eyebrow">{pg.explorer.eyebrow}</p>
         <h2 class="ag-title">{pg.explorer.title}</h2>
-        <p class="ag-lede">{pg.explorer.lede}</p>
+        <p class="ag-lede">{fill(pg.explorer.lede)}</p>
       </header>
       <ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" />
     </div>
