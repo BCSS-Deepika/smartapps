@@ -1,7 +1,7 @@
 {
  "slug": "garuda",
  "title": "GARUDA – Blue Cloud's Policing Operational Ecosystem — SMARTAPPS by Blue Cloud Softech",
- "description": "One front door. Thirteen products. Working as one. Blue Cloud's policing vertical, built on the three Smart Apps platforms: Access Genie, Blura SAGA and EduGenie. One login, one app launcher, one alert feed, one search box — and thirteen products behind it, each doing one j",
+ "description": "GARUDA is one policing operations ecosystem: thirteen products in four groups behind one login, one app launcher and one GARUDA ID, built on the Access Genie, Blura SAGA and EduGenie platforms.",
  "accent": "garuda",
  "hero": {
   "crumbs": [
@@ -14,10 +14,10 @@
     "href": null
    }
   ],
-  "tag": "Blue Cloud's Policing Operational Ecosystem",
+  "tag": "Policing operations ecosystem",
   "h1": "GARUDA",
   "tagline": "One front door. Thirteen products. Working as one.",
-  "lede": "Blue Cloud's policing vertical, built on the three Smart Apps platforms: Access Genie, Blura SAGA and EduGenie. One login, one app launcher, one alert feed, one search box — and thirteen products behind it, each doing one job well.",
+  "lede": "Thirteen policing products behind one login, one app launcher, one alert feed and one search box. An alert becomes an investigation, then a correct document, then follow-up for the officer in the field and the citizen.",
   "chips": [
    {
     "text": "GARUDA – Blue Cloud's Policing Operational Ecosystem",
@@ -37,27 +37,10 @@
    }
   ],
   "logo": "/logos/garuda.webp",
-  "art": "/logos/garuda-ecosystem.webp",
+  "art": "/og/garuda.jpg",
   "icon": null,
   "round": false,
-  "facts": [
-   {
-    "value": "13",
-    "label": "connected products"
-   },
-   {
-    "value": "4",
-    "label": "product groups"
-   },
-   {
-    "value": "6",
-    "label": "platform layers"
-   },
-   {
-    "value": "1",
-    "label": "login and GARUDA ID"
-   }
-  ]
+  "facts": []
  },
  "modules": {
   "eyebrow": "Module explorer",
@@ -66,19 +49,23 @@
   "groups": [
    {
     "name": "Watch & Detect",
-    "sub": "See what is happening early"
+    "sub": "See what is happening early",
+    "id": "g-watch"
    },
    {
     "name": "Investigate",
-    "sub": "Build the case"
+    "sub": "Build the case",
+    "id": "g-investigate"
    },
    {
     "name": "Draft & Decide",
-    "sub": "Correct documents, in minutes"
+    "sub": "Correct documents, in minutes",
+    "id": "g-draft"
    },
    {
     "name": "Field & Citizen",
-    "sub": "The officer and the citizen"
+    "sub": "The officer and the citizen",
+    "id": "g-field"
    }
   ],
   "items": [
@@ -240,31 +227,147 @@
    }
   ]
  },
- "sections": [
-  {
-   "kind": "html",
-   "title": "Overview",
-   "id": null,
-   "tone": "deep",
-   "tight": false,
-   "html": "<div class=\"wrap\">\n</div>\n<div class=\"grid g3\">\n<div class=\"card card-d\"><h2 class=\"lv4\">Too many separate tools</h2>\n<p>Public conversation, offender records, bank statements, seized devices and paperwork each sit in a different system with a different login.</p></div>\n<div class=\"card card-d\"><h3 class=\"lv4\">Intelligence stays in silos</h3>\n<p>What one unit finds about a person is not seen by the station or wing working the same person next door.</p></div>\n<div class=\"card card-d\"><h4>Every step must hold up</h4>\n<p>Evidence, searches and decisions must be recorded properly so they stand in court, in audit and in information-rights requests.</p></div>\n</div>\n<div>\n<h3>Built on the three Smart Apps platforms</h3>\n<p>\n        GARUDA is a separate vertical for policing. It draws on all three flagship platforms, and each platform keeps its own page for everything it does outside policing.\n      </p>\n<div class=\"grid g3\">\n<a class=\"card card-d\" href=\"/products/access-genie/\">\n<span class=\"tag\" data-acc=\"ag\">Flagship · Access Genie</span>\n<h4>AI video and operational intelligence</h4>\n<p>Camera analytics and the operational policing products that run on the Access Genie platform.</p>\n</a>\n<a class=\"card card-d\" href=\"/products/blura-saga/\">\n<span class=\"tag\" data-acc=\"saga\">Flagship · Blura SAGA</span>\n<h4>Social media &amp; web intelligence</h4>\n<p>Watches public social media, news and websites, and flags threats, unrest, misinformation and citizen grievances early.</p>\n</a>\n<a class=\"card card-d\" href=\"/products/edugenie/\">\n<span class=\"tag\" data-acc=\"edu\">Flagship · EduGenie</span>\n<h4>Workforce management</h4>\n<p>A workforce management platform covering ERP, CRM and LMS.</p>\n</a>\n</div>\n</div>\n<div class=\"grid g2\">\n<div class=\"card card-d\">\n<div class=\"eyebrow\">Shared data model</div>\n<h3>One person. One GARUDA ID.</h3>\n<p>Each product adds its own piece to the same person's record. An officer who opens a subject sees all of it on one screen, with every item traced back to the product and the source it came from.</p>\n<div class=\"chips\">\n<span class=\"chip\">Identity &amp; aliases</span><span class=\"chip\">Risk score</span>\n<span class=\"chip\">Case history</span><span class=\"chip\">Financial links</span>\n<span class=\"chip\">Device findings</span><span class=\"chip\">Registry status</span>\n</div>\n</div>\n<div class=\"card card-d\">\n<div class=\"eyebrow\">Safeguards</div>\n<h3>Fast for the officer. Accountable for the department.</h3>\n<ul class=\"ticks\">\n<li>Single sign-on; what an officer sees depends on rank, unit and jurisdiction, and access is removed in one click on transfer.</li>\n<li>Searches, views, downloads, approvals and AI drafts are logged with who, when and why — exportable for vigilance, audit or court.</li>\n<li>AI suggests, the officer decides. Section suggestions, risk scores, face matches and drafted documents are reviewed before any action.</li>\n<li>Data stays in the state. Language and AI models run on local servers, so case data is not sent to outside AI services.</li>\n<li>Phone numbers, account numbers, dates of birth and victim details are masked by default; revealing them needs a reason, and is logged.</li>\n<li>Evidence is hashed when captured and its chain of custody recorded, with statutory certificates produced for digital records.</li>\n</ul>\n</div>\n</div>"
-  },
-  {
-   "kind": "modules"
-  }
- ],
+ "sections": [],
  "demo": {
   "title": "Interactive demo",
   "kicker": "Interactive demo",
   "heading": "Walk through GARUDA, screen by screen",
-  "text": "The full architecture walkthrough, with live simulated screens. Opens as its own page.",
+  "text": "Every stage, from the first alert to the citizen's update, with live simulated screens. Opens as its own page.",
   "button": "Open the demo →",
   "href": "/demos/garuda/"
  },
  "pager": [],
  "cta": {
-  "title": "See GARUDA running on your own data.",
-  "text": "We start with your cameras, your stations and the problems your teams face today — not with a platform rollout. Tell us what you are trying to change.",
+  "title": "See GARUDA running on your own work.",
+  "text": "Bring one thing you want to change: an investigation, the paperwork behind a case, a field operation or a citizen service. We will show how GARUDA handles it with your own systems and records, starting small rather than with a platform rollout.",
   "subject": "GARUDA demonstration request"
+ },
+ "theme": "garuda",
+ "page": {
+  "screen": {
+   "alt": "",
+   "caption": "Illustrative GARUDA screen: the app launcher, shared alerts, a case timeline, the map and the case path. Sample data."
+  },
+  "glance": {
+   "title": "GARUDA at a glance",
+   "items": [
+    {
+     "value": "{products}",
+     "label": "policing products, each with its own page"
+    },
+    {
+     "value": "{groups}",
+     "label": "groups, one for each stage of the work"
+    },
+    {
+     "value": "3",
+     "label": "SMARTAPPS platforms GARUDA is built on"
+    },
+    {
+     "value": "1",
+     "label": "front door: one login, one launcher, one GARUDA ID"
+    }
+   ]
+  },
+  "flow": {
+   "eyebrow": "How work flows",
+   "title": "From the first alert to the citizen's update.",
+   "lede": "The four groups are the four stages of police work. Each stage hands the next one something it can act on, and every product sits in exactly one stage.",
+   "stages": [
+    {
+     "group": "Watch & Detect",
+     "text": "Public conversation, incidents and patrols are watched and put on one map, so trouble is seen early.",
+     "hands": "An alert, with its source and place"
+    },
+    {
+     "group": "Investigate",
+     "text": "Offender registers, money trails, seized devices and trap cases are worked in one place, and each finding is added to the subject's record.",
+     "hands": "Findings, each traced to its source"
+    },
+    {
+     "group": "Draft & Decide",
+     "text": "Complaints, reports and supervision memos are drafted from what is already recorded, and registered or sent only after an officer approves.",
+     "hands": "An approved document"
+    },
+    {
+     "group": "Field & Citizen",
+     "text": "The officer's phone carries the case into the field, and citizen calls and grievances are routed and tracked until they are closed.",
+     "hands": "Follow-up, tracked to closure"
+    }
+   ]
+  },
+  "platforms": {
+   "eyebrow": "How the platform fits together",
+   "title": "Three platforms underneath. Thirteen products on top.",
+   "lede": "Access Genie, Blura SAGA and EduGenie are SMARTAPPS platforms, each with its own page and uses beyond policing. GARUDA draws on all three; the thirteen products are what officers open.",
+   "items": [
+    {
+     "slug": "access-genie",
+     "name": "Access Genie",
+     "role": "AI video and operational intelligence",
+     "text": "Camera analytics and the operational policing products that run on the Access Genie platform."
+    },
+    {
+     "slug": "blura-saga",
+     "name": "Blura SAGA",
+     "role": "Social media and web intelligence",
+     "text": "Watches public social media, news and websites. Its policing workspace is also one of the thirteen products, under Watch & Detect."
+    },
+    {
+     "slug": "edugenie",
+     "name": "EduGenie",
+     "role": "Workforce management",
+     "text": "A workforce management platform covering ERP, CRM and LMS."
+    }
+   ],
+   "top": "Thirteen policing products in four groups",
+   "base": "Three SMARTAPPS platforms"
+  },
+  "explorer": {
+   "eyebrow": "Product explorer",
+   "title": "Thirteen products in four groups",
+   "lede": "Grouped by the stage of work they serve. Each product does one job, connects to GARUDA, and has its own page."
+  },
+  "trust": {
+   "eyebrow": "Trust and accountability",
+   "title": "One person. One GARUDA ID.",
+   "record": {
+    "text": "Each product adds its piece to the same person's record. An officer who opens a subject sees it on one screen, but only the parts their rank, unit and jurisdiction allow, and each item shows the product and source it came from.",
+    "chips": [
+     "Identity and aliases",
+     "Case history",
+     "Financial links",
+     "Device findings",
+     "Registry status",
+     "Risk score (advisory)"
+    ]
+   },
+   "safeguards": [
+    {
+     "icon": "shield",
+     "name": "Permissions",
+     "text": "Single sign-on, with access set by rank, unit and jurisdiction and removed in one step on transfer. Phone and account numbers, dates of birth and victim details are masked by default; revealing them needs a reason, and is logged."
+    },
+    {
+     "icon": "link",
+     "name": "Source history",
+     "text": "Every item on the record is traced to the product and source it came from. Evidence is hashed when captured and its chain of custody recorded."
+    },
+    {
+     "icon": "file-check",
+     "name": "Audit trail",
+     "text": "Searches, views, downloads, approvals and AI drafts are logged with who, when and why, and can be exported for vigilance, audit or court."
+    },
+    {
+     "icon": "check",
+     "name": "Human review",
+     "text": "AI suggests; an officer decides. Face matches are leads, not identifications. Risk scores, section suggestions and drafted documents are reviewed before any action is taken."
+    }
+   ],
+   "notes": [
+    "Digital Forensics reports carry the chain of custody and the statutory certificate for digital records, prepared for the responsible officer to verify and sign.",
+    "Where GARUDA is deployed on the department's own servers, language and AI models run there, so case data is not sent to outside AI services. The hosting model is agreed for each deployment."
+   ]
+  }
  }
 }
