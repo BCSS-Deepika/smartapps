@@ -22,7 +22,7 @@ const current = Astro.url.pathname;
                  class="inline-flex min-h-9 items-center rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 no-underline transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:text-white">{item.label}</a>
             ) : (
               <>
-                <button type="button" aria-expanded="false" aria-haspopup="true" aria-controls={`menu-${i}`} data-menu-btn
+                <button type="button" aria-expanded="false" aria-controls={`menu-${i}`} data-menu-btn
                   class="inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 transition-colors hover:bg-white/5 hover:text-white aria-expanded:bg-white/5 aria-expanded:text-white">
                   {item.label}<Icon name="chevron-down" size={14} class="opacity-70 transition-transform [[aria-expanded=true]>&]:rotate-180" />
                 </button>
@@ -41,7 +41,7 @@ const current = Astro.url.pathname;
                             {colGroups.map((gi) => { const g = item.groups![gi]; return (
                               <div class="mb-1">
                                 <p class="nav-group">{g.heading.replace(/^GARUDA · /, '')}</p>
-                                <ul>{g.links.map((l) => <li><a href={l.href} class="nav-row group/row">
+                                <ul>{g.links.map((l) => <li><a href={l.href} aria-current={current === l.href ? 'page' : undefined} class="nav-row group/row">
                                     <span class="nav-dot" aria-hidden="true"></span>
                                     <span class="min-w-0"><b class="nav-name">{l.label}</b>{l.note && <span class="nav-note">{l.note}</span>}</span>
                                     <Icon name="arrow-right" size={14} class="nav-arrow" />
@@ -58,7 +58,7 @@ const current = Astro.url.pathname;
                     item.groups!.map((g) => (
                       <div class="mb-1">
                         <p class="nav-group">{g.heading}</p>
-                        <ul>{g.links.map((l) => <li><a href={l.href} class="nav-row group/row">
+                        <ul>{g.links.map((l) => <li><a href={l.href} aria-current={current === l.href ? 'page' : undefined} class="nav-row group/row">
                                     <span class="nav-dot" aria-hidden="true"></span>
                                     <span class="min-w-0"><b class="nav-name">{l.label}</b>{l.note && <span class="nav-note">{l.note}</span>}</span>
                                     <Icon name="arrow-right" size={14} class="nav-arrow" />
@@ -92,12 +92,12 @@ const current = Astro.url.pathname;
         <span class="font-display font-bold text-white">Menu</span>
         <button type="button" class="grid size-10 place-items-center rounded-lg border border-line-strong text-ink-2" aria-label="Close menu" data-drawer-close><Icon name="close" size={20} /></button>
       </div>
-      <nav aria-label="Main" class="flex-1 overflow-y-auto overscroll-contain p-3">
+      <nav aria-label="Main menu" class="flex-1 overflow-y-auto overscroll-contain p-3">
         <ul class="space-y-1">
           {nav.map((item) => (
             <li>
               {item.href ? (
-                <a href={item.href} class="flex min-h-12 items-center rounded-lg px-3 font-medium text-white no-underline hover:bg-white/5">{item.label}</a>
+                <a href={item.href} aria-current={current === item.href ? 'page' : undefined} class="flex min-h-12 items-center rounded-lg px-3 font-medium text-white no-underline hover:bg-white/5">{item.label}</a>
               ) : (
                 <details class="group rounded-lg open:bg-surface">
                   <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-lg px-3 font-medium text-white hover:bg-white/5 [&::-webkit-details-marker]:hidden">
@@ -111,7 +111,7 @@ const current = Astro.url.pathname;
                       <div>
                         <p class="px-3 pb-1 pt-3 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-3">{g.heading.replace(/^GARUDA · /, '')}</p>
                         <ul>{g.links.map((l) => (
-                          <li><a href={l.href} class="nav-drow flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-small text-ink-2 no-underline hover:bg-white/5 hover:text-white">
+                          <li><a href={l.href} aria-current={current === l.href ? 'page' : undefined} class="nav-drow flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-small text-ink-2 no-underline hover:bg-white/5 hover:text-white">
                             <span class="nav-dot" aria-hidden="true"></span>{l.label}</a></li>
                         ))}</ul>
                       </div>
@@ -148,6 +148,8 @@ const current = Astro.url.pathname;
   .nav-row:hover .nav-arrow, .nav-row:focus-visible .nav-arrow { opacity: 1; transform: none; }
   .nav-row:focus-visible, .nav-drow:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 1px; }
   .nav-drow .nav-dot { margin-top: 0; }
+  .nav-row[aria-current='page'] .nav-dot, .nav-drow[aria-current='page'] .nav-dot { background: var(--color-orange); }
+  .nav-row[aria-current='page'] .nav-name, .nav-drow[aria-current='page'] { color: var(--color-orange-ink); }
   @media (prefers-reduced-motion: reduce) {
     .nav-row, .nav-dot, .nav-name, .nav-arrow { transition: none; }
     .nav-arrow { transform: none; }
@@ -173,6 +175,32 @@ const current = Astro.url.pathname;
     close(); openBtn?.focus(); closeDrawer();
   });
 
+  // Keyboard: a panel closes once focus leaves its menu; Down on the button opens it at the first link;
+  // Up and Down move between links; Home and End jump to the ends.
+  const panelOf = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls')!)!;
+  const linksOf = (b: HTMLButtonElement) => [...panelOf(b).querySelectorAll<HTMLAnchorElement>('a')];
+  btns.forEach((b) => {
+    const li = b.closest('[data-menu]')!;
+    li.addEventListener('focusout', (e) => {
+      const to = (e as FocusEvent).relatedTarget as Node | null;
+      if (to && !li.contains(to) && b.getAttribute('aria-expanded') === 'true') close();
+    });
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      if (b.getAttribute('aria-expanded') !== 'true') b.click();
+      linksOf(b)[0]?.focus();
+    });
+    panelOf(b).addEventListener('keydown', (e) => {
+      const links = linksOf(b); const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+      const go = (n: number) => { e.preventDefault(); links[(n + links.length) % links.length].focus(); };
+      if (e.key === 'ArrowDown') go(i + 1);
+      else if (e.key === 'ArrowUp') i <= 0 ? (e.preventDefault(), b.focus()) : go(i - 1);
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(links.length - 1);
+    });
+  });
+
   // Mobile drawer: locks page scroll, closes on Escape, on backdrop and after a link is chosen.
   const drawer = document.querySelector<HTMLElement>('[data-drawer]')!;
   const opener = header.querySelector<HTMLButtonElement>('[data-drawer-open]')!;
@@ -186,5 +214,14 @@ const current = Astro.url.pathname;
   });
   drawer.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', closeDrawer));
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
+  // Keep Tab inside the open drawer: it is a modal dialog.
+  drawer.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = [...drawer.querySelectorAll<HTMLElement>('a[href], button, summary')].filter((el) => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   matchMedia('(min-width: 1280px)').addEventListener('change', (m) => { if (m.matches) closeDrawer(); });
 </script>
