@@ -130,6 +130,7 @@ OLD_NAV_TWEAK = re.compile(r'#sa-back\{[^}]*\}\n?')
 GFONTS = re.compile(r'<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?')
 SHELL = re.compile(r'<!-- SMARTAPPS demo shell -->.*?<!-- /SMARTAPPS demo shell -->\n?', re.S)
 SHELL_CSS = '<link rel="stylesheet" href="/demos/_shell/shell.css">'
+SHELL_JS = '<script src="/demos/_shell/shell.js" defer></script>'
 
 def shell(name, href, page):
     return (
@@ -157,6 +158,8 @@ def process(slug):
     t = recolour(t)
     if SHELL_CSS not in t:
         t = t.replace('</head>', SHELL_CSS + '\n</head>', 1)
+    if SHELL_JS not in t:
+        t = t.replace('</head>', SHELL_JS + '\n</head>', 1)
     t = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + shell(name, href, page), t, count=1)
     assert 'id="sa-back"' not in t, slug
     p.write_text(t, encoding='utf-8', newline='')

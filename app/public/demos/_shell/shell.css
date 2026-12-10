@@ -2,17 +2,15 @@
    name, a sample-data label and its product page), plus shared focus and reduced-motion rules. The
    bar sits in the page flow, so each demo's own sticky navigation still sticks below it.
    Added to each demo by scripts/demos/demo-shell.py; edit here, not in the demos. */
-@font-face { font-family: 'SA Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'SA Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'SA Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'SA Outfit'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fonts/outfit-latin-variable.woff2') format('woff2'); }
 
 #sa-shell {
   position: relative;
   z-index: 2147483000;
-  background: #171a18;
-  color: #f5f1e9;
-  border-bottom: 1px solid rgba(245, 241, 233, 0.12);
-  font: 500 13px/1.3 'SA Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #060606;
+  color: #f5f5f4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font: 500 13px/1.3 'SA Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 #sa-shell * { box-sizing: border-box; }
@@ -31,18 +29,18 @@
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  color: #f5f1e9;
+  color: #f5f5f4;
   text-decoration: none;
   border-radius: 6px;
 }
-#sa-shell a:hover { color: #f0a27f; }
+#sa-shell a:hover { color: #8cc4f0; }
 #sa-shell a:hover .sa-u { text-decoration: underline; text-underline-offset: 3px; }
 #sa-shell .sa-brand {
-  font: 700 15px/1 'SA Poppins', system-ui, sans-serif;
+  font: 700 15px/1 'SA Outfit', system-ui, sans-serif;
   letter-spacing: 0.01em;
 }
-#sa-shell .sa-brand b { font-weight: 700; color: #e07a52; }
-#sa-shell .sa-sep { width: 1px; height: 18px; background: rgba(245, 241, 233, 0.2); }
+#sa-shell .sa-brand b { font-weight: 700; color: #f15b26; }
+#sa-shell .sa-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.14); }
 #sa-shell .sa-here {
   display: inline-flex;
   align-items: center;
@@ -55,28 +53,84 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 9px;
-  border: 1px solid rgba(240, 162, 127, 0.55);
+  border: 1px solid rgba(90, 169, 230, 0.55);
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #f0a27f;
+  color: #8cc4f0;
   white-space: nowrap;
 }
 #sa-shell .sa-prod { margin-left: auto; font-weight: 600; }
-#sa-shell a:focus-visible { outline: 2px solid #e07a52; outline-offset: 2px; }
+#sa-shell a:focus-visible { outline: 2px solid #5aa9e6; outline-offset: 2px; }
 @media (max-width: 640px) {
   #sa-shell .sa-in { gap: 2px 10px; }
   #sa-shell .sa-here { order: 5; flex-basis: 100%; padding-bottom: 4px; }
   #sa-shell .sa-prod { margin-left: auto; }
   #sa-shell .sa-sep2 { display: none; }
 }
-@media print { #sa-shell { display: none !important; } }
+@media print { #sa-shell, .sa-secbtn, .sa-secmenu { display: none !important; } }
+
+/* Section menu (shell.js): a button in the demo's own sticky bar while its links are hidden, and a
+   dropdown card with large rows. */
+.sa-secbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0 14px;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: 600 14px/1 'SA Outfit', system-ui, sans-serif;
+  cursor: pointer;
+}
+.sa-secbtn[hidden] { display: none; }
+.sa-secbtn__i { position: relative; display: block; width: 16px; height: 11px; }
+.sa-secbtn__i span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; }
+.sa-secbtn__i span:nth-child(1) { top: 0; }
+.sa-secbtn__i span:nth-child(2) { top: 4.5px; }
+.sa-secbtn__i span:nth-child(3) { top: 9px; }
+.sa-secbtn[aria-expanded='true'] .sa-secbtn__i span:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+.sa-secbtn[aria-expanded='true'] .sa-secbtn__i span:nth-child(2) { opacity: 0; }
+.sa-secbtn[aria-expanded='true'] .sa-secbtn__i span:nth-child(3) { transform: translateY(-4.5px) rotate(-45deg); }
+.sa-secmenu {
+  position: fixed;
+  right: 12px;
+  left: 12px;
+  z-index: 2147483001;
+  max-width: 420px;
+  margin-left: auto;
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: #0d0d0d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  font: 500 17px/1.3 'SA Outfit', system-ui, sans-serif;
+  animation: sa-drop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.sa-secmenu[hidden] { display: none; }
+.sa-secmenu ul { margin: 0; padding: 0; list-style: none; }
+.sa-secmenu a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: #f5f5f4;
+  text-decoration: none;
+}
+.sa-secmenu a:hover, .sa-secmenu a:focus-visible { background: rgba(255, 255, 255, 0.06); color: #8cc4f0; }
+@keyframes sa-drop { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
 
 /* Shared interaction rules for every demo: a visible keyboard focus ring, and no motion for
    visitors who ask for less. */
-:focus-visible { outline: 2px solid #c65b36; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #5aa9e6; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
