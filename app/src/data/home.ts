@@ -439,7 +439,7 @@ export const demos: { path: string; slug: string; title: string; line: string }[
     path: '/demos/traffic-analytics/',
     slug: 'access-genie',
     title: 'Traffic AI Analytics',
-    line: 'Live demo · 40 cameras' /* CHANGED: the demo page says 21 analytics but runs 20; fixed at Gate 5 */,
+    line: 'Interactive dashboard · 40 sample cameras',
   },
   {
     path: '/demos/garuda/',

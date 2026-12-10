@@ -1,17 +1,28 @@
 ---
-/* Every interactive demonstration, each opening in its own page. Moved from the homepage, which now
-   features one; each product page also links its own. */
+/* Every interactive demonstration, grouped by the platform it belongs to. Each card shows a
+   screenshot of the demo's opening screen (public/images/demos/, captured from the demos). */
 import MainLayout from '@/layouts/MainLayout.astro';
 import PageHero from '@/components/ui/PageHero.astro';
 import Section from '@/components/ui/Section.astro';
 import Card from '@/components/ui/Card.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { bySlug, demoUrl } from '@/data/products';
+import { bySlug, demoUrl, productUrl } from '@/data/products';
 import * as h from '@/data/home';
 
 const title = 'Interactive demonstrations · SmartApps';
 const description =
-  'Open an interactive demonstration of a SmartApps platform or product, in the browser.';
+  'Open an interactive demonstration of a SmartApps platform or product, in the browser. Grouped by platform; every demo uses sample data.';
+
+const groups = [
+  { family: 'garuda', name: 'GARUDA', line: "Blue Cloud's Policing Operating Ecosystem" },
+  { family: 'access-genie', name: 'Access Genie', line: 'Video intelligence for roads, stores and sites' },
+  { family: 'blura-saga', name: 'Blura SAGA', line: 'One engine for public-signal intelligence' },
+].map((g) => ({
+  ...g,
+  demos: h.demos.filter((d) => bySlug(d.slug).family === g.family),
+}));
+
+const slugOf = (path: string) => path.split('/').filter(Boolean).pop()!;
 ---
 
 <MainLayout title={title} description={description}>
@@ -21,30 +32,73 @@ const description =
     crumb="Demonstrations"
   >
     Selected platforms and products have an interactive demonstration that opens in its own page, in
-    the browser.
+    the browser. Every demonstration uses sample data.
   </PageHero>
 
-  <Section id="demos" tone="band" title="Interactive demonstrations">
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {h.demos.map((d) => {
-        const p = bySlug(d.slug);
-        return (
-          <li>
-            <Card href={demoUrl(d.path)} accent={p.accent} class="h-full">
-              <div class="flex items-center justify-between gap-3">
-                <p class="font-mono text-label uppercase tracking-[0.08em] text-[var(--accent-text)]">
-                  {p.family === 'garuda' && d.slug !== 'garuda' ? 'GARUDA' : p.name}
-                </p>
-                <span class="grid size-8 place-items-center rounded-full bg-[color-mix(in_oklab,var(--accent)_18%,transparent)] text-[var(--accent-text)]">
-                  <Icon name="play" size={14} />
-                </span>
-              </div>
-              <h3 class="mt-3 text-card">{d.title}</h3>
-              <p class="mt-2 flex-1 text-small">{d.line}</p>
-            </Card>
-          </li>
-        );
-      })}
-    </ul>
+  <Section id="demos" tone="alt" title="Interactive demonstrations">
+    <nav aria-label="Platforms" class="mb-10 flex flex-wrap gap-2">
+      {groups.map((g) => (
+        <a
+          href={`#${g.family}`}
+          class="rounded-full border border-line bg-surface px-4 py-2 text-small font-medium text-ink no-underline transition hover:border-ink-3/60"
+        >
+          {g.name} <span class="text-ink-3">· {g.demos.length}</span>
+        </a>
+      ))}
+    </nav>
+
+    {groups.map((g, gi) => (
+      <section id={g.family} aria-labelledby={`${g.family}-h`} class={`scroll-mt-28 ${gi ? 'mt-16' : ''}`}>
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+          <div>
+            <h2 id={`${g.family}-h`} class="text-section">{g.name}</h2>
+            <p class="mt-1 text-small text-ink-2">{g.line}</p>
+          </div>
+          <a href={productUrl(g.family)} class="inline-flex items-center gap-1.5 text-small font-medium text-ink">
+            About {g.name} <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {g.demos.map((d) => {
+            const p = bySlug(d.slug);
+            const s = slugOf(d.path);
+            return (
+              <li>
+                <Card href={demoUrl(d.path)} accent={p.accent} class="h-full !p-0 overflow-hidden">
+                  <img
+                    src={`/images/demos/${s}-640.webp`}
+                    srcset={`/images/demos/${s}-640.webp 640w, /images/demos/${s}-960.webp 960w`}
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                    alt=""
+                    class="aspect-[16/10] w-full border-b border-line object-cover object-top"
+                  />
+                  <div class="flex flex-1 flex-col p-5">
+                    <div class="flex items-center justify-between gap-3">
+                      <p class="font-mono text-label uppercase tracking-[0.08em] text-[var(--accent-text)]">
+                        {p.name === d.title ? 'Interactive demo' : p.name}
+                      </p>
+                      <span class="grid size-8 place-items-center rounded-full bg-[color-mix(in_oklab,var(--accent)_18%,transparent)] text-[var(--accent-text)]">
+                        <Icon name="play" size={14} />
+                      </span>
+                    </div>
+                    <h3 class="mt-2 text-card">{d.title}</h3>
+                    <p class="mt-2 flex-1 text-small">{d.line}</p>
+                  </div>
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+
+    <p class="mt-12 text-small text-ink-3">
+      Thumbnails are screenshots of each demonstration's opening screen. Names, figures and records in the
+      demonstrations are sample data.
+    </p>
   </Section>
 </MainLayout>
