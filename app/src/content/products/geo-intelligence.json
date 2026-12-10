@@ -1,7 +1,7 @@
 {
  "slug": "geo-intelligence",
  "title": "Geo Intelligence — SMARTAPPS by Blue Cloud Softech",
- "description": "Any state. Layer by layer. Puts incidents, offenders, alerts, cameras and patrols on one map, so commanders see where to act. Thirteen workspaces across one shared map engine.",
+ "description": "Any state. Layer by layer. Puts incidents, offenders, alerts, cameras and patrols on one map, so commanders see where to act. Thirteen workspaces, each a role-gated view for one job, on one shared map engine.",
  "accent": "watch",
  "hero": {
   "crumbs": [
@@ -21,7 +21,7 @@
   "tag": "One map for every product",
   "h1": "Geo Intelligence",
   "tagline": "Any state. Layer by layer.",
-  "lede": "Puts incidents, offenders, alerts, cameras and patrols on one map, so commanders see where to act. Thirteen workspaces across one shared map engine.",
+  "lede": "Puts incidents, offenders, alerts, cameras and patrols on one map, so commanders see where to act. Thirteen workspaces, each a role-gated view for one job, on one shared map engine.",
   "chips": [
    {
     "text": "GARUDA – Blue Cloud's Policing Operational Ecosystem",
@@ -50,7 +50,7 @@
   "facts": [
    {
     "value": "13",
-    "label": "workspaces"
+    "label": "workspaces, each a role-gated map view"
    },
    {
     "value": "4",

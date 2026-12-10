@@ -1,7 +1,7 @@
 {
  "slug": "drug-offender-portal",
  "title": "Drug Offender Portal — SMARTAPPS by Blue Cloud Softech",
- "description": "Every offender, seizure and supply link in one register. One register of every drug offender, seizure and supply link, so repeat offenders and their networks cannot slip through.",
+ "description": "Every offender, seizure and supply link in one register. One register of every drug offender, seizure and supply link, so authorised officers can see repeat offenders and their networks across districts.",
  "accent": "invest",
  "hero": {
   "crumbs": [
@@ -21,7 +21,7 @@
   "tag": "Narcotics offender register",
   "h1": "Drug Offender Portal",
   "tagline": "Every offender, seizure and supply link in one register.",
-  "lede": "One register of every drug offender, seizure and supply link, so repeat offenders and their networks cannot slip through.",
+  "lede": "One register of every drug offender, seizure and supply link, so authorised officers can see repeat offenders and their networks across districts.",
   "chips": [
    {
     "text": "GARUDA – Blue Cloud's Policing Operational Ecosystem",
