@@ -20,6 +20,7 @@ const logoWidth = (src: string, height: number) => {
   title="SMARTAPPS — Building AI that matters | Blue Cloud Softech Solutions"
   description="SMARTAPPS by Blue Cloud Softech Solutions builds AI that matters: enterprise AI for public safety, digital intelligence, education and connected operations, through Access Genie, Blura SAGA, EduGenie and GARUDA."
   image="/og/home.jpg"
+  overlayHeader
 >
   <script is:inline>
     /* Links to sections the homepage used to carry go to where that content lives now. */
@@ -276,6 +277,9 @@ const logoWidth = (src: string, height: number) => {
      calls to action as one compact group. Wide screens: the copy holds the left of the band over a
      dark field, and the artwork's bright centre sits to the right, clear of the text and buttons.
      Phones and tablets: the copy comes first, the artwork follows at its own proportions. ---------- */
+  .hero-ai {
+    padding-top: var(--nav-h);
+  }
   .hero-ai__copy {
     padding-block: clamp(40px, 7vw, 64px) clamp(8px, 2vw, 16px);
   }

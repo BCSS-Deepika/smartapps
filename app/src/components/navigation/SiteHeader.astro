@@ -2,9 +2,12 @@
 import { nav } from '@/data/nav';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
+interface Props { overlay?: boolean }
+/* overlay: the header starts transparent over the page's hero (the homepage) and turns solid on scroll. */
+const { overlay = false } = Astro.props;
 const current = Astro.url.pathname;
 ---
-<header class="light sticky top-0 z-50 border-b border-line bg-[rgba(255,255,255,0.94)] backdrop-blur-md" data-site-header>
+<header class="site-header dark sticky top-0 z-50" data-site-header data-overlay={overlay ? '' : undefined} data-top="">
   <div class="wrap relative flex h-[var(--nav-h)] items-center gap-4">
     <!-- The Blue Cloud logo in its colours, laid out in a row for the header (scripts/logos/brand.cjs). -->
     <a href="/" class="flex min-h-11 min-w-0 shrink items-center no-underline">
@@ -18,12 +21,12 @@ const current = Astro.url.pathname;
         {nav.map((item, i) => (
           <li class={item.mega ? '' : 'relative'} data-menu>
             {item.href ? (
-              <a href={item.href} aria-current={current === item.href ? 'page' : undefined}
-                 class="inline-flex min-h-9 items-center rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 no-underline transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:text-white">{item.label}</a>
+              <a href={item.href} aria-current={current === item.href ? 'page' : undefined} data-nav-key={item.label.toLowerCase()}
+                 class="nav-top inline-flex min-h-9 items-center rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 no-underline transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:text-white">{item.label}</a>
             ) : (
               <>
-                <button type="button" aria-expanded="false" aria-controls={`menu-${i}`} data-menu-btn
-                  class="inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 transition-colors hover:bg-white/5 hover:text-white aria-expanded:bg-white/5 aria-expanded:text-white">
+                <button type="button" aria-expanded="false" aria-controls={`menu-${i}`} data-menu-btn data-nav-key={item.label.toLowerCase()}
+                  class="nav-top inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-[0.875rem] font-medium text-ink-2 transition-colors hover:bg-white/5 hover:text-white aria-expanded:bg-white/5 aria-expanded:text-white">
                   {item.label}<Icon name="chevron-down" size={14} class="opacity-70 transition-transform [[aria-expanded=true]>&]:rotate-180" />
                 </button>
                 <div id={`menu-${i}`} hidden data-menu-panel
@@ -76,31 +79,28 @@ const current = Astro.url.pathname;
 
     <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-3">
       <span class="hidden md:block"><Button href="/contact/" size="sm" class="min-h-9! px-3! text-[0.8125rem]!">Request a demonstration</Button></span>
-      <button type="button" class="grid size-9 place-items-center rounded-lg border border-line-strong text-ink-2 hover:text-white xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
-        <Icon name="menu" size={20} />
+      <button type="button" class="nav-burger grid size-10 place-items-center rounded-[10px] border border-line-strong text-white xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
+        <span class="nav-burger__i" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
   </div>
 
 </header>
 
-<!-- mobile drawer: outside the header, whose backdrop blur would trap a fixed child -->
-  <div id="drawer" hidden data-drawer class="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="absolute inset-0 bg-navy-deep/70" data-drawer-close></div>
-    <div class="light absolute inset-y-0 right-0 flex w-[min(400px,100%)] flex-col border-l border-line">
-      <div class="flex h-[var(--nav-h)] items-center justify-between border-b border-line-soft px-4">
-        <span class="font-display font-bold text-white">Menu</span>
-        <button type="button" class="grid size-10 place-items-center rounded-lg border border-line-strong text-ink-2" aria-label="Close menu" data-drawer-close><Icon name="close" size={20} /></button>
-      </div>
-      <nav aria-label="Main menu" class="flex-1 overflow-y-auto overscroll-contain p-3">
+<!-- Mobile menu: a dropdown card under the header (outside it, whose backdrop blur would trap a fixed
+     child). Sections expand in place. Modal while open: focus stays in the card and the menu button. -->
+  <div id="drawer" hidden data-drawer class="fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-40 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="nav-scrim absolute inset-0 bg-[rgba(6,6,6,0.6)]" data-drawer-close></div>
+    <div class="nav-card dark absolute inset-x-3 top-2 flex max-h-[calc(100%-16px)] flex-col overflow-hidden rounded-[18px] border border-[rgba(255,255,255,0.14)] bg-[#0d0d0d] shadow-raised">
+      <nav aria-label="Main menu" class="flex-1 overflow-y-auto overscroll-contain p-2">
         <ul class="space-y-1">
           {nav.map((item) => (
             <li>
               {item.href ? (
-                <a href={item.href} aria-current={current === item.href ? 'page' : undefined} class="flex min-h-12 items-center rounded-lg px-3 font-medium text-white no-underline hover:bg-white/5">{item.label}</a>
+                <a href={item.href} aria-current={current === item.href ? 'page' : undefined} class="flex min-h-14 items-center rounded-xl px-4 text-[1.125rem] font-medium text-white no-underline hover:bg-white/5">{item.label}</a>
               ) : (
-                <details class="group rounded-lg open:bg-surface">
-                  <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-lg px-3 font-medium text-white hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+                <details class="nav-acc group rounded-xl open:bg-surface">
+                  <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between rounded-xl px-4 text-[1.125rem] font-medium text-white hover:bg-white/5 [&::-webkit-details-marker]:hidden">
                     {item.label}<Icon name="chevron-down" size={16} class="text-ink-3 transition-transform group-open:rotate-180" />
                   </summary>
                   <div class="px-1 pb-2">
@@ -125,11 +125,51 @@ const current = Astro.url.pathname;
           ))}
         </ul>
       </nav>
-      <div class="border-t border-line-soft p-4"><Button href="/contact/" class="w-full">Request a demonstration</Button></div>
+      <div class="border-t border-line p-3"><Button href="/contact/" class="w-full">Request a demonstration</Button></div>
     </div>
   </div>
 
 <style is:global>
+  /* Header: solid ink glass; transparent over the hero at the top of an overlay page; slides away while
+     scrolling down and returns on scroll up. Transform and colour only. */
+  .site-header {
+    background: rgba(6, 6, 6, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  }
+  .site-header[data-overlay][data-top] {
+    background: linear-gradient(rgba(6, 6, 6, 0.7), rgba(6, 6, 6, 0));
+    border-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .site-header[data-hidden] { transform: translateY(-100%); }
+  .nav-top { position: relative; }
+  .nav-top::after {
+    content: ''; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; border-radius: 2px;
+    background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease-out);
+  }
+  .nav-top[data-active]::after, .nav-top[aria-current='page']::after { transform: scaleX(1); }
+  .nav-top[data-active] { color: var(--color-white); }
+  /* The menu button: three lines that become a cross. */
+  .nav-burger__i { position: relative; display: block; width: 18px; height: 12px; }
+  .nav-burger__i span {
+    position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform 0.3s var(--ease-out), opacity 0.2s var(--ease-out);
+  }
+  .nav-burger__i span:nth-child(1) { top: 0; }
+  .nav-burger__i span:nth-child(2) { top: 5px; }
+  .nav-burger__i span:nth-child(3) { top: 10px; }
+  .nav-burger[aria-expanded='true'] .nav-burger__i span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .nav-burger[aria-expanded='true'] .nav-burger__i span:nth-child(2) { opacity: 0; }
+  .nav-burger[aria-expanded='true'] .nav-burger__i span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+  /* The card drops in; the scrim fades. */
+  [data-drawer]:not([hidden]) .nav-card { animation: nav-drop 0.32s var(--ease-out) both; }
+  [data-drawer]:not([hidden]) .nav-scrim { animation: nav-fade 0.24s var(--ease-out) both; }
+  @keyframes nav-drop { from { opacity: 0; transform: translateY(-10px) scale(0.98); } }
+  @keyframes nav-fade { from { opacity: 0; } }
   /* Menu rows: one compact, aligned row per product. The dot is a quiet neutral that warms to the brand
      orange on hover or keyboard focus, with the name, and an arrow slides in. */
   .nav-sec { padding: 6px 10px 2px; font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; color: var(--color-white); }
@@ -201,27 +241,58 @@ const current = Astro.url.pathname;
     });
   });
 
-  // Mobile drawer: locks page scroll, closes on Escape, on backdrop and after a link is chosen.
+  // Mobile menu (dropdown card): the menu button toggles it; locks page scroll; closes on Escape, on the
+  // scrim and after a link is chosen. Focus cycles through the menu button and the card.
   const drawer = document.querySelector<HTMLElement>('[data-drawer]')!;
   const opener = header.querySelector<HTMLButtonElement>('[data-drawer-open]')!;
   function closeDrawer() {
     if (drawer.hidden) return;
-    drawer.hidden = true; document.documentElement.style.overflow = ''; opener.setAttribute('aria-expanded', 'false'); opener.focus();
+    drawer.hidden = true; document.documentElement.style.overflow = '';
+    opener.setAttribute('aria-expanded', 'false'); opener.setAttribute('aria-label', 'Open menu'); opener.focus();
   }
   opener.addEventListener('click', () => {
-    drawer.hidden = false; document.documentElement.style.overflow = 'hidden'; opener.setAttribute('aria-expanded', 'true');
-    drawer.querySelector<HTMLElement>('[data-drawer-close]:not(div)')?.focus();
+    if (!drawer.hidden) return closeDrawer();
+    drawer.hidden = false; document.documentElement.style.overflow = 'hidden';
+    opener.setAttribute('aria-expanded', 'true'); opener.setAttribute('aria-label', 'Close menu');
+    header.removeAttribute('data-hidden');
+    drawer.querySelector<HTMLElement>('summary, a')?.focus();
   });
   drawer.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', closeDrawer));
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
-  // Keep Tab inside the open drawer: it is a modal dialog.
-  drawer.addEventListener('keydown', (e) => {
-    if (e.key !== 'Tab') return;
-    const f = [...drawer.querySelectorAll<HTMLElement>('a[href], button, summary')].filter((el) => el.offsetParent !== null);
-    if (!f.length) return;
+  const trap = (e: KeyboardEvent) => {
+    if (e.key !== 'Tab' || drawer.hidden) return;
+    const f = [opener, ...drawer.querySelectorAll<HTMLElement>('a[href], button, summary')].filter((el) => el.offsetParent !== null);
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
+  };
+  drawer.addEventListener('keydown', trap);
+  opener.addEventListener('keydown', trap);
   matchMedia('(min-width: 1280px)').addEventListener('change', (m) => { if (m.matches) closeDrawer(); });
+
+  // Scroll states: data-top while at the top (transparent over an overlay hero), data-hidden while
+  // scrolling down past the hero, shown again on any scroll up. Never hidden with a menu open or focus inside.
+  let lastY = scrollY, ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY, menuOpen = !drawer.hidden || btns.some((b) => b.getAttribute('aria-expanded') === 'true');
+    header.toggleAttribute('data-top', y < 8);
+    const down = y > lastY + 4, up = y < lastY - 4;
+    if (down && y > 240 && !menuOpen && !header.contains(document.activeElement)) { header.setAttribute('data-hidden', ''); close(); }
+    else if (up || y < 240) header.removeAttribute('data-hidden');
+    if (down || up) lastY = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
+  onScroll();
+
+  // Active-section underline on pages whose sections match top-level menu items (the homepage).
+  const keyed = new Map([...header.querySelectorAll<HTMLElement>('[data-nav-key]')].map((el) => [el.dataset.navKey!, el]));
+  const sections = [...keyed.keys()].map((k) => document.getElementById(k)).filter(Boolean) as HTMLElement[];
+  if (sections.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      keyed.get(e.target.id)?.toggleAttribute('data-active', e.isIntersecting);
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((sec) => io.observe(sec));
+  }
 </script>
