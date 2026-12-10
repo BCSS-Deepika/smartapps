@@ -53,7 +53,7 @@ export const nav: NavItem[] = [
           {
             label: 'Traffic AI Analytics',
             href: demoUrl('/demos/traffic-analytics/'),
-            note: 'Live demo · 40 cameras',
+            note: 'Interactive dashboard · 40 sample cameras',
             accent: 'watch',
           },
         ],
