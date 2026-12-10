@@ -1,7 +1,7 @@
 {
  "slug": "garuda",
- "title": "GARUDA – Blue Cloud's Policing Operational Ecosystem — SMARTAPPS by Blue Cloud Softech",
- "description": "GARUDA is one policing operations ecosystem: thirteen products in four groups behind one login, one app launcher and one GARUDA ID, built on the Access Genie, Blura SAGA and EduGenie platforms.",
+ "title": "GARUDA – Blue Cloud's Policing Operating Ecosystem — SMARTAPPS by Blue Cloud Softech",
+ "description": "GARUDA, Blue Cloud's Policing Operating Ecosystem: thirteen products in four groups behind one login, one app launcher and one GARUDA ID, built on the Access Genie, Blura SAGA and EduGenie platforms.",
  "accent": "garuda",
  "hero": {
   "crumbs": [
@@ -14,13 +14,13 @@
     "href": null
    }
   ],
-  "tag": "Policing operations ecosystem",
+  "tag": "Blue Cloud's Policing Operating Ecosystem",
   "h1": "GARUDA",
   "tagline": "One front door. Thirteen products. Working as one.",
   "lede": "Thirteen policing products behind one login, one app launcher, one alert feed and one search box. An alert becomes an investigation, then a correct document, then follow-up for the officer in the field and the citizen.",
   "chips": [
    {
-    "text": "GARUDA – Blue Cloud's Policing Operational Ecosystem",
+    "text": "GARUDA – Blue Cloud's Policing Operating Ecosystem",
     "division": true
    }
   ],

@@ -1,13 +1,12 @@
 ---
-/* The homepage, in the editorial system: warm off-white and warm charcoal bands alternate. The hero centres
-   the SMARTAPPS identity and the tagline over the AI platform artwork; then the four
-   platforms, the sectors, the technology, the work in action, and a closing call to action. The depth
-   lives on the product pages and on About, Workflows, Technology, Industries, Demonstrations and Contact. */
+/* The homepage answers four questions in order: what SMARTAPPS is (the hero), which platform fits
+   (four cards, each with who it is for and its own screen), what proof there is (four reference
+   figures), and what to do next (one demonstration request). Sectors, technology and workflows get a
+   short introduction each and a link to their own page. */
 import MainLayout from '@/layouts/MainLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
-import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
 import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
 
@@ -15,16 +14,6 @@ const logoWidth = (src: string, height: number) => {
   const [w, hh] = logoSize[src] ?? [height, height];
   return Math.round((w / hh) * height);
 };
-
-// Flowing lines along the bottom of the technology band: each a sine, phase-shifted from the one before.
-const waves = Array.from({ length: 26 }, (_, i) => {
-  const pts: string[] = [];
-  for (let x = 0; x <= 640; x += 16) {
-    const y = 210 + i * 3.4 - x * 0.16 + Math.sin(x / 95 + i * 0.16) * (26 + i * 1.2);
-    pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`);
-  }
-  return pts.join(' ');
-});
 ---
 
 <MainLayout
@@ -39,7 +28,6 @@ const waves = Array.from({ length: 26 }, (_, i) => {
       var to = {
         overview: '/about/#what-we-solve',
         value: '/about/#proof',
-        proof: '/about/#proof',
         scenarios: '/workflows/',
         technology: '/technology/',
         demos: '/demos/',
@@ -69,43 +57,40 @@ const waves = Array.from({ length: 26 }, (_, i) => {
         <span class="hero-ai__line">Building AI that <span class="text-orange">matters.</span></span>
       </h1>
       <div class="hero-ai__group">
-        <p class="max-w-[34rem] text-[1.0625rem] leading-relaxed text-[#d9d5cc]">
-          Enterprise AI for public safety, digital intelligence, education and connected operations.
+        <p class="max-w-[30rem] text-[1.0625rem] leading-relaxed text-[#d9d5cc]">
+          Four AI platforms for connected devices, digital intelligence, operations and policing.
         </p>
         <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button href="/#platforms" icon="arrow-right" class="w-full sm:w-auto">Explore our platforms</Button>
-          <Button href="/contact/" variant="secondary" class="hero-ai__btn2 w-full sm:w-auto">Talk to our team</Button>
+          <Button href="/#platforms" icon="arrow-right" class="w-full sm:w-auto">Find the right platform</Button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== Our platforms (warm charcoal): four compact cards ========== -->
+  <!-- ========== 01 · Which platform fits: four cards, each with who it is for, what it does and its own screen ========== -->
   <section id="platforms" data-title="Our platforms" class="pf-band">
     <div class="wrap">
       <div class="ed-head" data-reveal>
         <div>
           <p class="ed-eyebrow"><span class="ed-num">01</span> Our platforms</p>
-          <h2 class="ed-title">Four platforms.<br />One technology partner.</h2>
+          <h2 class="ed-title">Four platforms.<br />Each built for one job.</h2>
         </div>
-        <p class="ed-aside">
-          AI platforms for connected devices, digital intelligence, learning and operations, and policing, each built for a
-          distinct mission.
-        </p>
+        <p class="ed-aside">Start with the one that matches the work you do. Each has its own page, modules and demo.</p>
       </div>
       <!-- Four equal cards: one row on wide screens, two on tablets, one on phones. Each has the same
-           order: the logo (which names the product) on a neutral tile, the purpose, a photograph of
-           the product in its setting (one crop for all four) and the Explore link. The whole card is one link target. -->
+           order: the logo on a neutral tile, who it is for, what it does, a screen from the product
+           (one crop for all four) and the Explore link. The whole card is one link target. -->
       <ul class="pf-grid">
         {h.platforms.map((p) => (
           <li class="pf-card" data-reveal>
             <h3 class="pf-tile">
               <img src={p.logo} alt={p.alt} width={logoWidth(p.logo, 44)} height={44} loading="lazy" decoding="async" />
             </h3>
+            <p class="pf-for"><span>For</span> {p.for}</p>
             <p class="pf-text">{p.text}</p>
             <div class="pf-frame">
-              <img src={`/images/products/${p.slug}-card-640.webp`}
-                srcset={`/images/products/${p.slug}-card-640.webp 640w, /images/products/${p.slug}-card-960.webp 960w`}
+              <img src={`/images/products/${p.slug}-home-640.webp`}
+                srcset={`/images/products/${p.slug}-home-640.webp 640w, /images/products/${p.slug}-home-960.webp 960w`}
                 sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
                 alt="" width="640" height="400" loading="lazy" decoding="async" />
             </div>
@@ -116,110 +101,74 @@ const waves = Array.from({ length: 26 }, (_, i) => {
           </li>
         ))}
       </ul>
-
-      <a href="#solutions" class="ed-next" data-reveal>
-        <span>Each platform is configured for the sector it serves.</span>
-        <b>See the sectors <Icon name="arrow-right" size={16} /></b>
-      </a>
+      <p class="pf-note">Screens are illustrative, with sample data.</p>
     </div>
   </section>
 
-  <!-- ========== Solutions (paper) ========== -->
-  <section id="solutions" data-title="Solutions" class="paper section-y">
+  <!-- ========== 02 · Proof: four reference figures from live deployments, each with its area ========== -->
+  <section id="proof" data-title="Proof" class="paper section-y">
     <div class="wrap">
       <div class="ed-head" data-reveal>
         <div>
-          <p class="ed-eyebrow"><span class="ed-num">02</span> Solutions</p>
-          <h2 class="ed-title">Technology built around<br />real-world challenges.</h2>
+          <p class="ed-eyebrow"><span class="ed-num">02</span> Proof</p>
+          <h2 class="ed-title">Already running in the field.</h2>
         </div>
-        <p class="ed-aside">
-          Purpose-built solutions for the sectors that keep people, institutions and businesses moving
-          forward.
-        </p>
+        <p class="ed-aside">Figures from deployments running today. Client names are available under a confidentiality agreement.</p>
       </div>
-      <ul class="mt-[clamp(40px,5vw,64px)] grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {h.solutions.map((sol, i) => (
-          <li id={sol.id} class={`scroll-mt-24 ${i % 2 ? 'sm:border-l sm:border-line sm:pl-8' : 'sm:pr-8'} ${i === 2 ? 'lg:border-l lg:border-line lg:pl-8' : ''} ${i > 0 ? 'lg:pl-8' : ''} lg:pr-8`} data-reveal>
-            <Icon name={sol.icon} size={46} class="text-orange-ink [stroke-width:1.4]" />
-            <h3 class="mt-6 text-[clamp(1.375rem,2vw,1.625rem)] font-bold leading-tight">{sol.title}</h3>
-            <p class="mt-2 text-ink-2">{sol.text}</p>
-          </li>
+      <dl class="pr-grid" data-reveal>
+        {h.homeProof.map((x) => (
+          <div>
+            <dt class="pr-area">{x.area}</dt>
+            <dd>
+              <b>{x.value}</b>
+              <span>{x.label}</span>
+            </dd>
+          </div>
         ))}
-      </ul>
-
-      <a href="#capabilities" class="ed-next" data-reveal>
-        <span>Every sector runs on the same engineering underneath.</span>
-        <b>See the technology <Icon name="arrow-right" size={16} /></b>
-      </a>
+      </dl>
+      <p class="pr-note" data-reveal>
+        Reference deployment figures, not guarantees: what another customer sees depends on their own sites, records and scope.
+        <a href="/about/#proof">All figures, and before and after <Icon name="arrow-right" size={14} /></a>
+      </p>
     </div>
   </section>
 
-  <!-- ========== Our technology (charcoal) ========== -->
-  <section id="capabilities" data-title="Our technology" class="dark section-y relative overflow-hidden bg-navy">
-    <svg aria-hidden="true" class="ed-waves" viewBox="0 0 640 320" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="waveGrad" x1="0" x2="1">
-          <stop offset="0" stop-color="#8e9b80" stop-opacity="0.1" />
-          <stop offset="0.55" stop-color="#8e9b80" stop-opacity="0.45" />
-          <stop offset="1" stop-color="var(--color-orange)" stop-opacity="0.75" />
-        </linearGradient>
-      </defs>
-      {waves.map((d) => <path d={d} />)}
-    </svg>
-    <div class="wrap relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-      <div class="lg:border-r lg:border-white/10 lg:pb-32 lg:pr-12" data-reveal>
-        <p class="ed-eyebrow"><span class="ed-num">03</span> Our technology</p>
-        <h2 class="ed-title">The engineering<br />beneath the<br />intelligence.</h2>
+  <!-- ========== 03 · Go deeper: sectors, technology and workflows, each a short introduction and its own page ========== -->
+  <section id="solutions" data-title="Go deeper" class="mo-band section-y">
+    <div class="wrap">
+      <div class="ed-head" data-reveal>
+        <div>
+          <p class="ed-eyebrow"><span class="ed-num">03</span> Go deeper</p>
+          <h2 class="ed-title">Where it fits, and how it works.</h2>
+        </div>
       </div>
-      <div>
-      <ul class="grid content-center gap-x-12 sm:grid-cols-2">
-        {h.capabilities.map((c) => (
-          <li class="flex gap-4 border-b border-white/10 py-6" data-reveal>
-            <Icon name={c.icon} size={28} class="mt-0.5 flex-none text-orange [stroke-width:1.5]" />
-            <span>
-              <b class="block font-display text-[1.0625rem] font-semibold text-white">{c.title}</b>
-              <span class="mt-1.5 block text-small text-ink-2">{c.text}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-        <a href="#in-action" class="ed-next" data-reveal>
-          <span>That engineering is already at work in the field.</span>
-          <b>See it in action <Icon name="arrow-right" size={16} /></b>
+      <div class="mo-grid">
+        <div class="mo-card" data-reveal>
+          <h3>Sectors we serve</h3>
+          <ul class="mo-sectors">
+            {h.solutions.map((sol) => (
+              <li id={sol.id}><b>{sol.title}</b> {sol.text}</li>
+            ))}
+          </ul>
+        </div>
+        <a class="mo-card mo-link" href="/technology/" data-reveal>
+          <h3>Technology</h3>
+          <p>The engineering underneath: AI, connected devices, data and integration, and how each deployment runs on-premise, in a private cloud or both.</p>
+          <span class="mo-go">See the technology <Icon name="arrow-right" size={16} /></span>
+        </a>
+        <a class="mo-card mo-link" href="/workflows/" data-reveal>
+          <h3>Connected workflows</h3>
+          <p>How the products hand work to each other, from the first signal to a recorded outcome, with each connection marked live or proposed.</p>
+          <span class="mo-go">See the workflows <Icon name="arrow-right" size={16} /></span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ========== In action (paper): from signal to action, the workflow in a dark warm panel ========== -->
-  <section id="in-action" data-title="In action" class="paper section-y">
-    <div class="wrap">
-      <div class="action-head" data-reveal>
-        <div>
-          <p class="ed-eyebrow"><span class="ed-num">04</span> In action</p>
-          <h2 class="ed-title">From signal to action.</h2>
-        </div>
-        <div>
-          <p class="text-lede text-ink-2">
-            SMARTAPPS helps teams review signals as they arrive, coordinate the response, and keep a
-            clear record of every outcome.
-          </p>
-          <a href="#cta" class="ed-next ed-next--paper">
-            <span>Have a workflow like this one?</span>
-            <b>Talk to our team <Icon name="arrow-right" size={16} /></b>
-          </a>
-        </div>
-      </div>
-      <div class="action-flow" data-reveal>
-        <SignalWorkflow />
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Closing call to action (charcoal) ========== -->
+  <!-- ========== 04 · One next step: request a demonstration ========== -->
   <section id="cta" data-title="Let’s build what matters" class="dark bg-navy">
-    <div class="wrap py-[clamp(48px,6vw,80px)]" data-reveal>
-      <p class="ed-eyebrow"><span class="ed-num">05</span> Contact</p>
+    <div class="wrap py-[clamp(56px,7vw,96px)]" data-reveal>
+      <p class="ed-eyebrow"><span class="ed-num">04</span> Next step</p>
       <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12">
       <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight tracking-[-0.02em] lg:flex-none">
         Let’s build what matters.
@@ -362,18 +311,6 @@ const waves = Array.from({ length: 26 }, (_, i) => {
   }
   .hero-ai__scrim {
     display: none;
-  }
-  /* The secondary call to action reads over the artwork: a dark glass chip with a light edge. */
-  .hero-ai :global(.hero-ai__btn2) {
-    background: rgba(23, 26, 24, 0.6);
-    border-color: rgba(255, 255, 255, 0.4);
-    color: #fff;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-  .hero-ai :global(.hero-ai__btn2:hover) {
-    background: rgba(23, 26, 24, 0.78);
-    border-color: rgba(255, 255, 255, 0.6);
   }
   @media (min-width: 1024px) {
     .hero-ai {
@@ -533,47 +470,163 @@ const waves = Array.from({ length: 26 }, (_, i) => {
     .pf-card:hover .pf-link, .pf-card:focus-within .pf-link { gap: 8px; }
   }
 
-  /* ---------- Technology: flowing lines along the bottom left ---------- */
-  .ed-waves {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: min(640px, 46%);
-    height: 38%;
-    fill: none;
-    stroke: url(#waveGrad);
-    stroke-width: 1;
-    pointer-events: none;
+  /* Who the platform is for: the card's first line, under the logo. */
+  .pf-for {
+    margin-top: 14px;
+    font-size: 0.96875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-white);
   }
-  .ed-waves path {
-    vector-effect: non-scaling-stroke;
+  .pf-for span {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
   }
-  @media (max-width: 1023px) {
-    .ed-waves {
-      width: 100%;
-      height: 120px;
-      opacity: 0.5;
-    }
+  .pf-note {
+    margin-top: 14px;
+    font-size: var(--text-label);
+    color: var(--color-ink-3);
   }
-
-  /* ---------- In action: the heading and copy, then the workflow panel at full width ---------- */
-  .action-head {
+  /* ---------- Proof: four figures, each under the area it comes from ---------- */
+  .pr-grid {
     display: grid;
-    gap: 20px 64px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin: clamp(28px, 3.5vw, 44px) 0 0;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-surface);
   }
-  .action-head .text-lede {
-    max-width: 34rem;
+  @media (min-width: 900px) {
+    .pr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
-  .action-flow {
-    margin-top: clamp(32px, 4vw, 52px);
+  .pr-area {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
   }
-  @media (min-width: 1024px) {
-    .action-head {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: end;
-    }
+  .pr-grid dd { margin: 8px 0 0; }
+  .pr-grid b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-orange-ink);
   }
-
+  .pr-grid dd span {
+    display: block;
+    margin-top: 8px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+  .pr-note {
+    max-width: 72ch;
+    margin-top: 16px;
+    font-size: var(--text-small);
+    line-height: 1.6;
+    color: var(--color-ink-3);
+  }
+  .pr-note a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 4px;
+    font-weight: 600;
+    color: var(--color-orange-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* ---------- Go deeper: three short cards, two of them links to their own page ---------- */
+  .mo-band {
+    background: var(--color-bg-alt);
+  }
+  .mo-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(28px, 3.5vw, 44px);
+  }
+  @media (min-width: 900px) {
+    .mo-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .mo-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 2.4vw, 26px);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-surface);
+    text-decoration: none;
+    color: inherit;
+  }
+  .mo-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .mo-card p {
+    margin-top: 10px;
+    font-size: var(--text-small);
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+  .mo-sectors {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .mo-sectors li {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+  .mo-sectors b {
+    color: var(--color-white);
+  }
+  .mo-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-orange-ink);
+    transition: gap 0.2s ease;
+  }
+  .mo-link {
+    transition: border-color 0.2s ease;
+  }
+  .mo-link:hover,
+  .mo-link:focus-visible {
+    border-color: rgba(198, 91, 54, 0.55);
+  }
+  .mo-link:hover .mo-go,
+  .mo-link:focus-visible .mo-go {
+    gap: 12px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .mo-link:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mo-link, .mo-go { transition: none; }
+    .mo-link:hover .mo-go { gap: 8px; }
+  }
   /* ---------- Reveal on scroll: only once the script has marked the page, and never with reduced motion ---------- */
   :global(html.reveal) [data-reveal] {
     opacity: 0;

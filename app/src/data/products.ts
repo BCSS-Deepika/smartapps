@@ -57,7 +57,7 @@ export const products: ProductSummary[] = [
   {
     slug: 'garuda',
     name: 'GARUDA',
-    line: "Blue Cloud's Policing Operational Ecosystem",
+    line: "Blue Cloud's Policing Operating Ecosystem",
     family: 'garuda',
     accent: 'garuda',
     logo: '/logos/garuda-tile.webp',
