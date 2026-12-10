@@ -1619,8 +1619,7 @@
      "We connect the work around them."
     ],
     "paragraphs": [
-     "A patient enquiry, an employee, a student or a client account has one record that sales, finance, HR and service all work from. The ERP and CRM share one customer record, and the LMS writes learning progress to the same student record the ERP keeps, so nobody keys the same data twice.",
-     "Clinical records, public finance and e-procurement stay in the systems built for them and connect by scoped integration. Each deployment is configured for your workflows; where you want proof first, it starts as a pilot: a scoped deployment on your own users and records, measured against what you asked it to change."
+     "Each deployment is configured for your workflows, around the systems you already run. Where you want proof first, it starts as a pilot: a scoped deployment on your own users and records, measured against what you asked it to change."
     ]
    }
   },

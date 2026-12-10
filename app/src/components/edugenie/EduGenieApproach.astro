@@ -1,5 +1,6 @@
 ---
-/* Approach: one statement and two short paragraphs, side by side on wide screens. */
+/* Approach: one statement and its short paragraphs (two sit side by side on wide screens; one keeps a
+   readable measure). */
 import EduGenieHeading from './EduGenieHeading.astro';
 
 interface Props {
@@ -15,5 +16,6 @@ const { data } = Astro.props;
 
 <style>
   .ega-cols { display: grid; gap: 24px 56px; margin-top: clamp(28px, 4vw, 44px); }
-  @media (min-width: 860px) { .ega-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ega-cols > :only-child { max-width: 62ch; }
+  @media (min-width: 860px) { .ega-cols:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
