@@ -275,7 +275,9 @@ const current = Astro.url.pathname;
   let lastY = scrollY, ticking = false;
   const onScroll = () => {
     ticking = false;
-    const y = scrollY, menuOpen = !drawer.hidden || btns.some((b) => b.getAttribute('aria-expanded') === 'true');
+    // With Lenis running (homepage, desktop) read its position; otherwise the window's.
+    const lenis = (window as unknown as { __lenis?: { animatedScroll: number } }).__lenis;
+    const y = lenis ? lenis.animatedScroll : scrollY, menuOpen = !drawer.hidden || btns.some((b) => b.getAttribute('aria-expanded') === 'true');
     header.toggleAttribute('data-top', y < 8);
     const down = y > lastY + 4, up = y < lastY - 4;
     if (down && y > 240 && !menuOpen && !header.contains(document.activeElement)) { header.setAttribute('data-hidden', ''); close(); }

@@ -6,6 +6,7 @@
 import MainLayout from '@/layouts/MainLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import Problem from '@/components/home/Problem.astro';
+import HowItWorks from '@/components/home/HowItWorks.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { logoSize } from '@/lib/logos';
@@ -51,6 +52,7 @@ const logoWidth = (src: string, height: number) => {
   <!-- ========== Hero: the edge-hub artwork with live copy and a light motion overlay ========== -->
   <Hero />
   <Problem />
+  <HowItWorks />
 
   <!-- ========== 01 · Which platform fits: four cards, each with who it is for, what it does and its own screen ========== -->
   <section id="platforms" data-title="Our platforms" class="pf-band">
@@ -544,3 +546,8 @@ const logoWidth = (src: string, height: number) => {
   }
 </style>
 
+<script>
+  /* Smooth scrolling (Lenis) on the homepage only, desktop only; see scripts/home-scroll.ts. */
+  import { startLenis } from '@/scripts/home-scroll';
+  startLenis();
+</script>

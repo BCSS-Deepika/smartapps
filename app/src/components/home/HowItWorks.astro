@@ -1,0 +1,224 @@
+---
+/*
+ * How it works: the four existing pillars (data/home.ts → pillars: See it, Understand it, Decide on
+ * it, Prove it), each with an existing product screen or the SignalWorkflow illustration.
+ *
+ * Desktop (1024px+, no reduced motion): the section pins with ScrollTrigger; each quarter of the
+ * scroll distance activates one step. The active step turns blue on the left and the panel on the
+ * right crossfades (400 ms) to its visual. Created with gsap.matchMedia, so it is killed below 1024px.
+ * Otherwise, and before the script runs: no pin, the steps stack with their own visuals, all visible.
+ */
+import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
+import * as h from '@/data/home';
+
+const visuals = [
+  { kind: 'img', slug: 'access-genie' },
+  { kind: 'img', slug: 'blura-saga' },
+  { kind: 'img', slug: 'garuda' },
+  { kind: 'flow' },
+] as const;
+const steps = h.pillars.map((p, i) => ({ ...p, v: visuals[i] }));
+---
+
+<section id="how" class="how" aria-labelledby="how-h" data-title="How it works" data-how>
+  <div class="how__pin" data-how-pin>
+    <div class="wrap how__grid">
+      <div class="how__left">
+        <p class="eyebrow" data-reveal>How it works</p>
+        <h2 id="how-h" class="mt-4 text-home font-semibold text-white" data-reveal>From signal to action.</h2>
+        <ol class="how__steps">
+          {steps.map((s, i) => (
+            <li class="how__step" data-step={i}>
+              <span class="how__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="min-w-0">
+                <h3 class="how__t">{s.title}</h3>
+                <p class="how__p">{s.text}</p>
+                <div class="how__fig">
+                  {s.v.kind === 'img' ? (
+                    <img src={`/images/products/${s.v.slug}-home-640.webp`}
+                      srcset={`/images/products/${s.v.slug}-home-640.webp 640w, /images/products/${s.v.slug}-home-960.webp 960w`}
+                      sizes="(min-width: 640px) 560px, 100vw" alt="" width="640" height="400" loading="lazy" decoding="async" />
+                  ) : (
+                    <SignalWorkflow />
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="how__panel" aria-hidden="true">
+        {steps.map((s, i) => (
+          <div class="how__vis" data-vis={i}>
+            {s.v.kind === 'img' ? (
+              <img src={`/images/products/${s.v.slug}-home-960.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
+            ) : (
+              <SignalWorkflow />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <p class="wrap how__note">Screens are illustrative, with sample data.</p>
+</section>
+
+<style>
+  .how {
+    padding-block: var(--section-y);
+  }
+  .how__grid {
+    display: grid;
+    gap: 40px;
+  }
+  .how__steps {
+    display: grid;
+    gap: 28px;
+    margin-top: 36px;
+  }
+  .how__step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 4px 16px;
+  }
+  .how__n {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-accent);
+    padding-top: 4px;
+  }
+  .how__t {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    font-weight: 600;
+    color: var(--color-white);
+  }
+  .how__p {
+    margin-top: 8px;
+    max-width: 34rem;
+    color: var(--color-ink-2);
+  }
+  .how__fig {
+    margin-top: 18px;
+  }
+  .how__fig img,
+  .how__vis img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--color-line);
+  }
+  .how__panel {
+    display: none;
+  }
+  .how__note {
+    margin-top: 24px;
+    font-size: var(--text-small);
+    color: var(--color-ink-3);
+  }
+
+  /* ---------- Pinned (set by the script on desktop) ---------- */
+  :global(.how--pin) {
+    padding-block: 0;
+  }
+  :global(.how--pin) .how__pin {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding-block: calc(var(--nav-h) + 24px) 24px;
+  }
+  :global(.how--pin) .how__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 56px;
+  }
+  :global(.how--pin) .how__fig {
+    display: none;
+  }
+  :global(.how--pin) .how__steps {
+    gap: 6px;
+  }
+  :global(.how--pin) .how__step {
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+  }
+  /* Inactive steps dim by colour, not opacity, so their text stays above 4.5:1. */
+  :global(.how--pin) .how__step .how__t,
+  :global(.how--pin) .how__step .how__p {
+    color: var(--color-ink-3);
+    transition: color 0.4s var(--ease-out);
+  }
+  :global(.how--pin) .how__step .how__p {
+    font-size: var(--text-small);
+  }
+  :global(.how--pin) .how__step[data-active] .how__p {
+    color: var(--color-ink-2);
+  }
+  :global(.how--pin) .how__step[data-active] {
+    border-color: rgba(90, 169, 230, 0.35);
+    background: rgba(90, 169, 230, 0.06);
+  }
+  :global(.how--pin) .how__step[data-active] .how__t {
+    color: var(--color-accent);
+  }
+  :global(.how--pin) .how__panel {
+    display: grid;
+  }
+  :global(.how--pin) .how__vis {
+    grid-area: 1 / 1;
+    align-self: center;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+  :global(.how--pin) .how__vis[data-active] {
+    opacity: 1;
+    transform: none;
+  }
+  :global(.how--pin) .how__note {
+    display: none;
+  }
+</style>
+
+<script>
+  import { DESKTOP_MOTION, loadGsap, whenMatches } from '@/scripts/home-scroll';
+
+  const sec = document.querySelector<HTMLElement>('[data-how]');
+  if (sec) {
+    const pin = sec.querySelector<HTMLElement>('[data-how-pin]')!;
+    const stepEls = [...sec.querySelectorAll<HTMLElement>('[data-step]')];
+    const visEls = [...sec.querySelectorAll<HTMLElement>('[data-vis]')];
+    const n = stepEls.length;
+    let cur = -1;
+    const set = (i: number) => {
+      if (i === cur) return;
+      cur = i;
+      stepEls.forEach((el, j) => el.toggleAttribute('data-active', j === i));
+      visEls.forEach((el, j) => el.toggleAttribute('data-active', j === i));
+    };
+    whenMatches(DESKTOP_MOTION, async () => {
+      const { gsap, ScrollTrigger } = await loadGsap();
+      gsap.matchMedia().add(DESKTOP_MOTION, () => {
+        sec.classList.add('how--pin');
+        set(0);
+        const st = ScrollTrigger.create({
+          trigger: pin,
+          start: 'top top',
+          end: () => `+=${Math.round(innerHeight * 0.8 * n)}`,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (s) => set(Math.min(n - 1, Math.floor(s.progress * n))),
+        });
+        ScrollTrigger.refresh();
+        return () => {
+          st.kill();
+          sec.classList.remove('how--pin');
+          set(-1);
+        };
+      });
+    });
+  }
+</script>
