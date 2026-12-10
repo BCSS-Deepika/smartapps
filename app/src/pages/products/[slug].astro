@@ -14,6 +14,7 @@ import ModuleExplorer from '@/components/module/ModuleExplorer';
 import EduGeniePage from '@/components/edugenie/EduGeniePage.astro';
 import AccessGeniePage from '@/components/access-genie/AccessGeniePage.astro';
 import SagaPage from '@/components/blura-saga/SagaPage.astro';
+import GarudaPage from '@/components/garuda/GarudaPage.astro';
 import { BADGE, BADGE_MEANS, PILOT } from '@/components/edugenie/engines';
 import { accentStyle } from '@/lib/accent';
 import { bySlug } from '@/data/products';
@@ -34,8 +35,8 @@ interface Content {
   title: string;
   description: string;
   accent: Accent;
-  /** "edugenie" / "access-genie" / "blura-saga": the product has its own page component, built from its own content shape. */
-  theme?: 'edugenie' | 'access-genie' | 'blura-saga';
+  /** "edugenie" / "access-genie" / "blura-saga" / "garuda": the product has its own page component, built from its own content shape. */
+  theme?: 'edugenie' | 'access-genie' | 'blura-saga' | 'garuda';
   hero: {
     crumbs: { label: string; href: string | null }[];
     tag: string;
@@ -107,6 +108,8 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
     <AccessGeniePage c={c as unknown as ComponentProps<typeof AccessGeniePage>['c']} productName={p.name} />
   ) : c.theme === 'blura-saga' ? (
     <SagaPage c={c as unknown as ComponentProps<typeof SagaPage>['c']} productName={p.name} />
+  ) : c.theme === 'garuda' ? (
+    <GarudaPage c={c as unknown as ComponentProps<typeof GarudaPage>['c']} productName={p.name} />
   ) : (
   <div style={accentStyle(accent)}>
     <section data-title={h.h1} class="dark relative overflow-hidden bg-deep">

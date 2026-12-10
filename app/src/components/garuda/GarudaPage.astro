@@ -1,0 +1,369 @@
+---
+/*
+ * GARUDA's own page: one policing operations ecosystem. Order: hero (the app screen beside the
+ * promise), at a glance (products, groups, platforms, one front door), how work flows through the four
+ * groups, how the three SMARTAPPS platforms sit under the thirteen products, the product explorer
+ * (#modules, group anchors #g-…, module anchors #m-…), trust and accountability beside the shared
+ * record, then the demo and the demonstration request.
+ * Light first: ivory sections, charcoal for the hero and the closing call to action. Counts come from
+ * the module data, so they cannot drift from the explorer.
+ */
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import ProductMark from '@/components/product/ProductMark.astro';
+import ModuleExplorer from '@/components/module/ModuleExplorer';
+import { accentStyle } from '@/lib/accent';
+import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
+
+interface Props {
+  productName: string;
+  c: {
+    slug: string;
+    accent: Accent;
+    hero: {
+      crumbs: { label: string; href: string | null }[];
+      tag: string;
+      h1: string;
+      tagline: string;
+      lede: string;
+      actions: { label: string; href: string; primary: boolean }[];
+      logo: string | null;
+    };
+    modules: { groups: (ModuleGroup & { id: string })[]; items: ModuleItem[] };
+    page: {
+      screen: { alt: string; caption: string };
+      glance: { title: string; items: { value: string; label: string }[] };
+      flow: { eyebrow: string; title: string; lede: string; stages: { group: string; text: string; hands: string }[] };
+      platforms: {
+        eyebrow: string;
+        title: string;
+        lede: string;
+        items: { slug: string; name: string; role: string; text: string }[];
+        top: string;
+        base: string;
+      };
+      explorer: { eyebrow: string; title: string; lede: string };
+      trust: {
+        eyebrow: string;
+        title: string;
+        record: { text: string; chips: string[] };
+        safeguards: { icon: IconName; name: string; text: string }[];
+        notes: string[];
+      };
+    };
+    demo: { kicker: string; heading: string; text: string; button: string; href: string } | null;
+    cta: { title: string; text: string; subject?: string; body?: string } | null;
+  };
+}
+const { c, productName } = Astro.props;
+const { hero: h, page: pg, modules: mods } = c;
+
+const inGroup = (g: string) => mods.items.filter((m) => m.group === g);
+const groupOf = (g: string) => mods.groups.find((x) => x.name === g)!;
+const fill = (v: string) => v.replace('{products}', String(mods.items.length)).replace('{groups}', String(mods.groups.length));
+const glance = pg.glance.items.map((x) => ({ ...x, value: fill(x.value) }));
+const actions = h.actions.map((a) => ({ ...a, label: fill(a.label) }));
+const STAGE_ICON: IconName[] = ['bell', 'search', 'file-check', 'network'];
+const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined }));
+const mail = c.cta
+  ? `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(c.cta.subject ?? '')}${c.cta.body ? `&body=${encodeURIComponent(c.cta.body)}` : ''}`
+  : '/contact/';
+---
+
+<div class="gp" style={accentStyle(c.accent)}>
+  <!-- ========== 1 · Hero: the promise beside the app screen ========== -->
+  <section data-title={h.h1} class="gph dark">
+    <div class="wrap gph-in">
+      <div class="gph-copy">
+        <Breadcrumbs items={crumbs} />
+        <p class="eyebrow gph-tag">{h.tag}</p>
+        <h1 class="gph-h1"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
+        <p class="gph-lede">{h.lede}</p>
+        <div class="gph-act">
+          {actions.map((a) => (
+            <Button href={a.href} variant={a.primary ? 'primary' : 'secondary'} icon={a.href.startsWith('#') ? 'chevron-down' : 'arrow-right'} class={a.primary ? '' : 'gph-btn2'}>
+              {a.label}
+            </Button>
+          ))}
+        </div>
+      </div>
+      <figure class="gph-fig">
+        <picture>
+          <source type="image/webp" srcset="/images/products/garuda-screen-720.webp 720w, /images/products/garuda-screen-1134.webp 1134w" sizes="(min-width: 1024px) 58vw, 100vw" />
+          <img src="/images/products/garuda-screen.jpg" alt={pg.screen.alt} width="1134" height="848" fetchpriority="high" decoding="async" />
+        </picture>
+        <figcaption>{pg.screen.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========== 2 · At a glance: products, groups, platforms, one front door ========== -->
+  <section data-title={pg.glance.title} class="gp-glance" aria-labelledby="gp-glance-h">
+    <div class="wrap">
+      <h2 id="gp-glance-h" class="sr-only">{pg.glance.title}</h2>
+      <dl class="gp-facts">
+        {glance.map((f) => (
+          <div>
+            <dt class="sr-only">{f.label}</dt>
+            <dd><b aria-hidden="true">{f.value}</b><span><span class="sr-only">{f.value} </span>{f.label}</span></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ========== 3 · How work flows: the four groups as one sequence, tied to the catalogue ========== -->
+  <section id="workflow" data-title={pg.flow.eyebrow} class="gp-sec">
+    <div class="wrap">
+      <header class="gp-head">
+        <p class="eyebrow">{pg.flow.eyebrow}</p>
+        <h2 class="gp-title">{pg.flow.title}</h2>
+        <p class="gp-lede">{pg.flow.lede}</p>
+      </header>
+      <ol class="gp-flow">
+        {pg.flow.stages.map((s, i) => {
+          const g = groupOf(s.group);
+          return (
+            <li>
+              <span class="gp-flow-ic" aria-hidden="true"><Icon name={STAGE_ICON[i]} size={22} /></span>
+              <p class="gp-flow-n">Stage {String(i + 1).padStart(2, '0')}</p>
+              <h3><a href={`#${g.id}`}>{s.group}</a></h3>
+              <p class="gp-flow-sub">{g.sub}</p>
+              <p class="gp-flow-t">{s.text}</p>
+              <ul class="gp-flow-p" aria-label={`${s.group} products`}>
+                {inGroup(s.group).map((m) => <li><a href={`#${m.id}`}>{m.name}</a></li>)}
+              </ul>
+              <p class="gp-flow-h"><span>{i < pg.flow.stages.length - 1 ? 'Hands on' : 'Closes with'}</span> {s.hands}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== 4 · How the platform fits together: products on top, platforms underneath ========== -->
+  <section id="platforms" data-title={pg.platforms.eyebrow} class="gp-sec gp-alt">
+    <div class="wrap">
+      <header class="gp-head">
+        <p class="eyebrow">{pg.platforms.eyebrow}</p>
+        <h2 class="gp-title">{pg.platforms.title}</h2>
+        <p class="gp-lede">{pg.platforms.lede}</p>
+      </header>
+      <div class="gp-stack">
+        <div class="gp-top">
+          <p class="gp-tier">{pg.platforms.top}</p>
+          <ul>
+            {mods.groups.map((g) => (
+              <li><a href={`#${g.id}`}><b>{g.name}</b><span>{inGroup(g.name).length} products</span></a></li>
+            ))}
+          </ul>
+        </div>
+        <p class="gp-on" aria-hidden="true"><span>built on</span></p>
+        <div class="gp-base">
+          <p class="gp-tier">{pg.platforms.base}</p>
+          <ul>
+            {pg.platforms.items.map((p) => (
+              <li>
+                <a href={`/products/${p.slug}/`}>
+                  <span class="gp-base-h"><ProductMark slug={p.slug} size={28} /><b>{p.name}</b></span>
+                  <span class="gp-base-r">{p.role}</span>
+                  <span class="gp-base-t">{p.text}</span>
+                  <span class="gp-base-go">{p.name} page <Icon name="arrow-right" size={16} /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5 · Product explorer: the same data, search, filters and anchors ========== -->
+  <section id="modules" data-title="Products" class="gp-sec">
+    <div class="wrap">
+      <header class="gp-head">
+        <p class="eyebrow">{pg.explorer.eyebrow}</p>
+        <h2 class="gp-title">{pg.explorer.title}</h2>
+        <p class="gp-lede">{pg.explorer.lede}</p>
+      </header>
+      <ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" />
+    </div>
+  </section>
+
+  <!-- ========== 6 · Trust and accountability: the shared record with its safeguards beside it ========== -->
+  <section id="trust" data-title={pg.trust.eyebrow} class="gp-sec gp-alt">
+    <div class="wrap">
+      <header class="gp-head">
+        <p class="eyebrow">{pg.trust.eyebrow}</p>
+        <h2 class="gp-title">{pg.trust.title}</h2>
+      </header>
+      <div class="gp-trust">
+        <div class="gp-rec">
+          <p>{pg.trust.record.text}</p>
+          <ul class="gp-chips" aria-label="On the record">
+            {pg.trust.record.chips.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+        <ul class="gp-safe">
+          {pg.trust.safeguards.map((s) => (
+            <li>
+              <span class="gp-safe-ic" aria-hidden="true"><Icon name={s.icon} size={18} /></span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ul class="gp-notes">{pg.trust.notes.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- ========== 7 · Demo and demonstration request ========== -->
+  {c.cta && (
+    <section data-title="Request a demonstration" class="gp-cta dark">
+      <div class="wrap">
+        <div class="gp-cta-in">
+          <div>
+            <p class="eyebrow">Request a demonstration</p>
+            <h2 class="gp-title">{c.cta.title}</h2>
+            <p class="gp-lede">{c.cta.text}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <Button href={mail} icon="mail">Request a demonstration</Button>
+              <Button href="/contact/" variant="secondary">Full enquiry form</Button>
+            </div>
+          </div>
+          {c.demo && (
+            <a class="gp-demo" href={c.demo.href}>
+              <span class="gp-demo-k"><Icon name="play" size={16} /> {c.demo.kicker}</span>
+              <b>{c.demo.heading}</b>
+              <span class="gp-demo-t">{c.demo.text}</span>
+              <span class="gp-demo-go">{c.demo.button.replace(/\s*→$/, '')} <Icon name="arrow-right" size={16} /></span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+</div>
+
+<style>
+  /* ---------- Shared ---------- */
+  .gp-sec { padding-block: var(--section-y); background: var(--color-bg); }
+  .gp-alt { background: var(--color-bg-alt); }
+  .gp-head { max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
+  .gp-title { margin-top: 12px; font-size: clamp(1.75rem, 3.2vw, 2.625rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.024em; }
+  .gp-lede { margin-top: 14px; font-size: var(--text-lede); line-height: 1.6; color: var(--color-ink-2); }
+
+  /* ---------- 1 · Hero ---------- */
+  .gph { position: relative; overflow: hidden; background: var(--color-navy); color: #fff; }
+  .gph-in { display: grid; gap: clamp(24px, 4vw, 40px); padding-block: clamp(24px, 4vw, 40px) clamp(28px, 4vw, 48px); }
+  .gph-tag { margin-top: 28px; }
+  .gph-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.4vw, 2.875rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; color: #fff; }
+  .gph-lede { margin-top: 18px; max-width: 34rem; font-size: var(--text-lede); line-height: 1.6; color: #e4e0d8; }
+  .gph-act { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+  .gph :global(.gph-btn2) { background: rgba(23, 26, 24, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+  .gph :global(.gph-btn2:hover) { background: rgba(23, 26, 24, 0.85); border-color: rgba(255, 255, 255, 0.7); }
+  .gph-fig { margin: 0; }
+  .gph-fig img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .gph-fig figcaption { margin-top: 10px; font-size: var(--text-label); line-height: 1.5; color: #b9b5ad; }
+  @media (min-width: 640px) { .gph-act { flex-direction: row; flex-wrap: wrap; } }
+  @media (min-width: 1024px) {
+    .gph-in { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; min-height: clamp(560px, calc(100svh - var(--nav-h)), 780px); }
+    /* The screen runs off the right edge, so it reads as a working app, not a framed picture. */
+    .gph-fig { margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--container-page)) / 2))); }
+    .gph-fig img { border-radius: 14px 0 0 14px; }
+  }
+
+  /* ---------- 2 · At a glance ---------- */
+  .gp-glance { border-bottom: 1px solid var(--color-line); background: var(--color-surface); }
+  .gp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .gp-facts > div { padding: 22px 18px 22px 0; border-top: 1px solid var(--color-line-soft); }
+  .gp-facts dd { margin: 0; }
+  .gp-facts b { display: block; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 650; line-height: 1; color: var(--color-orange-ink); }
+  .gp-facts dd > span { display: block; margin-top: 8px; font-size: var(--text-small); line-height: 1.45; color: var(--color-ink-2); }
+  @media (min-width: 900px) {
+    .gp-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .gp-facts > div { border-top: 0; padding: 28px 22px; border-left: 1px solid var(--color-line-soft); }
+    .gp-facts > div:first-child { border-left: 0; padding-left: 0; }
+  }
+
+  /* ---------- 3 · How work flows ---------- */
+  .gp-flow { position: relative; display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
+  .gp-flow::before { content: ''; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--color-blue), var(--color-orange)); }
+  .gp-flow > li { position: relative; padding-left: 66px; }
+  .gp-flow-ic { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--color-orange-ink); background: var(--color-surface); border: 1.5px solid var(--color-orange); box-shadow: 0 0 0 6px var(--color-bg); }
+  .gp-flow-n { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); }
+  .gp-flow h3 { margin-top: 4px; font-size: 1.25rem; }
+  .gp-flow h3 a { color: inherit; text-decoration: none; }
+  .gp-flow h3 a:hover { color: var(--color-orange-ink); text-decoration: underline; text-underline-offset: 4px; }
+  .gp-flow-sub { margin-top: 2px; font-size: var(--text-small); font-weight: 600; color: var(--color-ink-2); }
+  .gp-flow-t { margin-top: 10px; font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .gp-flow-p { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding: 0; list-style: none; }
+  .gp-flow-p a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 11px; border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-surface); font-size: var(--text-label); font-weight: 600; color: var(--color-ink); text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease; }
+  .gp-flow-p a:hover { border-color: var(--color-orange); color: var(--color-orange-ink); }
+  .gp-flow-h { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--color-line); font-size: var(--text-small); line-height: 1.5; color: var(--color-ink); }
+  .gp-flow-h span { display: block; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); }
+  @media (min-width: 1024px) {
+    .gp-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 32px); }
+    .gp-flow::before { left: 24px; right: calc(25% - 24px); top: 23px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--color-blue), var(--color-orange)); }
+    .gp-flow > li { display: flex; flex-direction: column; padding: 66px 0 0; }
+    .gp-flow-h { margin-top: auto; }
+    .gp-flow-p { margin-bottom: 14px; }
+  }
+
+  /* ---------- 4 · Platforms ---------- */
+  .gp-stack { display: grid; }
+  .gp-tier { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); }
+  .gp-top { padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--color-line); border-top: 3px solid var(--color-orange); border-radius: var(--radius-card); background: var(--color-surface); }
+  .gp-top ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; padding: 0; list-style: none; }
+  .gp-top a { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 12px 14px; border-radius: 10px; background: color-mix(in oklab, var(--color-orange) 8%, var(--color-surface)); text-decoration: none; transition: background 0.2s ease; }
+  .gp-top a:hover { background: color-mix(in oklab, var(--color-orange) 16%, var(--color-surface)); }
+  .gp-top b { font-size: 1rem; color: var(--color-white); }
+  .gp-top span { font-size: var(--text-label); color: var(--color-ink-2); }
+  .gp-on { display: flex; justify-content: center; padding-block: 10px; }
+  .gp-on span { position: relative; padding: 4px 12px; border: 1px dashed var(--color-line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3); background: var(--color-bg-alt); }
+  .gp-base { padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--color-line); border-top: 3px solid var(--color-blue); border-radius: var(--radius-card); background: var(--color-surface); }
+  .gp-base ul { display: grid; gap: 12px; margin-top: 14px; padding: 0; list-style: none; }
+  .gp-base a { display: flex; flex-direction: column; height: 100%; padding: 16px; border: 1px solid var(--color-line-soft); border-radius: 12px; text-decoration: none; transition: border-color 0.2s ease; }
+  .gp-base a:hover { border-color: var(--color-blue); }
+  .gp-base-h { display: flex; align-items: center; gap: 10px; }
+  .gp-base-h b { font-family: var(--font-display); font-size: 1.125rem; color: var(--color-white); }
+  .gp-base-r { margin-top: 10px; font-size: var(--text-small); font-weight: 600; color: var(--color-ink); }
+  .gp-base-t { margin-top: 4px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .gp-base-go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; font-size: var(--text-small); font-weight: 600; color: var(--color-orange-ink); }
+  .gp-base a:hover .gp-base-go { text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 720px) { .gp-top ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .gp-base ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* ---------- 6 · Trust ---------- */
+  .gp-trust { display: grid; gap: 16px; }
+  .gp-rec { padding: clamp(20px, 2.6vw, 28px); border: 1px solid var(--color-line); border-left: 3px solid var(--color-orange); border-radius: var(--radius-card); background: var(--color-surface); }
+  .gp-rec p { font-size: 1.0625rem; line-height: 1.65; color: var(--color-ink); }
+  .gp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+  .gp-chips li { padding: 5px 12px; border-radius: 999px; background: var(--color-surface-2); font-size: var(--text-label); font-weight: 600; color: var(--color-ink-2); }
+  .gp-safe { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .gp-safe li { display: grid; align-content: start; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; padding: 18px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+  .gp-safe-ic { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #4d5745; background: color-mix(in oklab, var(--color-blue) 16%, var(--color-surface)); }
+  .gp-safe h3 { font-size: 1.0625rem; }
+  .gp-safe p { margin-top: 4px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .gp-notes { display: grid; gap: 8px; max-width: 80ch; margin-top: 20px; padding: 0; list-style: none; }
+  .gp-notes li { padding-left: 14px; border-left: 2px solid var(--color-line-strong); font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  @media (min-width: 720px) { .gp-safe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .gp-trust { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); align-items: start; } }
+
+  /* ---------- 7 · Call to action ---------- */
+  .gp-cta { padding-block: clamp(48px, 7vw, 88px); background: var(--color-navy); }
+  .gp-cta-in { display: grid; gap: 28px; align-items: center; }
+  .gp-demo { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); text-decoration: none; transition: border-color 0.2s ease; }
+  .gp-demo:hover { border-color: var(--color-orange); }
+  .gp-demo-k { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-orange-ink); }
+  .gp-demo b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--color-white); }
+  .gp-demo-t { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .gp-demo-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 600; color: var(--color-white); }
+  @media (min-width: 1024px) { .gp-cta-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gp-flow-p a, .gp-top a, .gp-base a, .gp-demo { transition: none; }
+  }
+</style>
