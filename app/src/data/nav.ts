@@ -87,7 +87,8 @@ export const nav: NavItem[] = [
       {
         heading: 'Blue Cloud Softech Solutions',
         links: [
-          { label: 'About us', href: '/about/', note: 'Proof from live deployments, and the company' },
+          { label: 'About us', href: 'https://bluecloudsoftech.com', note: 'The company, on bluecloudsoftech.com' },
+          { label: 'Proof from deployments', href: '/about/', note: 'Figures from live deployments' },
           { label: 'Interactive demonstrations', href: '/demos/', note: 'Try the products in your browser' },
           { label: 'Contact', href: '/contact/', note: 'Talk to the SmartApps team' },
         ],
@@ -101,7 +102,7 @@ export const footerLinks: NavLink[] = [
   { label: 'Platforms', href: '/#platforms' },
   { label: 'Solutions', href: '/#solutions' },
   { label: 'Technology', href: '/technology/' },
-  { label: 'Company', href: '/about/' },
+  { label: 'Company', href: 'https://bluecloudsoftech.com' },
   { label: 'Demonstrations', href: '/demos/' },
   { label: 'Contact', href: '/contact/' },
 ];
