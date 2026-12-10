@@ -50,7 +50,7 @@
   "facts": [
    {
     "value": "15",
-    "label": "components"
+    "label": "components, listed as modules below"
    },
    {
     "value": "2",
@@ -62,7 +62,7 @@
    },
    {
     "value": "19",
-    "label": "stages per record"
+    "label": "stages that take one record end to end"
    }
   ]
  },

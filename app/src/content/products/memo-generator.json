@@ -1,7 +1,7 @@
 {
  "slug": "memo-generator",
  "title": "Compliant Memo Generator — SMARTAPPS by Blue Cloud Softech",
- "description": "Last night's raids. This morning's memos. Reads the daily situation reports and issues accountability memos to the responsible officer automatically, resolved through the jurisdiction chain.",
+ "description": "Last night's raids. This morning's memos. Reads the daily situation reports and drafts accountability memos to the responsible officer, resolved through the jurisdiction chain. A reviewing authority approves each memo before it is issued.",
  "accent": "draft",
  "hero": {
   "crumbs": [
@@ -21,7 +21,7 @@
   "tag": "Supervision memos",
   "h1": "Compliant Memo Generator",
   "tagline": "Last night's raids. This morning's memos.",
-  "lede": "Reads the daily situation reports and issues accountability memos to the responsible officer automatically, resolved through the jurisdiction chain.",
+  "lede": "Reads the daily situation reports and drafts accountability memos to the responsible officer, resolved through the jurisdiction chain. A reviewing authority approves each memo before it is issued.",
   "chips": [
    {
     "text": "GARUDA – Blue Cloud's Policing Operational Ecosystem",
@@ -57,8 +57,8 @@
     "label": "warnings before a charge memo"
    },
    {
-    "value": "5",
-    "label": "platform layers"
+    "value": "3",
+    "label": "review outcomes: approve, hold or reject"
    },
    {
     "value": "3",

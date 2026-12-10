@@ -99,7 +99,7 @@
     "name": "Drug Offender Portal",
     "tag": "Narcotics offender register",
     "group": "Investigate",
-    "summary": "One register of every drug offender, seizure and supply link, so repeat offenders and their networks cannot slip through.",
+    "summary": "One register of every drug offender, seizure and supply link, so authorised officers can see repeat offenders and their networks across districts.",
     "go": {
      "label": "Open the Drug Offender Portal page →",
      "href": "/products/drug-offender-portal/"
@@ -135,7 +135,7 @@
     "name": "Digital Forensics",
     "tag": "Device & media evidence",
     "group": "Investigate",
-    "summary": "Turns seized phones, laptops and recordings into verified, court-ready evidence.",
+    "summary": "Turns seized phones, laptops and recordings into verified evidence, with a documented chain of custody.",
     "go": {
      "label": "Open the Digital Forensics page →",
      "href": "/products/digital-forensics/"

@@ -1,7 +1,7 @@
 {
  "slug": "digital-forensics",
  "title": "Digital Forensics — SMARTAPPS by Blue Cloud Softech",
- "description": "Seized devices into court-ready evidence. Turns seized phones, laptops and recordings into verified, court-ready evidence, with the original untouched and every step logged.",
+ "description": "Seized devices into documented, verifiable evidence. Turns seized phones, laptops and recordings into verified evidence with a documented chain of custody, the original untouched and every step logged.",
  "accent": "invest",
  "hero": {
   "crumbs": [
@@ -20,8 +20,8 @@
   ],
   "tag": "Device & media evidence",
   "h1": "Digital Forensics",
-  "tagline": "Seized devices into court-ready evidence.",
-  "lede": "Turns seized phones, laptops and recordings into verified, court-ready evidence, with the original untouched and every step logged.",
+  "tagline": "Seized devices into documented, verifiable evidence.",
+  "lede": "Turns seized phones, laptops and recordings into verified evidence with a documented chain of custody, the original untouched and every step logged.",
   "chips": [
    {
     "text": "GARUDA – Blue Cloud's Policing Operational Ecosystem",
@@ -76,7 +76,7 @@
    },
    {
     "name": "Certify",
-    "sub": "Court-ready"
+    "sub": "Report and certificate"
    }
   ],
   "items": [

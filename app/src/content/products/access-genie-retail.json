@@ -215,7 +215,7 @@
      },
      {
       "label": "Business impact",
-      "text": "Guarantees 100% adherence to loss-prevention frisking; stops weapon or tool ingress and jewellery shrinkage."
+      "text": "Measures adherence to loss-prevention bag checks, helping to stop weapon or tool ingress and jewellery shrinkage."
      }
     ]
    },
@@ -303,7 +303,7 @@
     "name": "Frisking Bag Screening Compliance",
     "tag": "Staff & Visitor Carry-on Screening Enforcement",
     "group": "Risk & security",
-    "summary": "Verifies that security guards inspect all staff backpacks, handbags and visitor tote bags upon entry and exit. Guarantees that bags are physically opened and inspected under camera view before clearance is granted.",
+    "summary": "Verifies that security guards inspect all staff backpacks, handbags and visitor tote bags upon entry and exit. Checks that bags are physically opened and inspected under camera view before clearance is granted.",
     "details": [
      {
       "label": "Trigger",
