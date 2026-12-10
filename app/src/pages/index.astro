@@ -7,16 +7,10 @@ import MainLayout from '@/layouts/MainLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import Problem from '@/components/home/Problem.astro';
 import HowItWorks from '@/components/home/HowItWorks.astro';
+import PlatformCards from '@/components/home/PlatformCards.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { logoSize } from '@/lib/logos';
-import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
-
-const logoWidth = (src: string, height: number) => {
-  const [w, hh] = logoSize[src] ?? [height, height];
-  return Math.round((w / hh) * height);
-};
 ---
 
 <MainLayout
@@ -54,43 +48,7 @@ const logoWidth = (src: string, height: number) => {
   <Problem />
   <HowItWorks />
 
-  <!-- ========== 01 · Which platform fits: four cards, each with who it is for, what it does and its own screen ========== -->
-  <section id="platforms" data-title="Our platforms" class="pf-band">
-    <div class="wrap">
-      <div class="ed-head" data-reveal>
-        <div>
-          <p class="ed-eyebrow"><span class="ed-num">01</span> Our platforms</p>
-          <h2 class="ed-title">Four platforms.<br />Each built for one job.</h2>
-        </div>
-        <p class="ed-aside">Start with the one that matches the work you do. Each has its own page, modules and demo.</p>
-      </div>
-      <!-- Four equal cards: one row on wide screens, two on tablets, one on phones. Each has the same
-           order: the logo on a neutral tile, who it is for, what it does, a screen from the product
-           (one crop for all four) and the Explore link. The whole card is one link target. -->
-      <ul class="pf-grid">
-        {h.platforms.map((p) => (
-          <li class="pf-card" data-reveal>
-            <h3 class="pf-tile">
-              <img src={p.logo} alt={p.alt} width={logoWidth(p.logo, 44)} height={44} loading="lazy" decoding="async" />
-            </h3>
-            <p class="pf-for"><span>For</span> {p.for}</p>
-            <p class="pf-text">{p.text}</p>
-            <div class="pf-frame">
-              <img src={`/images/products/${p.slug}-home-640.webp`}
-                srcset={`/images/products/${p.slug}-home-640.webp 640w, /images/products/${p.slug}-home-960.webp 960w`}
-                sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
-                alt="" width="640" height="400" loading="lazy" decoding="async" />
-            </div>
-            <a href={productUrl(p.slug)} class="pf-link">
-              <span class="pf-link__t">Explore<span class="sr-only"> {p.alt}</span></span>
-              <Icon name="arrow-right" size={16} class="pf-link__i" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="pf-note">Screens are illustrative, with sample data.</p>
-    </div>
-  </section>
+  <PlatformCards />
 
   <!-- ========== 02 · Proof: four reference figures from live deployments, each with its area ========== -->
   <section id="proof" data-title="Proof" class="paper section-y">
@@ -259,152 +217,6 @@ const logoWidth = (src: string, height: number) => {
     color: transparent;
   }
 
-  /* ---------- Our platforms: an ivory band close under the hero, and four compact cards with one
-     hierarchy: logo tile, purpose, photograph, Explore. ---------- */
-  .pf-band {
-    padding-block: clamp(40px, 5vw, 64px) var(--section-y);
-    background: var(--color-bg-alt);
-  }
-  .pf-grid {
-    display: grid;
-    gap: 16px;
-    margin-top: clamp(28px, 3.5vw, 44px);
-  }
-  @media (min-width: 640px) {
-    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 1100px) {
-    .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  }
-  .pf-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 18px;
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-    background: var(--color-surface);
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
-  /* The same neutral tile for every logo; the logos keep their own colours. */
-  .pf-tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 68px;
-    padding: 0 16px;
-    border-radius: 10px;
-    background: var(--color-bg);
-  }
-  .pf-tile img {
-    width: auto;
-    height: 44px;
-    max-width: 100%;
-    object-fit: contain;
-  }
-  /* The purpose line takes any spare height, so the photographs line up across a row. */
-  .pf-text {
-    flex: 1;
-    margin-top: 14px;
-    font-size: var(--text-small);
-    line-height: 1.55;
-    color: var(--color-ink-2);
-  }
-  .pf-frame {
-    margin-top: 16px;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 10px;
-    border: 1px solid var(--color-line-soft);
-    background: var(--color-surface-2);
-  }
-  .pf-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-  .pf-card:hover .pf-frame img,
-  .pf-card:focus-within .pf-frame img {
-    transform: scale(1.03);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pf-frame img { transition: none; }
-    .pf-card:hover .pf-frame img, .pf-card:focus-within .pf-frame img { transform: none; }
-  }
-  .pf-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 16px;
-    font-size: var(--text-small);
-    font-weight: 600;
-    color: var(--color-white);
-    text-decoration: none;
-    transition: color 0.2s ease, gap 0.2s ease;
-  }
-  /* The link's hit area covers the whole card. */
-  .pf-link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 14px;
-  }
-  .pf-link__t {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-    transition: background-size 0.2s ease;
-  }
-  .pf-card:hover,
-  .pf-card:focus-within {
-    border-color: rgba(90, 169, 230, 0.55);
-    background: var(--color-surface);
-  }
-  .pf-card:hover .pf-link,
-  .pf-card:focus-within .pf-link {
-    color: var(--color-orange-ink);
-    gap: 11px;
-  }
-  .pf-card:hover .pf-link__t,
-  .pf-card:focus-within .pf-link__t {
-    background-size: 100% 1px;
-  }
-  .pf-link:focus-visible {
-    outline: none;
-  }
-  .pf-link:focus-visible::after {
-    outline: 2px solid var(--color-orange);
-    outline-offset: 3px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pf-card, .pf-link, .pf-link__t { transition: none; }
-    .pf-card:hover .pf-link, .pf-card:focus-within .pf-link { gap: 8px; }
-  }
-
-  /* Who the platform is for: the card's first line, under the logo. */
-  .pf-for {
-    margin-top: 14px;
-    font-size: 0.96875rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--color-white);
-  }
-  .pf-for span {
-    display: block;
-    margin-bottom: 2px;
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-  .pf-note {
-    margin-top: 14px;
-    font-size: var(--text-label);
-    color: var(--color-ink-3);
-  }
   /* ---------- Proof: four figures, each under the area it comes from ---------- */
   .pr-grid {
     display: grid;
@@ -538,11 +350,6 @@ const logoWidth = (src: string, height: number) => {
   @media (prefers-reduced-motion: reduce) {
     .mo-link, .mo-go { transition: none; }
     .mo-link:hover .mo-go { gap: 8px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pf-link {
-      transition: none;
-    }
   }
 </style>
 

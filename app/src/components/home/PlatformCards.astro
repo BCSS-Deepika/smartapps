@@ -1,0 +1,145 @@
+---
+/* The four platforms: Access Genie, Blura SAGA, EduGenie, GARUDA. Name, line and link come from
+   data/products.ts; the logo, who it is for and the summary from data/home.ts (data/marks.json holds
+   only the GARUDA product icons, so the platform logos stand in for marks).
+   The whole card is one link. Hover (fine pointers only) lifts it 4px with a blue border; keyboard
+   focus shows the same state; on touch a tap shows it while pressed. Grid: 1 column below 640px,
+   2 from 640px, 4 from 1024px. */
+import Icon from '@/components/ui/Icon.astro';
+import { bySlug, productUrl } from '@/data/products';
+import { logoSize } from '@/lib/logos';
+import * as h from '@/data/home';
+
+const logoW = (src: string, height: number) => {
+  const [w, hh] = logoSize[src] ?? [height, height];
+  return Math.round((w / hh) * height);
+};
+const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
+---
+
+<section id="platforms" class="pc section-y" aria-labelledby="platforms-h" data-title="Our platforms">
+  <div class="wrap">
+    <div class="pc-head">
+      <div>
+        <p class="eyebrow" data-reveal>Our platforms</p>
+        <h2 id="platforms-h" class="mt-4 text-home font-semibold text-white" data-reveal>Four platforms. Each built for one job.</h2>
+      </div>
+      <p class="pc-aside" data-reveal>Start with the one that matches the work you do. Each has its own page, modules and demo.</p>
+    </div>
+    <ul class="pc-grid" data-stagger>
+      {cards.map((c) => (
+        <li>
+          <a class="pc-card" href={productUrl(c.slug)}>
+            <span class="pc-tile">
+              <img src={c.logo} alt="" width={logoW(c.logo, 40)} height={40} loading="lazy" decoding="async" />
+            </span>
+            <h3 class="pc-name">{c.product.name}</h3>
+            <p class="pc-line">{c.product.line}</p>
+            <p class="pc-for"><span>For</span> {c.for}</p>
+            <p class="pc-text">{c.text}</p>
+            <span class="pc-frame">
+              <img src={`/images/products/${c.slug}-home-640.webp`}
+                srcset={`/images/products/${c.slug}-home-640.webp 640w, /images/products/${c.slug}-home-960.webp 960w`}
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                alt="" width="640" height="400" loading="lazy" decoding="async" />
+            </span>
+            <span class="pc-go">Explore {c.product.name} <Icon name="arrow-right" size={16} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="pc-note">Screens are illustrative, with sample data.</p>
+  </div>
+</section>
+
+<style>
+  .pc-head {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  @media (min-width: 1024px) {
+    .pc-head { grid-template-columns: minmax(0, 1fr) 22rem; align-items: end; gap: 48px; }
+  }
+  .pc-aside { color: var(--color-ink-2); }
+  .pc-grid {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 640px) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .pc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+  .pc-grid > li { display: flex; }
+  .pc-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+  .pc-tile {
+    display: grid;
+    place-items: center;
+    height: 72px;
+    border-radius: 12px;
+    /* A light tile: two of the four wordmarks are dark ink and vanish on the dark surface. */
+    background: #f5f5f4;
+  }
+  .pc-tile img { height: 40px; width: auto; max-width: 80%; object-fit: contain; }
+  .pc-name { margin-top: 18px; font-size: 1.25rem; font-weight: 600; color: var(--color-white); }
+  .pc-line { margin-top: 2px; font-size: var(--text-small); color: var(--color-accent-soft); }
+  .pc-for { margin-top: 14px; font-size: var(--text-small); font-weight: 500; color: var(--color-white); }
+  .pc-for span {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .pc-text { margin-top: 8px; flex: 1; font-size: var(--text-small); color: var(--color-ink-2); }
+  .pc-frame {
+    display: block;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--color-line);
+  }
+  .pc-frame img { display: block; width: 100%; height: auto; transition: transform 0.6s var(--ease-out); }
+  .pc-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    min-height: 32px;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-white);
+  }
+  .pc-go :global(svg) { transition: transform 0.3s var(--ease-out); }
+  .pc-note { margin-top: 20px; font-size: var(--text-small); color: var(--color-ink-3); }
+
+  /* Raised state: hover on fine pointers, keyboard focus, and a tap on touch (while pressed). */
+  @media (hover: hover) and (pointer: fine) {
+    .pc-card:hover { transform: translateY(-4px); border-color: var(--color-accent); box-shadow: 0 18px 40px -18px rgba(90, 169, 230, 0.35); }
+    .pc-card:hover .pc-frame img { transform: scale(1.03); }
+    .pc-card:hover .pc-go :global(svg) { transform: translateX(3px); }
+  }
+  .pc-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+  }
+  .pc-card:active { transform: translateY(-4px); border-color: var(--color-accent); }
+  @media (prefers-reduced-motion: reduce) {
+    .pc-card, .pc-card:hover, .pc-card:focus-visible, .pc-card:active { transform: none; }
+    .pc-card:hover .pc-frame img { transform: none; }
+  }
+</style>
