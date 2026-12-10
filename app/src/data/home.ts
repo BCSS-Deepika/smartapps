@@ -298,7 +298,7 @@ export const deployOptions: { n: string; title: string; text: string; accent: Ac
   {
     n: 'Option 03',
     title: 'Hybrid',
-    text: 'Inference at the edge with central correlation and reporting. Only metadata, vectors and alert snapshots cross the network — not video.',
+    text: 'Inference at the edge, with central correlation and reporting. What crosses the network, whether metadata, alert snapshots or video, is agreed for each deployment.',
     accent: 'draft',
   },
 ];
