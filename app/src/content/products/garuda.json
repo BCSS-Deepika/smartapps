@@ -219,7 +219,7 @@
     "name": "BluVaani",
     "tag": "The sovereign AI call dispatcher",
     "group": "Field & Citizen",
-    "summary": "Answers and understands citizen calls in all Indian languages, then dispatches each to the right station, unit or product.",
+    "summary": "Answers and understands citizen calls in Indian, regional and international languages, then dispatches each to the right station, unit or product.",
     "go": {
      "label": "Open the BluVaani page →",
      "href": "/products/bluvaani/"
@@ -365,7 +365,7 @@
     }
    ],
    "notes": [
-    "Digital Forensics reports carry the chain of custody and the statutory certificate for digital records, prepared for the responsible officer to verify and sign.",
+    "Digital Forensics reports carry the chain of custody and the statutory certificate for digital records already drafted, ready for the officer’s signature.",
     "Where GARUDA is deployed on the department's own servers, language and AI models run there, so case data is not sent to outside AI services. The hosting model is agreed for each deployment."
    ]
   }

@@ -333,7 +333,7 @@ export const evidence = [
   ['Hashed on capture', 'evidence is hashed at the moment of capture, before upload.'],
   [
     'Chain of custody',
-    'every step from capture to report is logged, and the statutory certificate for digital records is prepared for the responsible officer to verify and sign.',
+    'every step from capture to report is logged, and the statutory certificate for digital records comes drafted and ready for the officer’s signature.',
   ],
   ['Geotag and timestamp', 'location and time watermarked onto field evidence.'],
   [
