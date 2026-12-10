@@ -29,8 +29,17 @@ const ogImage = new URL(image, Astro.site);
     <meta name="theme-color" content="#060606" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/logos/blue-cloud-mark.webp" type="image/webp" />
-    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/outfit-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Motion: hide reveal targets only when motion is allowed and JS runs; show everything after 4s
+         if lib/motion.ts never ran. -->
+    <script is:inline>
+      (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var d = document.documentElement;
+        d.classList.add('motion');
+        setTimeout(function () { if (!window.__motion) d.classList.remove('motion'); }, 4000);
+      })();
+    </script>
   </head>
   <body data-present="false">
     <a href="#main" class="sr-only z-[60] rounded-btn bg-brand px-4 py-2 font-semibold text-brand-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-3">Skip to content</a>
@@ -38,5 +47,9 @@ const ogImage = new URL(image, Astro.site);
     <main id="main"><slot /></main>
     <SiteFooter note={footerNote} />
     <PresentationMode />
+    <script>
+      import { initMotion } from '@/lib/motion';
+      initMotion();
+    </script>
   </body>
 </html>

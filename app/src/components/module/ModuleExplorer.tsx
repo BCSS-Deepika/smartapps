@@ -122,7 +122,7 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
       className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-small font-medium text-ink-2 transition-colors hover:border-ink-3 hover:text-white aria-pressed:border-[var(--accent)] aria-pressed:bg-[color-mix(in_oklab,var(--accent)_16%,transparent)] aria-pressed:text-white"
     >
       {label}
-      <span className="font-mono text-label text-ink-3">{n}</span>
+      <span className="font-mono text-label text-ink-2">{n}</span>
     </button>
   );
 
