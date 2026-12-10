@@ -23,7 +23,7 @@ export const platforms: {
     logo: '/logos/access-genie.webp',
     alt: 'Access Genie',
     logoH: 44,
-    text: 'Operational analytics and real-time alerts from the cameras and sensors you already run.',
+    text: 'One AIoT platform for cameras, sensors and other connected devices: analysis, alerts and dashboards, across industries.',
     accent: 'orange',
   },
   {
@@ -39,7 +39,7 @@ export const platforms: {
     logo: '/logos/edugenie.webp',
     alt: 'EduGenie',
     logoH: 52,
-    text: 'Campus operations, learning, people and finance on one shared record.',
+    text: 'Learning, people, finance and customer operations on one shared record, for education, healthcare, government and enterprise.',
     accent: 'orange',
   },
   {
@@ -78,7 +78,7 @@ export const pillars: { title: string; text: string; accent: Accent }[] = [
   },
   {
     title: 'Understand it',
-    text: 'AI reads language, faces, documents, plates and behaviour — in the languages people actually use — and puts a name to what it found.',
+    text: 'AI reads language, documents, plates and behaviour, in the languages people actually use, and suggests matches, face matches included, as leads for a person to verify.',
     accent: 'invest',
   },
   {
@@ -88,7 +88,7 @@ export const pillars: { title: string; text: string; accent: Accent }[] = [
   },
   {
     title: 'Prove it',
-    text: 'Every search, match, draft and disclosure is logged, hashed and traceable, so the work holds up in court, in audit and in RTI.',
+    text: 'Every search, match, draft and disclosure is logged, hashed and traceable, so the record is there when the work is examined in court, in audit or under RTI.',
     accent: 'field',
   },
 ];
@@ -286,7 +286,7 @@ export const deployOptions: { n: string; title: string; text: string; accent: Ac
   {
     n: 'Option 01',
     title: 'Fully on-premise',
-    text: "Everything runs on servers inside the organisation's premises. Video, records and evidence never leave. Language and AI models run on local GPU servers.",
+    text: "Everything runs on servers inside the organisation's premises. Video, records and evidence stay on those servers, and language and AI models run on local GPU servers.",
     accent: 'field',
   },
   {
@@ -327,12 +327,12 @@ export const evidence = [
   ['Hashed on capture', 'evidence is hashed at the moment of capture, before upload.'],
   [
     'Chain of custody',
-    'every step from capture to report is logged, with statutory certificates produced for digital records.',
+    'every step from capture to report is logged, and the statutory certificate for digital records is prepared for the responsible officer to verify and sign.',
   ],
   ['Geotag and timestamp', 'location and time watermarked onto field evidence.'],
   [
     'Provenance travels with the finding',
-    'source, timestamp and hash stay attached, because an AI assessment is not admissible alone.',
+    'source, timestamp and hash stay attached, because an AI assessment should never stand alone as evidence.',
   ],
   [
     'AI suggests, a human decides',

@@ -341,7 +341,7 @@
    "items": [
     {
      "value": "{modules}",
-     "label": "modules in the explorer below"
+     "label": "Access Genie modules in the explorer below"
     },
     {
      "value": "{core}",
@@ -353,7 +353,7 @@
     },
     {
      "value": "{enterprise}",
-     "label": "enterprise and industry areas, from retail to education"
+     "label": "of those modules are enterprise and industry areas, from retail to education"
     }
    ]
   },
@@ -419,7 +419,7 @@
    "policing": {
     "k": "Division · Policing and public safety",
     "name": "Delivered through GARUDA",
-    "text": "Access Genie’s video AI and operational products reach police forces through GARUDA, Blue Cloud’s Policing Operational Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login. Traffic enforcement runs alongside it.",
+    "text": "Access Genie’s video AI and operational products reach police forces through GARUDA, Blue Cloud’s Policing Operational Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login. Those thirteen are GARUDA’s products, not Access Genie modules, so they are not part of the count above. Traffic enforcement runs alongside it.",
     "links": [
      {
       "label": "Open GARUDA",
@@ -444,7 +444,7 @@
   "explorer": {
    "eyebrow": "Module explorer",
    "title": "Every module, by group.",
-   "lede": "Search the modules or filter by group. Open a module for what it does; each has its own link you can share."
+   "lede": "The {modules} modules are Access Genie’s own: {core} core platform, {hardware} hardware, {policing} policing and {enterprise} enterprise and industry areas. GARUDA’s thirteen policing products are a separate count, on the GARUDA page. Search or filter by group, and open a module for what it does; each has its own link you can share."
   },
   "deploy": {
    "eyebrow": "Deployment and safeguards",
