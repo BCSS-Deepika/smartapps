@@ -36,7 +36,7 @@ const slugOf = (path: string) => path.split('/').filter(Boolean).pop()!;
   </PageHero>
 
   <Section id="demos" tone="alt" title="Interactive demonstrations">
-    <nav aria-label="Platforms" class="mb-10 flex flex-wrap gap-2">
+    <nav aria-label="Platforms" class="mb-10 flex flex-wrap gap-2" data-reveal>
       {groups.map((g) => (
         <a
           href={`#${g.family}`}
@@ -49,7 +49,7 @@ const slugOf = (path: string) => path.split('/').filter(Boolean).pop()!;
 
     {groups.map((g, gi) => (
       <section id={g.family} aria-labelledby={`${g.family}-h`} class={`scroll-mt-28 ${gi ? 'mt-16' : ''}`}>
-        <div class="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4" data-reveal>
           <div>
             <h2 id={`${g.family}-h`} class="text-section">{g.name}</h2>
             <p class="mt-1 text-small text-ink-2">{g.line}</p>
@@ -58,7 +58,7 @@ const slugOf = (path: string) => path.split('/').filter(Boolean).pop()!;
             About {g.name} <Icon name="arrow-right" size={14} />
           </a>
         </div>
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-each>
           {g.demos.map((d) => {
             const p = bySlug(d.slug);
             const s = slugOf(d.path);
@@ -96,7 +96,7 @@ const slugOf = (path: string) => path.split('/').filter(Boolean).pop()!;
       </section>
     ))}
 
-    <p class="mt-12 text-small text-ink-3">
+    <p class="mt-12 text-small text-ink-3" data-reveal>
       Thumbnails are screenshots of each demonstration's opening screen. Names, figures and records in the
       demonstrations are sample data.
     </p>

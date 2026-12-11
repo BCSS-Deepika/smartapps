@@ -25,7 +25,7 @@ const description =
   </PageHero>
 
   <Section id="pattern" tone="alt" title="From signal to action">
-    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-12">
+    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-12" data-reveal-each>
       <div>
         <p class="eyebrow mb-3">The pattern</p>
         <h2 class="text-section">From signal to action.</h2>
@@ -42,7 +42,7 @@ const description =
   </Section>
 
   <Section id="scenarios" title="Connected workflows">
-    <div class="mb-8 max-w-3xl">
+    <div class="mb-8 max-w-3xl" data-reveal-each>
       <h2 class="text-section">Four cases, step by step.</h2>
       <p class="mt-3 text-ink-2">
         Choose a case. Each step names the product that does the work and how mature that connection is.
@@ -55,6 +55,7 @@ const description =
         aria-orientation="vertical"
         class="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible"
         data-tabs
+        data-reveal
       >
         {h.scenarios.map((s, i) => (
           <button
@@ -81,7 +82,7 @@ const description =
             hidden={i !== 0}
             tabindex="0"
           >
-            <ol class="relative space-y-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-line">
+            <ol data-reveal-each class="relative space-y-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-line">
               {s.steps.map((st, k) => (
                 <li class="relative flex gap-4">
                   <span
@@ -115,7 +116,7 @@ const description =
         ))}
       </div>
     </div>
-    <div class="mt-12 rounded-card border border-line bg-bg-alt p-5 md:p-6">
+    <div class="mt-12 rounded-card border border-line bg-bg-alt p-5 md:p-6" data-reveal>
       <h3 class="text-[1.0625rem]">How to read the labels</h3>
       <dl class="mt-4 grid gap-5 md:grid-cols-3">
         <div>

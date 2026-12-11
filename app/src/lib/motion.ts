@@ -5,6 +5,8 @@
  *   data-reveal="scale"         scroll-in scale for mockups (0.9 → 1, fade in)
  *   data-split                  split the text into words and reveal them one by one
  *   data-stagger                reveal the direct children one after another (80–120 ms apart)
+ *   data-reveal-each            reveal each direct child on its own as it scrolls in; children that
+ *                               arrive together follow one another. For long lists and copied HTML.
  *   data-threshold="0.2"          trigger when this share of the element is in view (default 0.08)
  *   data-count="1250"           count from 0 to the value when in view; keeps any prefix/suffix
  *                               in data-prefix / data-suffix, and decimals from the value
@@ -19,6 +21,8 @@ export const prefersReduced = (): boolean =>
   typeof window === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const STAGGER = 90;
+/** Longest wait before an item starts, so long lists never feel slow. */
+const MAX_DELAY = 450;
 
 /** Split an element's text into word spans with a --i index, once. Screen readers get the whole text. */
 export function splitWords(el: HTMLElement): HTMLElement[] {
@@ -42,7 +46,7 @@ export function splitWords(el: HTMLElement): HTMLElement[] {
 
 /** Give each direct child of a container its stagger index. */
 export function stagger(container: HTMLElement, step = STAGGER): void {
-  [...container.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--d', `${i * step}ms`));
+  [...container.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--d', `${Math.min(i * step, MAX_DELAY)}ms`));
 }
 
 /** Count from 0 to the element's data-count, formatted for en-IN, over `ms`. */
@@ -68,7 +72,29 @@ export function counter(el: HTMLElement, ms = 1400): void {
   requestAnimationFrame(step);
 }
 
-/** Watch elements and call `fn` once each enters the viewport. */
+/*
+ * Elements still waiting to reveal. A fast jump (End key, an anchor, a busy main thread) can carry an
+ * element past the viewport between two frames, so the observer never reports it. While anything is
+ * waiting, a scroll check reveals whatever is already above the viewport.
+ */
+const waiting = new Map<HTMLElement, () => void>();
+let frame = 0;
+const sweep = () => {
+  frame = 0;
+  waiting.forEach((done, el) => {
+    if (el.getBoundingClientRect().bottom < 0) done();
+  });
+  if (!waiting.size) removeEventListener('scroll', onScroll);
+};
+const onScroll = () => {
+  if (!frame) frame = requestAnimationFrame(sweep);
+};
+function wait(el: HTMLElement, done: () => void): void {
+  if (!waiting.size) addEventListener('scroll', onScroll, { passive: true });
+  waiting.set(el, done);
+}
+
+/** Watch elements and call `fn` once each enters the viewport (or is scrolled past unseen). */
 export function once(els: Iterable<Element>, fn: (el: HTMLElement) => void, threshold = 0.08, margin = '0px 0px -8% 0px'): void {
   const list = [...els] as HTMLElement[];
   if (!list.length) return;
@@ -79,13 +105,51 @@ export function once(els: Iterable<Element>, fn: (el: HTMLElement) => void, thre
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        fn(e.target as HTMLElement);
+        if (e.isIntersecting) waiting.get(e.target as HTMLElement)?.();
       }),
     { rootMargin: margin, threshold },
   );
-  list.forEach((el) => io.observe(el));
+  list.forEach((el) => {
+    wait(el, () => {
+      waiting.delete(el);
+      io.unobserve(el);
+      fn(el);
+    });
+    io.observe(el);
+  });
+}
+
+/** Reveal each direct child of every [data-reveal-each] under `root` as it enters the viewport. */
+export function revealEach(root: ParentNode = document): void {
+  const kids = [...root.querySelectorAll<HTMLElement>('[data-reveal-each]')]
+    .flatMap((c) => [...c.children] as HTMLElement[])
+    .filter((k) => !k.classList.contains('is-in'));
+  if (!kids.length) return;
+  if (prefersReduced() || !('IntersectionObserver' in window)) {
+    kids.forEach((k) => k.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      const hits = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
+      hits.forEach((e, k) => show(e.target as HTMLElement, Math.min(k * STAGGER, MAX_DELAY)));
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+  const show = (el: HTMLElement, d = 0) => {
+    if (!waiting.delete(el)) return;
+    io.unobserve(el);
+    el.style.setProperty('--d', `${d}ms`);
+    el.classList.add('is-in');
+    // Drop the delay once in, so later hover transitions are not held back.
+    setTimeout(() => el.style.removeProperty('--d'), d + 1200);
+  };
+  kids.forEach((k) => {
+    wait(k, () => show(k));
+    io.observe(k);
+  });
 }
 
 /** Reveal everything marked up under `root`. Idempotent: safe to call again after adding content. */
@@ -102,6 +166,7 @@ export function initMotion(root: ParentNode = document): void {
       groups.set(t, [...(groups.get(t) ?? []), el]);
     });
   groups.forEach((els, t) => once(els, (el) => el.classList.add('is-in'), t));
+  revealEach(root);
   const counts = root.querySelectorAll<HTMLElement>('[data-count]:not([data-counted])');
   if (!prefersReduced()) counts.forEach((el) => (el.textContent = (el.dataset.prefix ?? '') + '0' + (el.dataset.suffix ?? '')));
   once(

@@ -78,10 +78,10 @@ import DemoClip from '@/components/media/DemoClip.astro';
     <div class="wrap gph-in">
       <div class="gph-copy">
         <Breadcrumbs items={crumbs} />
-        <p class="eyebrow gph-tag">{h.tag}</p>
-        <h1 class="gph-h1"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
-        <p class="gph-lede">{h.lede}</p>
-        <div class="gph-act">
+        <p class="eyebrow gph-tag" data-reveal>{h.tag}</p>
+        <h1 class="gph-h1" data-reveal style="--d: 80ms"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
+        <p class="gph-lede" data-reveal style="--d: 160ms">{h.lede}</p>
+        <div class="gph-act" data-reveal style="--d: 240ms">
           {actions.map((a) => (
             <Button href={a.href} variant={a.primary ? 'primary' : 'secondary'} icon={a.href.startsWith('#') ? 'chevron-down' : 'arrow-right'} class={a.primary ? '' : 'gph-btn2'}>
               {a.label}
@@ -103,7 +103,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
   <section data-title={pg.glance.title} class="gp-glance" aria-labelledby="gp-glance-h">
     <div class="wrap">
       <h2 id="gp-glance-h" class="sr-only">{pg.glance.title}</h2>
-      <dl class="gp-facts">
+      <dl class="gp-facts" data-stagger>
         {glance.map((f) => (
           <div>
             <dt class="sr-only">{f.label}</dt>
@@ -117,12 +117,12 @@ import DemoClip from '@/components/media/DemoClip.astro';
   <!-- ========== 3 · How work flows: the four groups as one sequence, tied to the catalogue ========== -->
   <section id="workflow" data-title={pg.flow.eyebrow} class="gp-sec">
     <div class="wrap">
-      <header class="gp-head">
+      <header class="gp-head" data-reveal-each>
         <p class="eyebrow">{pg.flow.eyebrow}</p>
         <h2 class="gp-title">{pg.flow.title}</h2>
         <p class="gp-lede">{pg.flow.lede}</p>
       </header>
-      <ol class="gp-flow">
+      <ol class="gp-flow" data-reveal-each>
         {pg.flow.stages.map((s, i) => {
           const g = groupOf(s.group);
           return (
@@ -146,12 +146,12 @@ import DemoClip from '@/components/media/DemoClip.astro';
   <!-- ========== 4 · How the platform fits together: products on top, platforms underneath ========== -->
   <section id="platforms" data-title={pg.platforms.eyebrow} class="gp-sec gp-alt">
     <div class="wrap">
-      <header class="gp-head">
+      <header class="gp-head" data-reveal-each>
         <p class="eyebrow">{pg.platforms.eyebrow}</p>
         <h2 class="gp-title">{pg.platforms.title}</h2>
         <p class="gp-lede">{pg.platforms.lede}</p>
       </header>
-      <div class="gp-stack">
+      <div class="gp-stack" data-reveal-each>
         <div class="gp-top">
           <p class="gp-tier">{pg.platforms.top}</p>
           <ul>
@@ -183,23 +183,23 @@ import DemoClip from '@/components/media/DemoClip.astro';
   <!-- ========== 5 · Product explorer: the same data, search, filters and anchors ========== -->
   <section id="modules" data-title="Products" class="gp-sec">
     <div class="wrap">
-      <header class="gp-head">
+      <header class="gp-head" data-reveal-each>
         <p class="eyebrow">{pg.explorer.eyebrow}</p>
         <h2 class="gp-title">{pg.explorer.title}</h2>
         <p class="gp-lede">{pg.explorer.lede}</p>
       </header>
-      <ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" />
+      <div data-reveal style="--d: 120ms"><ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" /></div>
     </div>
   </section>
 
   <!-- ========== 6 · Trust and accountability: the shared record with its safeguards beside it ========== -->
   <section id="trust" data-title={pg.trust.eyebrow} class="gp-sec gp-alt">
     <div class="wrap">
-      <header class="gp-head">
+      <header class="gp-head" data-reveal-each>
         <p class="eyebrow">{pg.trust.eyebrow}</p>
         <h2 class="gp-title">{pg.trust.title}</h2>
       </header>
-      <div class="gp-trust">
+      <div class="gp-trust" data-reveal-each>
         <div class="gp-rec">
           <p>{pg.trust.record.text}</p>
           <ul class="gp-chips" aria-label="On the record">
@@ -216,7 +216,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
           ))}
         </ul>
       </div>
-      <ul class="gp-notes">{pg.trust.notes.map((t) => <li>{t}</li>)}</ul>
+      <ul class="gp-notes" data-reveal>{pg.trust.notes.map((t) => <li>{t}</li>)}</ul>
     </div>
   </section>
 
@@ -224,7 +224,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
   {c.cta && (
     <section data-title="Request a demonstration" class="gp-cta dark">
       <div class="wrap">
-        <div class="gp-cta-in">
+        <div class="gp-cta-in" data-reveal-each>
           <div>
             <p class="eyebrow">Request a demonstration</p>
             <h2 class="gp-title">{c.cta.title}</h2>

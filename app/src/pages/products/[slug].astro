@@ -126,17 +126,19 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
       >
         <div>
           <Breadcrumbs items={crumbs} />
-          {h.tag && <p class="eyebrow mt-8 !text-[var(--accent-text)]">{h.tag}</p>}
-          <h1 class="mt-3 text-page">{h.h1}</h1>
+          {h.tag && <p class="eyebrow mt-8 !text-[var(--accent-text)]" data-reveal>{h.tag}</p>}
+          <h1 class="mt-3 text-page" data-reveal style="--d: 80ms">{h.h1}</h1>
           {h.tagline && (
             <p
               class="mt-4 font-display text-[clamp(1.2rem,2.3vw,1.6rem)] font-semibold text-white"
+              data-reveal
+              style="--d: 160ms"
               set:html={h.tagline}
             />
           )}
-          {h.lede && <p class="mt-4 max-w-2xl text-lede text-ink-2" set:html={h.lede} />}
+          {h.lede && <p class="mt-4 max-w-2xl text-lede text-ink-2" data-reveal style="--d: 220ms" set:html={h.lede} />}
           {h.chips.length > 0 && (
-            <ul class="mt-6 flex flex-wrap gap-2">
+            <ul class="mt-6 flex flex-wrap gap-2" data-reveal style="--d: 280ms">
               {h.chips.map((ch) => (
                 <li
                   class={`rounded-chip border px-2.5 py-1 text-label font-medium ${ch.division ? 'border-[color-mix(in_oklab,var(--accent)_45%,transparent)] bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] text-[var(--accent-text)]' : 'border-line bg-surface-2 text-ink-2'}`}
@@ -146,7 +148,7 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
               ))}
             </ul>
           )}
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--d: 340ms">
             {h.actions.map((a) => (
               <Button
                 href={a.href}
@@ -158,7 +160,7 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
             ))}
           </div>
         </div>
-        <div class="hidden justify-center lg:flex">
+        <div class="hidden justify-center lg:flex" data-reveal="scale" style="--d: 200ms">
           {h.art ? (
             <img
               src={h.art}
@@ -181,7 +183,7 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
 
     {h.facts.length > 0 && (
       <div class="border-y border-line bg-surface">
-        <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-6 md:grid-cols-4">
+        <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-6 md:grid-cols-4" data-stagger>
           {h.facts.map((f) => (
             <li>
               <b class="block font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-none text-[var(--accent-text)]">
@@ -197,7 +199,7 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
     {c.sections.map((s, i) =>
       s.kind === 'modules' ? (
         <Section id="modules" tone={tones[i]} rule title="Modules">
-          <header class="mb-8 max-w-3xl md:mb-10">
+          <header class="mb-8 max-w-3xl md:mb-10" data-reveal-each>
             {c.modules.eyebrow && (
               <p class="eyebrow mb-3 !text-[var(--accent-text)]">{c.modules.eyebrow}</p>
             )}
@@ -207,12 +209,14 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
               Click any module to open it. Each module has its own link you can send on its own.
             </p>
           </header>
+          <div data-reveal style="--d: 120ms">
           <ModuleExplorer
             client:load
             modules={c.modules.items}
             groups={c.modules.groups}
             productName={p.name}
           />
+          </div>
         </Section>
       ) : (
         <Section
@@ -222,14 +226,15 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
           title={s.title || undefined}
           class={s.tight ? '!py-[clamp(32px,5vw,64px)]' : ''}
         >
-          <div class="pc" set:html={s.html} />
+          <div class="pc" data-reveal-each set:html={s.html} />
         </Section>
       ),
     )}
 
     {c.demo && (
       <Section tone="base" title={c.demo.title} class="!py-[clamp(32px,5vw,64px)]">
-        <div class={clipFor(c.demo.href) ? 'grid items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10' : ''}>
+        <div class={clipFor(c.demo.href) ? 'grid items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10' : ''} data-reveal-each>
+        <div>
         <a
           href={c.demo.href}
           class:list={['group flex flex-col gap-5 rounded-panel border border-[color-mix(in_oklab,var(--accent)_40%,transparent)] bg-[linear-gradient(135deg,color-mix(in_oklab,var(--accent)_16%,var(--color-surface)),var(--color-surface))] p-6 no-underline transition hover:-translate-y-0.5 hover:shadow-raised md:p-8', !clipFor(c.demo.href) && 'md:flex-row md:items-center']}
@@ -249,6 +254,7 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
             <Icon name="arrow-right" size={18} />
           </span>
         </a>
+        </div>
         <DemoClip href={c.demo.href} name={p.name} />
         </div>
       </Section>
@@ -275,7 +281,7 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
 
     {c.cta && (
       <Section tone="deep" title="Request a demonstration" class="!py-[clamp(32px,5vw,64px)]">
-        <div class="flex flex-col gap-6 rounded-panel border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8">
+        <div class="flex flex-col gap-6 rounded-panel border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8" data-reveal>
           <div class="max-w-2xl">
             <h2 class="text-[clamp(1.25rem,2.4vw,1.6rem)]">{c.cta.title}</h2>
             <p class="mt-2 text-ink-2">{c.cta.text}</p>
