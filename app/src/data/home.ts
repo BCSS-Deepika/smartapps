@@ -515,29 +515,3 @@ export const demos: { path: string; slug: string; title: string; line: string }[
     line: 'Unified Intelligence. 56 Jewellery Stores. 16 Critical KPIs.',
   },
 ];
-
-/**
- * Enquiry options. CHANGED: the live list offered "Access Genie — policing (GARUDA)" and left out
- * eight products. GARUDA is now its own option and every product is listed; existing labels are kept.
- */
-export const enquiryOptions = [
-  "GARUDA – Blue Cloud's Policing Operating Ecosystem",
-  'Access Genie — retail',
-  'Access Genie — another industry',
-  'BluGo',
-  'Blura SAGA',
-  'EduGenie',
-  'SmartCOP',
-  'BluVaani — the sovereign AI call dispatcher',
-  'AI CopWriter',
-  'FIR Automation',
-  'Compliant Memo Generator',
-  'Women Safety Portal',
-  'Drug Offender Portal',
-  'BluFlow',
-  'Digital Forensics',
-  'Trap Case Management',
-  'Grievance Management',
-  'Geo Intelligence',
-  'The whole portfolio',
-];

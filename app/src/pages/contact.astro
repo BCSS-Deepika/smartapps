@@ -1,6 +1,10 @@
 ---
-/* Request a demonstration: the enquiry form (it opens the visitor's email client; nothing is sent from
-   the page) and the direct contacts. Moved from the homepage, whose buttons now link here. */
+/* Request a demonstration: the enquiry form and the direct contacts.
+   The form posts to /api/contact (a Vercel Function, see /api/contact.ts at the repo root), which
+   validates it again, checks Cloudflare Turnstile and stores the enquiry. Errors are listed in a
+   summary that screen readers announce, each field carries its own message, and focus moves to the
+   first field that needs attention. The Turnstile site key is read at build time; without one, the
+   check is missing and the server refuses the enquiry with a clear message. */
 import MainLayout from '@/layouts/MainLayout.astro';
 import PageHero from '@/components/ui/PageHero.astro';
 import Section from '@/components/ui/Section.astro';
@@ -8,6 +12,11 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import * as h from '@/data/home';
+
+/** Keep in step with PLATFORMS in /api/_lib/enquiry.ts. */
+const platforms = ['Access Genie', 'Blura SAGA', 'EduGenie', 'GARUDA', 'Not sure'];
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const email = 'smartapps@bluecloudsoftech.com';
 ---
 
 <MainLayout
@@ -67,83 +76,85 @@ import * as h from '@/data/home';
         id="enqForm"
         novalidate
         class="rounded-panel border border-line bg-surface p-6 shadow-raised md:p-8"
+        aria-labelledby="enqTitle"
       >
-        <h3 class="text-[1.375rem]">Request a demonstration</h3>
+        <h3 id="enqTitle" class="text-[1.375rem]">Request a demonstration</h3>
         <p class="mb-6 mt-1 text-small text-ink-3">
-          This form opens your email client with the details filled in — nothing is transmitted from
-          this page.
+          We reply by email. Every field is required unless it says optional.
         </p>
+
+        <div id="enqSummary" class="summary" tabindex="-1" aria-live="assertive" hidden></div>
+
         <div class="grid gap-4">
-          <label class="field">
-            Which platform?
-            <select id="eProduct">
-              {h.enquiryOptions.map((o) => (
-                <option>{o}</option>
-              ))}
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label for="eName">Your name</label>
+              <input type="text" id="eName" name="name" autocomplete="name" maxlength="120" required aria-describedby="eName-err" />
+              <span class="err" id="eName-err"></span>
+            </div>
+            <div class="field">
+              <label for="eOrg">Organisation</label>
+              <input type="text" id="eOrg" name="organisation" autocomplete="organization" maxlength="160" required aria-describedby="eOrg-err" />
+              <span class="err" id="eOrg-err"></span>
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label for="eMail">Work email</label>
+              <input type="email" id="eMail" name="email" autocomplete="email" maxlength="254" required aria-describedby="eMail-err" />
+              <span class="err" id="eMail-err"></span>
+            </div>
+            <div class="field">
+              <label for="ePhone">Phone <span class="font-normal text-ink-3">optional</span></label>
+              <input type="tel" id="ePhone" name="phone" autocomplete="tel" maxlength="40" aria-describedby="ePhone-err" />
+              <span class="err" id="ePhone-err"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ePlatform">Which platform?</label>
+            <select id="ePlatform" name="platform" required aria-describedby="ePlatform-err">
+              <option value="">Choose a platform</option>
+              {platforms.map((o) => <option value={o}>{o}</option>)}
             </select>
-          </label>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <label class="field">
-              Your name
-              <input
-                type="text"
-                id="eName"
-                autocomplete="name"
-                placeholder="Full name"
-                aria-describedby="errName"
-              />
-              <span class="err" id="errName" aria-live="polite"></span>
-            </label>
-            <label class="field">
-              Organisation
-              <input
-                type="text"
-                id="eOrg"
-                autocomplete="organization"
-                placeholder="Department or company"
-              />
-            </label>
+            <span class="err" id="ePlatform-err"></span>
           </div>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <label class="field">
-              Email
-              <input
-                type="email"
-                id="eMail"
-                autocomplete="email"
-                placeholder="you@organisation.gov"
-                aria-describedby="errMail"
-              />
-              <span class="err" id="errMail" aria-live="polite"></span>
-            </label>
-            <label class="field">
-              <span>
-                Phone <span class="font-normal text-ink-3">optional</span>
-              </span>
-              <input type="tel" id="ePhone" autocomplete="tel" placeholder="+91" />
-            </label>
+          <div class="field">
+            <label for="eMsg">What are you trying to change?</label>
+            <textarea id="eMsg" name="message" rows="4" maxlength="4000" required aria-describedby="eMsg-err"
+              placeholder="e.g. we have 400 cameras across 12 stations and no way to search them"></textarea>
+            <span class="err" id="eMsg-err"></span>
           </div>
-          <label class="field">
-            What are you trying to change?
-            <textarea
-              id="eMsg"
-              rows="3"
-              placeholder="e.g. we have 400 cameras across 12 stations and no way to search them"
-            ></textarea>
-          </label>
+
+          <!-- Honeypot: hidden from people and assistive technology; only bots fill it in. -->
+          <div class="hp" aria-hidden="true">
+            <label for="eWebsite">Website</label>
+            <input type="text" id="eWebsite" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="consent">
+            <input type="checkbox" id="eConsent" name="consent" required aria-describedby="eConsent-err" />
+            <label for="eConsent">
+              I agree that Blue Cloud Softech may contact me about this enquiry and store my details.{' '}<a href="/privacy/">Read our privacy notice.</a>
+            </label>
+            <span class="err" id="eConsent-err"></span>
+          </div>
+
+          <div>
+            {siteKey
+              ? <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-error-callback="enqTurnstileError" data-expired-callback="enqTurnstileExpired"></div>
+              : import.meta.env.DEV && <p class="text-small text-proposed">PUBLIC_TURNSTILE_SITE_KEY is not set, so the spam check is missing.</p>}
+            <span class="err" id="eTurnstile-err" aria-live="polite"></span>
+          </div>
         </div>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <Button type="submit" icon="arrow-right">
-            Open in email
-          </Button>
-          <Button variant="secondary" id="copyEnq">
-            Copy details
-          </Button>
+
+        <div class="mt-6">
+          <Button type="submit" icon="arrow-right" id="enqSend">Send enquiry</Button>
         </div>
-        <p class="mt-3 text-small text-established" id="enqOk" role="status" hidden>
-          Copied — paste it into an email or a message.
-        </p>
       </form>
+      <div id="enqDone" class="rounded-panel border border-line bg-surface p-6 md:p-8" tabindex="-1" hidden>
+        <h3 class="text-[1.375rem]">Thank you. Your enquiry has been sent.</h3>
+        <p class="mt-2 text-ink-2">We will reply by email. If it is urgent, call +91 72590 02609 or write to {email}.</p>
+      </div>
     </div>
   </Section>
 </MainLayout>
@@ -170,16 +181,17 @@ import * as h from '@/data/home';
     color: var(--color-ink);
   }
   .field textarea {
-    min-height: 96px;
+    min-height: 112px;
     resize: vertical;
   }
-  .field :is(input, select, textarea):focus {
-    outline: 2px solid var(--color-brand-soft);
+  .field :is(input, select, textarea):focus-visible,
+  .consent input:focus-visible {
+    outline: 2px solid var(--color-accent);
     outline-offset: 1px;
-    border-color: transparent;
   }
-  .field input[aria-invalid='true'] {
+  :is(.field, .consent) [aria-invalid='true'] {
     border-color: var(--color-proposed);
+    outline-color: var(--color-proposed);
   }
   .field ::placeholder {
     color: var(--color-ink-3);
@@ -193,72 +205,183 @@ import * as h from '@/data/home';
   .err:empty {
     display: none;
   }
+  .consent {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 12px;
+    align-items: start;
+    font-size: var(--text-small);
+    color: var(--color-ink-2);
+  }
+  .consent input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--color-accent);
+  }
+  .consent a { color: var(--color-white); text-decoration: underline; text-underline-offset: 3px; }
+  .consent .err { grid-column: 2; }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .summary {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-proposed);
+    border-radius: 12px;
+    background: rgba(245, 165, 36, 0.08);
+    font-size: var(--text-small);
+    color: var(--color-white);
+  }
+  .summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .summary :global(ul) { margin-top: 6px; padding-left: 18px; list-style: disc; }
+  .summary :global(a) { color: var(--color-white); text-decoration: underline; text-underline-offset: 3px; }
 </style>
 
-<script>
-  /* ---------- Enquiry: same mailto and copy text as the live page ---------- */
-  const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
-  const text = () =>
-    [
-      'Platform of interest: ' + v('eProduct'),
-      'Name: ' + v('eName'),
-      'Organisation: ' + v('eOrg'),
-      'Email: ' + v('eMail'),
-      'Phone: ' + (v('ePhone') || '—'),
-      '',
-      'What we are trying to change:',
-      v('eMsg') || '—',
-    ].join('\n');
-  const err = (field: string, box: string, msg: string) => {
-    document.getElementById(box)!.textContent = msg;
-    document.getElementById(field)!.setAttribute('aria-invalid', msg ? 'true' : 'false');
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script define:vars={{ email }}>
+  /* ---------- Enquiry form: check, send to /api/contact, report ---------- */
+  const form = document.getElementById('enqForm');
+  const summary = document.getElementById('enqSummary');
+  const send = document.getElementById('enqSend');
+  const tsErr = document.getElementById('eTurnstile-err');
+  const fields = {
+    name: ['eName', 'Your name'],
+    organisation: ['eOrg', 'Organisation'],
+    email: ['eMail', 'Work email'],
+    phone: ['ePhone', 'Phone'],
+    platform: ['ePlatform', 'Which platform?'],
+    message: ['eMsg', 'What are you trying to change?'],
+    consent: ['eConsent', 'Agreement'],
   };
-  const validate = () => {
-    let ok = true;
-    if (!v('eName').trim()) {
-      err('eName', 'errName', 'Enter your name first');
-      ok = false;
-    } else err('eName', 'errName', '');
-    const m = v('eMail').trim();
-    if (!m || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) {
-      err('eMail', 'errMail', 'Enter a valid email address');
-      ok = false;
-    } else err('eMail', 'errMail', '');
-    if (!ok) (document.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus();
-    return ok;
+  const el = (id) => document.getElementById(id);
+  const TURNSTILE_MSG =
+    'We could not confirm the spam check. Complete the check above the button again, then send. If it keeps failing, email ' + email + '.';
+
+  window.enqTurnstileError = () => { tsErr.textContent = TURNSTILE_MSG; };
+  window.enqTurnstileExpired = () => { tsErr.textContent = 'The spam check expired. Complete it again, then send.'; };
+
+  const setError = (key, msg) => {
+    const [id] = fields[key];
+    el(id + '-err').textContent = msg || '';
+    if (msg) el(id).setAttribute('aria-invalid', 'true');
+    else el(id).removeAttribute('aria-invalid');
   };
-  document.getElementById('eName')!.addEventListener('input', () => err('eName', 'errName', ''));
-  document.getElementById('eMail')!.addEventListener('input', () => err('eMail', 'errMail', ''));
-  document.getElementById('enqForm')!.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    const subject = 'SmartApps demonstration request — ' + v('eProduct');
-    window.location.href =
-      'mailto:smartapps@bluecloudsoftech.com?subject=' +
-      encodeURIComponent(subject) +
-      '&body=' +
-      encodeURIComponent(text());
-  });
-  document.getElementById('copyEnq')!.addEventListener('click', () => {
-    if (!validate()) return;
-    const ok = document.getElementById('enqOk')!;
-    const done = () => {
-      ok.hidden = false;
-      setTimeout(() => (ok.hidden = true), 3200);
-    };
-    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text()).then(done, () => {});
-    else {
-      const ta = document.createElement('textarea');
-      ta.value = text();
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        done();
-      } catch {
-        /* nothing to do */
-      }
-      ta.remove();
+  const clearAll = () => {
+    Object.keys(fields).forEach((k) => setError(k, ''));
+    tsErr.textContent = '';
+    summary.hidden = true;
+    summary.textContent = '';
+  };
+  const showSummary = (items, text) => {
+    summary.textContent = '';
+    const p = document.createElement('p');
+    p.textContent = text || (items.length === 1 ? 'There is 1 problem with the form:' : 'There are ' + items.length + ' problems with the form:');
+    summary.append(p);
+    if (items.length) {
+      const ul = document.createElement('ul');
+      items.forEach(([key, msg]) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + fields[key][0];
+        a.textContent = fields[key][1] + ': ' + msg;
+        a.addEventListener('click', (e) => { e.preventDefault(); el(fields[key][0]).focus(); });
+        li.append(a);
+        ul.append(li);
+      });
+      summary.append(ul);
     }
+    summary.hidden = false;
+  };
+  const report = (errs) => {
+    const items = Object.keys(fields).filter((k) => errs[k]).map((k) => [k, errs[k]]);
+    items.forEach(([k, m]) => setError(k, m));
+    showSummary(items);
+    if (items.length) el(fields[items[0][0]][0]).focus();
+  };
+
+  const check = (d) => {
+    const e = {};
+    if (!d.name) e.name = 'Enter your name';
+    if (!d.organisation) e.organisation = 'Enter your organisation';
+    if (!d.email) e.email = 'Enter your work email address';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) e.email = 'Enter a valid email address, like name@organisation.gov.in';
+    if (d.phone && !/^[+()\d\s-]*$/.test(d.phone)) e.phone = 'Use digits, spaces, brackets, + and - only';
+    if (!d.platform) e.platform = 'Choose a platform, or \u201cNot sure\u201d';
+    if (!d.message) e.message = 'Tell us what you are trying to change';
+    if (!d.consent) e.consent = 'Tick the box to agree before sending';
+    return e;
+  };
+
+  Object.values(fields).forEach(([id]) => {
+    el(id).addEventListener(id === 'eConsent' || id === 'ePlatform' ? 'change' : 'input', () => {
+      const key = Object.keys(fields).find((k) => fields[k][0] === id);
+      if (el(id).getAttribute('aria-invalid')) setError(key, '');
+    });
+  });
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    clearAll();
+    const v = (id) => el(id).value.trim();
+    const data = {
+      name: v('eName'),
+      organisation: v('eOrg'),
+      email: v('eMail'),
+      phone: v('ePhone'),
+      platform: v('ePlatform'),
+      message: v('eMsg'),
+      consent: el('eConsent').checked,
+      website: el('eWebsite').value,
+      turnstileToken: form.querySelector('[name="cf-turnstile-response"]')?.value || '',
+    };
+    const errs = check(data);
+    if (Object.keys(errs).length) return report(errs);
+    if (!data.turnstileToken) {
+      tsErr.textContent = 'Complete the spam check above the button, then send.';
+      showSummary([], 'Complete the spam check above the button, then send.');
+      summary.focus();
+      return;
+    }
+
+    send.disabled = true;
+    send.setAttribute('aria-busy', 'true');
+    const label = send.firstChild;
+    const was = label.textContent;
+    label.textContent = 'Sending\u2026 ';
+    let res, body;
+    try {
+      res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      body = await res.json().catch(() => ({}));
+    } catch {
+      res = null;
+    }
+    send.disabled = false;
+    send.removeAttribute('aria-busy');
+    label.textContent = was;
+
+    if (res && res.ok) {
+      form.hidden = true;
+      const done = el('enqDone');
+      done.hidden = false;
+      done.focus();
+      return;
+    }
+    if (res && res.status === 422 && body.fields) return report(body.fields);
+    let msg = 'We could not send your enquiry. Please try again, or email ' + email + '.';
+    if (res && res.status === 400 && body.error === 'turnstile') {
+      msg = TURNSTILE_MSG;
+      tsErr.textContent = msg;
+      window.turnstile?.reset();
+    } else if (res && res.status === 429) {
+      msg = 'We have received several enquiries from your connection in the last hour. Please try again later, or email ' + email + '.';
+    }
+    showSummary([], msg);
+    summary.focus();
   });
 </script>

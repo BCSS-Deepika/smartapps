@@ -1,0 +1,64 @@
+---
+/* DRAFT privacy notice for the contact form. It states only what the form and /api/contact actually
+   do. Not for publication until legal review: it carries a banner, is marked noindex and is left out
+   of the sitemap. The retention period and the privacy contact are still to be confirmed. */
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+---
+
+<MainLayout
+  title="Privacy notice (draft) · SmartApps"
+  description="How the SmartApps contact form handles the details you send. Draft, pending legal review."
+  noindex
+>
+  <div class="draft-banner" role="note">DRAFT: requires legal review before publication</div>
+  <PageHero eyebrow="Privacy" title="Privacy notice." crumb="Privacy">
+    How the contact form on this site handles the details you send us.
+  </PageHero>
+
+  <section class="section-y">
+    <div class="wrap prose-notice">
+      <h2>What we collect</h2>
+      <p>When you send an enquiry through the contact form, we collect:</p>
+      <ul>
+        <li>your name</li>
+        <li>your organisation</li>
+        <li>your work email address</li>
+        <li>your phone number, if you give one</li>
+        <li>the platform you are interested in</li>
+        <li>your message</li>
+        <li>the time you agreed to be contacted</li>
+        <li>a one-way hash of your IP address, used only to limit how many enquiries can be sent from one connection in an hour; your IP address itself is not stored</li>
+        <li>your browser’s user agent string</li>
+      </ul>
+      <p>The form uses Cloudflare Turnstile to check that a person, not an automated program, is sending it.</p>
+
+      <h2>Where it is stored</h2>
+      <p>Enquiries are stored in a Vercel Postgres database.</p>
+
+      <h2>How long we keep it</h2>
+      <p>[retention period to be confirmed]</p>
+
+      <h2>Contact</h2>
+      <p>[privacy contact to be confirmed]</p>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .draft-banner {
+    position: relative;
+    z-index: 5;
+    padding: 10px 16px;
+    background: #f5a524;
+    color: #0b0b0b;
+    font-weight: 700;
+    text-align: center;
+  }
+  .prose-notice { max-width: 72ch; }
+  .prose-notice h2 { margin-top: 40px; font-size: 1.5rem; font-weight: 600; color: var(--color-white); }
+  .prose-notice h2:first-child { margin-top: 0; }
+  .prose-notice p, .prose-notice li { margin-top: 12px; color: var(--color-ink-2); }
+  .prose-notice ul { margin-top: 8px; padding-left: 20px; list-style: disc; }
+  .prose-notice li { margin-top: 6px; }
+</style>
