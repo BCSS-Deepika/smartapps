@@ -1,5 +1,5 @@
 /*
- * End-to-end checks for POST /api/contact, against a throwaway in-memory Postgres (PGlite) loaded
+ * End-to-end checks for the two functions, against a throwaway in-memory Postgres (PGlite) loaded
  * with scripts/db/init.sql, and Cloudflare's published Turnstile test secrets:
  *   1x0000000000000000000000000000000AA always passes, 2x0000000000000000000000000000000AA always fails.
  * Run: npm run api:test   (needs network access to challenges.cloudflare.com)
@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
+import * as XLSX from 'xlsx';
 
 const PASS = '1x0000000000000000000000000000000AA';
 const FAIL = '2x0000000000000000000000000000000AA';
@@ -33,6 +34,7 @@ for (const k of ['log', 'error', 'warn', 'info'] as const) {
 }
 
 const { POST } = await import('../../api/contact.js');
+const { GET } = await import('../../api/export.js');
 
 let failures = 0;
 const check = (name: string, ok: boolean, info = '') => {
@@ -106,7 +108,28 @@ const send = (body: unknown, ip = '203.0.113.7') =>
   check('a different address is not affected', (await send(valid, '192.0.2.56')).status === 200);
 }
 
-// 6. Nothing personal in the logs.
+// 6. Export: right password gives the workbook; wrong or missing password gives 401. Never cached.
+{
+  const auth = (u: string, p: string) => ({ authorization: 'Basic ' + Buffer.from(`${u}:${p}`).toString('base64') });
+  const ok = await GET(new Request('http://localhost/api/export.xlsx', { headers: auth('team', 'correct horse battery staple') }));
+  const buf = Buffer.from(await ok.arrayBuffer());
+  const wb = XLSX.read(buf, { type: 'buffer', cellDates: true });
+  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets.Enquiries ?? {});
+  check('export with right password → 200 xlsx', ok.status === 200 && (ok.headers.get('content-type') ?? '').includes('spreadsheetml'), `status ${ok.status}`);
+  check('one sheet named "Enquiries"', wb.SheetNames.length === 1 && wb.SheetNames[0] === 'Enquiries', wb.SheetNames.join(','));
+  check('every stored enquiry exported', rows.length === (await count()), `${rows.length} rows`);
+  check('no hash or user agent in export', !Object.keys(rows[0] ?? {}).some((k) => /ip|agent/i.test(k)), Object.keys(rows[0] ?? {}).join(', '));
+  check('export Cache-Control: no-store', ok.headers.get('cache-control') === 'no-store');
+  const bad = await GET(new Request('http://localhost/api/export.xlsx', { headers: auth('team', 'wrong') }));
+  const badUser = await GET(new Request('http://localhost/api/export.xlsx', { headers: auth('someone', 'correct horse battery staple') }));
+  const none = await GET(new Request('http://localhost/api/export.xlsx'));
+  check('wrong password → 401', bad.status === 401 && !!bad.headers.get('www-authenticate'));
+  check('wrong user → 401', badUser.status === 401);
+  check('no credentials → 401', none.status === 401);
+  check('401 is no-store too', bad.headers.get('cache-control') === 'no-store');
+}
+
+// 7. Nothing personal in the logs.
 {
   const all = logged.join('\n');
   check('logs contain no names, emails, phones or IPs',

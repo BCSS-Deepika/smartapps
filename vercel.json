@@ -5,6 +5,12 @@
   "buildCommand": "cd app && npm run build",
   "outputDirectory": "app/dist",
   "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/api/export.xlsx",
+      "destination": "/api/export"
+    }
+  ],
   "redirects": [
     {
       "source": "/index.html",
