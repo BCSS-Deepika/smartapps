@@ -1,0 +1,38 @@
+[
+  {
+    "q": "What is SMARTAPPS?",
+    "a": "SMARTAPPS is the enterprise AI portfolio of Blue Cloud Softech Solutions. It covers public safety, digital intelligence, education and connected operations through four platforms: Access Genie, Blura SAGA, EduGenie and GARUDA.",
+    "source": "Home page meta description",
+    "approved": false
+  },
+  {
+    "q": "Which platform is right for us?",
+    "a": "Access Genie is for teams running cameras, sensors and connected sites. Blura SAGA is for police, political, brand and reputation teams. EduGenie is for institutions and businesses running their operations. GARUDA is for police forces. Each has its own page, modules and demo.",
+    "source": "data/home.ts platforms[].for; Our platforms section",
+    "approved": false
+  },
+  {
+    "q": "Where does it run, and does our data leave our premises?",
+    "a": "There are three options. Fully on-premise: video, records and evidence stay on servers inside your premises, and language and AI models run on local GPU servers. Private cloud: a dedicated cluster you control. Hybrid: inference at the edge with central correlation and reporting, where what crosses the network is agreed for each deployment.",
+    "source": "data/home.ts deployOptions (Technology page)",
+    "approved": false
+  },
+  {
+    "q": "Can it work with the cameras we already have?",
+    "a": "One reference deployment runs statewide traffic enforcement on existing CCTV across 24 districts. Every engagement starts with a site survey of your cameras, recorders and network.",
+    "source": "data/home.ts proof[7]; engagement[0] Assess",
+    "approved": false
+  },
+  {
+    "q": "How does an engagement work?",
+    "a": "In four stages. Assess: a site survey and a map of the problems, integrations and approvals that matter. Pilot: a scoped deployment on your own feeds and records, measured against what you asked it to change. Deploy: rollout where the pilot proved out, with training and handover. Scale: more modules, sites or verticals on the same platform and identity model.",
+    "source": "data/home.ts engagement",
+    "approved": false
+  },
+  {
+    "q": "Can we see it before we commit?",
+    "a": "Yes. Interactive demonstrations of each platform open in the browser, and every one uses sample data. To see the workflow that matters most to you, request a demonstration.",
+    "source": "Demos page description; closing call to action copy",
+    "approved": false
+  }
+]
