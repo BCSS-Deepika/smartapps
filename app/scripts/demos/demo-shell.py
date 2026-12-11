@@ -3,10 +3,8 @@
 For each demo's index.html:
   1. Removes the old floating "SmartApps portfolio navigation" pill (#sa-back) and its styles.
   2. Removes the remote Google Fonts links; the demos already load the same fonts from /fonts/.
-  3. Remaps colours onto the light-first palette in OKLCH, matching each colour's WCAG luminance so text
-     contrast stays where it was: blues, cyans and purples become sage, navy becomes charcoal, orange
-     becomes terracotta, cool greys become warm ones. Reds, ambers and clear greens are kept,
-     because they mean status.
+  3. (No longer recolours. The light-first remap that used to run here would undo the current
+     palette; colours are now set by demo-recolour.py, which reuses the colour helpers below.)
   4. Adds the shared top bar (/demos/_shell/shell.css) right after <body>: SMARTAPPS, All demos, the
      demo's name, a sample-data label and the product page.
 
@@ -155,7 +153,6 @@ def process(slug):
     t = OLD_NAV.sub('\n', t)
     t = OLD_NAV_TWEAK.sub('', t)
     t = GFONTS.sub('', t)
-    t = recolour(t)
     if SHELL_CSS not in t:
         t = t.replace('</head>', SHELL_CSS + '\n</head>', 1)
     if SHELL_JS not in t:
