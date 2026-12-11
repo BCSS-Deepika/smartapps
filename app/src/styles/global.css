@@ -351,3 +351,32 @@ html.lenis, html.lenis body { height: auto; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* ---------- Module explorer (components/module/ModuleExplorer.tsx) ---------- */
+.mx-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-out);
+}
+.mx-panel[data-open='true'] { grid-template-rows: 1fr; }
+.mx-panel__in {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.3s;
+}
+.mx-panel[data-open='true'] > .mx-panel__in {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease 0.05s, visibility 0s;
+}
+.mx-in { animation: mx-in 0.42s var(--ease-out) var(--mx-d, 0ms) both; }
+@keyframes mx-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-panel, .mx-panel__in, .mx-panel[data-open='true'] > .mx-panel__in { transition: none; }
+  .mx-in { animation: none; }
+}
