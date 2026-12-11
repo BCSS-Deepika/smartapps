@@ -79,6 +79,7 @@ const mail = c.cta
   ? `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(c.cta.subject ?? '')}${c.cta.body ? `&body=${encodeURIComponent(c.cta.body)}` : ''}`
   : '/contact/';
 const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.webp`;
+import DemoClip from '@/components/media/DemoClip.astro';
 ---
 
 <div class="sg" style={accentStyle(c.accent)}>
@@ -265,12 +266,15 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
             <a class="sg-all" href="/#platforms">All SMARTAPPS platforms <Icon name="arrow-right" size={16} /></a>
           </div>
           {c.demo && (
+            <div class="grid content-start gap-4">
+            <DemoClip href={c.demo.href} name={productName} />
             <a class="sg-demo" href={c.demo.href}>
               <span class="sg-demo-k"><Icon name="play" size={16} /> {c.demo.kicker}</span>
               <b>{c.demo.heading}</b>
               <span class="sg-demo-t">{c.demo.text}</span>
               <span class="sg-demo-go">{c.demo.button.replace(/\s*→$/, '')} <Icon name="arrow-right" size={16} /></span>
             </a>
+            </div>
           )}
         </div>
       </div>

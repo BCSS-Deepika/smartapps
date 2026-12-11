@@ -13,6 +13,8 @@ import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import ProductMark from '@/components/product/ProductMark.astro';
 import ModuleExplorer from '@/components/module/ModuleExplorer';
+import DemoClip from '@/components/media/DemoClip.astro';
+import { clipFor } from '@/lib/clips';
 import EduGeniePage from '@/components/edugenie/EduGeniePage.astro';
 import AccessGeniePage from '@/components/access-genie/AccessGeniePage.astro';
 import SagaPage from '@/components/blura-saga/SagaPage.astro';
@@ -227,9 +229,10 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
 
     {c.demo && (
       <Section tone="base" title={c.demo.title} class="!py-[clamp(32px,5vw,64px)]">
+        <div class={clipFor(c.demo.href) ? 'grid items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10' : ''}>
         <a
           href={c.demo.href}
-          class="group flex flex-col gap-5 rounded-panel border border-[color-mix(in_oklab,var(--accent)_40%,transparent)] bg-[linear-gradient(135deg,color-mix(in_oklab,var(--accent)_16%,var(--color-surface)),var(--color-surface))] p-6 no-underline transition hover:-translate-y-0.5 hover:shadow-raised md:flex-row md:items-center md:p-8"
+          class:list={['group flex flex-col gap-5 rounded-panel border border-[color-mix(in_oklab,var(--accent)_40%,transparent)] bg-[linear-gradient(135deg,color-mix(in_oklab,var(--accent)_16%,var(--color-surface)),var(--color-surface))] p-6 no-underline transition hover:-translate-y-0.5 hover:shadow-raised md:p-8', !clipFor(c.demo.href) && 'md:flex-row md:items-center']}
         >
           <span class="grid size-14 flex-none place-items-center rounded-full bg-[var(--accent)] text-brand-ink">
             <Icon name="play" size={22} />
@@ -246,6 +249,8 @@ const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).
             <Icon name="arrow-right" size={18} />
           </span>
         </a>
+        <DemoClip href={c.demo.href} name={p.name} />
+        </div>
       </Section>
     )}
 

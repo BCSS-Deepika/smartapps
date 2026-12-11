@@ -83,6 +83,7 @@ const mail = c.cta
   : '/contact/';
 // Enterprise areas link to their own page where one exists, otherwise to their module below.
 const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.go.href : `#${m.id}`);
+import DemoClip from '@/components/media/DemoClip.astro';
 ---
 
 <div class="ag" style={accentStyle(c.accent)}>
@@ -269,12 +270,15 @@ const areaHref = (m: ModuleItem) => (m.go?.href && !m.go.href.includes('#') ? m.
             </div>
           </div>
           {c.demo && (
+            <div class="grid content-start gap-4">
+            <DemoClip href={c.demo.href} name={productName} />
             <a class="ag-demo" href={c.demo.href}>
               <span class="ag-demo-k"><Icon name="play" size={16} /> {c.demo.kicker}</span>
               <b>{c.demo.heading}</b>
               <span class="ag-demo-t">{c.demo.text}</span>
               <span class="ag-demo-go">{c.demo.button.replace(/\s*→$/, '')} <Icon name="arrow-right" size={16} /></span>
             </a>
+            </div>
           )}
         </div>
       </div>

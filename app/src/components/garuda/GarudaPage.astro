@@ -69,6 +69,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
 const mail = c.cta
   ? `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(c.cta.subject ?? '')}${c.cta.body ? `&body=${encodeURIComponent(c.cta.body)}` : ''}`
   : '/contact/';
+import DemoClip from '@/components/media/DemoClip.astro';
 ---
 
 <div class="gp" style={accentStyle(c.accent)}>
@@ -234,12 +235,15 @@ const mail = c.cta
             </div>
           </div>
           {c.demo && (
+            <div class="grid content-start gap-4">
+            <DemoClip href={c.demo.href} name={productName} />
             <a class="gp-demo" href={c.demo.href}>
               <span class="gp-demo-k"><Icon name="play" size={16} /> {c.demo.kicker}</span>
               <b>{c.demo.heading}</b>
               <span class="gp-demo-t">{c.demo.text}</span>
               <span class="gp-demo-go">{c.demo.button.replace(/\s*→$/, '')} <Icon name="arrow-right" size={16} /></span>
             </a>
+            </div>
           )}
         </div>
       </div>
