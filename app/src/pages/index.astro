@@ -11,7 +11,7 @@ import PlatformCards from '@/components/home/PlatformCards.astro';
 import StatsStrip from '@/components/home/StatsStrip.astro';
 import LogoStrip from '@/components/home/LogoStrip.astro';
 import Faq from '@/components/home/Faq.astro';
-import Button from '@/components/ui/Button.astro';
+import ClosingCta from '@/components/home/ClosingCta.astro';
 import Icon from '@/components/ui/Icon.astro';
 import * as h from '@/data/home';
 ---
@@ -90,22 +90,7 @@ import * as h from '@/data/home';
 
   <Faq />
 
-  <!-- ========== 04 · One next step: request a demonstration ========== -->
-  <section id="cta" data-title="Let’s build what matters" class="dark bg-navy">
-    <div class="wrap py-[clamp(56px,7vw,96px)]" data-reveal>
-      <p class="ed-eyebrow"><span class="ed-num">04</span> Next step</p>
-      <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12">
-      <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight tracking-[-0.02em] lg:flex-none">
-        Let’s build what matters.
-      </h2>
-      <span aria-hidden="true" class="hidden h-14 w-px bg-white/15 lg:block"></span>
-      <p class="max-w-md text-ink-2 lg:flex-1">
-        Tell us the workflow that matters most to you, and we’ll show you how our platforms handle it.
-      </p>
-      <Button href="/contact/" icon="arrow-right" class="self-start lg:self-auto">Request a demonstration</Button>
-      </div>
-    </div>
-  </section>
+  <ClosingCta />
 </MainLayout>
 
 <style>
