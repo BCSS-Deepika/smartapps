@@ -1,0 +1,23 @@
+{
+  "name": "smartapps-api",
+  "private": true,
+  "description": "Vercel Functions in /api (enquiry form and export). The site itself is the Astro app in app/.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "api:serve": "tsx scripts/api/serve.ts",
+    "api:test": "tsx scripts/api/test.ts"
+  },
+  "dependencies": {
+    "postgres": "3.4.11",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.3",
+    "@types/node": "^22.0.0",
+    "tsx": "4.23.15",
+    "typescript": "^5.9.0"
+  }
+}

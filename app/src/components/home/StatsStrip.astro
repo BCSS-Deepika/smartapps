@@ -1,0 +1,82 @@
+---
+/* Reference figures from live deployments. Values live in data/stats.json ({area, value, suffix,
+   label, approved}); the four approved ones repeat figures the site already publishes (data/home.ts
+   `proof`). In production the strip renders only if at least one entry is approved.
+   Each figure counts up from 0 over 1.4s once 30% of it is in view (lib/motion.ts, data-count);
+   under reduced motion, or without JS, the final value is shown. Screen readers get the final value
+   only, never the ticking numbers. */
+import Icon from '@/components/ui/Icon.astro';
+import stats from '@/data/stats.json';
+import { visible } from '@/lib/drafts';
+
+const items = visible(stats);
+const fmt = (n: number) => n.toLocaleString('en-IN');
+---
+
+{items.length > 0 && (
+  <section id="proof" class="st section-y" aria-labelledby="proof-h" data-title="Proof">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Proof</p>
+      <h2 id="proof-h" class="mt-4 text-home font-semibold text-white" data-reveal>Already running in the field.</h2>
+      <dl class="st-grid" data-stagger>
+        {items.map((s) => (
+          <div class="st-item">
+            <dt class="st-area">{s.area}{!s.approved && <span class="st-draft"> · draft</span>}</dt>
+            <dd class="st-value">
+              <span aria-hidden="true" data-count={String(s.value)} data-suffix={s.suffix}>{fmt(s.value)}{s.suffix}</span>
+              <span class="sr-only">{fmt(s.value)}{s.suffix}</span>
+            </dd>
+            <dd class="st-label">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="st-note" data-reveal>
+        Reference deployment figures, not guarantees: what another customer sees depends on their own sites, records and scope.
+        Client names are available under a confidentiality agreement.
+        <a href="/about/#proof">All figures, and before and after <Icon name="arrow-right" size={14} /></a>
+      </p>
+    </div>
+  </section>
+)}
+
+<style>
+  .st { border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); background: #0a0a0a; }
+  .st-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+    margin-top: 40px;
+  }
+  @media (min-width: 1024px) { .st-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
+  .st-item { padding-top: 18px; border-top: 1px solid var(--color-line); }
+  .st-area {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-soft);
+  }
+  .st-draft { color: #f5a524; }
+  .st-value {
+    margin: 12px 0 0;
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-white);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .st-label { margin: 10px 0 0; font-size: var(--text-small); color: var(--color-ink-2); max-width: 26ch; }
+  .st-note { margin-top: 36px; max-width: 62ch; font-size: var(--text-small); color: var(--color-ink-3); }
+  .st-note a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 4px;
+    font-weight: 600;
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

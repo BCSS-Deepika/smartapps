@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ModuleItem, ModuleGroup } from '@/types/product';
 
@@ -18,6 +19,13 @@ const norm = (s: string) => s.toLowerCase();
  * filter chips per group, text search, one module open at a time, the URL hash follows the
  * open module (#m-…), a deep link opens its module with filters reset, and every module has
  * "Copy link to this module". The full text is rendered into the HTML on the server, so search engines and deep links get every module.
+ *
+ * Motion (global.css, .mx-*): a module opens and closes over 300ms (grid rows, as a transform cannot
+ * change the space it takes); a closed module is inert, so it is out of the tab order and the
+ * accessibility tree but still in the HTML. A new filter replays a short fade-and-rise for
+ * every module it shows; while typing a search, only newly matched modules play it, so the list
+ * does not flicker. Under reduced motion
+ * both are instant.
  */
 const strip = (s: string) => s.replace(/<[^>]+>/g, '');
 const matColor = {
@@ -36,6 +44,8 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
   const [copied, setCopied] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  // Ids on screen at the last render: anything not in it has just appeared and plays the enter motion.
+  const seen = useRef<Set<string> | null>(null);
 
   const index = useMemo(
     () =>
@@ -61,6 +71,11 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
   const visible = (m: ModuleItem) =>
     (group === '*' || m.group === group) && (!q || index.get(m.id)!.includes(q));
   const shown = modules.filter(visible);
+  if (!seen.current) seen.current = new Set(shown.map((m) => m.id));
+  const fresh = shown.filter((m) => !seen.current!.has(m.id)).map((m) => m.id);
+  useEffect(() => {
+    seen.current = new Set(shown.map((m) => m.id));
+  });
 
   const fromHash = useCallback(() => {
     const asked = decodeURIComponent(location.hash.slice(1));
@@ -118,11 +133,15 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
       key={key}
       type="button"
       aria-pressed={group === key}
-      onClick={() => setGroup(key)}
+      onClick={() => {
+        // A new filter replays the enter motion for every module it shows.
+        if (key !== group) seen.current = new Set();
+        setGroup(key);
+      }}
       className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-small font-medium text-ink-2 transition-colors hover:border-ink-3 hover:text-white aria-pressed:border-[var(--accent)] aria-pressed:bg-[color-mix(in_oklab,var(--accent)_16%,transparent)] aria-pressed:text-white"
     >
       {label}
-      <span className="font-mono text-label text-ink-3">{n}</span>
+      <span className="font-mono text-label text-ink-2">{n}</span>
     </button>
   );
 
@@ -193,11 +212,13 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
               {items.map((m) => {
                 const open = openId === m.id;
                 const n = m.n || String(modules.indexOf(m) + 1).padStart(2, '0');
+                const enter = fresh.indexOf(m.id);
                 return (
                   <article
                     key={m.id}
                     id={m.id}
-                    className={`scroll-mt-[calc(var(--nav-h)+16px)] rounded-card border bg-surface transition-[border-color,box-shadow] duration-200 ${cols && open ? 'md:col-span-2' : ''} ${open ? 'border-[var(--accent)] shadow-card' : 'border-line hover:border-ink-3/50'} ${flash === m.id ? 'ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-bg' : ''}`}
+                    style={enter >= 0 ? ({ '--mx-d': `${Math.min(enter * 40, 320)}ms` } as React.CSSProperties) : undefined}
+                    className={`${enter >= 0 ? 'mx-in ' : ''}scroll-mt-[calc(var(--nav-h)+16px)] rounded-card border bg-surface transition-[border-color,box-shadow] duration-200 ${cols && open ? 'md:col-span-2' : ''} ${open ? 'border-[var(--accent)] shadow-card' : 'border-line hover:border-ink-3/50'} ${flash === m.id ? 'ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-bg' : ''}`}
                   >
                     <h4 className="font-sans font-normal">
                       <button
@@ -243,9 +264,12 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
                     </h4>
                     <div
                       id={`mb-${m.id.slice(2)}`}
-                      hidden={!open}
-                      className="px-4 pb-5 md:px-5 md:pl-[3.25rem]"
+                      className="mx-panel"
+                      data-open={open}
+                      inert={!open}
                     >
+                    <div className="mx-panel__in">
+                    <div className="px-4 pb-5 md:px-5 md:pl-[3.25rem]">
                       <p
                         className="rich max-w-[78ch] text-[0.9375rem] leading-relaxed text-ink-2"
                         dangerouslySetInnerHTML={{ __html: m.summary }}
@@ -301,6 +325,8 @@ export default function ModuleExplorer({ modules, groups: groupList, productName
                       >
                         {copied === m.id ? 'Link copied' : 'Copy link to this module'}
                       </button>
+                    </div>
+                    </div>
                     </div>
                   </article>
                 );

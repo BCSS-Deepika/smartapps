@@ -4,22 +4,23 @@
    figures), and what to do next (one demonstration request). Sectors, technology and workflows get a
    short introduction each and a link to their own page. */
 import MainLayout from '@/layouts/MainLayout.astro';
-import Button from '@/components/ui/Button.astro';
+import Hero from '@/components/home/Hero.astro';
+import Problem from '@/components/home/Problem.astro';
+import HowItWorks from '@/components/home/HowItWorks.astro';
+import PlatformCards from '@/components/home/PlatformCards.astro';
+import StatsStrip from '@/components/home/StatsStrip.astro';
+import LogoStrip from '@/components/home/LogoStrip.astro';
+import Faq from '@/components/home/Faq.astro';
+import ClosingCta from '@/components/home/ClosingCta.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { logoSize } from '@/lib/logos';
-import { productUrl } from '@/data/products';
 import * as h from '@/data/home';
-
-const logoWidth = (src: string, height: number) => {
-  const [w, hh] = logoSize[src] ?? [height, height];
-  return Math.round((w / hh) * height);
-};
 ---
 
 <MainLayout
   title="SMARTAPPS — Building AI that matters | Blue Cloud Softech Solutions"
   description="SMARTAPPS by Blue Cloud Softech Solutions builds AI that matters: enterprise AI for public safety, digital intelligence, education and connected operations, through Access Genie, Blura SAGA, EduGenie and GARUDA."
   image="/og/home.jpg"
+  overlayHeader
 >
   <script is:inline>
     /* Links to sections the homepage used to carry go to where that content lives now. */
@@ -45,101 +46,23 @@ const logoWidth = (src: string, height: number) => {
     })();
   </script>
 
-  <!-- ========== Hero (deep charcoal): one headline, "SMARTAPPS — Building AI that matters.", left of the AI platform artwork ========== -->
-  <section id="top" data-title="SmartApps" class="hero-ai dark relative flex flex-col overflow-hidden bg-navy-deep text-[#fff]">
-    <img class="hero-ai__img" src="/hero/ai-platform.webp"
-      srcset="/hero/ai-platform-960.webp 960w, /hero/ai-platform.webp 1672w" sizes="(min-width: 1024px) 1672px, 100vw"
-      width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
-    <div class="hero-ai__scrim" aria-hidden="true"></div>
-    <div class="hero-ai__copy wrap relative" data-reveal>
-      <h1 class="font-display font-bold text-[#fff]">
-        <span class="hero-ai__mark">SMART<span class="apps-grad">APPS</span><span class="hero-ai__dash"> —</span></span>{' '}
-        <span class="hero-ai__line">Building AI that <span class="text-orange">matters.</span></span>
-      </h1>
-      <div class="hero-ai__group">
-        <p class="max-w-[30rem] text-[1.0625rem] leading-relaxed text-[#d9d5cc]">
-          Four AI platforms for connected devices, digital intelligence, operations and policing.
-        </p>
-        <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button href="/#platforms" icon="arrow-right" class="w-full sm:w-auto">Find the right platform</Button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ========== Hero: the edge-hub artwork with live copy and a light motion overlay ========== -->
+  <Hero />
+  <Problem />
+  <HowItWorks />
 
-  <!-- ========== 01 · Which platform fits: four cards, each with who it is for, what it does and its own screen ========== -->
-  <section id="platforms" data-title="Our platforms" class="pf-band">
-    <div class="wrap">
-      <div class="ed-head" data-reveal>
-        <div>
-          <p class="ed-eyebrow"><span class="ed-num">01</span> Our platforms</p>
-          <h2 class="ed-title">Four platforms.<br />Each built for one job.</h2>
-        </div>
-        <p class="ed-aside">Start with the one that matches the work you do. Each has its own page, modules and demo.</p>
-      </div>
-      <!-- Four equal cards: one row on wide screens, two on tablets, one on phones. Each has the same
-           order: the logo on a neutral tile, who it is for, what it does, a screen from the product
-           (one crop for all four) and the Explore link. The whole card is one link target. -->
-      <ul class="pf-grid">
-        {h.platforms.map((p) => (
-          <li class="pf-card" data-reveal>
-            <h3 class="pf-tile">
-              <img src={p.logo} alt={p.alt} width={logoWidth(p.logo, 44)} height={44} loading="lazy" decoding="async" />
-            </h3>
-            <p class="pf-for"><span>For</span> {p.for}</p>
-            <p class="pf-text">{p.text}</p>
-            <div class="pf-frame">
-              <img src={`/images/products/${p.slug}-home-640.webp`}
-                srcset={`/images/products/${p.slug}-home-640.webp 640w, /images/products/${p.slug}-home-960.webp 960w`}
-                sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
-                alt="" width="640" height="400" loading="lazy" decoding="async" />
-            </div>
-            <a href={productUrl(p.slug)} class="pf-link">
-              <span class="pf-link__t">Explore<span class="sr-only"> {p.alt}</span></span>
-              <Icon name="arrow-right" size={16} class="pf-link__i" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="pf-note">Screens are illustrative, with sample data.</p>
-    </div>
-  </section>
+  <PlatformCards />
 
-  <!-- ========== 02 · Proof: four reference figures from live deployments, each with its area ========== -->
-  <section id="proof" data-title="Proof" class="paper section-y">
-    <div class="wrap">
-      <div class="ed-head" data-reveal>
-        <div>
-          <p class="ed-eyebrow"><span class="ed-num">02</span> Proof</p>
-          <h2 class="ed-title">Already running in the field.</h2>
-        </div>
-        <p class="ed-aside">Figures from deployments running today. Client names are available under a confidentiality agreement.</p>
-      </div>
-      <dl class="pr-grid" data-reveal>
-        {h.homeProof.map((x) => (
-          <div>
-            <dt class="pr-area">{x.area}</dt>
-            <dd>
-              <b>{x.value}</b>
-              <span>{x.label}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p class="pr-note" data-reveal>
-        Reference deployment figures, not guarantees: what another customer sees depends on their own sites, records and scope.
-        <a href="/about/#proof">All figures, and before and after <Icon name="arrow-right" size={14} /></a>
-      </p>
-    </div>
-  </section>
+  <StatsStrip />
+  <LogoStrip />
 
   <!-- ========== 03 · Go deeper: sectors, technology and workflows, each a short introduction and its own page ========== -->
   <section id="solutions" data-title="Go deeper" class="mo-band section-y">
     <div class="wrap">
       <div class="ed-head" data-reveal>
         <div>
-          <p class="ed-eyebrow"><span class="ed-num">03</span> Go deeper</p>
-          <h2 class="ed-title">Where it fits, and how it works.</h2>
+          <p class="eyebrow">Go deeper</p>
+          <h2 class="mt-4 text-home font-semibold text-white">Where it fits, and how it works.</h2>
         </div>
       </div>
       <div class="mo-grid">
@@ -165,26 +88,13 @@ const logoWidth = (src: string, height: number) => {
     </div>
   </section>
 
-  <!-- ========== 04 · One next step: request a demonstration ========== -->
-  <section id="cta" data-title="Let’s build what matters" class="dark bg-navy">
-    <div class="wrap py-[clamp(56px,7vw,96px)]" data-reveal>
-      <p class="ed-eyebrow"><span class="ed-num">04</span> Next step</p>
-      <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12">
-      <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight tracking-[-0.02em] lg:flex-none">
-        Let’s build what matters.
-      </h2>
-      <span aria-hidden="true" class="hidden h-14 w-px bg-white/15 lg:block"></span>
-      <p class="max-w-md text-ink-2 lg:flex-1">
-        Tell us the workflow that matters most to you, and we’ll show you how our platforms handle it.
-      </p>
-      <Button href="/contact/" icon="arrow-right" class="self-start lg:self-auto">Request a demonstration</Button>
-      </div>
-    </div>
-  </section>
+  <Faq />
+
+  <ClosingCta />
 </MainLayout>
 
 <style>
-  /* ---------- Shared editorial type ---------- */
+  /* ---------- Section head (Go deeper) ---------- */
   .ed-head {
     display: grid;
     gap: 20px 64px;
@@ -194,357 +104,6 @@ const logoWidth = (src: string, height: number) => {
       grid-template-columns: minmax(0, 1.9fr) minmax(0, 0.6fr);
       align-items: end;
     }
-  }
-  .ed-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-ink-2);
-  }
-  .ed-eyebrow::before {
-    content: '';
-    flex: none;
-    width: 30px;
-    height: 2px;
-    background: var(--color-orange);
-  }
-  /* Terracotta deepened on ivory and lightened on charcoal (the token flips), for AA at this size. */
-  .ed-num {
-    color: var(--color-orange-ink);
-  }
-  /* The line that closes a section and leads into the next one. */
-  .ed-next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 16px;
-    margin-top: clamp(40px, 5vw, 56px);
-    padding-top: 20px;
-    border-top: 1px solid var(--color-line);
-    color: var(--color-ink-2);
-    text-decoration: none;
-  }
-  .ed-next b {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    color: var(--color-white);
-    transition: color 0.2s ease, gap 0.2s ease;
-  }
-  .ed-next:hover b,
-  .ed-next:focus-visible b {
-    color: var(--color-orange-ink);
-    gap: 12px;
-  }
-  .ed-next--paper {
-    margin-top: 28px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ed-next b { transition: none; }
-    .ed-next:hover b, .ed-next:focus-visible b { gap: 8px; }
-  }
-  .ed-title {
-    margin-top: 16px;
-    font-size: clamp(2rem, 3.7vw, 3.125rem);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.025em;
-  }
-  .ed-aside {
-    border-left: 1px solid var(--color-line);
-    padding-left: 22px;
-    color: var(--color-ink-2);
-  }
-  .bg-navy .ed-aside {
-    border-color: rgba(255, 255, 255, 0.14);
-  }
-  /* The wordmark's gradient stays within the warm accents: orange into deep orange, no blue. */
-  .apps-grad {
-    background-image: linear-gradient(90deg, var(--color-orange), var(--color-orange-ink));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* ---------- Hero: one headline (the wordmark, then the statement), the description and the two
-     calls to action as one compact group. Wide screens: the copy holds the left of the band over a
-     dark field, and the artwork's bright centre sits to the right, clear of the text and buttons.
-     Phones and tablets: the copy comes first, the artwork follows at its own proportions. ---------- */
-  .hero-ai__copy {
-    padding-block: clamp(40px, 7vw, 64px) clamp(8px, 2vw, 16px);
-  }
-  .hero-ai__mark {
-    display: block;
-    white-space: nowrap;
-    font-size: clamp(2.5rem, 9.5vw, 4.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-  }
-  .hero-ai__dash {
-    font-weight: 300;
-    color: rgba(198, 91, 54, 0.85);
-  }
-  .hero-ai__line {
-    display: block;
-    margin-top: 0.4em;
-    font-size: clamp(1.625rem, 5.6vw, 2.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-  }
-  .hero-ai__group {
-    margin-top: clamp(18px, 2.2vw, 24px);
-  }
-  .hero-ai__img {
-    order: 2;
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: -4%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
-    mask-image: linear-gradient(to bottom, transparent, #000 22%);
-  }
-  .hero-ai__scrim {
-    display: none;
-  }
-  @media (min-width: 1024px) {
-    .hero-ai {
-      justify-content: center;
-      min-height: clamp(540px, calc(100svh - var(--nav-h)), 860px);
-    }
-    .hero-ai__copy {
-      width: 100%;
-      padding-block: 48px;
-    }
-    .hero-ai__copy > * {
-      max-width: min(560px, 44vw);
-    }
-    /* The photo's subject, the desk of connected devices, sits right of centre; its dark left side carries the copy. */
-    .hero-ai__img {
-      position: absolute;
-      inset: 0;
-      height: 100%;
-      margin: 0;
-      object-fit: cover;
-      object-position: 72% 60%;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    /* A dark field behind the copy, fading out before the artwork's centre. */
-    .hero-ai__scrim {
-      display: block;
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(17, 19, 17, 0.98) 0%, rgba(17, 19, 17, 0.94) 30%, rgba(17, 19, 17, 0.6) 46%, rgba(17, 19, 17, 0) 62%),
-        linear-gradient(0deg, rgba(17, 19, 17, 0.5), rgba(17, 19, 17, 0) 30%);
-    }
-  }
-
-  /* ---------- Our platforms: an ivory band close under the hero, and four compact cards with one
-     hierarchy: logo tile, purpose, photograph, Explore. ---------- */
-  .pf-band {
-    padding-block: clamp(40px, 5vw, 64px) var(--section-y);
-    background: var(--color-bg-alt);
-  }
-  .pf-grid {
-    display: grid;
-    gap: 16px;
-    margin-top: clamp(28px, 3.5vw, 44px);
-  }
-  @media (min-width: 640px) {
-    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 1100px) {
-    .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  }
-  .pf-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 18px;
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-    background: var(--color-surface);
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
-  /* The same neutral tile for every logo; the logos keep their own colours. */
-  .pf-tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 68px;
-    padding: 0 16px;
-    border-radius: 10px;
-    background: var(--color-bg);
-  }
-  .pf-tile img {
-    width: auto;
-    height: 44px;
-    max-width: 100%;
-    object-fit: contain;
-  }
-  /* The purpose line takes any spare height, so the photographs line up across a row. */
-  .pf-text {
-    flex: 1;
-    margin-top: 14px;
-    font-size: var(--text-small);
-    line-height: 1.55;
-    color: var(--color-ink-2);
-  }
-  .pf-frame {
-    margin-top: 16px;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 10px;
-    border: 1px solid var(--color-line-soft);
-    background: var(--color-surface-2);
-  }
-  .pf-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-  .pf-card:hover .pf-frame img,
-  .pf-card:focus-within .pf-frame img {
-    transform: scale(1.03);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pf-frame img { transition: none; }
-    .pf-card:hover .pf-frame img, .pf-card:focus-within .pf-frame img { transform: none; }
-  }
-  .pf-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 16px;
-    font-size: var(--text-small);
-    font-weight: 600;
-    color: var(--color-white);
-    text-decoration: none;
-    transition: color 0.2s ease, gap 0.2s ease;
-  }
-  /* The link's hit area covers the whole card. */
-  .pf-link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 14px;
-  }
-  .pf-link__t {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-    transition: background-size 0.2s ease;
-  }
-  .pf-card:hover,
-  .pf-card:focus-within {
-    border-color: rgba(198, 91, 54, 0.55);
-    background: var(--color-surface);
-  }
-  .pf-card:hover .pf-link,
-  .pf-card:focus-within .pf-link {
-    color: var(--color-orange-ink);
-    gap: 11px;
-  }
-  .pf-card:hover .pf-link__t,
-  .pf-card:focus-within .pf-link__t {
-    background-size: 100% 1px;
-  }
-  .pf-link:focus-visible {
-    outline: none;
-  }
-  .pf-link:focus-visible::after {
-    outline: 2px solid var(--color-orange);
-    outline-offset: 3px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pf-card, .pf-link, .pf-link__t { transition: none; }
-    .pf-card:hover .pf-link, .pf-card:focus-within .pf-link { gap: 8px; }
-  }
-
-  /* Who the platform is for: the card's first line, under the logo. */
-  .pf-for {
-    margin-top: 14px;
-    font-size: 0.96875rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--color-white);
-  }
-  .pf-for span {
-    display: block;
-    margin-bottom: 2px;
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-  .pf-note {
-    margin-top: 14px;
-    font-size: var(--text-label);
-    color: var(--color-ink-3);
-  }
-  /* ---------- Proof: four figures, each under the area it comes from ---------- */
-  .pr-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 24px;
-    margin: clamp(28px, 3.5vw, 44px) 0 0;
-    padding: clamp(22px, 3vw, 32px);
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-    background: var(--color-surface);
-  }
-  @media (min-width: 900px) {
-    .pr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
-  .pr-area {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-  .pr-grid dd { margin: 8px 0 0; }
-  .pr-grid b {
-    display: block;
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1;
-    color: var(--color-orange-ink);
-  }
-  .pr-grid dd span {
-    display: block;
-    margin-top: 8px;
-    font-size: var(--text-small);
-    line-height: 1.5;
-    color: var(--color-ink-2);
-  }
-  .pr-note {
-    max-width: 72ch;
-    margin-top: 16px;
-    font-size: var(--text-small);
-    line-height: 1.6;
-    color: var(--color-ink-3);
-  }
-  .pr-note a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 4px;
-    font-weight: 600;
-    color: var(--color-orange-ink);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
   /* ---------- Go deeper: three short cards, two of them links to their own page ---------- */
   .mo-band {
@@ -610,7 +169,7 @@ const logoWidth = (src: string, height: number) => {
   }
   .mo-link:hover,
   .mo-link:focus-visible {
-    border-color: rgba(198, 91, 54, 0.55);
+    border-color: rgba(90, 169, 230, 0.55);
   }
   .mo-link:hover .mo-go,
   .mo-link:focus-visible .mo-go {
@@ -626,32 +185,10 @@ const logoWidth = (src: string, height: number) => {
     .mo-link, .mo-go { transition: none; }
     .mo-link:hover .mo-go { gap: 8px; }
   }
-  /* ---------- Reveal on scroll: only once the script has marked the page, and never with reduced motion ---------- */
-  :global(html.reveal) [data-reveal] {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  :global(html.reveal) [data-reveal].is-in {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pf-link {
-      transition: none;
-    }
-  }
 </style>
 
 <script>
-  /* Sections ease in as they reach the viewport. Without the script, or with reduced motion, they simply show. */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-    document.documentElement.classList.add('reveal');
-    items.forEach((el) => io.observe(el));
-  }
+  /* Smooth scrolling (Lenis) on the homepage only, desktop only; see scripts/home-scroll.ts. */
+  import { startLenis } from '@/scripts/home-scroll';
+  startLenis();
 </script>

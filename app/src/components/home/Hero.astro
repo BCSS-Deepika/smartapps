@@ -1,0 +1,487 @@
+---
+/*
+ * Homepage hero: the SmartApps edge-hub artwork with live HTML copy and a light motion overlay.
+ *
+ * Layers, back to front:
+ *   1. .hero__stage: a box with the artwork's exact proportions (1672 × 941), sized and placed to
+ *      "cover" the hero, anchored at 70% 50% on desktop. The image fills it, so the SVG overlay
+ *      (same viewBox) lines up with the artwork at every size without reading layout.
+ *   2. .hero__fx: hub glow (breathing), connection lines (draw in, then light flows device → hub,
+ *      with a dot riding each line) and LED glints over the devices (6px float).
+ *   3. .hero__scrim: ink on the left, fading out by 55%, under the copy (desktop only).
+ *   4. .hero__copy: eyebrow, H1 (split into words server-side), lede, two CTAs.
+ *   5. .hero__cue: scroll cue.
+ * Below 1024px the copy sits on a solid ink band and the artwork follows as a full-width block.
+ *
+ * Reduced motion: no entrance, float, dash flow, dots, parallax or breathing; final states only,
+ * lines static. JS (pointer parallax + scroll fade) is a few hundred bytes and bails out under
+ * reduced motion.
+ *
+ * NEXT PHASE: layers needed from the designer (transparent PNG or WebP at 2x, on the same 1672 × 941
+ * canvas so they register with this viewBox):
+ *   - hub (glass cube + base), separately: the glow;
+ *   - each panel: left chart, small bar chart, workflow, top-right donut, map;
+ *   - each device: CCTV camera, environmental sensor, RFID reader, industrial gateway, GPS tracker;
+ *   - each connection line, without the glow baked in.
+ * When supplied, replace the single background image with stacked layers inside .hero__stage, give
+ * panels and devices their own parallax depth (panels 6–10px, devices 2–4px), and drop the LED glints.
+ */
+import { Picture } from 'astro:assets';
+import art from '@/assets/hero/smartapps-hub-source.png';
+
+const h1 = 'One intelligence layer for every connected system.';
+const words = h1.split(' ');
+
+/* Connection paths in artwork coordinates, traced over the painted lines (measured on a grid), each drawn from the device to the hub (the top link runs
+   hub → workflow panel), so the dash and the dot travel towards the hub. */
+const lines = [
+  { d: 'M1130 292 C1130 272 1128 256 1129 242', c: 'o', dur: 2.6 },
+  { d: 'M662 612 C690 590 720 562 761 561 C840 556 920 540 972 508', c: 'o', dur: 3.4 },
+  { d: 'M810 652 C820 630 835 616 855 612 C900 600 960 580 1015 540', c: 'b', dur: 3.0 },
+  { d: 'M807 807 C860 790 890 740 905 690 C925 630 980 600 1032 594 C1048 590 1055 570 1058 552', c: 'o', dur: 3.8 },
+  { d: 'M1260 695 C1262 650 1250 625 1225 612 C1180 590 1135 575 1122 550', c: 'b', dur: 3.2 },
+  { d: 'M1535 680 C1525 650 1505 625 1482 614 C1440 596 1385 588 1339 584 C1270 578 1200 560 1180 532', c: 'o', dur: 4.2 },
+];
+/* LED glints over the devices (artwork coordinates). */
+const glints = [
+  [536, 652], [826, 713], [1057, 797], [1373, 772], [1517, 716],
+];
+---
+
+<section id="top" class="hero" aria-labelledby="hero-h" data-title="SmartApps" data-hero>
+  <div class="hero__media" data-hero-media>
+    <div class="hero__stage" data-hero-stage>
+      <Picture
+        src={art}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[768, 1280, 2560]}
+        sizes="(min-width: 1024px) 75vw, 100vw"
+        width={1672}
+        height={941}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="hero__img"
+      />
+      <div class="hero__fx" aria-hidden="true" data-hero-fx>
+        <div class="hero__glow"></div>
+        <svg class="hero__lines" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" focusable="false">
+          {lines.map((l, i) => (
+            <g class={`hl hl--${l.c}`} style={`--i:${i}`}>
+              <path id={`hl-${i}`} class="hl__base" d={l.d} pathLength="1" />
+              <path class="hl__flow" d={l.d} pathLength="1" style={`--dur:${l.dur}s`} />
+              <circle class="hl__dot" r="4">
+                <animateMotion dur={`${l.dur}s`} begin={`${1.4 + i * 0.15}s`} repeatCount="indefinite" rotate="auto">
+                  <mpath href={`#hl-${i}`} />
+                </animateMotion>
+              </circle>
+            </g>
+          ))}
+        </svg>
+        <div class="hero__float">
+          {glints.map(([x, y]) => <span style={`left:${(x / 1672) * 100}%;top:${(y / 941) * 100}%`}></span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="hero__copy wrap" data-hero-copy>
+    <p class="hero__eyebrow">SMARTAPPS BY BLUE CLOUD SOFTECH</p>
+    <h1 id="hero-h" class="hero__h1">
+      {words.map((w, i) => <><span class="hero__w" style={`--w:${i}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</>)}
+    </h1>
+    <p class="hero__lede">
+      Access Genie, Blura SAGA, EduGenie and GARUDA: four platforms that turn cameras, sensors, records
+      and field data into decisions your teams can act on.
+    </p>
+    <div class="hero__ctas">
+      <a class="hero__btn hero__btn--pri" href="/contact/">Request a demonstration</a>
+      <a class="hero__btn hero__btn--sec" href="#platforms">Explore the platforms</a>
+    </div>
+  </div>
+
+  <div class="hero__cue" aria-hidden="true"><span></span></div>
+</section>
+
+<style>
+  .hero {
+    --ink: var(--color-base, #060606);
+    --text: var(--color-text, #f5f5f4);
+    --muted: var(--color-muted, #a5a09b);
+    --cta: var(--color-cta, #f15b26);
+    --cta-hover: var(--color-cta-hover, #ff7a45);
+    --blue: var(--color-accent, #5aa9e6);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --sw: 2.5;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--text);
+  }
+
+  /* ---------- Artwork ---------- */
+  .hero__media {
+    position: relative;
+  }
+  .hero__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1672 / 941;
+    transform-origin: 70% 50%;
+  }
+  .hero__stage :global(.hero__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 60%;
+  }
+  .hero__fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .hl--o { --c: var(--cta); }
+  .hl--b { --c: var(--blue); }
+  .hl path {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: var(--sw);
+    stroke-linecap: round;
+  }
+  .hl__base {
+    opacity: 0.85;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .hl__flow {
+    opacity: 0;
+    stroke-width: calc(var(--sw) * 1.6);
+    stroke-dasharray: 0.06 0.94;
+    filter: drop-shadow(0 0 6px var(--c));
+  }
+  .hl__dot {
+    fill: #fff;
+    opacity: 0;
+    filter: drop-shadow(0 0 5px var(--c));
+  }
+  .hero__glow {
+    position: absolute;
+    left: 65.5%;
+    top: 39.3%;
+    width: 34%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(241, 91, 38, 0.45) 0%, rgba(241, 91, 38, 0.16) 38%, transparent 68%);
+    mix-blend-mode: screen;
+    opacity: 0.7;
+  }
+  .hero__float {
+    position: absolute;
+    inset: 0;
+  }
+  .hero__float span {
+    position: absolute;
+    width: 1.1%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(140, 200, 255, 0.75), transparent 70%);
+    mix-blend-mode: screen;
+  }
+
+  /* ---------- Copy (mobile first: a solid ink band above the artwork) ---------- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 92svh;
+  }
+  .hero__copy {
+    order: -1;
+    position: relative;
+    z-index: 2;
+    padding-block: calc(var(--nav-h) + clamp(28px, 7vw, 56px)) 28px;
+  }
+  .hero__media {
+    margin-top: auto;
+  }
+  .hero__media::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 28%;
+    z-index: 1;
+    background: linear-gradient(var(--ink), transparent);
+  }
+  .hero__scrim,
+  .hero__cue {
+    display: none;
+  }
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+  }
+  .hero__eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: var(--cta);
+  }
+  .hero__h1 {
+    margin-top: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .hero__w {
+    display: inline-block;
+  }
+  .hero__lede {
+    margin-top: 20px;
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.6;
+    color: #d6d3cf;
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .hero__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  /* Dark text on the orange: white on #F15B26 is only 3.2:1. */
+  .hero__btn--pri {
+    background: var(--cta);
+    color: #0b0b0b;
+  }
+  .hero__btn--pri:hover {
+    background: var(--cta-hover);
+  }
+  .hero__btn--pri:active {
+    background: var(--color-cta-pressed, #c4441a);
+  }
+  .hero__btn--sec {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: var(--text);
+    background: rgba(6, 6, 6, 0.35);
+  }
+  .hero__btn--sec:hover {
+    border-color: var(--blue);
+  }
+  .hero__btn:hover {
+    transform: translateY(-1px);
+  }
+  @media (max-width: 559px) {
+    .hero__btn {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .hero {
+      --sw: 4;
+    }
+  }
+
+  /* ---------- Desktop: the artwork covers the hero, the copy holds the left ---------- */
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: 100svh;
+      justify-content: center;
+      background: radial-gradient(70% 80% at 72% 50%, #0b1628 0%, #08101c 45%, var(--ink) 80%);
+    }
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      container-type: size;
+    }
+    .hero__media::before {
+      display: none;
+    }
+    /* The artwork covers the hero where it can. Where covering would push its left-hand panels and
+       devices (from 30% of its width) under the copy, it shrinks so everything from 30% to 98% fits
+       between the copy column and the right edge, anchored right and centred, with its edges
+       feathered into the background. Pure CSS (container units), so no layout reads. */
+    .hero__stage {
+      --cover: max(100cqw, 177.68cqh);
+      --copy-r: calc(max(var(--gutter), (100cqw - 1280px) / 2 + var(--gutter)) + 34rem + 24px);
+      --w: min(var(--cover), calc((100cqw - var(--copy-r)) / 0.68));
+      position: absolute;
+      width: var(--w);
+      left: calc(100cqw - var(--w) * 0.985);
+      top: calc((100cqh - var(--w) / 1.7768) * 0.55);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 18%), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+      mask-composite: intersect;
+    }
+    .hero__scrim {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(6, 6, 6, 0.92) 0%, rgba(6, 6, 6, 0.78) 30%, rgba(6, 6, 6, 0) 55%),
+        linear-gradient(0deg, rgba(6, 6, 6, 0.6), rgba(6, 6, 6, 0) 22%);
+    }
+    .hero__copy {
+      order: 0;
+      padding-block: calc(var(--nav-h) + 64px) 96px;
+    }
+    .hero__copy > * {
+      max-width: 34rem;
+    }
+    .hero__h1 {
+      max-width: 40rem;
+    }
+    .hero__cue {
+      display: block;
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      z-index: 2;
+      width: 2px;
+      height: 44px;
+      overflow: hidden;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .hero__cue span {
+      display: block;
+      width: 100%;
+      height: 45%;
+      background: var(--text);
+      animation: hero-cue 1.8s var(--ease) infinite;
+    }
+  }
+
+  /* ---------- Motion (only when the user has not asked for less) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__stage :global(.hero__img),
+    .hero__scrim {
+      animation: hero-in 1.2s var(--ease) both;
+    }
+    .hero__eyebrow { animation: hero-rise 0.7s var(--ease) 0.25s both; }
+    .hero__w { animation: hero-rise 0.75s var(--ease) calc(0.4s + var(--w) * 80ms) both; }
+    .hero__lede { animation: hero-rise 0.7s var(--ease) 0.95s both; }
+    .hero__ctas { animation: hero-rise 0.7s var(--ease) 1.1s both; }
+    .hl__base { animation: hero-draw 1.2s var(--ease) calc(0.9s + var(--i) * 0.08s) both; }
+    .hl__flow { animation: hero-flow var(--dur) linear calc(2.1s + var(--i) * 0.15s) infinite; }
+    .hl__dot { animation: hero-fade 0.4s ease calc(1.4s + var(--i) * 0.15s) both; }
+    .hero__glow { animation: hero-breathe 4s ease-in-out infinite; }
+    .hero__float { animation: hero-float 7s ease-in-out infinite; }
+    .hero__fx,
+    .hero__copy {
+      will-change: transform, opacity;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl__dot,
+    .hero__cue {
+      display: none !important;
+    }
+  }
+
+  @keyframes hero-in {
+    from { opacity: 0; transform: scale(1.03); }
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+  @keyframes hero-fade {
+    to { opacity: 1; }
+  }
+  @keyframes hero-draw {
+    from { stroke-dashoffset: 1; }
+  }
+  @keyframes hero-flow {
+    0% { stroke-dashoffset: 1; opacity: 0; }
+    10% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { stroke-dashoffset: 0.06; opacity: 0; }
+  }
+  @keyframes hero-breathe {
+    0%, 100% { transform: scale(0.96); opacity: 0.55; }
+    50% { transform: scale(1.04); opacity: 0.85; }
+  }
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes hero-cue {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(230%); }
+  }
+</style>
+
+<script>
+  /* Pointer parallax (desktop, fine pointer) and the scroll-out. Transforms and opacity only; sizes
+     are read once and on resize, never inside the animation loop. */
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && !still.matches) {
+    const fx = hero.querySelector<HTMLElement>('[data-hero-fx]')!;
+    const stage = hero.querySelector<HTMLElement>('[data-hero-stage]')!;
+    const copy = hero.querySelector<HTMLElement>('[data-hero-copy]')!;
+    const desk = matchMedia('(min-width: 1024px)');
+    let H = hero.offsetHeight, W = innerWidth, VH = innerHeight;
+    let tx = 0, ty = 0, x = 0, y = 0, sy = scrollY, raf = 0, on = true;
+    const tick = () => {
+      raf = 0;
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      fx.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+      if (desk.matches) {
+        const p = Math.min(Math.max(sy / (H * 0.6), 0), 1);
+        stage.style.transform = `scale(${1 + 0.06 * Math.min(sy / H, 1)})`;
+        copy.style.opacity = String(1 - p);
+      }
+      if (Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05) go();
+    };
+    const go = () => { if (!raf && on) raf = requestAnimationFrame(tick); };
+    if (matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', (e) => {
+        tx = -((e.clientX / W) - 0.5) * 20; ty = -((e.clientY / VH) - 0.5) * 20; go();
+      });
+      hero.addEventListener('pointerleave', () => { tx = ty = 0; go(); });
+    }
+    addEventListener('scroll', () => { sy = scrollY; go(); }, { passive: true });
+    addEventListener('resize', () => { H = hero.offsetHeight; W = innerWidth; VH = innerHeight; go(); });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) go(); }).observe(hero);
+  }
+</script>

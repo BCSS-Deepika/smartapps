@@ -1,0 +1,113 @@
+---
+/* Frequently asked questions, from data/faq.json ({q, a, source, approved}). Every answer restates
+   copy the site already carries (see `source`); none is approved yet, so in production the section
+   does not render until they are (lib/drafts.ts).
+   Accordion: each question is a button with aria-expanded / aria-controls; several answers can be
+   open at once. Up and Down arrows move between questions, Home and End jump to the first and last.
+   Answers open over 300ms by animating grid rows (0fr to 1fr): the one place on the page that animates
+   a layout property, because a transform cannot change the space an answer takes. Under reduced
+   motion they open instantly. Without JavaScript every answer is shown. */
+import faq from '@/data/faq.json';
+import { visible } from '@/lib/drafts';
+
+const items = visible(faq);
+---
+
+{items.length > 0 && (
+  <section id="faq" class="faq section-y" aria-labelledby="faq-h" data-title="FAQ">
+    <div class="wrap faq-layout">
+      <div>
+        <p class="eyebrow" data-reveal>FAQ</p>
+        <h2 id="faq-h" class="mt-4 text-home font-semibold text-white" data-reveal>Questions we are often asked.</h2>
+      </div>
+      <div class="faq-list" data-faq>
+        {items.map((f, i) => (
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-q" id={`faq-q-${i}`} aria-expanded="false" aria-controls={`faq-a-${i}`}>
+                <span>{f.q}{!f.approved && <span class="faq-draft"> · Needs approval</span>}</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} data-open="false">
+              <div><p>{f.a}</p></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <noscript><style>.faq-a { grid-template-rows: 1fr !important; } .faq-a > div { visibility: visible !important; }</style></noscript>
+  </section>
+)}
+
+<style>
+  .faq-layout { display: grid; gap: 32px; }
+  @media (min-width: 1024px) { .faq-layout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; } }
+  .faq-list { border-top: 1px solid var(--color-line); }
+  .faq-item { border-bottom: 1px solid var(--color-line); }
+  .faq-q {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 64px;
+    padding: 18px 4px;
+    text-align: left;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-white);
+    cursor: pointer;
+  }
+  .faq-q:hover { color: var(--color-accent-soft); }
+  .faq-q:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+  .faq-draft { font-size: var(--text-small); font-weight: 400; color: #f5a524; }
+  /* A plus that turns into a minus. */
+  .faq-icon { position: relative; flex: none; width: 16px; height: 16px; }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-accent);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .faq-icon::after { transform: rotate(90deg); }
+  .faq-q[aria-expanded='true'] .faq-icon::after { transform: rotate(0deg); }
+  .faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s var(--ease-out);
+  }
+  .faq-a > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear 0.3s; }
+  .faq-a[data-open='true'] { grid-template-rows: 1fr; }
+  .faq-a[data-open='true'] > div { visibility: visible; transition-delay: 0s; }
+  .faq-a p { padding: 0 40px 22px 4px; max-width: 64ch; color: var(--color-ink-2); }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-a, .faq-a > div, .faq-icon::before, .faq-icon::after { transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach((list) => {
+    const qs = [...list.querySelectorAll<HTMLButtonElement>('.faq-q')];
+    qs.forEach((q, i) => {
+      const a = document.getElementById(q.getAttribute('aria-controls')!)!;
+      q.addEventListener('click', () => {
+        const open = q.getAttribute('aria-expanded') !== 'true';
+        q.setAttribute('aria-expanded', String(open));
+        a.dataset.open = String(open);
+      });
+      q.addEventListener('keydown', (e) => {
+        const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: qs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        qs[(to + qs.length) % qs.length].focus();
+      });
+    });
+  });
+</script>

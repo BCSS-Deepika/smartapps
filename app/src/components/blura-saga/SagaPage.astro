@@ -79,6 +79,7 @@ const mail = c.cta
   ? `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(c.cta.subject ?? '')}${c.cta.body ? `&body=${encodeURIComponent(c.cta.body)}` : ''}`
   : '/contact/';
 const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.webp`;
+import DemoClip from '@/components/media/DemoClip.astro';
 ---
 
 <div class="sg" style={accentStyle(c.accent)}>
@@ -91,31 +92,31 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
     <div class="sgh-scrim" aria-hidden="true"></div>
     <div class="wrap sgh-copy">
       <Breadcrumbs items={crumbs} />
-      {h.logo && <span class="sgh-logo"><img src={h.logo} alt="" width="400" height="150" /></span>}
-      <p class="eyebrow mt-5">{h.tag}</p>
-      <h1 class="sgh-h1"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
-      <p class="sgh-lede">{h.lede}</p>
-      <div class="sgh-act">
+      {h.logo && <span class="sgh-logo" data-reveal><img src={h.logo} alt="" width="400" height="150" /></span>}
+      <p class="eyebrow mt-5" data-reveal style="--d: 60ms">{h.tag}</p>
+      <h1 class="sgh-h1" data-reveal style="--d: 120ms"><span class="sr-only">{productName}: </span>{h.tagline}</h1>
+      <p class="sgh-lede" data-reveal style="--d: 200ms">{h.lede}</p>
+      <div class="sgh-act" data-reveal style="--d: 280ms">
         {h.actions.map((a) => (
           <Button href={a.href} variant={a.primary ? 'primary' : 'secondary'} icon={a.href.startsWith('#') ? 'chevron-down' : 'arrow-right'} class={a.primary ? '' : 'sgh-btn2'}>
             {a.label}
           </Button>
         ))}
       </div>
-      <a class="sgh-site" href="https://blurasaga.com/" rel="noopener">More detail on blurasaga.com <Icon name="arrow-up-right" size={15} /></a>
+      <a data-reveal style="--d: 340ms" class="sgh-site" href="https://blurasaga.com/" rel="noopener">More detail on blurasaga.com <Icon name="arrow-up-right" size={15} /></a>
     </div>
   </section>
 
   <!-- ========== 2 · Four workspaces, the shared engine, and the boundaries around both ========== -->
   <section id="workspaces" data-title={ws.eyebrow} class="sg-sec">
     <div class="wrap">
-      <header class="sg-head">
+      <header class="sg-head" data-reveal-each>
         <p class="eyebrow">{ws.eyebrow}</p>
         <h2 class="sg-title">{ws.title}</h2>
         <p class="sg-lede">{ws.lede}</p>
       </header>
 
-      <ol class="sg-ws">
+      <ol class="sg-ws" data-reveal-each>
         {ws.items.map((w, i) => (
           <li class="sg-w" aria-labelledby={`sg-w-${w.key}`}>
             <figure class="sg-w-fig">
@@ -144,7 +145,7 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
         ))}
       </ol>
 
-      <div class="sg-engine dark" aria-labelledby="sg-engine-h">
+      <div data-reveal class="sg-engine dark" aria-labelledby="sg-engine-h">
         <div class="sg-engine-top">
           <div>
             <p class="eyebrow">{ws.engine.eyebrow}</p>
@@ -166,7 +167,7 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
         </ul>
       </div>
 
-      <div class="sg-trust">
+      <div class="sg-trust" data-reveal-each>
         <div>
           <h3><Icon name="search" size={18} class="sg-trust-i" /> {ws.sources.title}</h3>
           <ul>{ws.sources.items.map((t) => <li>{t}</li>)}</ul>
@@ -176,19 +177,19 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
           <ul>{ws.review.items.map((t) => <li>{t}</li>)}</ul>
         </div>
       </div>
-      <p class="sg-concept">{ws.concept}</p>
+      <p class="sg-concept" data-reveal>{ws.concept}</p>
     </div>
   </section>
 
   <!-- ========== 3 · Why SAGA: the problem, briefly ========== -->
   <section data-title={pg.why.eyebrow} class="sg-sec sg-alt">
     <div class="wrap">
-      <header class="sg-head">
+      <header class="sg-head" data-reveal-each>
         <p class="eyebrow">{pg.why.eyebrow}</p>
         <h2 class="sg-title">{pg.why.title}</h2>
         <p class="sg-lede">{pg.why.lede}</p>
       </header>
-      <ul class="sg-why">
+      <ul class="sg-why" data-reveal-each>
         {pg.why.items.map((x, i) => (
           <li>
             <span class="sg-why-n">{String(i + 1).padStart(2, '0')}</span>
@@ -203,36 +204,36 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
   <!-- ========== 4 · Module explorer: the same data, search, filters and #m-… anchors ========== -->
   <section id="modules" data-title="Modules" class="sg-sec">
     <div class="wrap">
-      <header class="sg-head">
+      <header class="sg-head" data-reveal-each>
         <p class="eyebrow">{pg.explorer.eyebrow}</p>
         <h2 class="sg-title">{mods.title}</h2>
         <p class="sg-lede">{pg.explorer.lede}</p>
       </header>
-      <ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" />
+      <div data-reveal style="--d: 120ms"><ModuleExplorer client:visible modules={mods.items} groups={mods.groups} productName={productName} layout="columns" /></div>
     </div>
   </section>
 
   <!-- ========== 5 · Collection depth ========== -->
   <section id="collection" data-title={pg.collection.eyebrow} class="sg-sec sg-alt">
     <div class="wrap">
-      <header class="sg-head">
+      <header class="sg-head" data-reveal-each>
         <p class="eyebrow">{pg.collection.eyebrow}</p>
         <h2 class="sg-title">{pg.collection.title}</h2>
         <p class="sg-lede">{pg.collection.lede}</p>
       </header>
-      <div class="pc" set:html={pg.collection.html} />
+      <div class="pc" data-reveal-each set:html={pg.collection.html} />
     </div>
   </section>
 
   <!-- ========== 6 · Technical details: each key point visible, the detail on demand ========== -->
   <section id="technical" data-title={pg.tech.eyebrow} class="sg-sec">
     <div class="wrap">
-      <header class="sg-head">
+      <header class="sg-head" data-reveal-each>
         <p class="eyebrow">{pg.tech.eyebrow}</p>
         <h2 class="sg-title">{pg.tech.title}</h2>
         <p class="sg-lede">{pg.tech.lede}</p>
       </header>
-      <div class="sg-tech">
+      <div class="sg-tech" data-reveal-each>
         {pg.tech.items.map((t) => (
           <details id={t.id} class="sg-t">
             <summary>
@@ -252,7 +253,7 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
   {c.cta && (
     <section data-title="Request a demonstration" class="sg-cta dark">
       <div class="wrap">
-        <div class="sg-cta-in">
+        <div class="sg-cta-in" data-reveal-each>
           <div>
             <p class="eyebrow">Request a demonstration</p>
             <h2 class="sg-title">{c.cta.title}</h2>
@@ -265,12 +266,15 @@ const img = (k: string, w: number) => `/images/products/blura-saga-${k}-${w}.web
             <a class="sg-all" href="/#platforms">All SMARTAPPS platforms <Icon name="arrow-right" size={16} /></a>
           </div>
           {c.demo && (
+            <div class="grid content-start gap-4">
+            <DemoClip href={c.demo.href} name={productName} />
             <a class="sg-demo" href={c.demo.href}>
               <span class="sg-demo-k"><Icon name="play" size={16} /> {c.demo.kicker}</span>
               <b>{c.demo.heading}</b>
               <span class="sg-demo-t">{c.demo.text}</span>
               <span class="sg-demo-go">{c.demo.button.replace(/\s*→$/, '')} <Icon name="arrow-right" size={16} /></span>
             </a>
+            </div>
           )}
         </div>
       </div>

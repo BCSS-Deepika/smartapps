@@ -30,7 +30,7 @@ const description =
   </PageHero>
 
   <Section id="access-genie-more" tone="alt" title="Access Genie · Enterprise">
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal-each>
       {h.industries.map((i) => (
         <li>
           <Card class="h-full">
@@ -40,7 +40,7 @@ const description =
         </li>
       ))}
     </ul>
-    <div class="mt-10" style={accentStyle('blugo')}>
+    <div class="mt-10" style={accentStyle('blugo')} data-reveal>
       <Panel class="grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
         <LogoPlate src="/logos/blugo.webp" alt="BluGo" height={48} />
         <div>

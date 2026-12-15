@@ -58,6 +58,19 @@ export const platforms: {
   },
 ];
 
+/**
+ * Homepage "problem" lead-in. Every string is existing approved copy: the eyebrow, heading and
+ * paragraph from the About page's "What we solve" section (about.astro), and the three pain points
+ * from the "before" column of beforeAfter below.
+ */
+export const problem = {
+  eyebrow: 'What we solve',
+  title: 'What they lack is the layer that turns it into something a person can act on before the moment passes.',
+  text: 'Every organisation we work with already owns the raw material — cameras, records, helplines, public conversation, classrooms. That layer is what SmartApps builds.',
+  /** Indices into beforeAfter: helpline calls, offender registry, store monitoring. */
+  pains: [2, 4, 5],
+};
+
 /** Solutions: the four sectors. */
 export const solutions: { id: string; icon: 'shield' | 'file-check' | 'chart' | 'book'; title: string; text: string }[] = [
   { id: 'public-safety', icon: 'shield', title: 'Public safety', text: 'Investigation, prevention and operational intelligence.' },
@@ -361,16 +374,6 @@ export const proof = [
   ['24', 'districts covered by statewide traffic enforcement on existing CCTV'],
 ];
 
-/** The homepage's proof: four of the figures above, each with the area it comes from. */
-export const homeProof: { value: string; label: string; area: string }[] = (
-  [
-    [0, 'Policing'],
-    [2, 'Traffic enforcement'],
-    [3, 'Citizen helpline'],
-    [5, 'Retail'],
-  ] as const
-).map(([i, area]) => ({ value: proof[i][0], label: proof[i][1], area }));
-
 export const beforeAfter = [
   [
     'Road coverage',
@@ -501,30 +504,4 @@ export const demos: { path: string; slug: string; title: string; line: string }[
     title: 'Access Genie Retail',
     line: 'Unified Intelligence. 56 Jewellery Stores. 16 Critical KPIs.',
   },
-];
-
-/**
- * Enquiry options. CHANGED: the live list offered "Access Genie — policing (GARUDA)" and left out
- * eight products. GARUDA is now its own option and every product is listed; existing labels are kept.
- */
-export const enquiryOptions = [
-  "GARUDA – Blue Cloud's Policing Operating Ecosystem",
-  'Access Genie — retail',
-  'Access Genie — another industry',
-  'BluGo',
-  'Blura SAGA',
-  'EduGenie',
-  'SmartCOP',
-  'BluVaani — the sovereign AI call dispatcher',
-  'AI CopWriter',
-  'FIR Automation',
-  'Compliant Memo Generator',
-  'Women Safety Portal',
-  'Drug Offender Portal',
-  'BluFlow',
-  'Digital Forensics',
-  'Trap Case Management',
-  'Grievance Management',
-  'Geo Intelligence',
-  'The whole portfolio',
 ];

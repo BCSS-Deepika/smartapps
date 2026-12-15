@@ -1,0 +1,6 @@
+[
+  { "area": "Policing", "value": 2, "suffix": "", "label": "state police forces running the platform", "approved": true },
+  { "area": "Traffic enforcement", "value": 20, "suffix": " lakh+", "label": "traffic challans generated (over 2 million)", "approved": true },
+  { "area": "Citizen helpline", "value": 8500, "suffix": "+", "label": "helpline calls handled by the AI voice agent in ten operating days", "approved": true },
+  { "area": "Retail", "value": 56, "suffix": "", "label": "stores in the retail intelligence deployment", "approved": true }
+]

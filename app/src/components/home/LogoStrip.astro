@@ -1,0 +1,74 @@
+---
+/* A marquee of the four platform logos (client logos only once each client has approved in writing).
+   The track holds the four linked logos, then five copies that are hidden from assistive technology
+   and inert, so a keyboard meets each link once. The strip moves one copy's width every 40s and
+   pauses on hover and while a link has focus. Under reduced motion the copies are removed and the
+   four logos sit in a static row that wraps. */
+import { logoSize } from '@/lib/logos';
+import { productUrl } from '@/data/products';
+import * as h from '@/data/home';
+
+const H = 34;
+const w = (src: string) => {
+  const [lw, lh] = logoSize[src] ?? [H, H];
+  return Math.round((lw / lh) * H);
+};
+const copies = [0, 1, 2, 3, 4, 5];
+---
+
+<section class="ls" aria-label="SMARTAPPS platforms">
+  <div class="ls-viewport">
+    <div class="ls-track">
+      {copies.map((c) => (
+        <ul class="ls-set" aria-hidden={c > 0 ? 'true' : undefined} inert={c > 0} data-copy={c > 0 ? '' : undefined}>
+          {h.platforms.map((p) => (
+            <li>
+              <a class="ls-item" href={productUrl(p.slug)} tabindex={c > 0 ? -1 : undefined}>
+                <img src={p.logo} alt={c > 0 ? '' : p.alt} width={w(p.logo)} height={H} loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ls { padding: 28px 0; border-bottom: 1px solid var(--color-line); }
+  .ls-viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .ls-track {
+    display: flex;
+    width: max-content;
+    animation: ls-move 40s linear infinite;
+  }
+  .ls-set { display: flex; flex: none; gap: 20px; padding-right: 20px; }
+  .ls-item {
+    display: grid;
+    place-items: center;
+    height: 64px;
+    padding: 0 28px;
+    border-radius: 14px;
+    background: #f5f5f4;
+    border: 1px solid transparent;
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .ls-item img { height: 34px; width: auto; }
+  .ls-item:hover { border-color: var(--color-accent); }
+  .ls-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .ls-viewport:hover .ls-track,
+  .ls-viewport:focus-within .ls-track { animation-play-state: paused; }
+  /* Six equal copies: moving by a sixth of the track brings copy 2 exactly to where copy 1 began. */
+  @keyframes ls-move { to { transform: translateX(calc(-100% / 6)); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ls-viewport { -webkit-mask-image: none; mask-image: none; }
+    .ls-track { animation: none; width: auto; justify-content: center; }
+    .ls-set { flex-wrap: wrap; justify-content: center; padding: 0 20px; flex: 1; }
+    .ls-set[data-copy] { display: none; }
+  }
+</style>

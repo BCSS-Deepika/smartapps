@@ -28,7 +28,7 @@ const description =
       public conversation, classrooms. What they lack is the layer that turns it into something a
       person can act on before the moment passes. That layer is what SmartApps builds.
     </SectionHeading>
-    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-each>
       {h.pillars.map((p, i) => (
         <li>
           <Card accent={p.accent} class="h-full">
@@ -47,12 +47,12 @@ const description =
       because this page is shared across regions; they are available under a confidentiality
       agreement, and references can be arranged.
     </SectionHeading>
-    <dl class="grid grid-cols-2 gap-x-6 gap-y-8 rounded-panel border border-line bg-surface p-6 md:grid-cols-4 md:p-8">
+    <dl data-stagger class="grid grid-cols-2 gap-x-6 gap-y-8 rounded-panel border border-line bg-surface p-6 md:grid-cols-4 md:p-8">
       {h.proof.map(([v, l]) => (
         <Stat value={v} label={l} />
       ))}
     </dl>
-    <p class="mt-4 text-small text-ink-3">
+    <p class="mt-4 text-small text-ink-3" data-reveal>
       <b class="text-ink-2">These are reference deployment figures, not guarantees.</b> They
       describe what specific deployments have produced. What any other customer sees depends on
       their cameras, their records, their network and the scope they deploy.
@@ -60,7 +60,7 @@ const description =
 
     <div class="mt-16">
       <SectionHeading eyebrow="What changes on the ground" title="Before and after." />
-      <table class="w-full border-separate border-spacing-0 overflow-hidden rounded-panel border border-line text-small max-md:block">
+      <table data-reveal class="w-full border-separate border-spacing-0 overflow-hidden rounded-panel border border-line text-small max-md:block">
         <thead class="max-md:sr-only">
           <tr class="bg-surface-2 text-left">
             <th
@@ -110,7 +110,7 @@ const description =
       </table>
     </div>
 
-    <div class="mt-16 grid gap-10 lg:grid-cols-2">
+    <div class="mt-16 grid gap-10 lg:grid-cols-2" data-reveal-each>
       <div>
         <p class="eyebrow mb-3">About the company</p>
         <h3 class="text-[clamp(1.375rem,2.6vw,1.75rem)]">

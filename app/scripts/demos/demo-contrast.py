@@ -12,11 +12,11 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "public" / "demos"
 X = ":not(#_c1):not(#_c2):not(#_c3)"
 
-T = "#9e4626"   # terracotta ink: 4.5:1+ on white, ivory and #fff1eb
-TL = "#b3502d"  # terracotta for large text and button fills
+T = "#9e4626"   # orange ink: 4.5:1+ on white, pale grey and the pale orange tint
+TL = "#b3502d"  # orange for large text and button fills
 G = "#196b42"   # green ink on pale green
-A = "#85600a"   # amber ink on ivory
-M = "#63675e"   # mist ink
+A = "#85600a"   # amber ink on pale grey
+M = "#636569"   # mist ink
 
 # Staged animations dimmed whole cards with opacity, which made their text
 # unreadable. Keep them fully opaque; the current step still stands out by
@@ -58,17 +58,17 @@ FIX = {
     },
     "memo-generator": {
         ".off": "opacity:1!important",
-        ".off:not(.on) .av": "background:#5f645a!important",
+        ".off:not(.on) .av": "background:#606266!important",
         ".off:not(.on)": "border-style:dashed",
         ".off span": f"color:{M}!important",
-        ".off .p-b": "color:#4f5a41!important",
+        ".off .p-b": "color:#205a85!important",
         ".off .p-o": f"color:{T}!important",
         ".role .rt": f"color:{T}!important",
         ".layer .ln": f"color:{T}!important",
         ".slot b": f"color:{M}!important",
         ".slot": f"color:{M}!important",
         ".xrow em": f"color:{T}!important;opacity:1!important",
-        ".lv b": "opacity:1!important;color:#63675e!important",
+        ".lv b": "opacity:1!important;color:#636569!important",
         ".lv.on b, .lv.done b": "color:var(--navy)!important",
     },
     "access-genie-retail": {
@@ -102,7 +102,7 @@ FIX = {
     },
     "garuda": {
         ".row ~ .btn:not(.o):not([style])": f"background:{TL}!important;color:#fff!important",
-        ".p-info": "color:#4f5a41!important",
+        ".p-info": "color:#205a85!important",
     },
 }
 
