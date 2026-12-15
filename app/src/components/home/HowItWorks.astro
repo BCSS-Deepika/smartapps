@@ -60,7 +60,6 @@ const steps = h.pillars.map((p, i) => ({ ...p, v: visuals[i] }));
       </div>
     </div>
   </div>
-  <p class="wrap how__note">Screens are illustrative, with sample data.</p>
 </section>
 
 <style>
@@ -111,12 +110,6 @@ const steps = h.pillars.map((p, i) => ({ ...p, v: visuals[i] }));
   .how__panel {
     display: none;
   }
-  .how__note {
-    margin-top: 24px;
-    font-size: var(--text-small);
-    color: var(--color-ink-3);
-  }
-
   /* ---------- Pinned (set by the script on desktop) ---------- */
   :global(.how--pin) {
     padding-block: 0;
@@ -176,9 +169,6 @@ const steps = h.pillars.map((p, i) => ({ ...p, v: visuals[i] }));
   :global(.how--pin) .how__vis[data-active] {
     opacity: 1;
     transform: none;
-  }
-  :global(.how--pin) .how__note {
-    display: none;
   }
 </style>
 
