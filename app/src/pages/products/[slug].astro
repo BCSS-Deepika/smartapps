@@ -36,7 +36,6 @@ interface Section_ {
 }
 interface Content {
   slug: string;
-  title: string;
   description: string;
   accent: Accent;
   /** "edugenie" / "access-genie" / "blura-saga" / "garuda": the product has its own page component, built from its own content shape. */
@@ -105,7 +104,7 @@ const crumbs = h.crumbs.map((x) => ({ label: x.label, href: x.href ?? undefined 
 const egNote = `Status labels: ${(Object.keys(BADGE) as (keyof typeof BADGE)[]).map((k) => `${BADGE[k]}, ${BADGE_MEANS[k]}`).join('; ')}. ${PILOT}`;
 ---
 
-<MainLayout title={c.title} description={c.description} image={h.art} footerNote={c.theme === 'edugenie' ? egNote : undefined}>
+<MainLayout title={`${h.h1} · SmartApps`} description={c.description} image={h.art} footerNote={c.theme === 'edugenie' ? egNote : undefined}>
   {c.theme === 'edugenie' ? (
     <EduGeniePage c={c as unknown as ComponentProps<typeof EduGeniePage>['c']} productName={p.name} />
   ) : c.theme === 'access-genie' ? (
