@@ -209,7 +209,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
         <h2 class="sg-title">{mods.title}</h2>
         <p class="sg-lede">{pg.explorer.lede}</p>
       </header>
-      <div data-reveal style="--d: 120ms"><ModuleExplorer client:load modules={mods.items} groups={mods.groups} productName={productName} layout="columns" /></div>
+      <div data-reveal style="--d: 120ms"><ModuleExplorer client:visible modules={mods.items} groups={mods.groups} productName={productName} layout="columns" /></div>
     </div>
   </section>
 
