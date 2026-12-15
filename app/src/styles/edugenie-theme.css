@@ -67,9 +67,9 @@
 .eg-dlg {
   width: min(1120px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0;
   border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-bg); color: var(--color-ink);
-  box-shadow: 0 30px 80px -20px rgba(17, 19, 17, 0.55); overscroll-behavior: contain;
+  box-shadow: 0 30px 80px -20px rgba(6, 6, 6, 0.55); overscroll-behavior: contain;
 }
-.eg-dlg::backdrop { background: rgba(17, 19, 17, 0.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.eg-dlg::backdrop { background: rgba(6, 6, 6, 0.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 html:has(.eg-dlg[open]) { overflow: hidden; }
 .eg-dlg-in { padding: clamp(14px, 2.4vw, 28px) clamp(14px, 3vw, 36px) clamp(20px, 3vw, 36px); }
 .eg-dlg-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: calc(-1 * clamp(14px, 2.4vw, 28px)) calc(-1 * clamp(14px, 3vw, 36px)) 0; padding: 10px clamp(14px, 3vw, 36px); background: var(--color-bg); border-bottom: 1px solid var(--color-line-soft); }
