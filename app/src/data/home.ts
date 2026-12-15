@@ -374,16 +374,6 @@ export const proof = [
   ['24', 'districts covered by statewide traffic enforcement on existing CCTV'],
 ];
 
-/** The homepage's proof: four of the figures above, each with the area it comes from. */
-export const homeProof: { value: string; label: string; area: string }[] = (
-  [
-    [0, 'Policing'],
-    [2, 'Traffic enforcement'],
-    [3, 'Citizen helpline'],
-    [5, 'Retail'],
-  ] as const
-).map(([i, area]) => ({ value: proof[i][0], label: proof[i][1], area }));
-
 export const beforeAfter = [
   [
     'Road coverage',
