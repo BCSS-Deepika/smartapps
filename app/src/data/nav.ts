@@ -71,7 +71,7 @@ export const nav: NavItem[] = [
     label: 'Solutions',
     groups: [
       {
-        heading: 'Where it matters',
+        heading: 'Sectors and workflows',
         links: [
           { label: 'Sectors we serve', href: '/#solutions', note: 'Public safety, government, enterprise, education' },
           { label: 'Connected workflows', href: '/workflows/', note: 'How the products hand work to each other' },
