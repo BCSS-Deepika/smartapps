@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2] / "public" / "demos"
 X = ":not(#_c1):not(#_c2):not(#_c3)"
 
 T = "#9e4626"   # orange ink: 4.5:1+ on white, pale grey and the pale orange tint
-TL = "#b3502d"  # orange for large text and button fills
+TL = "#c4441a"  # orange for large text and button fills: the site's --color-cta-pressed, 5:1 with white
 G = "#196b42"   # green ink on pale green
 A = "#85600a"   # amber ink on pale grey
 M = "#636569"   # mist ink
