@@ -15,51 +15,52 @@ import ModuleExplorer from '@/components/module/ModuleExplorer.tsx';
 import { products, bySlug, divisions, garudaProducts } from '@/data/products';
 import { accentStyle } from '@/lib/accent';
 import { contrast } from '@/lib/contrast';
+import tokensCss from '@/styles/global.css?raw';
 import smartcop from '@/data/modules/smartcop.json';
 import type { ModuleItem } from '@/types/product';
 
+/* Every colour on this page is read from the tokens in global.css at build time, so the swatches,
+   hex labels and contrast figures cannot drift from the live palette. */
+const tok: Record<string, string> = {};
+for (const [, name, hex] of tokensCss.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})\b/g)) {
+  if (!(name in tok)) tok[name] = hex.toUpperCase();
+}
 const surfaces = [
-  ['bg', '#F5F1E9', 'Page: warm ivory'],
-  ['bg-alt', '#EFEAE0', 'Alternate band, inputs'],
-  ['surface', '#FFFDF8', 'Cards'],
-  ['surface-2', '#EAE4D9', 'Raised, table headers'],
-  ['line', '#D9D3C9', 'Borders: soft stone'],
-  ['navy', '#171A18', 'Deep charcoal: high-contrast bands'],
-  ['navy-deep', '#111311', 'Footer'],
-];
+  ['base', 'Page background'],
+  ['band', 'Alternate band, inputs'],
+  ['surface', 'Cards'],
+  ['surface-2', 'Raised, table headers'],
+  ['line-strong', 'Field and control borders (3:1)'],
+].map(([n, use]) => [n, tok[n], use]);
 /** The card colour: text contrast is measured against it. */
-const CARD = '#FFFDF8';
+const CARD = tok.surface;
 const texts = [
-  ['ink', '#202321', 'Body text: charcoal'],
-  ['ink-2', '#4F524D', 'Secondary text'],
-  ['ink-3', '#575954', 'Labels, metadata: stone'],
-  ['sky', '#8F3D21', 'Links: terracotta'],
-  ['brand-soft', '#8F3D21', 'Eyebrows, stats'],
-];
-const accents = [
-  ['Access Genie', 'ag', '#B3502D', '#8F3D21'],
-  ['Blura SAGA', 'saga', '#B3502D', '#8F3D21'],
-  ['EduGenie', 'edu', '#5E6A52', '#4F5A45'],
-  ['GARUDA', 'garuda', '#5E6A52', '#4F5A45'],
-  ['SmartCOP', 'smartcop', '#B3502D', '#8F3D21'],
-  ['BluVaani', 'bluvaani', '#5E6A52', '#4F5A45'],
-  ['BluFlow', 'bluflow', '#5E6A52', '#4F5A45'],
-  ['BluGo', 'blugo', '#5E6A52', '#4F5A45'],
-] as const;
-const divs = [
-  ['watch', '#3E413D', '#3E413D'],
-  ['invest', '#B3502D', '#8F3D21'],
-  ['draft', '#575954', '#575954'],
-  ['field', '#5E6A52', '#4F5A45'],
-] as const;
+  ['text', 'Headings and body text'],
+  ['muted', 'Secondary text'],
+  ['faint', 'Labels, metadata'],
+  ['accent', 'Links, rules, icons, focus ring'],
+  ['accent-soft', 'Eyebrows, stats, hover'],
+].map(([n, use]) => [n, tok[n], use]);
+const accents = ([
+  ['Access Genie', 'ag'],
+  ['Blura SAGA', 'saga'],
+  ['EduGenie', 'edu'],
+  ['GARUDA', 'garuda'],
+  ['SmartCOP', 'smartcop'],
+  ['BluVaani', 'bluvaani'],
+  ['BluFlow', 'bluflow'],
+  ['BluGo', 'blugo'],
+] as const).map(([name, key]) => [name, key, tok[key], tok[`${key}-text`]] as const);
+const divs = (['watch', 'invest', 'draft', 'field'] as const).map((key) => [key, tok[key], tok[`${key}-text`]] as const);
 const typeScale = [
-  ['Hero', 'text-hero', 'Poppins 650 · 40–66px', 'Building AI that matters.'],
-  ['Page title', 'text-page', 'Poppins 650 · 34–52px', 'GARUDA'],
-  ['Section title', 'text-section', 'Poppins 650 · 26–40px', 'Follow one case across the portfolio.'],
-  ['Card title', 'text-card', 'Poppins 650 · 18–22px', 'Facial recognition'],
-  ['Lede', 'text-lede', 'Inter 400 · 17–19px', 'A portfolio of intelligent platforms connecting public safety, digital intelligence, citizen services, enterprise operations and education.'],
-  ['Body', 'text-body', 'Inter 400 · 16px', 'Face match with a liveness check. A match is a lead only and needs supervisor sign-off.'],
-  ['Small', 'text-small', 'Inter 400 · 14px', 'Officer mobile platform'],
+  ['Hero', 'text-hero', 'Outfit 650 · 40–68px', 'Building AI that matters.'],
+  ['Homepage section', 'text-home', 'Outfit 650 · 36–44px', 'Four platforms. Each built for one job.'],
+  ['Page title', 'text-page', 'Outfit 650 · 24–32px', 'GARUDA'],
+  ['Section title', 'text-section', 'Outfit 650 · 22–30px', 'Follow one case across the portfolio.'],
+  ['Card title', 'text-card', 'Outfit 650 · 17–20px', 'Facial recognition'],
+  ['Lede', 'text-lede', 'Outfit 400 · 16–19px', 'A portfolio of intelligent platforms connecting public safety, digital intelligence, citizen services, enterprise operations and education.'],
+  ['Body', 'text-body', 'Outfit 400 · 16px', 'Face match with a liveness check. A match is a lead only and needs supervisor sign-off.'],
+  ['Small', 'text-small', 'Outfit 400 · 14px', 'Officer mobile platform'],
 ] as const;
 const sc = smartcop as ModuleItem[];
 const scGroups = [...new Set(sc.map((m) => m.group))];
@@ -72,7 +73,7 @@ const flagships = products.filter((p) => p.flagship);
       <Breadcrumbs items={[{ label: 'SmartApps', href: '/' }, { label: 'Design system' }]} />
       <p class="eyebrow mb-3 mt-8">SmartApps 2.0 · Gate 2</p>
       <h1 class="text-hero max-w-4xl">One look for every platform.</h1>
-      <p class="mt-5 max-w-2xl text-lede text-ink-2">The palette, type, components and rules every SmartApps page is built from: warm ivory pages, deep charcoal for high-contrast bands, terracotta for every primary action and highlight, and muted sage for secondary status and category cues. No other accent colours; each product's logo keeps its own.</p>
+      <p class="mt-5 max-w-2xl text-lede text-ink-2">The palette, type, components and rules every SmartApps page is built from: near-black pages and bands, Blue Cloud blue for links, rules and highlights, and orange for primary actions only. No other accent colours; each product's logo keeps its own.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <Button href="#colour" icon="arrow-right">Explore the tokens</Button>
         <Button href="#modules" variant="secondary">See the module explorer</Button>
@@ -81,14 +82,14 @@ const flagships = products.filter((p) => p.flagship);
   </Section>
 
   <Section id="colour" title="Colour">
-    <SectionHeading eyebrow="01 · Colour" title="Ivory pages, charcoal bands, terracotta and sage.">
-      Pages are ivory and cards a lighter warm white; deep charcoal marks the bands where contrast matters. Text contrast is measured against the card colour. Inside a charcoal band the same tokens turn light.
+    <SectionHeading eyebrow="01 · Colour" title="Near-black surfaces, one blue accent, orange for actions.">
+      Pages are near-black and cards one step lighter; bands step through the same scale. Text contrast is measured against the card colour. Every value below is read from the tokens in global.css.
     </SectionHeading>
     <h3 class="mb-4 text-card">Surfaces</h3>
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
       {surfaces.map(([n, hex, use]) => (
         <div class="overflow-hidden rounded-card border border-line">
-          <div class="h-20" style={`background:${hex}`}></div>
+          <div class="h-20" style={`background:var(--color-${n})`}></div>
           <div class="bg-surface p-3"><p class="font-mono text-label text-white">{n}</p><p class="font-mono text-label text-ink-3">{hex}</p><p class="mt-1 text-[0.8125rem] leading-snug text-ink-3">{use}</p></div>
         </div>
       ))}
@@ -97,24 +98,24 @@ const flagships = products.filter((p) => p.flagship);
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {texts.map(([n, hex, use]) => (
         <div class="flex items-center gap-4 rounded-card border border-line bg-surface p-4">
-          <span class="font-display text-[2rem] font-semibold leading-none" style={`color:${hex}`}>Aa</span>
+          <span class="font-display text-[2rem] font-semibold leading-none" style={`color:var(--color-${n})`}>Aa</span>
           <span class="flex-1"><b class="block font-mono text-label text-white">{n} · {hex}</b><span class="text-small text-ink-3">{use}</span></span>
           <span class="rounded-md bg-bg-alt px-2 py-1 font-mono text-label text-ink-2" title="Contrast on the card colour">{contrast(hex, CARD)}:1</span>
         </div>
       ))}
       <div class="flex items-center gap-4 rounded-card border border-line bg-surface p-4">
-        <span class="grid h-10 w-16 place-items-center rounded-btn bg-brand-grad font-semibold text-brand-ink">Go</span>
-        <span class="flex-1"><b class="block font-mono text-label text-white">brand · #B3502D → cloud · #8E3F22</b><span class="text-small text-ink-3">Primary buttons only, as a terracotta gradient. Text on it is white.</span></span>
-        <span class="rounded-md bg-bg-alt px-2 py-1 font-mono text-label text-ink-2">{contrast('#FFFFFF', '#B3502D')}:1</span>
+        <span class="grid h-10 w-16 place-items-center rounded-btn bg-cta font-semibold text-cta-ink">Go</span>
+        <span class="flex-1"><b class="block font-mono text-label text-white">cta · {tok.cta} · text {tok['cta-ink']}</b><span class="text-small text-ink-3">Primary buttons only. Text on the orange is near-black.</span></span>
+        <span class="rounded-md bg-bg-alt px-2 py-1 font-mono text-label text-ink-2" title="Contrast of the button text on the orange">{contrast(tok['cta-ink'], tok.cta)}:1</span>
       </div>
     </div>
 
     <h3 class="mb-2 mt-10 text-card">Product accents</h3>
-    <p class="mb-4 max-w-2xl text-small text-ink-3">Terracotta or sage only; the logos keep their own colours. The strong tone draws rules, dots and borders; the deeper tone sets words, so labels stay readable on ivory. In charcoal bands both lighten.</p>
+    <p class="mb-4 max-w-2xl text-small text-ink-3">Every product uses the same blue accent token; platforms are told apart by their logos and names, not by colour. The strong tone draws rules, dots and borders; the lighter tint sets words.</p>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {accents.map(([name, key, hex, text]) => (
         <div style={accentStyle(key)} class="rounded-card border border-line bg-surface p-4">
-          <div class="flex gap-2"><span class="h-10 flex-1 rounded-md" style={`background:${hex}`}></span><span class="h-10 flex-1 rounded-md" style={`background:${text}`}></span></div>
+          <div class="flex gap-2"><span class="h-10 flex-1 rounded-md" style={`background:var(--color-${key})`}></span><span class="h-10 flex-1 rounded-md" style={`background:var(--color-${key}-text)`}></span></div>
           <p class="mt-3 font-semibold text-white">{name}</p>
           <p class="font-mono text-label text-ink-3">{hex} · tint {text} · {contrast(text, CARD)}:1</p>
         </div>
@@ -134,8 +135,8 @@ const flagships = products.filter((p) => p.flagship);
   </Section>
 
   <Section id="type" tone="alt" rule title="Typography">
-    <SectionHeading eyebrow="02 · Typography" title="Poppins for headings, Inter for reading.">
-      The live site's fonts, self-hosted. Sizes are fluid, so headings shrink on phones without breakpoints. Roboto Mono is kept for labels and numbers.
+    <SectionHeading eyebrow="02 · Typography" title="Outfit for headings and reading.">
+      One self-hosted variable font. Sizes are fluid, so headings shrink on phones without breakpoints. Roboto Mono is kept for labels and numbers.
     </SectionHeading>
     <div class="divide-y divide-line-soft rounded-card border border-line bg-surface">
       {typeScale.map(([n, cls, spec, sample]) => (
@@ -255,7 +256,7 @@ const flagships = products.filter((p) => p.flagship);
         ['Shape', 'Buttons 10px, cards 14px, feature panels 22px. Borders before shadows; shadows only on hover or raised menus.'],
         ['Motion', '150–250ms on hover and open. No autoplay carousels, parallax or scroll-jacking. Reduced-motion turns transitions off.'],
         ['Bands', 'Page, alternate and feature bands step through the near-black scale. The deepest band marks heroes, proof and contact, never every other section.'],
-        ['Touch and keys', 'Every control is at least 40px, works by keyboard and shows a terracotta focus ring. Nothing depends on hover.'],
+        ['Touch and keys', 'Every control is at least 40px, works by keyboard and shows a blue focus ring. Nothing depends on hover.'],
         ['Phones', 'Single column under 640px, no sideways scrolling, menus in a drawer that locks the page behind it.'],
       ].map(([h, t]) => (
         <div class="rounded-card border border-line bg-surface/60 p-5"><p class="flex items-center gap-2 font-semibold text-white"><Icon name="check" size={16} class="text-brand-soft" />{h}</p><p class="mt-2 text-small text-ink-2">{t}</p></div>
