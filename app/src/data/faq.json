@@ -1,14 +1,8 @@
 [
   {
     "q": "What is SMARTAPPS?",
-    "a": "SMARTAPPS is the enterprise AI portfolio of Blue Cloud Softech Solutions. It covers public safety, digital intelligence, education and connected operations through four platforms: Access Genie, Blura SAGA, EduGenie and GARUDA.",
+    "a": "SMARTAPPS is the enterprise AI portfolio of Blue Cloud Softech Solutions. It covers public safety, digital intelligence, education and connected operations, through its four platforms: Access Genie, Blura SAGA, EduGenie and GARUDA.",
     "source": "Home page meta description",
-    "approved": false
-  },
-  {
-    "q": "Which platform is right for us?",
-    "a": "Access Genie is for teams running cameras, sensors and connected sites. Blura SAGA is for police, political, brand and reputation teams. EduGenie is for institutions and businesses running their operations. GARUDA is for police forces. Each has its own page, modules and demo.",
-    "source": "data/home.ts platforms[].for; Our platforms section",
     "approved": false
   },
   {
