@@ -262,10 +262,10 @@ const glints = [
   .hero__scrim {
     display: none;
   }
-  /* The wordmark: the largest text in the hero, above the H1 tagline. */
+  /* The wordmark: the largest text in the hero, above the H1 tagline (both 2pt below the original scale). */
   .hero__brand {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 12vw, 3.5rem);
+    font-size: calc(clamp(2.5rem, 12vw, 3.5rem) - 2pt);
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: 0.04em;
@@ -273,7 +273,7 @@ const glints = [
     color: #fff;
   }
   @media (min-width: 768px) {
-    .hero__brand { font-size: clamp(3rem, 8vw, 6.5rem); }
+    .hero__brand { font-size: calc(clamp(3rem, 8vw, 6.5rem) - 2pt); }
   }
   .hero__by {
     margin-top: 14px;
@@ -287,7 +287,9 @@ const glints = [
   .hero__h1 {
     margin-top: 18px;
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+    /* 2pt below the original scale, and capped at 10vw so it stays smaller than the wordmark on the
+       narrowest phones, where both would otherwise hit the same 2.5rem floor. */
+    font-size: min(calc(clamp(2.5rem, 5.2vw, 4.25rem) - 2pt), 10vw);
     font-weight: 700;
     line-height: 1.04;
     letter-spacing: -0.025em;
