@@ -78,3 +78,54 @@
   addEventListener('resize', sync);
   sync();
 })();
+
+/* The SMARTAPPS demo shell, part 3: a readable minimum text size on phones.
+   The demos are dense dashboards with labels down to 6.5px, which are unreadable on a phone. Below
+   600px, any HTML text smaller than 11px is raised to 11px, including text the demo renders later
+   (feeds, tables, tickers). SVG chart text is left alone: it scales with its chart. Desktop is
+   unchanged. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 599px)').matches || !window.WeakSet) return;
+  var MIN = 11, seen = new WeakSet();
+  // An element is settled once it has been seen with text (or sits in an SVG or the shell); empty
+  // elements stay unsettled so text the demo fills in later is still checked.
+  function check(e) {
+    if (seen.has(e)) return;
+    if (e.closest('svg, #sa-shell')) { seen.add(e); return; }
+    for (var n = e.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && n.nodeValue.trim()) {
+        seen.add(e);
+        if (parseFloat(getComputedStyle(e).fontSize) < MIN) e.style.setProperty('font-size', MIN + 'px', 'important');
+        return;
+      }
+    }
+  }
+  function scan(root) {
+    if (root.nodeType !== 1) return;
+    check(root);
+    var els = root.getElementsByTagName('*');
+    for (var i = 0; i < els.length; i++) check(els[i]);
+  }
+  scan(document.body);
+  // Later content only: each mutation scans just the nodes it added, and each element is checked once.
+  var pending = [], queued = false;
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i].target;
+      if (list[i].type === 'characterData') t = t.parentElement;
+      else for (var j = 0; j < list[i].addedNodes.length; j++) pending.push(list[i].addedNodes[j]);
+      if (t && t.nodeType === 1) pending.push(t);
+    }
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      var q = pending; pending = [];
+      for (var k = 0; k < q.length; k++) {
+        var n = q[k];
+        if (n.nodeType === 3) n = n.parentElement;
+        if (n && n.nodeType === 1) { if (n === q[k]) scan(n); else check(n); }
+      }
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
