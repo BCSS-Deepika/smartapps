@@ -75,11 +75,12 @@
   --color-bluflow: #5aa9e6;  --color-bluflow-text: #8cc4f0;
   --color-blugo: #5aa9e6;  --color-blugo-text: #8cc4f0;
 
-  /* GARUDA divisions: blue, light blue and two neutrals, always with their names */
-  --color-watch: #5aa9e6;  --color-watch-text: #8cc4f0;
+  /* GARUDA divisions: blue, light blue and two neutrals (grey, ivory), always with their names.
+     Every pair is at least ΔE 23 apart as dots and as label text. */
+  --color-watch: #5aa9e6;  --color-watch-text: #5aa9e6;
   --color-invest: #a7d3f5; --color-invest-text: #a7d3f5;
   --color-draft: #a5a09b;  --color-draft-text: #c9c5c0;
-  --color-field: #3d8fd0;  --color-field-text: #8cc4f0;
+  --color-field: #f5f5f4;  --color-field-text: #f5f5f4;
 
   /* EduGenie industries: the same four, always labelled */
   --color-ind-health: #5aa9e6; --color-ind-health-text: #8cc4f0;
@@ -195,10 +196,10 @@
   --dk-bluvaani: #5aa9e6; --dk-bluvaani-text: #8cc4f0;
   --dk-bluflow: #5aa9e6; --dk-bluflow-text: #8cc4f0;
   --dk-blugo: #5aa9e6; --dk-blugo-text: #8cc4f0;
-  --dk-watch: #5aa9e6; --dk-watch-text: #8cc4f0;
+  --dk-watch: #5aa9e6; --dk-watch-text: #5aa9e6;
   --dk-invest: #a7d3f5; --dk-invest-text: #a7d3f5;
   --dk-draft: #a5a09b; --dk-draft-text: #c9c5c0;
-  --dk-field: #3d8fd0; --dk-field-text: #8cc4f0;
+  --dk-field: #f5f5f4; --dk-field-text: #f5f5f4;
 }
 * { --accent: var(--acc); --accent-text: var(--acc-text); }
 .dark, .dark * { --accent: var(--acc-dk, var(--acc)); --accent-text: var(--acc-text-dk, var(--acc-text)); }
