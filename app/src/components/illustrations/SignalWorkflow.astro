@@ -2,7 +2,7 @@
 /* From signal to action: four steps (Signal, Review, Action, Outcome) on a dark, warm panel,
    joined by one continuous line. A row on wide screens, a stacked list in order below 900px.
    Colours are literal because the panel sits inside a `paper` section, which remaps the ink tokens:
-   near-black panel, light neutral step cards, Blue Cloud blue for the line and highlights. */
+   near-black panel, dark step cards, Blue Cloud blue for the line and highlights. */
 const steps = [
   {
     name: 'Signal',
@@ -70,6 +70,7 @@ const steps = [
   .sw-panel {
     --sw-charcoal: var(--color-navy);
     --sw-ivory: #f5f5f4;
+    --sw-tile: #181818;
     --sw-rust: #5aa9e6;
     --sw-num: #8cc4f0;
     --sw-sage: #3d8fd0;
@@ -120,7 +121,8 @@ const steps = [
     width: var(--card);
     aspect-ratio: 1;
     border-radius: 18px;
-    background: var(--sw-ivory);
+    background: var(--sw-tile);
+    border: 1px solid rgba(90, 169, 230, 0.25);
     box-shadow: 0 0 0 6px var(--sw-charcoal), 0 14px 28px rgba(0, 0, 0, 0.35);
   }
   .sw-card svg {
@@ -178,7 +180,7 @@ const steps = [
   }
 
   /* Icon parts */
-  .sw-card :global(.sw-wave) { stroke: #6e6a66; stroke-width: 3.5; }
+  .sw-card :global(.sw-wave) { stroke: #a5a09b; stroke-width: 3.5; }
   .sw-card :global(.sw-halo) { fill: rgba(90, 169, 230, 0.22); }
   .sw-card :global(.sw-rust-f) { fill: var(--sw-rust); }
   .sw-card :global(.sw-rust-s) { stroke: var(--sw-rust); stroke-width: 3; }
@@ -186,13 +188,13 @@ const steps = [
   .sw-card :global(.sw-ivory-s) { stroke: var(--sw-ivory); stroke-width: 3.5; }
   .sw-card :global(.sw-brass-f) { fill: var(--sw-sage); }
   .sw-card :global(.sw-sage-f) { fill: var(--sw-sage); }
-  .sw-card :global(.sw-sheet) { fill: #ffffff; stroke: #c9c5c0; stroke-width: 2; }
-  .sw-card :global(.sw-fold) { fill: #e4e4e2; stroke: #c9c5c0; stroke-width: 2; }
-  .sw-card :global(.sw-map) { fill: #dcdcda; }
-  .sw-card :global(.sw-street) { stroke: #f5f5f4; stroke-width: 4; }
+  .sw-card :global(.sw-sheet) { fill: #222222; stroke: #4a4a4a; stroke-width: 2; }
+  .sw-card :global(.sw-fold) { fill: #2c2c2c; stroke: #4a4a4a; stroke-width: 2; }
+  .sw-card :global(.sw-map) { fill: #262626; }
+  .sw-card :global(.sw-street) { stroke: #3a3a3a; stroke-width: 4; }
   .sw-card :global(.sw-route) { stroke: var(--sw-sage); stroke-width: 3.5; stroke-dasharray: 2 6; }
-  .sw-card :global(.sw-line) { stroke: #b5b3b0; stroke-width: 4; }
-  .sw-card :global(.sw-lens) { fill: rgba(255, 255, 255, 0.35); stroke: #6e6a66; stroke-width: 5; }
+  .sw-card :global(.sw-line) { stroke: #6e6a66; stroke-width: 4; }
+  .sw-card :global(.sw-lens) { fill: rgba(255, 255, 255, 0.06); stroke: #a5a09b; stroke-width: 5; }
   .sw-card :global(.sw-handle) { stroke: var(--sw-rust); stroke-width: 7; }
   .sw-card :global(.sw-check) { stroke: var(--sw-ivory); stroke-width: 4; }
 
