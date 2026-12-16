@@ -13,13 +13,6 @@
    components need no change; their values follow this palette.
    ===================================================================== */
 @font-face { font-family: 'Outfit'; font-weight: 300 700; font-display: swap; src: url('/fonts/outfit-latin-variable.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-weight: 700; font-display: swap; src: url('/fonts/inter-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Roboto Mono'; font-weight: 400; font-display: swap; src: url('/fonts/roboto-mono-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Roboto Mono'; font-weight: 500; font-display: swap; src: url('/fonts/roboto-mono-latin-500-normal.woff2') format('woff2'); }
 

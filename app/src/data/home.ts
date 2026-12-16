@@ -18,7 +18,7 @@ export const platforms: {
   /** Who the platform is for, in a few words: the card's first line. */
   for: string;
   text: string;
-  accent: 'orange' | 'blue';
+  accent: 'blue';
 }[] = [
   {
     slug: 'access-genie',
@@ -27,7 +27,7 @@ export const platforms: {
     logoH: 44,
     for: 'Teams running cameras, sensors and connected sites',
     text: 'One AIoT platform for cameras, sensors and other connected devices: analysis, alerts and dashboards, across industries.',
-    accent: 'orange',
+    accent: 'blue',
   },
   {
     slug: 'blura-saga',
@@ -45,7 +45,7 @@ export const platforms: {
     logoH: 52,
     for: 'Institutions and businesses running their operations',
     text: 'Learning, people, finance and customer operations on one shared record, for education, healthcare, government and enterprise.',
-    accent: 'orange',
+    accent: 'blue',
   },
   {
     slug: 'garuda',

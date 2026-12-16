@@ -309,10 +309,10 @@ import DemoClip from '@/components/media/DemoClip.astro';
   .sgh-logo { display: inline-flex; margin-top: 24px; }
   .sgh-logo img { height: 52px; width: auto; }
   .sgh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
-  .sgh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #e4e0d8; }
+  .sgh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #d6d3cf; }
   .sgh-act { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
-  .sgh :global(.sgh-btn2) { background: rgba(23, 26, 24, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .sgh :global(.sgh-btn2:hover) { background: rgba(23, 26, 24, 0.8); border-color: rgba(255, 255, 255, 0.7); }
+  .sgh :global(.sgh-btn2) { background: rgba(6, 6, 6, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .sgh :global(.sgh-btn2:hover) { background: rgba(6, 6, 6, 0.8); border-color: rgba(255, 255, 255, 0.7); }
   @media (min-width: 640px) { .sgh-act { flex-direction: row; flex-wrap: wrap; } }
   .sgh-site { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; color: #fff; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.45); text-underline-offset: 4px; }
   .sgh-site:hover { text-decoration-color: #fff; }
@@ -321,7 +321,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
     .sgh-pic { position: absolute; inset: 0; z-index: -2; }
     /* Anchored right so the analyst and screen stay in view; the dark wall on the left carries the copy. */
     .sgh-img { height: 100%; object-fit: cover; object-position: 80% 50%; }
-    .sgh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(23, 26, 24, 0.92) 0%, rgba(23, 26, 24, 0.8) 32%, rgba(23, 26, 24, 0.3) 46%, rgba(23, 26, 24, 0) 56%); }
+    .sgh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 6, 6, 0.92) 0%, rgba(6, 6, 6, 0.8) 32%, rgba(6, 6, 6, 0.3) 46%, rgba(6, 6, 6, 0) 56%); }
     .sgh-copy { width: 100%; }
     .sgh-copy > * { max-width: min(540px, 40vw); }
   }
@@ -331,7 +331,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
   .sg-w { display: grid; gap: 22px; align-items: center; }
   .sg-w-fig { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-navy); }
   .sg-w-fig img { display: block; width: 100%; height: auto; }
-  .sg-w-cap { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(17, 19, 17, 0.82); color: #f1ede5; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .sg-w-cap { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(6, 6, 6, 0.82); color: var(--color-text); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
   .sg-w-k { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-orange-ink); }
   .sg-w h3 { margin-top: 8px; font-size: clamp(1.375rem, 2.3vw, 1.75rem); }
   .sg-w-ctx { margin-top: 6px; font-size: 1.0625rem; line-height: 1.5; color: var(--color-ink-2); }

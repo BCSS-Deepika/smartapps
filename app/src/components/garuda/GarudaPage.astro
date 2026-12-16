@@ -5,8 +5,10 @@
  * groups, how the three SMARTAPPS platforms sit under the thirteen products, the product explorer
  * (#modules, group anchors #g-…, module anchors #m-…), trust and accountability beside the shared
  * record, then the demo and the demonstration request.
- * Light first: ivory sections, charcoal for the hero and the closing call to action. Counts come from
- * the module data, so they cannot drift from the explorer.
+ * Dark throughout, stepping through the near-black scale: the hero on --color-navy (#0b0b0b), at a
+ * glance on --color-surface (#111111) with a hairline below, then sections alternating --color-bg
+ * (#060606) and --color-bg-alt (#0b0b0b), and the closing call to action on --color-navy. Counts come
+ * from the module data, so they cannot drift from the explorer.
  */
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Button from '@/components/ui/Button.astro';
@@ -264,10 +266,10 @@ import DemoClip from '@/components/media/DemoClip.astro';
   .gph-in { display: grid; gap: clamp(24px, 4vw, 40px); padding-block: clamp(24px, 4vw, 40px) clamp(28px, 4vw, 48px); }
   .gph-tag { margin-top: 28px; }
   .gph-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.4vw, 2.875rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; color: #fff; }
-  .gph-lede { margin-top: 18px; max-width: 34rem; font-size: var(--text-lede); line-height: 1.6; color: #e4e0d8; }
+  .gph-lede { margin-top: 18px; max-width: 34rem; font-size: var(--text-lede); line-height: 1.6; color: #d6d3cf; }
   .gph-act { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
-  .gph :global(.gph-btn2) { background: rgba(23, 26, 24, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
-  .gph :global(.gph-btn2:hover) { background: rgba(23, 26, 24, 0.85); border-color: rgba(255, 255, 255, 0.7); }
+  .gph :global(.gph-btn2) { background: rgba(6, 6, 6, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+  .gph :global(.gph-btn2:hover) { background: rgba(6, 6, 6, 0.85); border-color: rgba(255, 255, 255, 0.7); }
   .gph-fig { margin: 0; }
   .gph-fig img { display: block; width: 100%; height: auto; border-radius: 14px; }
   .gph-fig figcaption { margin-top: 10px; font-size: var(--text-label); line-height: 1.5; color: #b9b5ad; }
@@ -348,7 +350,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
   .gp-chips li { padding: 5px 12px; border-radius: 999px; background: var(--color-surface-2); font-size: var(--text-label); font-weight: 600; color: var(--color-ink-2); }
   .gp-safe { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
   .gp-safe li { display: grid; align-content: start; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; padding: 18px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
-  .gp-safe-ic { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #4d5745; background: color-mix(in oklab, var(--color-blue) 16%, var(--color-surface)); }
+  .gp-safe-ic { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--color-accent-soft); background: color-mix(in oklab, var(--color-blue) 16%, var(--color-surface)); }
   .gp-safe h3 { font-size: 1.0625rem; }
   .gp-safe p { margin-top: 4px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
   .gp-notes { display: grid; gap: 8px; max-width: 80ch; margin-top: 20px; padding: 0; list-style: none; }
