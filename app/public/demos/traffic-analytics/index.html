@@ -135,6 +135,12 @@ td img,td canvas{width:62px;height:40px;object-fit:cover;border-radius:6px;displ
 @media (max-width:1250px){.s8,.s7,.s5,.s4,.s6{grid-column:span 12}.kpis{grid-template-columns:repeat(3,1fr)}.wall{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.top{flex-wrap:wrap}.top .right{margin-left:0;flex-wrap:wrap}.wall{grid-template-columns:repeat(2,1fr)}.donut-wrap{grid-template-columns:1fr}.samples{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.main{padding:14px 16px}.kpis,.wall,.tiles{grid-template-columns:1fr 1fr}.sel{min-width:0;width:100%}}
+
+/* Stack the donut above its legend whenever its card is narrow (not only on small screens): near
+   1280px the card is ~310px wide, the 190px donut squeezed the legend to 63px and the percentages
+   spilled out of the card. */
+.card:has(> .donut-wrap){container-type:inline-size}
+@container (max-width:460px){.donut-wrap{grid-template-columns:1fr}.donut-wrap > :first-child{justify-self:center}}
 </style>
 <style>/* SmartApps 2.0 (Gate 5): let grid cells shrink so nothing pushes past the screen edge. */
 .wall > .cam, .g > .card { min-width: 0 }
