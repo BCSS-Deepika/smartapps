@@ -1,0 +1,66 @@
+---
+/* Blura SAGA card: a signal console. A schematic region outline (no real borders or names) with three
+   pulsing blue hotspots; beside it four KPI tiles with abstract sparklines and a half-circle gauge
+   whose orange needle sweeps once on view. Reduced motion: final frame. */
+import Frame from './Frame.astro';
+
+interface Props {
+  label?: string;
+}
+const { label } = Astro.props;
+const spots = [[70, 70], [120, 118], [92, 150]];
+const kpis = [[204, 12], [260, 12], [204, 58], [260, 58]];
+const spark = ['M0 14 8 10 16 12 24 5 32 8 40 2', 'M0 6 8 9 16 4 24 11 32 7 40 9', 'M0 12 8 12 16 8 24 9 32 4 40 5', 'M0 4 8 8 16 6 24 12 32 10 40 13'];
+---
+
+<Frame label={label}>
+  <svg viewBox="0 0 320 200" class="bs">
+    <rect x="8" y="8" width="184" height="184" rx="6" class="bs-p" />
+    <path d="M40 48 78 30l40 14 34 -8 18 30-10 34 14 30-30 34-44 -6-28 16-30-22 8-34-20-28z" class="bs-map" />
+    <path d="M78 30 86 90 60 120M118 44l-6 60 40 20" class="bs-in" />
+    {spots.map(([x, y], i) => (
+      <g>
+        <circle cx={x} cy={y} r="10" class="bs-glow" style={`--i:${i}`} />
+        <circle cx={x} cy={y} r="3.5" class="bs-dot" />
+      </g>
+    ))}
+    {kpis.map(([x, y], i) => (
+      <g>
+        <rect x={x} y={y} width="50" height="40" rx="5" class="bs-p" />
+        <rect x={x + 6} y={y + 7} width="20" height="4" rx="2" class="bs-l" />
+        <path d={spark[i]} transform={`translate(${x + 5} ${y + 18})`} class="bs-sp" />
+      </g>
+    ))}
+    <rect x="204" y="104" width="106" height="88" rx="6" class="bs-p" />
+    <path d="M222 170a35 35 0 0 1 70 0" class="bs-arc" />
+    <path d="M222 170a35 35 0 0 1 52 -30" class="bs-val" />
+    <g class="bs-needle">
+      <path d="M257 170 280 146" />
+      <circle cx="257" cy="170" r="4" />
+    </g>
+  </svg>
+</Frame>
+
+<style>
+  .bs-p { fill: var(--color-band); stroke: var(--color-line-strong); stroke-opacity: 0.35; }
+  .bs-map { fill: color-mix(in srgb, var(--color-accent) 5%, transparent); stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 1.3; stroke-linejoin: round; }
+  .bs-in { fill: none; stroke: var(--color-accent); stroke-opacity: 0.2; stroke-dasharray: 3 4; }
+  .bs-glow { fill: var(--color-accent); opacity: 0.25; transform-box: fill-box; transform-origin: center; }
+  .bs-dot { fill: var(--color-accent-soft); }
+  .bs-l { fill: var(--color-line-strong); }
+  .bs-sp { fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-linejoin: round; }
+  .bs-arc { fill: none; stroke: var(--color-surface-2); stroke-width: 9; }
+  .bs-val { fill: none; stroke: var(--color-accent); stroke-width: 9; }
+  .bs-needle path { stroke: var(--color-cta); stroke-width: 2.5; stroke-linecap: round; }
+  .bs-needle circle { fill: var(--color-cta); }
+  .bs-needle { transform-origin: 257px 170px; }
+
+  :global(html.motion) .bs-glow { animation: bs-pulse 2.4s ease-in-out calc(var(--i) * 0.6s) infinite paused; }
+  :global(html.motion [data-live]) .bs-glow { animation-play-state: running; }
+  :global(html.motion [data-seen]) .bs-needle { animation: bs-sweep 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+  @keyframes bs-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.25; }
+    50% { transform: scale(1.3); opacity: 0.5; }
+  }
+  @keyframes bs-sweep { from { transform: rotate(-135deg); } }
+</style>
