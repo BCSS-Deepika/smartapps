@@ -7,7 +7,7 @@
  *   data-stagger                reveal the direct children one after another (80–120 ms apart)
  *   data-reveal-each            reveal each direct child on its own as it scrolls in; children that
  *                               arrive together follow one another. For long lists and copied HTML.
- *   data-threshold="0.2"          trigger when this share of the element is in view (default 0.08)
+ *   data-threshold="0.2"          trigger when this share of the element is in view (default 0.1)
  *   data-count="1250"           count from 0 to the value when in view; keeps any prefix/suffix
  *                               in data-prefix / data-suffix, and decimals from the value
  *
@@ -95,7 +95,7 @@ function wait(el: HTMLElement, done: () => void): void {
 }
 
 /** Watch elements and call `fn` once each enters the viewport (or is scrolled past unseen). */
-export function once(els: Iterable<Element>, fn: (el: HTMLElement) => void, threshold = 0.08, margin = '0px 0px -8% 0px'): void {
+export function once(els: Iterable<Element>, fn: (el: HTMLElement) => void, threshold = 0.1, margin = '0px 0px -10% 0px'): void {
   const list = [...els] as HTMLElement[];
   if (!list.length) return;
   if (prefersReduced() || !('IntersectionObserver' in window)) {
@@ -136,7 +136,7 @@ export function revealEach(root: ParentNode = document): void {
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
       hits.forEach((e, k) => show(e.target as HTMLElement, Math.min(k * STAGGER, MAX_DELAY)));
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
   );
   const show = (el: HTMLElement, d = 0) => {
     if (!waiting.delete(el)) return;
@@ -162,7 +162,7 @@ export function initMotion(root: ParentNode = document): void {
   root
     .querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in), [data-split]:not(.is-in), [data-stagger]:not(.is-in)')
     .forEach((el) => {
-      const t = Number(el.dataset.threshold) || 0.08;
+      const t = Number(el.dataset.threshold) || 0.1;
       groups.set(t, [...(groups.get(t) ?? []), el]);
     });
   groups.forEach((els, t) => once(els, (el) => el.classList.add('is-in'), t));
