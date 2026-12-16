@@ -1,0 +1,69 @@
+---
+/* The shared frame for the coded homepage visuals: 16:10, rounded, a faint blue border and a radial
+   glow, with an optional small label. The visual inside is decorative (aria-hidden); the section
+   text carries the meaning.
+   Motion: visuals animate only under html.motion (never under reduced motion, which shows the final
+   frame) and only while the frame is on screen: the script sets data-live while it is in view and
+   data-seen the first time, so one-off "on view" animations wait for it and loops pause off screen. */
+interface Props {
+  /** Optional short label in the top corner, e.g. "Sample data". */
+  label?: string;
+  class?: string;
+}
+const { label, class: cls } = Astro.props;
+---
+
+<div class:list={['vf', cls]} aria-hidden="true" data-vframe>
+  <slot />
+  {label && <span class="vf-label">{label}</span>}
+</div>
+
+<style>
+  .vf {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(90, 169, 230, 0.25);
+    border-radius: 14px;
+    background:
+      radial-gradient(80% 70% at 30% 0%, rgba(90, 169, 230, 0.12), transparent 70%),
+      var(--color-surface);
+    font-family: var(--font-sans);
+  }
+  .vf > :global(svg),
+  .vf > :global(.vf-fill) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .vf-label {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(6, 6, 6, 0.7);
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+  }
+</style>
+
+<script>
+  /* Run a frame's loops only while it is on screen; mark it seen the first time. */
+  const frames = document.querySelectorAll<HTMLElement>('[data-vframe]');
+  if (frames.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const f = e.target as HTMLElement;
+          f.toggleAttribute('data-live', e.isIntersecting);
+          if (e.isIntersecting) f.setAttribute('data-seen', '');
+        }),
+      { rootMargin: '80px 0px' },
+    );
+    frames.forEach((f) => io.observe(f));
+  } else {
+    frames.forEach((f) => f.setAttribute('data-seen', ''));
+  }
+</script>
