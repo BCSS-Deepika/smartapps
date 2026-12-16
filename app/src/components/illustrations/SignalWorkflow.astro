@@ -76,6 +76,7 @@ const steps = [
     --sw-sage: #3d8fd0;
     position: relative;
     overflow: hidden;
+    container-type: inline-size;
     padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4vw, 56px);
     border-radius: 20px;
     background:
@@ -153,11 +154,12 @@ const steps = [
     color: rgba(245, 245, 244, 0.78);
   }
 
-  @media (min-width: 900px) {
+  /* Sized by the panel, not the viewport, so it also fits the How it works panel. */
+  @container (min-width: 480px) {
     .sw-steps {
-      --card: clamp(108px, 11vw, 148px);
+      --card: clamp(84px, 17cqi, 148px);
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(20px, 3vw, 40px);
+      gap: clamp(14px, 3cqi, 40px);
     }
     .sw-steps::before {
       left: 12.5%;
@@ -172,7 +174,7 @@ const steps = [
       grid-template-columns: none;
       justify-items: center;
       align-content: start;
-      gap: 22px;
+      gap: clamp(12px, 2.5cqi, 22px);
       text-align: center;
     }
     .sw-card { border-radius: 22px; }
