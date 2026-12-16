@@ -1,14 +1,14 @@
 ---
 /* Problem lead-in: what organisations already have, and what is missing. The heading reveals word by
-   word (80 ms apart, once, at 20% in view); three pain points sit in a row on desktop and stack on
+   word (80 ms apart, once, at 10% in view); three pain points sit in a row on desktop and stack on
    phones. All copy is existing approved wording (data/home.ts → problem). */
 import * as h from '@/data/home';
 const pains = h.problem.pains.map((i) => h.beforeAfter[i]);
 ---
-<section id="problem" class="pb-section section-y" aria-labelledby="problem-h" data-title="What we solve">
+<section id="problem" class="pb-section" aria-labelledby="problem-h" data-title="What we solve">
   <div class="wrap">
     <p class="eyebrow" data-reveal>{h.problem.eyebrow}</p>
-    <h2 id="problem-h" class="mt-4 max-w-[22ch] text-home font-semibold text-white md:max-w-[26ch]" data-split data-threshold="0.2">
+    <h2 id="problem-h" class="mt-4 max-w-[22ch] text-home font-semibold text-white md:max-w-[26ch]" data-split>
       {h.problem.title}
     </h2>
     <p class="mt-6 max-w-2xl text-lede text-ink-2" data-reveal>{h.problem.text}</p>
@@ -24,6 +24,9 @@ const pains = h.problem.pains.map((i) => h.beforeAfter[i]);
 </section>
 
 <style>
+  .pb-section {
+    padding-block: clamp(40px, 6vw, 72px);
+  }
   .pb-grid {
     display: grid;
     gap: 16px;
