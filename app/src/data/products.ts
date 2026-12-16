@@ -5,7 +5,7 @@ export const products: ProductSummary[] = [
   {
     slug: 'access-genie',
     name: 'Access Genie',
-    line: 'AI video and operational intelligence',
+    line: 'The AIoT platform for cameras, sensors and connected devices',
     family: 'access-genie',
     flagship: true,
     accent: 'ag',
@@ -47,7 +47,7 @@ export const products: ProductSummary[] = [
   {
     slug: 'edugenie',
     name: 'EduGenie',
-    line: 'Enterprise operations · healthcare, government, education, enterprise',
+    line: 'LMS, HRMS, ERP and CRM on one shared record',
     family: 'edugenie',
     flagship: true,
     accent: 'edu',
@@ -59,6 +59,7 @@ export const products: ProductSummary[] = [
     name: 'GARUDA',
     line: "Blue Cloud's Policing Operating Ecosystem",
     family: 'garuda',
+    flagship: true,
     accent: 'garuda',
     logo: '/logos/garuda-tile.webp',
     legacy: '/products/garuda.html',

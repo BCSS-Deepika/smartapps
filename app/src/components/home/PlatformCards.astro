@@ -1,7 +1,7 @@
 ---
-/* The four platforms: Access Genie, Blura SAGA, EduGenie, GARUDA. Name, line and link come from
-   data/products.ts; the logo, who it is for and the summary from data/home.ts (data/marks.json holds
-   only the GARUDA product icons, so the platform logos stand in for marks).
+/* The four flagship platforms: Access Genie, Blura SAGA, EduGenie, GARUDA. Name, line and link come
+   from data/products.ts; the logo and who it is for from data/home.ts. The name leads each card; the
+   logo is a small supporting mark below it (the dark-background versions, so no light plate).
    The whole card is one link. Hover (fine pointers only) lifts it 4px with a blue border; keyboard
    focus shows the same state; on touch a tap shows it while pressed. Grid: 1 column below 640px,
    2 from 640px, 4 from 1024px. */
@@ -22,7 +22,7 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
     <div class="pc-head">
       <div>
         <p class="eyebrow" data-reveal>Our platforms</p>
-        <h2 id="platforms-h" class="mt-4 text-home font-semibold text-white" data-reveal>Four platforms. Each built for one job.</h2>
+        <h2 id="platforms-h" class="mt-4 text-home font-semibold text-white" data-reveal>Four flagship platforms. One connected portfolio.</h2>
       </div>
       <p class="pc-aside" data-reveal>Start with the one that matches the work you do. Each has its own page, modules and demo.</p>
     </div>
@@ -30,13 +30,10 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
       {cards.map((c) => (
         <li>
           <a class="pc-card" href={productUrl(c.slug)}>
-            <span class="pc-tile">
-              <img src={c.logo} alt="" width={logoW(c.logo, 40)} height={40} loading="lazy" decoding="async" />
-            </span>
             <h3 class="pc-name">{c.product.name}</h3>
+            <img class="pc-logo" src={c.logoDark} alt="" width={logoW(c.logoDark, 28)} height={28} loading="lazy" decoding="async" />
             <p class="pc-line">{c.product.line}</p>
             <p class="pc-for"><span>For</span> {c.for}</p>
-            <p class="pc-text">{c.text}</p>
             <span class="pc-frame">
               <img src={`/images/products/${c.slug}-home-640.webp`}
                 srcset={`/images/products/${c.slug}-home-640.webp 640w, /images/products/${c.slug}-home-960.webp 960w`}
@@ -81,18 +78,10 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
     text-decoration: none;
     transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
   }
-  .pc-tile {
-    display: grid;
-    place-items: center;
-    height: 72px;
-    border-radius: 12px;
-    /* A light tile: two of the four wordmarks are dark ink and vanish on the dark surface. */
-    background: #f5f5f4;
-  }
-  .pc-tile img { height: 40px; width: auto; max-width: 80%; object-fit: contain; }
-  .pc-name { margin-top: 18px; font-size: 1.25rem; font-weight: 600; color: var(--color-white); }
-  .pc-line { margin-top: 2px; font-size: var(--text-small); color: var(--color-accent-soft); }
-  .pc-for { margin-top: 14px; font-size: var(--text-small); font-weight: 500; color: var(--color-white); }
+  .pc-name { font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-white); }
+  .pc-logo { display: block; height: 28px; width: auto; max-width: 70%; margin-top: 12px; object-fit: contain; object-position: left; }
+  .pc-line { margin-top: 14px; font-size: var(--text-small); color: var(--color-accent-soft); }
+  .pc-for { margin-top: 14px; flex: 1; font-size: var(--text-small); font-weight: 500; color: var(--color-white); }
   .pc-for span {
     display: block;
     margin-bottom: 2px;
@@ -103,7 +92,6 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
     text-transform: uppercase;
     color: var(--color-ink-3);
   }
-  .pc-text { margin-top: 8px; flex: 1; font-size: var(--text-small); color: var(--color-ink-2); }
   .pc-frame {
     display: block;
     margin-top: 18px;

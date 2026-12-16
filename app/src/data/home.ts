@@ -12,48 +12,49 @@ import type { Accent, Maturity } from '@/types/product';
 export const platforms: {
   slug: string;
   logo: string;
+  /** The logo version drawn on the dark platform cards (no light plate behind it). */
+  logoDark: string;
   alt: string;
   /** Logo height in px: GARUDA's edges fade out, so it is drawn taller to match the others. */
   logoH: number;
   /** Who the platform is for, in a few words: the card's first line. */
   for: string;
-  text: string;
   accent: 'blue';
 }[] = [
   {
     slug: 'access-genie',
     logo: '/logos/access-genie.webp',
+    logoDark: '/logos/access-genie.webp',
     alt: 'Access Genie',
     logoH: 44,
     for: 'Teams running cameras, sensors and connected sites',
-    text: 'One AIoT platform for cameras, sensors and other connected devices: analysis, alerts and dashboards, across industries.',
     accent: 'blue',
   },
   {
     slug: 'blura-saga',
     logo: '/logos/blura-saga.webp',
+    logoDark: '/logos/blura-saga-on-dark.webp',
     alt: 'Blura SAGA',
     logoH: 52,
     for: 'Police, political, brand and reputation teams',
-    text: 'Digital signals, sentiment and risk from open sources, tracked as they happen.',
     accent: 'blue',
   },
   {
     slug: 'edugenie',
     logo: '/logos/edugenie.webp',
+    logoDark: '/logos/edugenie-on-dark.webp',
     alt: 'EduGenie',
     logoH: 52,
     for: 'Institutions and businesses running their operations',
-    text: 'Learning, people, finance and customer operations on one shared record, for education, healthcare, government and enterprise.',
     accent: 'blue',
   },
   {
     slug: 'garuda',
     logo: '/logos/garuda-tile.webp',
+    logoDark: '/logos/garuda-tile.webp',
     alt: 'GARUDA',
     logoH: 66,
     for: 'Police forces',
-    text: "Blue Cloud's Policing Operating Ecosystem: cases, intelligence and field response, from first alert to closed case.",
     accent: 'blue',
   },
 ];

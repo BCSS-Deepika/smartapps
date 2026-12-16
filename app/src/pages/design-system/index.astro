@@ -197,7 +197,6 @@ const flagships = products.filter((p) => p.flagship);
     </SectionHeading>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {flagships.map((p) => <ProductCard product={p} />)}
-      <ProductCard product={bySlug('garuda')} />
       <ProductCard product={bySlug('smartcop')} />
       <ProductCard product={bySlug('fir-automation')} />
     </div>
