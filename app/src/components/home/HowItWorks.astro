@@ -98,14 +98,14 @@ const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
     display: none;
   }
   /* ---------- Pinned (set by the script on desktop) ---------- */
-  :global(.how--pin) {
+  /* Compound with .how so it outranks the scoped .how padding; otherwise both paddings stack. */
+  .how:global(.how--pin) {
     padding-block: 0;
   }
+  /* Content height, top-aligned under the nav. A 100vh box with centred content left large empty
+     bands above and below the section on tall screens; GSAP reserves the scroll distance itself. */
   :global(.how--pin) .how__pin {
-    display: flex;
-    align-items: center;
-    min-height: 100vh;
-    padding-block: calc(var(--nav-h) + 24px) 24px;
+    padding-block: calc(var(--nav-h) + 16px) 24px;
   }
   :global(.how--pin) .how__grid {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
