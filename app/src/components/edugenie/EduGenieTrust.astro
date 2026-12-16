@@ -123,7 +123,7 @@ const ORDER: Status[] = ['built', 'config', 'scoped'];
 </section>
 
 <style>
-  .egt-grid { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 64px); align-items: start; }
+  .egt-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: clamp(40px, 5vw, 64px); align-items: start; }
   .eg-card .eg-h3 { margin-top: 6px; }
 
   .egt-int-g + .egt-int-g { margin-top: 6px; }
@@ -140,6 +140,9 @@ const ORDER: Status[] = ['built', 'config', 'scoped'];
 
   .egt-sec { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: 1.5; }
   .egt-sec th, .egt-sec td { padding: 9px 8px 9px 0; vertical-align: top; text-align: left; border-top: 1px solid var(--color-line-soft); }
+  /* Three columns in a narrow card: let long words break so the table never outgrows the card. */
+  .egt-sec th, .egt-sec td { overflow-wrap: anywhere; hyphens: auto; }
+  @media (max-width: 374px) { .egt-sec th, .egt-sec td { padding-right: 6px; } }
   .egt-sec thead th { border-top: 0; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-2); }
   .egt-sec thead td { border-top: 0; }
   .egt-sec tbody th { width: 28%; font-weight: 600; color: var(--color-white); }
