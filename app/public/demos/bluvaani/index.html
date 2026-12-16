@@ -614,6 +614,10 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}.reveal,h2 .w{opacity:1;transform:none}}
 @media print{nav.top{position:static}.ctrl,.toggle,.watch,.cine{display:none}.reveal,h2 .w{opacity:1;transform:none}}
+
+/* Phones: the stacked gate column could not shrink below its widest condition row, so the panel ran
+   past the screen edge. */
+@media (max-width:599px){.gate{grid-template-columns:minmax(0,1fr);padding:22px 16px}.conds{width:100%}}
 </style>
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
