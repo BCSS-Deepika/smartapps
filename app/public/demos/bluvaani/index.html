@@ -629,7 +629,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
 
 <div id="progress"></div>
 
-<nav class="top">
+<nav aria-label="Demo sections" class="top">
   <div class="wrap">
     <a class="brand" href="#top"><span id="brandMark"></span><div><b>Blu<i>Vaani</i></b><small>Sovereign AI Call Dispatcher</small></div></a>
     <div class="navlinks">
@@ -641,6 +641,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <canvas id="heroFx"></canvas>
   <div class="wrap">
@@ -794,7 +795,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
     <div class="eyebrow">Safeguards</div>
     <h2>Fast for the citizen.<br>Careful for the department.</h2>
     <div class="cards6">
-      <div class="sc card tilt"><span class="itile md" style="--cc:var(--violet)" data-ic="headset"></span><h4>A person is always one step away</h4><p>Unclear audio, AI errors and complex calls go to officer desks 1001, 1003, 1004 and 1009. The AI line never leaves a citizen stuck.</p></div>
+      <div class="sc card tilt"><span class="itile md" style="--cc:var(--violet)" data-ic="headset"></span><h4 aria-level="3">A person is always one step away</h4><p>Unclear audio, AI errors and complex calls go to officer desks 1001, 1003, 1004 and 1009. The AI line never leaves a citizen stuck.</p></div>
       <div class="sc card tilt"><span class="itile md" style="--cc:var(--green)" data-ic="shield"></span><h4>A strict messaging rule</h4><p>Automated financial-fraud messages go out only when fraud is confirmed, the category is fraud with loss, and money actually left the account.</p></div>
       <div class="sc card tilt"><span class="itile md" style="--cc:var(--cyan)" data-ic="eyeoff"></span><h4>Numbers are masked</h4><p>Phone numbers and transaction references are masked on screen, for example +91 98•• ••41 and UPI-TXN-••4201.</p></div>
       <div class="sc card tilt"><span class="itile md" data-ic="link"></span><h4>One record per complaint</h4><p>Every call is linked to its case. Follow-up calls and duplicate reports join the existing case instead of creating new ones.</p></div>
@@ -809,6 +810,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
   </div>
 </section>
 
+</main>
 <footer><div class="wrap">
   <div><b>BluVaani</b> · The Sovereign AI Call Dispatcher · Platform architecture for client demonstration. Names, numbers and records on this page are simulated demo data.</div>
   <div class="made"><span>Developed by</span><div class="org"><img id="bcsLogo" alt="Blue Cloud Softech Solutions Limited"></div></div>
@@ -1054,7 +1056,7 @@ const tkh=TK.map(e=>`<span><span class="st ${e[0]}">${e[1]}</span>${e[2]}</span>
    ====================================================================== */
 (function journey(){
   const cols=$('#jrCols');let k=0,playing=true,vis=false,timer=null;
-  cols.innerHTML=PH.map((p,pi)=>`<div class="jcol" data-p="${p.id}" style="--cc:${DOM[p.d].hex}"><h4><small>0${pi+1}</small>${p.n}</h4>${ST.map((s,i)=>s[0]===p.id?`<div class="js" data-i="${i}" style="--cc:${DOM[C[s[6]].d].hex}"><span class="n">${i+1}</span><span>${s[2]}</span></div>`:'').join('')}</div>`).join('');
+  cols.innerHTML=PH.map((p,pi)=>`<div class="jcol" data-p="${p.id}" style="--cc:${DOM[p.d].hex}"><h4 aria-level="3"><small>0${pi+1}</small>${p.n}</h4>${ST.map((s,i)=>s[0]===p.id?`<div class="js" data-i="${i}" style="--cc:${DOM[C[s[6]].d].hex}"><span class="n">${i+1}</span><span>${s[2]}</span></div>`:'').join('')}</div>`).join('');
   function show(i){k=(i+ST.length)%ST.length;const s=ST[k],c=C[s[6]],cc=DOM[c.d].hex;
     $$('.js').forEach(e=>{const j=+e.dataset.i;e.classList.toggle('on',j===k);e.classList.toggle('done',j<k);});
     $$('.jcol').forEach(e=>e.classList.toggle('on',e.dataset.p===s[0]));
@@ -1251,7 +1253,7 @@ const SCN=[
    {n:'WhatsApp message',ic:'chat',d:'Only if 3 of 3 are true',main:[['Rule checked','whatsappEligible'],['Queued','queued'],['Sent','sent'],['Delivered','delivered']],br:{0:['st-skip','Not sent · rule not met','skipped'],2:['st-fail','Failed · retry','failed']}},
    {n:'NCRP filing',ic:'upload',d:'Excel upload and sync',main:[['Pending','pending'],['Submitted','submitted'],['Accepted','accepted']],br:{1:['st-fail','Rejected','rejected']}}
   ];
-  $('#lanes2').innerHTML=LN.map((l,li)=>`<div class="slane card reveal"><div><h4>${tile(l.ic,'var(--blue)','sm')}${l.n}</h4><p>${l.d}</p></div>
+  $('#lanes2').innerHTML=LN.map((l,li)=>`<div class="slane card reveal"><div><h4 aria-level="3">${tile(l.ic,'var(--blue)','sm')}${l.n}</h4><p>${l.d}</p></div>
     <div class="strack" id="sl${li}" style="grid-template-columns:repeat(${l.main.length},minmax(0,1fr))"><div class="bar"><i></i></div>${l.main.map((m,j)=>`<div class="scell"><span class="snode">${m[0]} <code class="tech-only">${m[1]}</code></span>${l.br[j]?`<div class="sbranch"><span class="st ${l.br[j][0]}">${l.br[j][1]}<code class="tech-only" style="opacity:.75"> · ${l.br[j][2]}</code></span></div>`:''}</div>`).join('')}</div></div>`).join('');
   const pos=LN.map(()=>-1);let vis=false;visibility($('#lanes2'),v=>vis=v);
   setInterval(()=>{if(!vis)return;LN.forEach((l,li)=>{const n=l.main.length;pos[li]=(pos[li]+1)%(n+2);const k=Math.min(pos[li],n-1);const tr=$('#sl'+li);
@@ -1287,7 +1289,7 @@ const SCN=[
    ['07','Intake diagnostics','How clean the intake was.',hb(intake,R.length),'wide'],
    ['··','How these numbers are counted','Each of the 17 scenarios is one call. The follow-up call and the duplicate report join an existing case, and the dropped call never becomes one, so 17 calls make 14 cases.',`<div class="chips"><span class="st st-info">17 calls</span><span class="st st-link">2 linked to an existing case</span><span class="st st-fail">1 dropped</span><span class="st st-ok">14 cases</span></div>`,'wide']
   ];
-  $('#reps').innerHTML=REPS.map(r=>`<div class="rep card tilt reveal ${r[4]||''}"><div class="rn">REPORT ${r[0]}</div><h4>${r[1]}</h4><p>${r[2]}</p><div class="viz">${r[3]}</div></div>`).join('');
+  $('#reps').innerHTML=REPS.map(r=>`<div class="rep card tilt reveal ${r[4]||''}"><div class="rn">REPORT ${r[0]}</div><h4 aria-level="3">${r[1]}</h4><p>${r[2]}</p><div class="viz">${r[3]}</div></div>`).join('');
   whenVisible($('#reps'),()=>setTimeout(()=>{$$('#reps [data-w]').forEach(i=>i.style.width=i.dataset.w+'%');$$('#reps [data-h]').forEach(i=>i.style.height=i.dataset.h+'%');$$('#reps [data-da]').forEach(c=>c.setAttribute('stroke-dasharray',c.dataset.da));},300),.2);
 })();
 

@@ -423,7 +423,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
 <!-- /SMARTAPPS demo shell -->
 
 
-<nav class="top">
+<nav aria-label="Demo sections" class="top">
   <div class="wrap">
     <div class="brand"><div class="dot" id="brandDot"></div><div><b>GARUDA Ecosystem</b><small>Platform Architecture</small></div></div>
     <div class="navlinks">
@@ -433,6 +433,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="wrap">
     <div>
@@ -552,7 +553,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
     <h2>Fast for the officer.<br>Accountable for the department.</h2>
     <p class="lead">The same rules apply in every product, because every product goes through the same front door.</p>
     <div class="cards6">
-      <div class="sc card"><span class="itile md" data-ic="lock"></span><h4>One login, role-based access</h4><p>Single sign-on across all products. What an officer sees depends on their rank, unit and jurisdiction. Access is removed in one click on transfer.</p></div>
+      <div class="sc card"><span class="itile md" data-ic="lock"></span><h4 aria-level="3">One login, role-based access</h4><p>Single sign-on across all products. What an officer sees depends on their rank, unit and jurisdiction. Access is removed in one click on transfer.</p></div>
       <div class="sc card"><span class="itile md" data-ic="log"></span><h4>Every action logged</h4><p>Searches, views, downloads, approvals and AI drafts are recorded with who, when and why. The audit trail can be exported for vigilance, RTI or court.</p></div>
       <div class="sc card"><span class="itile md" style="--cc:var(--orange-600)" data-ic="usercheck"></span><h4>AI suggests, the officer decides</h4><p>FIR sections, risk scores, face matches and drafted documents are suggestions. An authorised officer reviews and approves each one before any action.</p></div>
       <div class="sc card"><span class="itile md" style="--cc:var(--violet)" data-ic="landmark"></span><h4>Data stays in the state</h4><p>Hosted in the state data centre. Language and AI models run on local GPU servers, as Blura SAGA's on-premise deployment already does, so case data is not sent to outside AI services.</p></div>
@@ -562,6 +563,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
   </div>
 </section>
 
+</main>
 <footer><div class="wrap"><div><b>GARUDA Ecosystem</b> · Platform architecture for client delegate demonstration</div></div></footer>
 
 <script>
@@ -808,7 +810,7 @@ const LAYERS=[
 const lw=document.getElementById('layers');
 LAYERS.forEach((L,i)=>{const d=document.createElement('div');d.className='layer card'+(L.hub?' hub':'');d.id='L'+i;
   const chips=L.cl?Object.values(CL).map(c=>`<span class="chip" style="border-color:${c.hex};color:${c.hex}">${c.name}</span>`).join(''):L.chips.map(c=>`<span class="chip">${ic(c[0])}${c[1]}</span>`).join('');
-  d.innerHTML=`<div><div class="ln">LAYER ${L.n}</div><h4>${L.h}</h4></div><div><div class="desc"><span class="plain-only">${L.p}</span></div><div class="chips">${chips}</div></div>`;lw.appendChild(d);});
+  d.innerHTML=`<div><div class="ln">LAYER ${L.n}</div><h4 aria-level="3">${L.h}</h4></div><div><div class="desc"><span class="plain-only">${L.p}</span></div><div class="chips">${chips}</div></div>`;lw.appendChild(d);});
 const CAPS=['An officer asks a question or a citizen reports something…','GARUDA checks who they are and what they may see…','The right product picks up the request…','Shared AI reads, translates or drafts…','State systems are queried through one managed gateway…','Data is matched to one GARUDA ID…','…and the answer arrives on the same screen, logged.'];
 const LSEQ=[0,1,2,3,4,5,4,3,2,1,0];let lq=0;
 function stepLayer(){const li=LSEQ[lq],up=lq>5;document.querySelectorAll('.layer').forEach(x=>x.classList.remove('hot'));

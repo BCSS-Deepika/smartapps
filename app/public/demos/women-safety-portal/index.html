@@ -354,7 +354,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
 
 <div id="progress"></div>
 
-<nav class="top"><div class="wrap">
+<nav aria-label="Demo sections" class="top"><div class="wrap">
   <div class="brand"><div class="dot" data-ic="shield"></div><div><b>Women Safety Portal</b><small>Sexual Offender Registry</small></div></div>
   <div class="navlinks">
     <a href="#why">Why</a><a href="#doors">Two Doors</a><a href="#journey">Journey</a><a href="#architecture">Architecture</a>
@@ -362,6 +362,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
   </div>
 </div></nav>
 
+<main id="main">
 <header class="hero">
   <div class="wrap g">
     <div>
@@ -527,7 +528,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
   <div class="eyebrow">Safeguards</div>
   <h2 data-split>Useful to the officer. Fair to the individual.</h2>
   <div class="cards4">
-    <div class="sc card reveal"><span class="itile" style="--cc:var(--red)" data-ic="eyeoff"></span><h4>Victim identity protected</h4><p>Victim information is restricted throughout and never leaves through Door B, reflecting the statutory bar on disclosing a victim's identity and the added safeguards for child victims.</p></div>
+    <div class="sc card reveal"><span class="itile" style="--cc:var(--red)" data-ic="eyeoff"></span><h4 aria-level="3">Victim identity protected</h4><p>Victim information is restricted throughout and never leaves through Door B, reflecting the statutory bar on disclosing a victim's identity and the added safeguards for child victims.</p></div>
     <div class="sc card reveal"><span class="itile" style="--cc:var(--orange-600)" data-ic="scale"></span><h4>Due process preserved</h4><p>Accused, under-trial and convicted stay separate in the data model, the workflows and every disclosure. A pending FIR is never returned as a finding.</p></div>
     <div class="sc card reveal"><span class="itile" style="--cc:var(--violet)" data-ic="lock"></span><h4>Access is narrow and logged</h4><p>Role-based access by rank, unit and jurisdiction, with an immutable record of every view, search, download and disclosure, exportable for vigilance or court.</p></div>
     <div class="sc card reveal"><span class="itile" style="--cc:var(--green)" data-ic="usercheck"></span><h4>Consent and a human reviewer</h4><p>No verification runs without recorded consent, and no response is issued without an authorised officer deciding what is disclosable.</p></div>
@@ -548,13 +549,14 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
   <h2 data-split>Four decisions that shape the architecture.</h2>
   <p class="lead">Each of these changes the data model or the workflow engine, so they are worth settling with the department before development rather than during it.</p>
   <div class="qs">
-    <div class="q card reveal"><div class="n">DECISION 01</div><h4>Registry coverage</h4><p>Does the registry hold only sexual-offence records, or also linked trafficking, child exploitation and related offences?</p><div class="rec">→ Sets the classification engine's inclusion rules</div></div>
+    <div class="q card reveal"><div class="n">DECISION 01</div><h4 aria-level="3">Registry coverage</h4><p>Does the registry hold only sexual-offence records, or also linked trafficking, child exploitation and related offences?</p><div class="rec">→ Sets the classification engine's inclusion rules</div></div>
     <div class="q card reveal"><div class="n">DECISION 02</div><h4>Release monitoring scope</h4><p>Is monitoring limited to convicted individuals released from prison, or does it also cover accused persons released on bail, under a separate workflow?</p><div class="rec">→ Sets the alert engine and the legal-status rules</div></div>
     <div class="q card reveal"><div class="n">DECISION 03</div><h4>Disclosable record definition</h4><p>Which legal statuses are ever disclosable through Door B? The gate assumes conviction-based disclosure only.</p><div class="rec">→ Recommended: conviction-based, with a named reviewing officer</div></div>
     <div class="q card reveal"><div class="n">DECISION 04</div><h4>Location requirement</h4><p>Is the requirement address geotagging with officer field verification, or is approved live-location tracking also in scope?</p><div class="rec">→ Determines whether a device integration is needed at all</div></div>
   </div>
 </div></section>
 
+</main>
 <footer><div class="wrap">
   <div><b>Women Safety Portal</b> · Sexual Offender Registry · Platform architecture for client demonstration · part of the Access Genie / GARUDA ecosystem</div>
   <div>Names, numbers and records on this page are simulated demo data.</div>
@@ -701,7 +703,7 @@ const ST=[
 (function journey(){
  const cols=$('#jrCols'),detail=$('#jrDetail');
  let k=0,playing=true,vis=false,timer=null;
- cols.innerHTML=PH.map((p,pi)=>`<div class="jcol" data-p="${p[0]}" style="--cc:${DOM[p[2]].hex}"><h4><small>0${pi+1}</small>${p[1]}</h4>${ST.map((s,i)=>s[0]===p[0]?`<div class="js" data-i="${i}" style="--cc:${DOM[C[s[6]].d].hex}"><span class="n">${i+1}</span><span>${s[2]}</span></div>`:'').join('')}</div>`).join('');
+ cols.innerHTML=PH.map((p,pi)=>`<div class="jcol" data-p="${p[0]}" style="--cc:${DOM[p[2]].hex}"><h4 aria-level="3"><small>0${pi+1}</small>${p[1]}</h4>${ST.map((s,i)=>s[0]===p[0]?`<div class="js" data-i="${i}" style="--cc:${DOM[C[s[6]].d].hex}"><span class="n">${i+1}</span><span>${s[2]}</span></div>`:'').join('')}</div>`).join('');
  function show(i){
   k=(i+ST.length)%ST.length;const s=ST[k],c=C[s[6]],cc=DOM[c.d].hex;
   $$('.js').forEach(e=>{const j=+e.dataset.i;e.classList.toggle('on',j===k);e.classList.toggle('done',j<k);});
@@ -901,7 +903,7 @@ const SCN=[
  function paint(){
   const F=filtered();
   list.innerHTML=F.map((s,i)=>`<div class="sx-card card" data-i="${i}">
-    <div class="who">${s.who}</div><h4>${s.t}</h4><p>${s.d}</p>
+    <div class="who">${s.who}</div><h4 aria-level="3">${s.t}</h4><p>${s.d}</p>
     <div class="lanes">${s.L.split('|').map(l=>{const[k,txt]=l.split(':');return `<div class="lane ${k}"><i></i>${txt}</div>`;}).join('')}</div>
     <div class="outcome">${s.out}</div></div>`).join('');
   cur=0;play();

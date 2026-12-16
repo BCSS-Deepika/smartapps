@@ -349,7 +349,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
 
 <div id="progress"></div>
 
-<nav class="top"><div class="wrap">
+<nav aria-label="Demo sections" class="top"><div class="wrap">
   <div class="brand"><div class="dot" data-ic="globe"></div><div><b>Geo Intelligence</b><small>Spatial platform for state government</small></div></div>
   <div class="navlinks">
     <a href="#why">Why</a><a href="#map">The map</a><a href="#modules">Modules</a><a href="#journey">Journey</a>
@@ -358,6 +358,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
   </div>
 </div></nav>
 
+<main id="main">
 <header class="hero">
   <div class="wrap g">
     <div>
@@ -527,6 +528,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
   <div class="credrow" id="credrow"></div>
 </div></section>
 
+</main>
 <footer><div class="wrap">
   <div><b>Geo Intelligence</b> · GIS &amp; spatial intelligence platform · platform architecture</div>
   <div>Map data shown is illustrative. Boundaries replaced with the department's authoritative set at deployment.</div>
@@ -847,7 +849,7 @@ $('#ticker').innerHTML=(h=>h+h)(TK.map(e=>`<span><span class="st ${e[0]}">${e[1]
 (function journey(){
  const cols=$('#jrCols'),detail=$('#jrDetail');
  let k=0,playing=true,vis=false,timer=null;
- cols.innerHTML=PH.map((p,pi)=>`<div class="jcol" data-p="${p[0]}" style="--cc:${DOM[p[2]].hex}"><h4><small>0${pi+1}</small>${p[1]}</h4>${ST.map((s,i)=>s[0]===p[0]?`<div class="js" data-i="${i}" style="--cc:${DOM[C[s[6]].d].hex}"><span class="n">${i+1}</span><span>${s[2]}</span></div>`:'').join('')}</div>`).join('');
+ cols.innerHTML=PH.map((p,pi)=>`<div class="jcol" data-p="${p[0]}" style="--cc:${DOM[p[2]].hex}"><h4 aria-level="3"><small>0${pi+1}</small>${p[1]}</h4>${ST.map((s,i)=>s[0]===p[0]?`<div class="js" data-i="${i}" style="--cc:${DOM[C[s[6]].d].hex}"><span class="n">${i+1}</span><span>${s[2]}</span></div>`:'').join('')}</div>`).join('');
  function show(i){
   k=(i+ST.length)%ST.length;const s=ST[k],c=C[s[6]],cc=DOM[c.d].hex;
   $$('.js').forEach(e=>{const j=+e.dataset.i;e.classList.toggle('on',j===k);e.classList.toggle('done',j<k);});
@@ -956,7 +958,7 @@ $('#ticker').innerHTML=(h=>h+h)(TK.map(e=>`<span><span class="st ${e[0]}">${e[1]
 })();
 
 $('#lineage').innerHTML=LIN.map(l=>`<div class="lc card reveal" style="--cc:${l.cc}">
- <div class="lt">PIPELINE ${l.t}</div><h4>${l.n}</h4>
+ <div class="lt">PIPELINE ${l.t}</div><h4 aria-level="3">${l.n}</h4>
  <div class="chain">${l.c.map(x=>`<div>${x}</div>`).join('')}</div>
  <div class="end">${l.e}</div></div>`).join('');
 
@@ -968,7 +970,7 @@ $('#lineage').innerHTML=LIN.map(l=>`<div class="lc card reveal" style="--cc:${l.
  function filtered(){return g==='all'?SCN:SCN.filter(s=>s.g===g);}
  function paint(){
   list.innerHTML=filtered().map((s,i)=>`<div class="sx-card card" data-i="${i}">
-    <div class="who">${s.who}</div><h4>${s.t}</h4><p>${s.d}</p>
+    <div class="who">${s.who}</div><h4 aria-level="3">${s.t}</h4><p>${s.d}</p>
     <div class="lanes">${s.L.split('|').map(l=>{const[k,txt]=l.split(':');return `<div class="lane ${k}"><i></i>${txt}</div>`;}).join('')}</div>
     <div class="outcome">${s.out}</div></div>`).join('');
   cur=0;play();

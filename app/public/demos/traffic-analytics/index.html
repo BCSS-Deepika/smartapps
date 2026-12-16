@@ -161,7 +161,7 @@ td img,td canvas{width:62px;height:40px;object-fit:cover;border-radius:6px;displ
       <div><b>Traffic AI Analytics</b><span>by Access Genie · Illustrative demo</span></div>
     </div>
     <button type="button" class="sa-navtoggle" aria-expanded="false" aria-controls="nav">Analytics menu</button>
-    <nav class="nav" id="nav"></nav>
+    <nav aria-label="Analytics" class="nav" id="nav"></nav>
   </aside>
   <main class="main" id="main"></main>
 </div>
@@ -631,15 +631,15 @@ function modulePage(m, camName){
   const opts = cams.map(c => `<option value="${c.name}" ${c === cam ? "selected" : ""}>${c.id} · ${c.city} · ${short(c.title, 30)}</option>`).join("");
   main.innerHTML = header(m.ic, m.t, m.d, `${status}<select class="sel" id="camSel" aria-label="Camera">${opts}</select>`) + `
     <div class="g">
-      <div class="card s8"><h3>Live Feed <span class="chip ok">Sample</span><span class="r" style="color:var(--text2);cursor:default">${cams.length} camera${cams.length > 1 ? "s" : ""} for this analytic</span></h3><div class="player" id="feed"></div></div>
+      <div class="card s8"><h3 aria-level="2">Live Feed <span class="chip ok">Sample</span><span class="r" style="color:var(--text2);cursor:default">${cams.length} camera${cams.length > 1 ? "s" : ""} for this analytic</span></h3><div class="player" id="feed"></div></div>
       <div class="s4 stack">
-        <div class="card"><h3 id="sumT"></h3><div id="sum"></div></div>
-        <div class="card"><h3>Key Insights <i>(this camera)</i></h3><div class="tiles" id="ins"></div></div>
+        <div class="card"><h3 aria-level="2" id="sumT"></h3><div id="sum"></div></div>
+        <div class="card"><h3 aria-level="2">Key Insights <i>(this camera)</i></h3><div class="tiles" id="ins"></div></div>
       </div>
-      <div class="card s7"><h3 id="trT">Vehicle Trend <span class="tabs" id="trTabs"><button class="on" data-v="cam">This camera</button><button data-v="all">All cameras</button></span></h3><div class="chart" id="trend"></div><p class="note" id="trN"></p></div>
-      <div class="card s5"><h3 id="evT">Real-Time Detections</h3><div class="rows"><table><thead><tr><th>Time</th><th>Snapshot</th><th id="evC">Class</th><th id="evS">Confidence</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note" id="evN"></p></div>
+      <div class="card s7"><h3 aria-level="2" id="trT">Vehicle Trend <span class="tabs" id="trTabs"><button class="on" data-v="cam">This camera</button><button data-v="all">All cameras</button></span></h3><div class="chart" id="trend"></div><p class="note" id="trN"></p></div>
+      <div class="card s5"><h3 aria-level="2" id="evT">Real-Time Detections</h3><div class="rows"><table><thead><tr><th>Time</th><th>Snapshot</th><th id="evC">Class</th><th id="evS">Confidence</th></tr></thead><tbody id="ev"></tbody></table></div><p class="note" id="evN"></p></div>
       ${m.site ? `<div class="card s12"><div class="cfgbox"><b>Site configuration required for ${m.t}</b>${m.site} The video shows the AG detection layer running on this camera today.</div></div>` : ""}
-      <div class="card s12" id="sampCard"><h3>Detection Samples <span class="r" id="sampN"></span></h3><div class="samples" id="samp"></div></div>
+      <div class="card s12" id="sampCard"><h3 aria-level="2">Detection Samples <span class="r" id="sampN"></span></h3><div class="samples" id="samp"></div></div>
     </div><div class="foot">Footage: public stock video of Indian roads (Pexels License), processed by the AG analytics pipeline. Time column shows clip time.</div>`;
   document.getElementById("camSel").onchange = e => { location.hash = `#/m/${m.k}/${e.target.value}`; };
   const ev = document.getElementById("ev");
@@ -760,13 +760,13 @@ function overview(){
       ${kpi("clock", "#525458", "#f3f6f9", INFER ? Math.round(INFER) + " ms" : "—", "AI inference / frame")}
     </div>
     <div class="g" style="margin-top:16px">
-      <div class="card s8"><h3>Camera Wall <span class="r" style="color:var(--text2);cursor:default">click a camera to open its analytics</span></h3><div class="wall" id="wall"></div></div>
+      <div class="card s8"><h3 aria-level="2">Camera Wall <span class="r" style="color:var(--text2);cursor:default">click a camera to open its analytics</span></h3><div class="wall" id="wall"></div></div>
       <div class="s4 stack">
-        <div class="card"><h3>Vehicle Distribution</h3><div class="donut-wrap">${donut(parts, veh.toLocaleString(), "Total")}${legend(parts)}</div></div>
-        <div class="card"><h3>Analytics Coverage</h3><div class="rows" style="max-height:300px"><table class="mtable"><tbody>${MODULES.map((m, i) =>
+        <div class="card"><h3 aria-level="2">Vehicle Distribution</h3><div class="donut-wrap">${donut(parts, veh.toLocaleString(), "Total")}${legend(parts)}</div></div>
+        <div class="card"><h3 aria-level="2">Analytics Coverage</h3><div class="rows" style="max-height:300px"><table class="mtable"><tbody>${MODULES.map((m, i) =>
           `<tr><td>${String(i + 1).padStart(2, "0")}</td><td><a href="#/m/${m.k}" style="color:var(--text);text-decoration:none">${m.t}</a></td><td>${m.site ? '<span class="cls" style="background:var(--warn-soft);color:var(--warn)">Per site</span>' : `<span class="cls" style="background:var(--ok-soft);color:var(--ok)">${camsFor(m).length} cam${camsFor(m).length === 1 ? "" : "s"}</span>`}</td></tr>`).join("")}</tbody></table></div></div>
       </div>
-      <div class="card s12"><h3>Vehicles per Camera</h3><div class="chart" id="trend"></div></div>
+      <div class="card s12"><h3 aria-level="2">Vehicles per Camera</h3><div class="chart" id="trend"></div></div>
     </div><div class="foot">Footage: public stock video of Indian roads (Pexels License). Detections, classifications, plates and rider checks were produced by the AG analytics pipeline; rider violations and plate reads were reviewed before being reported.</div>`;
   const wall = document.getElementById("wall");
   CAMS.slice(0, 12).forEach(c => {

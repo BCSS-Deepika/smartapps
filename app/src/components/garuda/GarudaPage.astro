@@ -359,7 +359,13 @@ import DemoClip from '@/components/media/DemoClip.astro';
   @media (min-width: 1100px) { .gp-trust { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); align-items: start; } }
 
   /* ---------- 7 · Call to action ---------- */
-  .gp-cta { padding-block: clamp(48px, 7vw, 88px); background: var(--color-navy); }
+  /* The closing band sits on the deep surface, so it separates from the trust section above
+     (--color-bg-alt). A faint blue glow at its top keeps it distinct from the footer below, which
+     shares the deep surface, as the homepage closing band does. */
+  .gp-cta {
+    padding-block: clamp(48px, 7vw, 88px);
+    background: radial-gradient(80% 140% at 50% 0%, rgba(90, 169, 230, 0.12), transparent 70%), var(--color-deep);
+  }
   .gp-cta-in { display: grid; gap: 28px; align-items: center; }
   .gp-demo { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); text-decoration: none; transition: border-color 0.2s ease; }
   .gp-demo:hover { border-color: var(--color-orange); }
