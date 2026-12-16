@@ -1,7 +1,8 @@
 ---
 /*
  * How it works: the four existing pillars (data/home.ts → pillars: See it, Understand it, Decide on
- * it, Prove it), each with an existing product screen or the SignalWorkflow illustration.
+ * it, Prove it), each with a coded interface visual (components/home/visuals) or, for Prove it, the
+ * SignalWorkflow illustration. One "Illustrative, sample data" caption covers the section.
  *
  * Desktop (1024px+, no reduced motion): the section pins with ScrollTrigger; each quarter of the
  * scroll distance activates one step. The active step turns blue on the left and the panel on the
@@ -9,15 +10,13 @@
  * Otherwise, and before the script runs: no pin, the steps stack with their own visuals, all visible.
  */
 import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
+import SeeIt from '@/components/home/visuals/SeeIt.astro';
+import Understand from '@/components/home/visuals/Understand.astro';
+import Decide from '@/components/home/visuals/Decide.astro';
 import * as h from '@/data/home';
 
-const visuals = [
-  { kind: 'img', slug: 'access-genie' },
-  { kind: 'img', slug: 'blura-saga' },
-  { kind: 'img', slug: 'garuda' },
-  { kind: 'flow' },
-] as const;
-const steps = h.pillars.map((p, i) => ({ ...p, v: visuals[i] }));
+const visuals = [SeeIt, Understand, Decide, SignalWorkflow];
+const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
 ---
 
 <section id="how" class="how" aria-labelledby="how-h" data-title="How it works" data-how>
@@ -34,27 +33,18 @@ const steps = h.pillars.map((p, i) => ({ ...p, v: visuals[i] }));
                 <h3 class="how__t">{s.title}</h3>
                 <p class="how__p">{s.text}</p>
                 <div class="how__fig">
-                  {s.v.kind === 'img' ? (
-                    <img src={`/images/products/${s.v.slug}-home-640.webp`}
-                      srcset={`/images/products/${s.v.slug}-home-640.webp 640w, /images/products/${s.v.slug}-home-960.webp 960w`}
-                      sizes="(min-width: 640px) 560px, 100vw" alt="" width="640" height="400" loading="lazy" decoding="async" />
-                  ) : (
-                    <SignalWorkflow />
-                  )}
+                  <s.V />
                 </div>
               </div>
             </li>
           ))}
         </ol>
+        <p class="how__cap">Illustrative, sample data</p>
       </div>
       <div class="how__panel" aria-hidden="true">
         {steps.map((s, i) => (
           <div class="how__vis" data-vis={i}>
-            {s.v.kind === 'img' ? (
-              <img src={`/images/products/${s.v.slug}-home-960.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
-            ) : (
-              <SignalWorkflow />
-            )}
+            <s.V />
           </div>
         ))}
       </div>
@@ -99,13 +89,10 @@ const steps = h.pillars.map((p, i) => ({ ...p, v: visuals[i] }));
   .how__fig {
     margin-top: 18px;
   }
-  .how__fig img,
-  .how__vis img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    border: 1px solid var(--color-line);
+  .how__cap {
+    margin-top: 20px;
+    font-size: var(--text-small);
+    color: var(--color-ink-3);
   }
   .how__panel {
     display: none;

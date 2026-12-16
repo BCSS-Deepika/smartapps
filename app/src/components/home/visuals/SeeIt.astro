@@ -1,0 +1,79 @@
+---
+/* Step 01 "See it": five devices (camera, environmental sensor, access reader, gateway, GPS tracker)
+   each with a thin blue line up to one node. A pulse runs each line to the node, 0.4s apart, every
+   3.2s; the node flashes orange once per cycle. Reduced motion: lines and node only, no pulses. */
+import Frame from './Frame.astro';
+
+interface Props {
+  label?: string;
+}
+const { label } = Astro.props;
+const lines = [
+  'M39 148C39 104 150 98 160 66',
+  'M100 144C100 108 156 100 160 66',
+  'M160 140V66',
+  'M220 140C220 108 164 100 160 66',
+  'M280 154C280 104 170 98 160 66',
+];
+---
+
+<Frame label={label}>
+  <svg viewBox="0 0 320 200" class="si">
+    <g class="si-lines">
+      {lines.map((d) => <path d={d} />)}
+    </g>
+    <g class="si-pulses">
+      {lines.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
+    </g>
+    <circle cx="160" cy="58" r="22" class="si-halo" />
+    <circle cx="160" cy="58" r="10" class="si-node" />
+    <circle cx="160" cy="58" r="10" class="si-flash" />
+    <g class="si-dev">
+      <rect x="22" y="150" width="32" height="14" rx="4" /><circle cx="49" cy="157" r="3.5" class="si-led" /><path d="M32 164v10h14" />
+      <rect x="90" y="146" width="20" height="28" rx="7" /><path d="M93 154h14M93 160h14M93 166h14" />
+      <rect x="150" y="142" width="20" height="34" rx="4" /><path d="M155 153a7 7 0 0 1 10 0M157 157a4 4 0 0 1 6 0" /><circle cx="160" cy="168" r="2" class="si-led" />
+      <rect x="203" y="154" width="34" height="18" rx="3" /><path d="M210 154v-12M230 154v-12" /><circle cx="231" cy="163" r="2" class="si-led" />
+      <rect x="266" y="156" width="28" height="15" rx="5" /><circle cx="280" cy="163.5" r="2.2" class="si-led" />
+    </g>
+  </svg>
+</Frame>
+
+<style>
+  .si-lines path { fill: none; stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 1.5; }
+  .si-pulses path {
+    fill: none;
+    stroke: var(--color-accent-soft);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.12 0.88;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .si-halo { fill: var(--color-accent); opacity: 0.12; }
+  .si-node { fill: var(--color-surface-2); stroke: var(--color-accent); stroke-width: 2; }
+  .si-flash { fill: var(--color-cta); opacity: 0; }
+  .si-dev rect { fill: var(--color-surface-2); stroke: var(--color-line-strong); stroke-width: 1.5; }
+  .si-dev path { fill: none; stroke: var(--color-line-strong); stroke-width: 1.5; stroke-linecap: round; }
+  .si-led { fill: var(--color-accent); }
+
+  :global(html.motion) .si-pulses path {
+    animation: si-pulse 3.2s linear calc(var(--i) * 0.4s) infinite paused;
+  }
+  :global(html.motion) .si-flash {
+    animation: si-flash 3.2s ease-out infinite paused;
+  }
+  :global(html.motion [data-live]) .si-pulses path,
+  :global(html.motion [data-live]) .si-flash {
+    animation-play-state: running;
+  }
+  @keyframes si-pulse {
+    0% { stroke-dashoffset: 1; opacity: 0; }
+    8% { opacity: 1; }
+    40% { stroke-dashoffset: 0.12; opacity: 1; }
+    46%, 100% { stroke-dashoffset: 0.12; opacity: 0; }
+  }
+  @keyframes si-flash {
+    0%, 70%, 100% { opacity: 0; }
+    80% { opacity: 0.9; }
+  }
+</style>

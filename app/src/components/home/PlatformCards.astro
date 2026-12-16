@@ -8,13 +8,18 @@
 import Icon from '@/components/ui/Icon.astro';
 import { bySlug, productUrl } from '@/data/products';
 import { logoSize } from '@/lib/logos';
+import AccessGenie from '@/components/home/visuals/AccessGenie.astro';
+import BluraSaga from '@/components/home/visuals/BluraSaga.astro';
+import EduGenie from '@/components/home/visuals/EduGenie.astro';
+import Garuda from '@/components/home/visuals/Garuda.astro';
 import * as h from '@/data/home';
 
 const logoW = (src: string, height: number) => {
   const [w, hh] = logoSize[src] ?? [height, height];
   return Math.round((w / hh) * height);
 };
-const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
+const visuals = { 'access-genie': AccessGenie, 'blura-saga': BluraSaga, edugenie: EduGenie, garuda: Garuda } as const;
+const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug), V: visuals[p.slug as keyof typeof visuals] }));
 ---
 
 <section id="platforms" class="pc section-y" aria-labelledby="platforms-h" data-title="Our platforms">
@@ -34,18 +39,13 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
             <img class="pc-logo" src={c.logoDark} alt="" width={logoW(c.logoDark, 28)} height={28} loading="lazy" decoding="async" />
             <p class="pc-line">{c.product.line}</p>
             <p class="pc-for"><span>For</span> {c.for}</p>
-            <span class="pc-frame">
-              <img src={`/images/products/${c.slug}-home-640.webp`}
-                srcset={`/images/products/${c.slug}-home-640.webp 640w, /images/products/${c.slug}-home-960.webp 960w`}
-                sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                alt="" width="640" height="400" loading="lazy" decoding="async" />
-            </span>
+            <span class="pc-frame"><c.V /></span>
             <span class="pc-go">Explore {c.product.name} <Icon name="arrow-right" size={16} /></span>
           </a>
         </li>
       ))}
     </ul>
-    <p class="pc-note">Screens are illustrative, with sample data.</p>
+    <p class="pc-note">Illustrative, sample data</p>
   </div>
 </section>
 
@@ -95,11 +95,7 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
   .pc-frame {
     display: block;
     margin-top: 18px;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid var(--color-line);
   }
-  .pc-frame img { display: block; width: 100%; height: auto; transition: transform 0.6s var(--ease-out); }
   .pc-go {
     display: inline-flex;
     align-items: center;
@@ -116,7 +112,6 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
   /* Raised state: hover on fine pointers, keyboard focus, and a tap on touch (while pressed). */
   @media (hover: hover) and (pointer: fine) {
     .pc-card:hover { transform: translateY(-4px); border-color: var(--color-accent); box-shadow: 0 18px 40px -18px rgba(90, 169, 230, 0.35); }
-    .pc-card:hover .pc-frame img { transform: scale(1.03); }
     .pc-card:hover .pc-go :global(svg) { transform: translateX(3px); }
   }
   .pc-card:focus-visible {
@@ -128,6 +123,5 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug) }));
   .pc-card:active { transform: translateY(-4px); border-color: var(--color-accent); }
   @media (prefers-reduced-motion: reduce) {
     .pc-card, .pc-card:hover, .pc-card:focus-visible, .pc-card:active { transform: none; }
-    .pc-card:hover .pc-frame img { transform: none; }
   }
 </style>
