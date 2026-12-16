@@ -15,7 +15,8 @@
   btn.className = 'sa-secbtn';
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'sa-secmenu');
-  btn.innerHTML = '<span class="sa-secbtn__i" aria-hidden="true"><span></span><span></span><span></span></span><span>Sections</span>';
+  btn.setAttribute('aria-label', 'Sections');
+  btn.innerHTML = '<span class="sa-secbtn__i" aria-hidden="true"><span></span><span></span><span></span></span><span class="sa-secbtn__t">Sections</span>';
   src.parentElement.appendChild(btn);
 
   var menu = document.createElement('div');

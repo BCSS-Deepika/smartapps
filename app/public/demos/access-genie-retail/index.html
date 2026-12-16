@@ -351,6 +351,9 @@ footer .base{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.jstep{opacity:1;transform:none}}
 @media print{nav.top{position:static}.reveal{opacity:1;transform:none}.plist{position:static}}
+
+/* Small phones: let the brand name wrap so the Sections button fits in the bar. */
+@media (max-width:379px){.brand{flex-shrink:1;min-width:0}.brand b{white-space:normal}}
 </style>
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>

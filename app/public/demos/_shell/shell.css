@@ -89,6 +89,14 @@
   cursor: pointer;
 }
 .sa-secbtn[hidden] { display: none; }
+/* Small phones: the demo bars are already full, so the button shows only its icon (its accessible
+   name stays "Sections"), never shrinks, and the demo's brand block gives up the space instead. */
+.sa-secbtn { flex-shrink: 0; }
+:has(> .sa-secbtn) > :first-child { min-width: 0; }
+@media (max-width: 479px) {
+  .sa-secbtn { justify-content: center; min-width: 44px; min-height: 44px; padding: 0 13px; }
+  .sa-secbtn__t { display: none; }
+}
 .sa-secbtn__i { position: relative; display: block; width: 16px; height: 11px; }
 .sa-secbtn__i span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; }
 .sa-secbtn__i span:nth-child(1) { top: 0; }
@@ -138,4 +146,11 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Phones: grid and flex children default to min-width: auto, so a column can never shrink below its
+   content and whole panels ran 6-60px past the screen edge in several demos. :where() keeps this at
+   zero specificity, so any min-width a demo sets on purpose still wins. */
+@media (max-width: 599px) {
+  :where(body > :not(#sa-shell) *) { min-width: 0; }
 }

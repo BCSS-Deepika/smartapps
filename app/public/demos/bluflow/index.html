@@ -484,6 +484,10 @@ footer .fl img{height:28px;width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}.reveal,h2 .w{opacity:1;transform:none}}
 @media print{nav.top{position:static}.toggle,.ctrl,.nextbtn{display:none}.reveal,h2 .w{opacity:1;transform:none}}
+
+/* Small phones: the logo alone carries the brand (the name is in the SMARTAPPS bar above), so the
+   Plain/Technical toggle and the Sections button both fit. */
+@media (max-width:379px){.brand b{display:none}}
 </style>
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
