@@ -353,7 +353,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
 <!-- /SMARTAPPS demo shell -->
 
 
-<nav class="top"><div class="wrap">
+<nav aria-label="Demo sections" class="top"><div class="wrap">
   <div class="brand"><div class="dot" data-ic="shield"></div><div><b>Compliant Memo Generator</b><small>Platform Architecture</small></div></div>
   <div class="navlinks">
     <a href="#problem">Why</a><a href="#flow">How it works</a><a href="#resolver">Right officer</a><a href="#lifecycle">Lifecycle</a>
@@ -361,6 +361,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
   </div>
 </div></nav>
 
+<main id="main">
 <header class="hero">
   <div class="wrap g">
     <div>
@@ -484,7 +485,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
       <div class="esccap" id="esccap"></div>
     </div>
     <div class="rules">
-      <div class="rulec card reveal"><span class="itile" style="--cc:var(--amber)" data-ic="count"></span><div><h4>Only approved warnings count</h4><p>A warning counts once the Commissioner approves it. Held or rejected memos do not.</p></div></div>
+      <div class="rulec card reveal"><span class="itile" style="--cc:var(--amber)" data-ic="count"></span><div><h4 aria-level="3">Only approved warnings count</h4><p>A warning counts once the Commissioner approves it. Held or rejected memos do not.</p></div></div>
       <div class="rulec card reveal"><span class="itile" style="--cc:var(--red)" data-ic="alert"></span><div><h4>The fourth lapse becomes a charge memo</h4><p>After three approved warnings, the generator offers a charge memo for the officer instead of another warning.</p></div></div>
       <div class="rulec card reveal"><span class="itile" style="--cc:var(--green)" data-ic="refresh"></span><div><h4>The count resets each cycle</h4><p>Once a charge memo is raised, the warning count starts again for the next cycle.</p></div></div>
     </div>
@@ -535,7 +536,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
   <div class="arch">
     <div class="layers" id="layers"></div>
     <div class="side">
-      <div class="card g reveal"><h4><span data-ic="link"></span>Connects to GARUDA</h4><p>Opens from GARUDA's app launcher with the same login. Sends lapse counts by station and officer to GARUDA's dashboard.</p></div>
+      <div class="card g reveal"><h4 aria-level="3"><span data-ic="link"></span>Connects to GARUDA</h4><p>Opens from GARUDA's app launcher with the same login. Sends lapse counts by station and officer to GARUDA's dashboard.</p></div>
       <div class="card reveal"><h4><span data-ic="users"></span>Officer master</h4><p>Officer records mapped from HRMS: rank, posting, station and sector role.</p></div>
       <div class="card reveal"><h4><span data-ic="clock"></span>Scheduled checks</h4><p>An hourly job checks for pending items and escalation conditions.</p></div>
     </div>
@@ -546,13 +547,14 @@ h2{font-size:clamp(28px,3.8vw,46px)}
   <div class="eyebrow">Safeguards</div>
   <h2>Fast for the office.<br>Fair to the officer.</h2>
   <div class="cards4">
-    <div class="sc card reveal"><span class="itile" style="--cc:var(--orange-600)" data-ic="usercheck"></span><h4>A person approves every memo</h4><p>The generator drafts; only the Commissioner issues. Wording can be changed before approval.</p></div>
+    <div class="sc card reveal"><span class="itile" style="--cc:var(--orange-600)" data-ic="usercheck"></span><h4 aria-level="3">A person approves every memo</h4><p>The generator drafts; only the Commissioner issues. Wording can be changed before approval.</p></div>
     <div class="sc card reveal"><span class="itile" data-ic="link"></span><h4>Every memo traces to a case</h4><p>Each memo links back to the DSR and the exact case it came from.</p></div>
     <div class="sc card reveal"><span class="itile" style="--cc:var(--violet)" data-ic="lock"></span><h4>Role-based access</h4><p>Officers see only their own memos. Review and administration are limited to those roles.</p></div>
     <div class="sc card reveal"><span class="itile" style="--cc:var(--green)" data-ic="reply"></span><h4>The officer is heard</h4><p>Every memo has a compliance step, and the reply is kept with the memo.</p></div>
   </div>
 </div></section>
 
+</main>
 <footer><div class="wrap"><div><b>Compliant Memo Generator</b> · City Police · part of the GARUDA ecosystem</div></div></footer>
 
 <script>
@@ -679,7 +681,7 @@ const L=[
  ['04','Core services','The engines that turn a DSR into an issued, tracked memo',[['file','DSR parser'],['cpu','Vice classifier'],['pin','Jurisdiction resolver'],['edit','Memo template engine'],['alert','Escalation scheduler'],['refresh','Document conversion']]],
  ['05','Data','Every record linked: DSR → case → memo → officer → reply',[['database','DSRs & cases'],['database','Memos & replies'],['database','Officers (HRMS)'],['map','Zone → Sector hierarchy'],['file','Document store']]]
 ];
-document.getElementById('layers').innerHTML=L.map(l=>`<div class="layer card reveal${l[4]?' core':''}"><div><div class="ln">LAYER ${l[0]}</div><h4>${l[1]}</h4></div><div><div class="d">${l[2]}</div><div class="chips">${l[3].map(c=>`<span class="chip">${ic(c[0])}${c[1]}</span>`).join('')}</div></div></div>`).join('');
+document.getElementById('layers').innerHTML=L.map(l=>`<div class="layer card reveal${l[4]?' core':''}"><div><div class="ln">LAYER ${l[0]}</div><h4 aria-level="3">${l[1]}</h4></div><div><div class="d">${l[2]}</div><div class="chips">${l[3].map(c=>`<span class="chip">${ic(c[0])}${c[1]}</span>`).join('')}</div></div></div>`).join('');
 
 /* icons, reveal, nav */
 hydrate(document);
