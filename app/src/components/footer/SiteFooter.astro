@@ -29,10 +29,10 @@ const year = new Date().getFullYear();
       </p>
     </div>
     <nav aria-label="Footer">
-      <ul class="flex flex-wrap gap-x-8 gap-y-3 text-small font-medium">
+      <ul class="flex flex-wrap gap-x-8 text-small font-medium">
         {footerLinks.map((l) => (
           <li>
-            <a href={l.href} class="text-ink-2 no-underline hover:text-white">{l.label}</a>
+            <a href={l.href} class="inline-flex min-h-11 items-center text-ink-2 no-underline hover:text-white">{l.label}</a>
           </li>
         ))}
       </ul>
@@ -41,21 +41,21 @@ const year = new Date().getFullYear();
   <div class="border-t border-white/10">
     <div class="wrap flex flex-col gap-3 py-5 text-label text-ink-3 md:flex-row md:items-center md:justify-between">
       <p>© {year} Blue Cloud Softech Solutions Limited. All rights reserved.</p>
-      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+      <ul class="flex flex-wrap gap-x-5 md:gap-y-2">
         <li>
-          <a href="mailto:smartapps@bluecloudsoftech.com" class="inline-flex items-center gap-1.5 text-ink-2 no-underline hover:text-white">
+          <a href="mailto:smartapps@bluecloudsoftech.com" class="inline-flex min-h-11 items-center gap-1.5 text-ink-2 no-underline hover:text-white md:min-h-0">
             <Icon name="mail" size={14} />
             smartapps@bluecloudsoftech.com
           </a>
         </li>
         <li>
-          <a href="tel:+917259002609" class="inline-flex items-center gap-1.5 text-ink-2 no-underline hover:text-white">
+          <a href="tel:+917259002609" class="inline-flex min-h-11 items-center gap-1.5 text-ink-2 no-underline hover:text-white md:min-h-0">
             <Icon name="phone" size={14} />
             +91 72590 02609
           </a>
         </li>
         <li>
-          <a href="https://bluecloudsoftech.com" class="inline-flex items-center gap-1.5 text-ink-2 no-underline hover:text-white">
+          <a href="https://bluecloudsoftech.com" class="inline-flex min-h-11 items-center gap-1.5 text-ink-2 no-underline hover:text-white md:min-h-0">
             <Icon name="arrow-up-right" size={14} />
             bluecloudsoftech.com
           </a>
