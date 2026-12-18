@@ -142,3 +142,10 @@ export const discussHref = (label?: string) => {
   const body = `${label ? `Industry: ${label}` : 'Organisation:'}\nThe workflow we want to see:\nSystems we use today:\nWho should join the walkthrough:\n`;
   return `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
+
+/** A request for one of the walkthroughs (demo sequences), pre-filled with its name. */
+export const demoHref = (name: string) => {
+  const subject = `EduGenie walkthrough: ${name}`;
+  const body = 'Organisation:\nThe problem we want to solve:\nSystems we use today:\nWho should join the walkthrough:\n';
+  return `mailto:smartapps@bluecloudsoftech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};

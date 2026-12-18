@@ -1,6 +1,6 @@
 {
  "slug": "edugenie",
- "description": "EduGenie runs admissions, fees, learning, staff, finance and customers on one shared record: an LMS, HRMS, ERP and CRM configured for education institutions, hospitals, government departments and enterprises.",
+ "description": "EduGenie is an AI-integrated digital platform for education, workforce management and enterprise operations: an LMS, HRMS, ERP and CRM on one shared record, configured for education institutions, hospitals, government departments and enterprises.",
  "accent": "edu",
  "hero": {
   "crumbs": [
@@ -13,14 +13,15 @@
     "href": null
    }
   ],
-  "tag": "Enterprise operations platform",
+  "tag": "LMS · HRMS · ERP · CRM",
   "h1": "EduGenie",
   "lede": "Four engines, an LMS, HRMS, ERP and CRM, work on one shared record, configured for education institutions, hospitals, government departments and enterprises.",
   "logo": "/logos/edugenie-on-dark.webp",
   "statement": [
-   "Connect learning, people,",
-   "finance and customer operations",
-   "across industries."
+   "An AI-integrated digital platform",
+   "for education,",
+   "workforce management",
+   "and enterprise operations."
   ],
   "action": {
    "label": "Book a walkthrough"
@@ -29,7 +30,8 @@
    "label": "Watch the 40-second overview",
    "href": "#overview"
   },
-  "art": "/og/edugenie.jpg"
+  "art": "/og/edugenie.jpg",
+  "title": "EduGenie: AI platform for education, workforce and enterprise"
  },
  "modules": {
   "eyebrow": "Module catalogue",
@@ -1598,6 +1600,194 @@
        "alt": "Concept visual of an EduGenie Enterprise workspace: an account profile with a service case, assigned team, finance approval and compliance training linked on one shared record.",
        "caption": "Illustrative EduGenie workspace — Enterprise. Sample names and figures, not live data."
       }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "component",
+   "title": "Walkthroughs",
+   "id": "walkthroughs",
+   "component": "edugenie-demos",
+   "data": {
+    "eyebrow": "Three walkthroughs",
+    "title": [
+     "Start from your problem.",
+     "See the modules that answer it."
+    ],
+    "lede": "Each walkthrough is for one kind of organisation. It starts from the problem they bring and shows the modules that answer it, in the order we demonstrate them. Every step links to its module in the catalogue.",
+    "demos": [
+     {
+      "id": "university",
+      "name": "University and college management",
+      "audience": "Universities, engineering colleges and higher education institutions.",
+      "problem": "Admissions, fees, attendance, timetables and exams run in separate systems, so no one sees a student, or the institution, as a whole.",
+      "steps": [
+       {
+        "title": "Dashboards and reporting",
+        "text": "Start with what leadership sees: a view for every role, and custom reports in PDF or Excel.",
+        "modules": [
+         "m-erp-dashboards"
+        ]
+       },
+       {
+        "title": "LMS and certificates",
+        "text": "Courses with video, live classes and quizzes, and a certificate issued on completion.",
+        "modules": [
+         "m-lms-courses",
+         "m-lms-certificates"
+        ]
+       },
+       {
+        "title": "Timetables and academics",
+        "text": "Build the timetable, allocate classes, and run exams on the academic record.",
+        "modules": [
+         "m-erp-timetable",
+         "m-erp-academics"
+        ]
+       },
+       {
+        "title": "Fees and attendance",
+        "text": "Fees collected online or offline with reminders to parents; attendance by class in real time.",
+        "modules": [
+         "m-erp-fees",
+         "m-erp-attendance"
+        ]
+       },
+       {
+        "title": "Student records",
+        "text": "Course progress and quiz results sit on the student record beside admissions, attendance and fees.",
+        "modules": [
+         "m-erp-academics",
+         "m-lms-courses"
+        ]
+       },
+       {
+        "title": "Admissions and digital ID",
+        "text": "Paperless enrolment from enquiry, and a digital ID for every student.",
+        "modules": [
+         "m-erp-admissions",
+         "m-crm-leads"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "learning",
+      "name": "Digital learning platform",
+      "audience": "Training institutes, corporate academies and skill development organisations.",
+      "problem": "Courses, live sessions and assessments are spread across separate tools, and it is hard to see which learners are actually progressing.",
+      "steps": [
+       {
+        "title": "Course creation and delivery",
+        "text": "One course flow from video, live classes, text lessons, practice sets and quizzes, mobile-first and multilingual.",
+        "modules": [
+         "m-lms-courses"
+        ]
+       },
+       {
+        "title": "AI learning paths",
+        "text": "An adaptive engine orders lessons for each learner and suggests what to study next.",
+        "modules": [
+         "m-lms-adaptive"
+        ]
+       },
+       {
+        "title": "Blura microlearning",
+        "text": "Lessons split into small cards a learner can finish in a minute or two.",
+        "modules": [
+         "m-lms-blura"
+        ]
+       },
+       {
+        "title": "Live classes",
+        "text": "Teach live through Zoom, Google Meet or EduGenie’s own live class, without leaving the course.",
+        "modules": [
+         "m-lms-live"
+        ]
+       },
+       {
+        "title": "Learner progress",
+        "text": "Instructors and learners each see the progress and activity that matter to them.",
+        "modules": [
+         "m-lms-dashboards"
+        ]
+       },
+       {
+        "title": "Assessments",
+        "text": "Quizzes and practice sets inside the course, with results tracked.",
+        "modules": [
+         "m-lms-courses"
+        ]
+       },
+       {
+        "title": "Certificates",
+        "text": "A certificate is issued automatically when a learner completes a course.",
+        "modules": [
+         "m-lms-certificates"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "coe",
+      "name": "Education Centre of Excellence",
+      "audience": "Universities setting up AI and IoT programmes with industry.",
+      "problem": "A university wants AI and IoT programmes that lead to jobs and research, which takes industry partners, labs, trained faculty and a programme structure, not only a syllabus.",
+      "steps": [
+       {
+        "title": "Industry collaboration",
+        "text": "Live industry projects, enterprise use cases, an advisory board, co-development and mentorship.",
+        "modules": [
+         "m-industry"
+        ]
+       },
+       {
+        "title": "Internships and placements",
+        "text": "Internships and placements, and an internship portal students keep after they graduate.",
+        "modules": [
+         "m-talent",
+         "m-lifetime"
+        ]
+       },
+       {
+        "title": "Research and innovation",
+        "text": "Research labs, faculty and student research, publications, patents, grants and open innovation.",
+        "modules": [
+         "m-research"
+        ]
+       },
+       {
+        "title": "Faculty development",
+        "text": "A train-the-trainers programme, and research for faculty as well as students.",
+        "modules": [
+         "m-talent",
+         "m-research"
+        ]
+       },
+       {
+        "title": "Lab infrastructure",
+        "text": "GPU compute, high-performance storage, AI workbenches, and IoT devices and testbeds on a secure network.",
+        "modules": [
+         "m-labs"
+        ]
+       },
+       {
+        "title": "Theory and practical learning",
+        "text": "Data, AI and IoT courses alongside hands-on labs, with global certifications.",
+        "modules": [
+         "m-talent",
+         "m-labs"
+        ]
+       },
+       {
+        "title": "Academic programme structure",
+        "text": "Domain programmes such as AI for Law, Commerce, Healthcare, Agriculture, Education and Retail.",
+        "modules": [
+         "m-programmes"
+        ]
+       }
+      ]
      }
     ]
    }
