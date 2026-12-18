@@ -1,9 +1,10 @@
 ---
-/* EduGenie hero: the logo, one promise, two actions and the four industry workflows, over a photo of
-   a team walking through the four engines around one shared record. The copy sits on the photo's
-   dark left side; on small screens the photo follows the copy. The photo is decoration (alt=""). */
+/* EduGenie hero: the logo, one promise, two actions and the four industry workflows, beside a coded
+   visual of the four engines around one shared record. The copy keeps its own dark column; on small
+   screens the visual follows the copy. The visual is decoration (aria-hidden). */
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Button from '@/components/ui/Button.astro';
+import EduGenieHeroVisual from './EduGenieHeroVisual.astro';
 import { BOOK_HREF, INDUSTRIES, type World } from './engines';
 
 interface Props {
@@ -26,10 +27,7 @@ const last = hero.statement.length - 1;
 ---
 
 <section data-title={hero.h1} class="egh dark">
-  <picture class="egh-pic">
-    <source type="image/webp" srcset="/images/products/edugenie-hero-960.webp 960w, /images/products/edugenie-hero-1672.webp 1672w" sizes="100vw" />
-    <img class="egh-img" src="/images/products/edugenie-hero.jpg" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
-  </picture>
+  <div class="egh-pic"><EduGenieHeroVisual /></div>
   <div class="egh-scrim" aria-hidden="true"></div>
   <div class="wrap egh-inner">
     <Breadcrumbs items={crumbs} />
@@ -56,8 +54,7 @@ const last = hero.statement.length - 1;
 
 <style>
   .egh { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: var(--color-navy); }
-  .egh-pic { order: 2; display: block; }
-  .egh-img { display: block; width: 100%; height: auto; }
+  .egh-pic { order: 2; display: block; width: min(100% - 40px, 560px); margin: 0 auto clamp(32px, 6vw, 48px); }
   .egh-scrim { display: none; }
   .egh-inner { position: relative; padding-block: clamp(20px, 3vw, 28px) clamp(28px, 4vw, 40px); }
   .egh-copy { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2vw, 22px); margin-top: clamp(20px, 3vw, 36px); }
@@ -74,9 +71,9 @@ const last = hero.statement.length - 1;
   .egh-for span::after { content: ' —'; }
   @media (min-width: 1024px) {
     .egh { justify-content: center; min-height: clamp(560px, calc(100svh - var(--nav-h)), 820px); }
-    /* The photo takes the right half; the copy has its own dark column, so it never sits on the people. */
-    .egh-pic { position: absolute; top: 0; bottom: 0; right: 0; left: 48%; z-index: -2; }
-    .egh-img { height: 100%; object-fit: cover; object-position: 85% 50%; }
+    /* The visual takes the right half, centred in it; the copy keeps its own dark column. */
+    .egh-pic { position: absolute; top: 0; bottom: 0; right: clamp(24px, 4vw, 72px); left: 52%; width: auto; margin: 0; display: grid; place-items: center; }
+    .egh-pic > :global(.eghv) { width: min(100%, 620px); }
     .egh-scrim { display: block; position: absolute; top: 0; bottom: 0; left: 48%; width: 12%; z-index: -1; background: linear-gradient(90deg, var(--color-navy), rgba(6, 6, 6, 0)); }
     .egh-inner { width: 100%; padding-block: clamp(16px, 2.4vw, 24px) clamp(32px, 4vw, 56px); }
     .egh-copy { max-width: min(640px, 45vw); margin-top: clamp(14px, 2vw, 28px); }
