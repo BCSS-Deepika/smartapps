@@ -1,0 +1,174 @@
+---
+/* Walkthroughs: three demo sequences, each for one kind of organisation. One tab per walkthrough; its
+   panel puts who it is for and the problem they bring beside what we show, in order. Every step links
+   to the catalogue modules it uses (a link to #m-… opens the catalogue there), and the build fails if
+   a step names a module the catalogue does not have. Each panel ends with a pre-filled request.
+   Without JavaScript the tabs stay hidden and the three panels follow one another. */
+import Button from '@/components/ui/Button.astro';
+import EduGenieHeading from './EduGenieHeading.astro';
+import { demoHref, idx } from './engines';
+import type { ModuleItem } from '@/types/product';
+
+interface Step {
+  title: string;
+  text: string;
+  modules: string[];
+}
+interface Demo {
+  id: string;
+  name: string;
+  audience: string;
+  problem: string;
+  steps: Step[];
+}
+interface Props {
+  data: { eyebrow: string; title: string[]; lede: string; demos: Demo[] };
+  modules: ModuleItem[];
+}
+const { data, modules } = Astro.props;
+const moduleName = (id: string) => {
+  const m = modules.find((x) => x.id === id);
+  if (!m) throw new Error(`EduGenie walkthroughs: no module ${id} in the catalogue`);
+  return m.name;
+};
+---
+
+<EduGenieHeading eyebrow={data.eyebrow} title={data.title} lede={data.lede} />
+
+<div class="egd" data-egd>
+  <div class="egd-tabs" role="tablist" aria-label="Walkthroughs" data-reveal>
+    {
+      data.demos.map((d, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`demo-${d.id}-tab`}
+          aria-controls={`demo-${d.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="egd-tab"
+        >
+          <span class="eg-idx">{idx(i)}</span>
+          <b>{d.name}</b>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    data.demos.map((d, i) => (
+      <div id={`demo-${d.id}`} class="eg-card egd-panel" role="tabpanel" aria-labelledby={`demo-${d.id}-tab`} data-reveal>
+        <div class="egd-side">
+          <span class="eg-idx">Walkthrough {idx(i)}</span>
+          <h3 class="eg-h3">{d.name}</h3>
+          <p class="egd-for"><span>For</span> {d.audience}</p>
+          <p class="egd-prob"><span>The problem</span> {d.problem}</p>
+          <div class="egd-act">
+            <Button href={demoHref(d.name)} variant="secondary" icon="arrow-right">Book this walkthrough</Button>
+          </div>
+        </div>
+        <div class="egd-main">
+          <p class="egd-show">What we show, in order</p>
+          <ol class="egd-steps">
+            {d.steps.map((s) => (
+              <li>
+                <b>{s.title}</b>
+                <span class="egd-txt">{s.text}</span>
+                <span class="egd-mods">
+                  {s.modules.map((m) => <a href={`#${m}`}>{moduleName(m)}</a>)}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .egd { display: grid; gap: 16px; margin-top: clamp(32px, 4.5vw, 56px); }
+  /* The tabs only appear once the script can drive them. */
+  .egd-tabs { display: none; gap: 8px; }
+  :global(.eg-js) .egd-tabs { display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 720px) { :global(.eg-js) .egd-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .egd-tab {
+    display: flex; align-items: baseline; gap: 12px; min-height: 52px; padding: 12px 18px; border-radius: 14px; text-align: left;
+    border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-2); cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .egd-tab b { font-family: var(--font-display); font-size: var(--text-body); font-weight: 600; line-height: 1.3; }
+  .egd-tab:hover { border-color: var(--color-line-strong); color: var(--color-white); }
+  .egd-tab[aria-selected='true'] { border-color: var(--accent-text); background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--color-white); }
+  .egd-tab:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .egd .egd-panel { display: grid; gap: clamp(20px, 3vw, 40px); }
+  .egd .egd-panel:hover { transform: none; }
+  .egd .egd-panel[hidden] { display: none; }
+  @media (min-width: 1024px) { .egd .egd-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); } }
+  .egd-side { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .egd-for, .egd-prob { font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-2); }
+  .egd-for span, .egd-prob span, .egd-show {
+    display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: var(--text-label);
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-3);
+  }
+  .egd-prob { color: var(--color-ink); }
+  .egd-act { padding-top: 6px; }
+  .egd-show { margin-bottom: 14px; }
+  @media (max-width: 1023px) { .egd-main { padding-top: 18px; border-top: 1px solid var(--color-line-soft); } }
+
+  .egd-steps { display: grid; gap: 18px 32px; margin: 0; padding: 0; list-style: none; counter-reset: egd; }
+  @media (min-width: 720px) { .egd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .egd-steps > li { position: relative; display: flex; flex-direction: column; gap: 3px; padding-left: 34px; counter-increment: egd; }
+  .egd-steps > li::before {
+    content: counter(egd, decimal-leading-zero); position: absolute; left: 0; top: 2px;
+    font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.06em; color: var(--accent-text);
+  }
+  .egd-steps b { font-size: var(--text-body); font-weight: 600; color: var(--color-white); }
+  .egd-txt { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
+  .egd-mods { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .egd-mods a {
+    display: inline-flex; align-items: center; min-height: 32px; font-size: var(--text-small);
+    color: var(--accent-text); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent-text) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .egd-mods a:hover { text-decoration-color: currentColor; }
+</style>
+
+<script>
+  /* Tabs: click, arrow keys, Home/End, and #demo-<id> in the URL. Panels start visible (no JavaScript,
+     no tabs); this hides all but the selected one. */
+  document.querySelectorAll<HTMLElement>('[data-egd]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panel = (t: HTMLButtonElement) => document.getElementById(t.getAttribute('aria-controls')!);
+    const select = (t: HTMLButtonElement, focus = false) => {
+      tabs.forEach((o) => {
+        const on = o === t;
+        o.setAttribute('aria-selected', String(on));
+        o.tabIndex = on ? 0 : -1;
+        const p = panel(o);
+        if (p) p.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const j = ({ ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1 + n, ArrowUp: i - 1 + n, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        select(tabs[j % n], true);
+      });
+    });
+    const fromHash = () => {
+      const t = tabs.find((o) => `#${o.getAttribute('aria-controls')}` === location.hash);
+      if (!t) return false;
+      select(t);
+      root.scrollIntoView();
+      return true;
+    };
+    if (!fromHash()) select(tabs.find((o) => o.getAttribute('aria-selected') === 'true') ?? tabs[0]);
+    addEventListener('hashchange', fromHash);
+  });
+</script>
