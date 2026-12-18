@@ -41,7 +41,7 @@ export const nav: NavItem[] = [
         links: [
           link('access-genie', 'AI video and operational intelligence'),
           link('blura-saga', 'Digital intelligence · OSINT'),
-          link('edugenie', 'Enterprise operations on one record'),
+          link('edugenie', 'AI platform · education, workforce, enterprise'),
           link('garuda', 'Policing ecosystem · thirteen products'),
         ],
       },
