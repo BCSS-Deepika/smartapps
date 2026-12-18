@@ -79,4 +79,9 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  /* Phones: a 44px tap area. The padding is taken back by an equal negative margin, so the text and
+     the paragraph's line spacing stay as they are. */
+  @media (max-width: 639px) {
+    .st-note a { box-sizing: border-box; min-height: 44px; padding-block: 11px; margin-block: -11px; }
+  }
 </style>
