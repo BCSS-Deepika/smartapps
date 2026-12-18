@@ -1,0 +1,91 @@
+---
+/* The EduGenie hero visual, in code: four engine tiles (learning and certification, people, analytics
+   and calculation, messages and support) linked to one central record, ringed in the brand orange.
+   Decorative (aria-hidden): the headline says what it shows.
+   Motion uses the shared helpers in lib/motion.ts: the visual reveals (data-reveal), the tiles follow
+   one another (data-stagger), then the links and the ring draw in. All of it runs only under
+   html.motion, which is never set under reduced motion, so the visual is static there. */
+import { ENGINES } from './engines';
+
+/** Line icons on a 24-unit grid. Learning and people reuse the engine icons. */
+const ICONS = {
+  learn: ENGINES.lms.icon + '<circle cx="18.5" cy="15.5" r="3"/><path d="M17 18.2 16.2 22l2.3-1 2.3 1-.8-3.8"/>',
+  people: ENGINES.hrms.icon,
+  analytics: '<path d="M3 21V13M7.5 21V8M12 21V11"/><rect x="15" y="9" width="7" height="12" rx="1.2"/><path d="M16.8 12h3.4M16.8 15.5h.6M19.6 15.5h.6M16.8 18.5h.6M19.6 18.5h.6"/>',
+  support: '<path d="M14 4H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1v3l4-3h5a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M6 8h6M6 11h4"/><circle cx="19" cy="14" r="2.5"/><path d="M15 22a4 4 0 0 1 8 0"/>',
+};
+
+/* Tiles sit in the four corners of a 600 × 440 canvas; each links from its inner corner to the ring. */
+const W = 170;
+const H = 124;
+const C = { x: 300, y: 220, r: 78 };
+const tiles = [
+  { x: 24, y: 24, icon: ICONS.learn },
+  { x: 406, y: 24, icon: ICONS.people },
+  { x: 24, y: 292, icon: ICONS.analytics },
+  { x: 406, y: 292, icon: ICONS.support },
+].map((t) => {
+  const cx = t.x < C.x ? t.x + W : t.x;
+  const cy = t.y < C.y ? t.y + H : t.y;
+  const dx = C.x - cx;
+  const dy = C.y - cy;
+  const len = Math.hypot(dx, dy);
+  const ex = +(C.x - (dx / len) * (C.r + 6)).toFixed(1);
+  const ey = +(C.y - (dy / len) * (C.r + 6)).toFixed(1);
+  return { ...t, link: `M${cx} ${cy} L${ex} ${ey}`, end: [ex, ey] };
+});
+const S = 2.5;
+---
+
+<div class="eghv" aria-hidden="true" data-reveal>
+  <svg viewBox="0 0 600 440" focusable="false">
+    <g class="eghv-links">
+      {tiles.map((t) => (
+        <g>
+          <path d={t.link} pathLength="1" />
+          <circle cx={t.end[0]} cy={t.end[1]} r="4" />
+        </g>
+      ))}
+    </g>
+    <g class="eghv-tiles" data-stagger>
+      {tiles.map((t) => (
+        <g>
+          <rect x={t.x} y={t.y} width={W} height={H} rx="16" class="eghv-tile" />
+          <rect x={t.x + 14} y={t.y + H - 14} width={W - 28} height="5" rx="2.5" class="eghv-bar" />
+          <g class="eghv-ic" transform={`translate(${t.x + W / 2 - 12 * S} ${t.y + (H - 10) / 2 - 12 * S}) scale(${S})`} set:html={t.icon} />
+        </g>
+      ))}
+    </g>
+    <g class="eghv-core">
+      <circle cx={C.x} cy={C.y} r={C.r} class="eghv-disc" />
+      <circle cx={C.x} cy={C.y} r={C.r} class="eghv-ring" pathLength="1" />
+      <path d="M262 198a6 6 0 0 1 6-6h18l7 8h39a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6h-64a6 6 0 0 1-6-6z" class="eghv-rec" />
+      <circle cx="283" cy="218" r="7" class="eghv-person" />
+      <path d="M270 241a13 11 0 0 1 26 0" class="eghv-person" />
+      <path d="M304 214h22M304 225h22M304 236h14" class="eghv-rec" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .eghv svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .eghv-tile { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-opacity: 0.6; stroke-width: 1.5; }
+  .eghv-bar { fill: var(--accent); }
+  .eghv-ic { fill: none; stroke: var(--color-ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .eghv-links path { fill: none; stroke: var(--color-line-strong); stroke-width: 2; }
+  .eghv-links circle { fill: var(--accent); }
+  .eghv-disc { fill: var(--color-surface-2); }
+  .eghv-ring { fill: none; stroke: var(--color-brand); stroke-width: 6; }
+  .eghv-rec { fill: none; stroke: var(--color-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .eghv-person { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-linecap: round; }
+
+  /* After the tiles: the links draw toward the record, then the ring closes around it. */
+  :global(html.motion) .eghv-links path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  :global(html.motion) .eghv-links circle { opacity: 0; }
+  :global(html.motion) .eghv-ring { stroke-dasharray: 1 2; stroke-dashoffset: 1; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 300px 220px; }
+  :global(html.motion) .eghv.is-in .eghv-links path { animation: eghv-draw 0.7s var(--ease-out) 0.55s forwards; }
+  :global(html.motion) .eghv.is-in .eghv-links circle { animation: eghv-fade 0.3s ease-out 1.1s forwards; }
+  :global(html.motion) .eghv.is-in .eghv-ring { animation: eghv-draw 1s var(--ease-out) 0.9s forwards; }
+  @keyframes eghv-draw { to { stroke-dashoffset: 0; } }
+  @keyframes eghv-fade { to { opacity: 1; } }
+</style>
