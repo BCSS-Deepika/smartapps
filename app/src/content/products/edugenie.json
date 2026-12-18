@@ -1,6 +1,6 @@
 {
  "slug": "edugenie",
- "description": "EduGenie is an AI-integrated digital platform for education, workforce management and enterprise operations: an LMS, HRMS, ERP and CRM on one shared record, configured for education institutions, hospitals, government departments and enterprises.",
+ "description": "One shared record for education, healthcare, government and enterprise operations: EduGenie’s LMS, HRMS, ERP and CRM, configured for your organisation.",
  "accent": "edu",
  "hero": {
   "crumbs": [
@@ -29,7 +29,7 @@
    "href": "#overview"
   },
   "art": "/og/edugenie.jpg",
-  "title": "EduGenie: AI platform for education, workforce and enterprise"
+  "title": "EduGenie: One shared record for education, healthcare, government and enterprise"
  },
  "modules": {
   "eyebrow": "Module catalogue",

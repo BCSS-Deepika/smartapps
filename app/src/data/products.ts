@@ -47,7 +47,7 @@ export const products: ProductSummary[] = [
   {
     slug: 'edugenie',
     name: 'EduGenie',
-    line: 'AI-integrated digital platform for education, workforce management and enterprise operations',
+    line: 'One shared record for education, healthcare, government and enterprise operations',
     family: 'edugenie',
     flagship: true,
     accent: 'edu',
