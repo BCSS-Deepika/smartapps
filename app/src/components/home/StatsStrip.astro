@@ -48,10 +48,12 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
     margin-top: 40px;
   }
   @media (min-width: 1024px) { .st-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
-  .st-item { padding-top: 18px; border-top: 1px solid var(--color-line); }
+  /* Each figure spans three rows of the grid (label, value, caption), so when a label wraps on a phone
+     the values beside it stay level. */
+  .st-item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-top: 18px; border-top: 1px solid var(--color-line); }
   .st-area {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: var(--text-label);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-accent-soft);
