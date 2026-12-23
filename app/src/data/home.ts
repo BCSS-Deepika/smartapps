@@ -90,7 +90,8 @@ export const capabilities: { icon: 'cpu' | 'globe' | 'radio' | 'database' | 'wor
   { icon: 'network', title: 'Enterprise integration and deployment', text: 'Secure, scalable and adaptable for complex environments.' },
 ];
 
-export const pillars: { title: string; text: string; accent: Accent }[] = [
+/** alt: a screen-reader description of the step's decorative visual, when it shows something specific. */
+export const pillars: { title: string; text: string; accent: Accent; alt?: string }[] = [
   {
     title: 'See it',
     text: 'Cameras, calls, records and public conversation become signals the moment they occur, not entries someone reviews later.',
@@ -100,6 +101,7 @@ export const pillars: { title: string; text: string; accent: Accent }[] = [
     title: 'Understand it',
     text: 'AI reads language, documents, plates and behaviour, in the languages people actually use, and suggests matches, face matches included, as leads for a person to verify.',
     accent: 'invest',
+    alt: 'Illustration: an investigation dashboard on a desk monitor. CCTV frames mark a person and a vehicle, a receipt is read line by line, and new events arrive in a list for review.',
   },
   {
     title: 'Decide on it',

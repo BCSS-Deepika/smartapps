@@ -1,81 +1,816 @@
 ---
-/* Step 02 "Understand it": a four-panel dashboard in CSS grid. A sentiment line (draws in on view,
-   orange marker on the peak), a donut (blue, one orange segment), a ranked bar list (bars grow on
-   view) and a feed whose rows slide up one at a time every 1.5s. Reduced motion: final frame. */
+/* Step 02 "Understand it": a photograph of an investigator's desk, with the monitor's dashboard rebuilt
+   as live HTML/SVG and mapped onto the screen in perspective.
+
+   Layers, inside the shared Frame:
+   - .uw-stage: a box in the photo's own 1586×992 space. With JS it holds the photo with the screen
+     painted out (understand-desk-base), a blue light spill on the desk, and the dashboard. Without JS
+     it shows the original photo (screen pixels included) and nothing else.
+   - .ud: the dashboard, a normal 1440×810 DOM tree placed on the screen with a matrix3d homography
+     (understand/homography.ts), recomputed whenever the stage resizes. A glass layer on top adds the
+     reflection, vignette, grain and bloom.
+   Below 640px the frame turns 4:3 and the stage is cropped to the monitor.
+
+   Motion lives in understand/live.ts (loaded with GSAP the first time step 02 plays). The static HTML
+   here is the finished frame, which is what reduced motion shows.
+   Replaceable footage: understand/cctv-street.webp, cctv-vehicle.webp, receipt.webp and
+   evidence-1…7.webp are crops of the photo; drop sharper frames in at the same names and aspect.
+   Calibration: `npm run dev`, then open the homepage with ?calibrate=1. */
 import Frame from './Frame.astro';
+import { CX, STEP, TREND, chartPaths, dateLabel } from './understand/chart';
 
 interface Props {
   label?: string;
 }
 const { label } = Astro.props;
-const bars = [100, 78, 56, 38];
-const feed = [0, 1, 2, 3, 4, 0, 1, 2, 3];
-const fw = [72, 58, 80, 50, 66];
+/* Rendered twice (mobile stack and desktop panel): SVG ids must not clash. */
+const u = `ud${Math.random().toString(36).slice(2, 8)}`;
+const I = '/images/home/understand/';
+const sizes = '(min-width: 1024px) 640px, calc(100vw - 100px)';
+const chart = chartPaths(TREND);
+const last = chart.pts[chart.pts.length - 1];
+
+const tabs = ['Operations', 'Investigations', 'Assets', 'Evidence', 'Reports'];
+const nav = ['Overview', 'Activity', 'Locations', 'Subjects', 'Devices', 'Evidence', 'Documents', 'Timeline'];
+const rows = [
+  ['08:27:03', 'Cam 11', 'Vehicle detected', 'Riverside Ave', 'ok', 'Reviewed'],
+  ['08:26:31', 'Cam 04', 'Person detected', 'Riverside Ave', 'rev', 'In Review'],
+  ['08:19:44', 'Access', 'Door access', 'HQ - North', 'ok', 'Completed'],
+];
+const types = [
+  ['Access', 47],
+  ['Movement', 28],
+  ['System', 15],
+  ['Other', 10],
+] as const;
+let off = 0;
+const segs = types.map(([, v]) => {
+  const s = { da: `${v - 0.6} ${100.6 - v}`, off: -off };
+  off += v;
+  return s;
+});
+const health = [
+  ['Cameras', 100],
+  ['Storage', 92],
+  ['Analysis', 96],
+  ['Network', 98],
+] as const;
+/* OCR boxes over the receipt's text lines, in % of the page: x, y, w, h. */
+const ocr = [
+  [33, 11, 32, 5], [30, 18, 40, 4], [29, 32, 44, 4], [29, 40, 44, 4], [29, 48, 44, 4], [29, 67, 26, 7], [60, 67, 14, 7],
+];
+const streets = [
+  'M0 30C60 40 120 70 170 80S260 100 300 118',
+  'M40 124C80 90 120 70 150 60S220 20 260 0',
+  'M0 92C40 86 70 100 110 110S170 124 200 124',
+  'M22 0L50 124', 'M90 0C95 40 85 80 100 124', 'M200 0C190 40 210 80 205 124', 'M250 30L300 42',
+  'M0 60L80 54', 'M128 0L160 124', 'M232 124L292 70', 'M0 12L60 0', 'M150 0C170 30 230 50 300 60',
+  'M60 124C70 100 60 80 80 60', 'M260 124C250 100 270 80 300 84',
+];
 ---
 
 <Frame label={label}>
-  <div class="vf-fill ud">
-    <div class="ud-p">
-      <svg viewBox="0 0 140 70">
-        <path d="M4 58H136M4 36H136M4 14H136" class="ud-grid" />
-        <path d="M4 52C18 50 24 40 36 42S56 30 68 34 86 12 98 14 118 30 136 24" pathLength="1" class="ud-line" />
-        <circle cx="98" cy="14" r="4" class="ud-peak" />
-      </svg>
-    </div>
-    <div class="ud-p ud-c">
-      <svg viewBox="0 0 70 70">
-        <circle cx="35" cy="35" r="24" pathLength="100" class="ud-ring" />
-        <circle cx="35" cy="35" r="24" pathLength="100" class="ud-arc" />
-        <circle cx="35" cy="35" r="24" pathLength="100" class="ud-arc2" />
-      </svg>
-    </div>
-    <div class="ud-p ud-bars">
-      {bars.map((w, i) => <span><i style={`--w:${w}%;--i:${i}`}></i></span>)}
-    </div>
-    <div class="ud-p ud-feed">
-      <div class="ud-list">
-        {feed.map((r) => <span class="ud-row"><b class:list={[r === 1 && 'ud-hot']}></b><i style={`width:${fw[r]}%`}></i></span>)}
+  <div class="uw vf-fill" data-uw>
+    <div class="uw-stage" data-ustage>
+      <picture class="uw-orig">
+        <source type="image/webp" srcset="/images/home/understand-desk-760.webp 760w, /images/home/understand-desk-1200.webp 1200w" sizes={sizes} />
+        <img src="/images/home/understand-desk.png" width="1586" height="992" alt="" loading="lazy" decoding="async" />
+      </picture>
+      <picture class="uw-base">
+        <source type="image/webp" srcset="/images/home/understand-desk-base-760.webp 760w, /images/home/understand-desk-base-1200.webp 1200w" sizes={sizes} />
+        <img src="/images/home/understand-desk-base-1200.webp" width="1586" height="992" alt="" loading="lazy" decoding="async" />
+      </picture>
+      <div class="uw-spill" data-spill></div>
+      <div class="uw-spill uw-spill--b" data-spill-b></div>
+
+      <div class="ud" data-ud>
+        <aside class="ud-rail">
+          <svg class="ud-logo" viewBox="0 0 24 24"><path d="M14 4a7 7 0 1 0 4 12.7M9 9l3 3 6-6" /></svg>
+          <p class="ud-case">Case 7421-A <span>⌄</span></p>
+          <ul class="ud-nav">
+            {nav.map((n, i) => <li class:list={{ on: i === 0 }}><i></i>{n}</li>)}
+          </ul>
+          <div class="ud-sync">
+            <p><span class="ud-spin"></span><span data-slabel>Syncing evidence…</span></p>
+            <div class="ud-track"><b data-sbar style="transform:scaleX(.64)"></b></div>
+            <p class="ud-spct" data-spct>64%</p>
+          </div>
+        </aside>
+
+        <header class="ud-top">
+          <nav class="ud-tabs">{tabs.map((t, i) => <span class:list={{ on: i === 0 }}>{t}</span>)}</nav>
+          <div class="ud-icons">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></svg>
+            <span class="ud-bell" data-bell>
+              <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4" /></svg>
+              <b class="ud-badge" data-badge>0</b>
+            </span>
+            <i class="ud-sep"></i>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></svg>
+            <svg viewBox="0 0 24 24" class="ud-fill"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6z" /></svg>
+          </div>
+          <div class="ud-toast" data-toast><i></i><span data-toast-t>Vehicle detected · Cam 11</span></div>
+        </header>
+
+        <main class="ud-main">
+          <div class="ud-r ud-r1">
+            <section class="ud-card" data-tile="Cam 04">
+              <h4>CCTV - Street View (Cam 04)</h4>
+              <div class="ud-vid">
+                <div class="ud-kb" data-kb>
+                  <img src={`${I}cctv-street.webp`} width="940" height="434" alt="" loading="lazy" decoding="async" />
+                  <span class="ud-box" data-box style="left:50.5%;top:21%;width:5.4%;height:31%"><em><span>Person</span> <span data-conf="0.94">0.94</span></em></span>
+                  <span class="ud-box" data-box style="left:81%;top:51%;width:18%;height:41%"><em><span>Vehicle</span> <span data-conf="0.88">0.88</span></em></span>
+                </div>
+                <i class="ud-lines"></i><i class="ud-band" data-band></i>
+                <span class="ud-rec" data-rec>REC</span>
+                <i class="ud-rip" data-rip></i>
+              </div>
+              <p class="ud-vbar"><span data-clock="0">2025-01-14 08:26:31</span><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></p>
+              <i class="ud-hl"></i>
+            </section>
+            <section class="ud-card" data-tile="Cam 11">
+              <h4>CCTV - Vehicle (Cam 11)</h4>
+              <div class="ud-vid">
+                <div class="ud-kb" data-kb>
+                  <img src={`${I}cctv-vehicle.webp`} width="752" height="438" alt="" loading="lazy" decoding="async" />
+                  <span class="ud-box" data-box data-plate style="left:17%;top:16%;width:64%;height:76%"><em><span data-plabel>Vehicle · SUV</span> <span data-conf="0.91">0.91</span></em></span>
+                </div>
+                <i class="ud-lines"></i><i class="ud-band" data-band></i>
+                <span class="ud-rec" data-rec>REC</span>
+                <i class="ud-rip" data-rip></i>
+              </div>
+              <p class="ud-vbar"><span data-clock="32">2025-01-14 08:27:03</span><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></p>
+            </section>
+            <section class="ud-card" data-tile="OCR">
+              <h4 class="ud-muted">Document - <b>Receipt_0147.pdf</b></h4>
+              <div class="ud-doc">
+                <div class="ud-page">
+                  <img src={`${I}receipt.webp`} width="492" height="436" alt="" loading="lazy" decoding="async" />
+                  <div class="ud-ocr" data-ocr>{ocr.map(([x, y, w, h]) => <i style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`}></i>)}</div>
+                  <div class="ud-dscan" data-docscan><i></i></div>
+                  <span class="ud-parsed" data-parsed>Parsed · 14 fields</span>
+                  <i class="ud-rip" data-rip></i>
+                </div>
+              </div>
+              <p class="ud-pager"><span>‹</span>Page 1 of 1<span>›</span></p>
+            </section>
+          </div>
+
+          <div class="ud-r ud-r2">
+            <section class="ud-card">
+              <h4>Activity Trend</h4>
+              <svg class="ud-chart" viewBox="0 0 480 168">
+                <defs>
+                  <linearGradient id={`${u}a`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2f7fd0" stop-opacity="0.55" />
+                    <stop offset="1" stop-color="#2f7fd0" stop-opacity="0.02" />
+                  </linearGradient>
+                  <clipPath id={`${u}c`}><rect x="40" y="0" width="430" height="146" /></clipPath>
+                  <clipPath id={`${u}d`}><rect x="14" y="146" width="456" height="22" /></clipPath>
+                </defs>
+                <g class="ud-yl">
+                  {[1000, 750, 500, 250, 0].map((v, i) => <text x="30" y={17 + i * 31.25}>{v === 1000 ? '1,000' : v}</text>)}
+                </g>
+                <g class="ud-grid">{[13, 44.25, 75.5, 106.75, 138].map((y) => <path d={`M${CX} ${y}H460`} />)}</g>
+                {/* Two clipped bands (plot, date labels) that shift left together when a point arrives. */}
+                <g clip-path={`url(#${u}c)`}>
+                  <g data-cg>
+                    <path class="ud-area" d={chart.area} fill={`url(#${u}a)`} data-area />
+                    <path class="ud-line" d={chart.line} pathLength="1" data-line />
+                    <g class="ud-dots" data-dots>{chart.pts.map(([x, y]) => <circle cx={x} cy={y} r="3.5" />)}</g>
+                  </g>
+                </g>
+                <g clip-path={`url(#${u}d)`}>
+                  <g class="ud-xl" data-cg data-xl>{TREND.map((_, i) => <text x={CX + i * STEP} y="161">{dateLabel(i)}</text>)}</g>
+                </g>
+                <g class="ud-read" data-read transform={`translate(${last[0]} ${last[1]})`}>
+                  <circle class="ud-lastring" r="5" data-lastring />
+                  <rect x="-74" y="-12" width="62" height="20" rx="4" />
+                  <text x="-43" y="2" data-readt>Jan 14 · 940</text>
+                </g>
+              </svg>
+            </section>
+            <section class="ud-card">
+              <h4>Event Types</h4>
+              <div class="ud-types">
+                <svg viewBox="0 0 120 120" class="ud-donut">
+                  <circle cx="60" cy="60" r="44" class="ud-dtrack" />
+                  {segs.map((s, i) => <circle cx="60" cy="60" r="44" pathLength="100" class={`ud-seg ud-seg${i}`} stroke-dasharray={s.da} stroke-dashoffset={s.off} data-seg />)}
+                </svg>
+                <ul class="ud-legend">
+                  {types.map(([n, v], i) => <li><i class={`ud-dot${i}`}></i>{n}<b data-pct>{v}%</b></li>)}
+                </ul>
+              </div>
+            </section>
+            <section class="ud-card" data-evcard>
+              <h4>Evidence (<span data-ecount>12</span>)</h4>
+              <div class="ud-ev">
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <span class="ud-th" data-thumb><img src={`${I}evidence-${n}.webp`} width="124" height="148" alt="" loading="lazy" decoding="async" /><i class="ud-ol"></i></span>
+                ))}
+                <span class="ud-th ud-more" data-more>+5</span>
+                <b class="ud-new" data-newtag>NEW</b>
+              </div>
+              <i class="ud-hl"></i>
+            </section>
+          </div>
+
+          <div class="ud-r ud-r3">
+            <section class="ud-card" data-feedcard>
+              <h4>Recent Events</h4>
+              <div class="ud-thead"><span>Time</span><span>Source</span><span>Event</span><span>Location</span><span>Status</span><span></span></div>
+              <div class="ud-feed" data-feed>
+                {rows.map(([t, s, e, l, k, c]) => (
+                  <div class="ud-row"><i class="ud-row-hl"></i><span>{t}</span><span>{s}</span><span>{e}</span><span>{l}</span><span><b class={`ud-chip ud-chip--${k}`}>{c}</b></span><span class="ud-more2">···</span></div>
+                ))}
+              </div>
+              <i class="ud-hl"></i>
+            </section>
+            <section class="ud-card">
+              <h4>Location</h4>
+              <div class="ud-map">
+                <svg viewBox="0 0 300 124" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="124" class="ud-mapbg" />
+                  <g class="ud-streets">{streets.map((d, i) => <path d={d} class={i < 3 ? 'ud-main-st' : undefined} />)}</g>
+                  <circle cx="150" cy="62" r="6" class="ud-mring" data-mring />
+                  <circle cx="150" cy="62" r="6" class="ud-mring" data-mring />
+                  <circle cx="0" cy="0" r="6" class="ud-mring ud-ping" data-ping />
+                  <circle cx="0" cy="0" r="3" class="ud-pingdot" data-pingdot />
+                  <g class="ud-pin" data-pin><path d="M150 64c-6-8-9-12-9-17a9 9 0 0 1 18 0c0 5-3 9-9 17z" /><circle cx="150" cy="47" r="3.2" /></g>
+                </svg>
+                <span class="ud-zoom"><i>+</i><i>−</i></span>
+              </div>
+            </section>
+            <section class="ud-card">
+              <h4>System Health</h4>
+              <ul class="ud-health">
+                {health.map(([n, v]) => (
+                  <li><span>{n}</span><i><b data-hb style={`transform:scaleX(${v / 100})`}></b></i><em data-hv>{v}%</em></li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </main>
+
+        <svg class="ud-cur" data-cursor viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.2L16 20l-2.6 1.2-3-6.6L5 19z" /></svg>
+        <i class="ud-click" data-click></i>
+        <div class="ud-glass" aria-hidden="true"></div>
       </div>
     </div>
   </div>
 </Frame>
 
 <style>
-  .ud { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: 6%; padding: 6% 5%; }
-  .ud-p { position: relative; overflow: hidden; border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-band); padding: 6%; }
-  .ud-p svg { display: block; width: 100%; height: 100%; }
-  .ud-c { display: grid; place-items: center; }
-  .ud-grid { fill: none; stroke: var(--color-line-strong); stroke-opacity: 0.35; stroke-width: 0.6; }
-  .ud-line { fill: none; stroke: var(--color-accent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; }
-  .ud-peak { fill: var(--color-cta); }
-  .ud-ring, .ud-arc, .ud-arc2 { fill: none; stroke-width: 9; transform: rotate(-90deg); transform-origin: 35px 35px; }
-  .ud-ring { stroke: var(--color-surface-2); }
-  .ud-arc { stroke: var(--color-accent); stroke-dasharray: 64 100; }
-  .ud-arc2 { stroke: var(--color-cta); stroke-dasharray: 14 100; stroke-dashoffset: -66; }
-  .ud-bars { display: grid; align-content: center; gap: 12%; }
-  .ud-bars span { display: block; height: 9px; border-radius: 4px; background: var(--color-surface-2); }
-  .ud-bars i { display: block; width: var(--w); height: 100%; border-radius: 4px; background: var(--color-accent); transform-origin: left; }
-  .ud-feed { padding: 0 6%; }
-  .ud-list { display: grid; grid-auto-rows: 25%; height: 225%; }
-  .ud-row { display: flex; align-items: center; gap: 8%; }
-  .ud-row b { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
-  .ud-row b.ud-hot { background: var(--color-faint); }
-  .ud-row i { height: 7px; border-radius: 4px; background: var(--color-line-strong); opacity: 0.6; }
+  /* ---------- Photo stage ---------- */
+  .uw {
+    overflow: hidden;
+    background: #05070b;
+  }
+  .uw-stage {
+    position: absolute;
+    inset: 0;
+  }
+  .uw-stage picture,
+  .uw-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .uw-base,
+  .ud,
+  .uw-spill {
+    display: none;
+  }
+  .uw[data-js] .uw-orig { display: none; }
+  .uw[data-js] .uw-base,
+  .uw[data-js] .uw-spill { display: block; }
+  .uw[data-js] .ud[data-mapped] { display: grid; }
+  .uw-spill {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.35;
+    background:
+      radial-gradient(26% 8% at 41% 89%, rgba(90, 169, 230, 0.4), transparent 70%),
+      radial-gradient(7% 9% at 10.5% 74%, rgba(90, 169, 230, 0.32), transparent 70%),
+      radial-gradient(30% 9% at 55% 80%, rgba(90, 169, 230, 0.28), transparent 70%);
+  }
+  .uw-spill--b { opacity: 0; }
+  /* Phones: a 4:3 crop on the monitor (photo x 240–1480, y 40–970). */
+  @media (max-width: 639px) {
+    :global(.vf:has(> .uw)) { aspect-ratio: 4 / 3; }
+    .uw-stage {
+      inset: auto;
+      left: -19.355%;
+      top: -4.301%;
+      width: 127.903%;
+      height: 106.667%;
+    }
+  }
 
-  :global(html.motion [data-seen]) .ud-line { animation: ud-draw 1.4s ease-out both; }
-  :global(html.motion [data-seen]) .ud-peak { animation: ud-fade 0.4s ease-out 1.2s both; }
-  :global(html.motion [data-seen]) .ud-bars i { animation: ud-grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.2s + var(--i) * 0.12s) both; }
-  :global(html.motion) .ud-list { animation: ud-feed 7.5s infinite paused; }
-  :global(html.motion [data-live]) .ud-list { animation-play-state: running; }
-  @keyframes ud-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes ud-fade { from { opacity: 0; transform: scale(0.4); } }
-  @keyframes ud-grow { from { transform: scaleX(0); } }
-  @keyframes ud-feed {
-    0%, 16% { transform: translateY(0); }
-    20%, 36% { transform: translateY(-11.11%); }
-    40%, 56% { transform: translateY(-22.22%); }
-    60%, 76% { transform: translateY(-33.33%); }
-    80%, 96% { transform: translateY(-44.44%); }
-    100% { transform: translateY(-55.55%); }
+  /* ---------- Dashboard (1440×810, mapped onto the screen) ---------- */
+  .ud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    height: 810px;
+    transform-origin: 0 0;
+    overflow: hidden;
+    grid-template: 62px 1fr / 184px 1fr;
+    background: #0b1220;
+    color: #d3e0f0;
+    font: 500 14px/1.25 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ud svg { display: block; }
+  .ud h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e3ecf7;
+    white-space: nowrap;
+  }
+  .ud-muted { color: #a9b9cc !important; font-weight: 500 !important; }
+  .ud-muted b { color: #e3ecf7; font-weight: 600; }
+
+  /* Rail */
+  .ud-rail {
+    grid-row: 1 / 3;
+    position: relative;
+    padding: 16px 8px;
+    border-right: 1px solid rgba(120, 170, 230, 0.1);
+    background: linear-gradient(180deg, #0d1626, #0a111d);
+  }
+  .ud-logo { width: 22px; height: 22px; margin: 2px 0 0 12px; fill: none; stroke: #8fb4dc; stroke-width: 2; stroke-linecap: round; }
+  .ud-case {
+    display: flex;
+    justify-content: space-between;
+    margin: 36px 4px 18px 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #eef4fb;
+  }
+  .ud-case span { color: #7f93ad; }
+  .ud-nav { display: grid; gap: 4px; }
+  .ud-nav li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+    padding-left: 12px;
+    border-radius: 6px;
+    color: #b8c8db;
+  }
+  .ud-nav li i { width: 13px; height: 13px; border: 1.6px solid currentColor; border-radius: 3px; opacity: 0.8; }
+  .ud-nav li.on {
+    color: #fff;
+    background: linear-gradient(90deg, #1f5fa8, #1a4f8e);
+    box-shadow: 0 0 18px rgba(90, 169, 230, 0.35);
+  }
+  .ud-sync { position: absolute; left: 16px; right: 16px; bottom: 18px; font-size: 12.5px; color: #b8c8db; }
+  .ud-sync p { display: flex; align-items: center; gap: 8px; }
+  .ud-spin { width: 12px; height: 12px; border: 2px solid #5aa9e6; border-right-color: transparent; border-radius: 50%; }
+  .ud-track { height: 5px; margin: 10px 0 6px 20px; border-radius: 3px; background: #1a2638; overflow: hidden; }
+  .ud-track b { display: block; height: 100%; background: #3d8fe0; transform-origin: 0 50%; }
+  .ud-spct { padding-left: 20px; color: #7f93ad; font-size: 11.5px; }
+
+  /* Top bar */
+  .ud-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px 0 12px;
+    border-bottom: 1px solid rgba(120, 170, 230, 0.08);
+  }
+  .ud-tabs { display: flex; gap: 6px; }
+  .ud-tabs span { padding: 9px 15px; border-radius: 6px; font-size: 15px; color: #b8c8db; }
+  .ud-tabs .on { color: #fff; font-weight: 600; background: #1b5596; box-shadow: 0 0 16px rgba(90, 169, 230, 0.3); }
+  .ud-icons { display: flex; align-items: center; gap: 22px; }
+  .ud-icons svg { width: 21px; height: 21px; fill: none; stroke: #c9d7e8; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ud-icons .ud-fill { fill: #c9d7e8; stroke: none; }
+  .ud-sep { width: 1px; height: 22px; background: rgba(160, 190, 230, 0.2); }
+  .ud-bell { position: relative; display: block; }
+  .ud-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: #e5484d;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    opacity: 0;
+  }
+  .ud-toast {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px 11px 12px;
+    border: 1px solid rgba(90, 169, 230, 0.35);
+    border-radius: 8px;
+    background: rgba(16, 30, 50, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    font-size: 14px;
+    color: #e8f1fb;
+    opacity: 0;
+  }
+  .ud-toast i { width: 8px; height: 8px; border-radius: 50%; background: #5aa9e6; box-shadow: 0 0 8px #5aa9e6; }
+
+  /* Grid */
+  .ud-main {
+    display: grid;
+    grid-template-rows: 288px 212px 1fr;
+    gap: 16px;
+    padding: 15px 18px 18px 18px;
+    min-height: 0;
+  }
+  .ud-r { display: grid; gap: 14px; min-height: 0; }
+  .ud-r1 { grid-template-columns: 486fr 393fr 308fr; }
+  .ud-r2 { grid-template-columns: 522fr 359fr 306fr; }
+  .ud-r3 { grid-template-columns: 579fr 323fr 288fr; }
+  .ud-card {
+    position: relative;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid rgba(120, 170, 230, 0.14);
+    border-radius: 8px;
+    background: linear-gradient(180deg, #0f1b2d, #0d1727);
+  }
+  .ud-hl {
+    position: absolute;
+    inset: -1px;
+    border: 1.5px solid #5aa9e6;
+    border-radius: 8px;
+    box-shadow: 0 0 22px rgba(90, 169, 230, 0.35), inset 0 0 22px rgba(90, 169, 230, 0.12);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* CCTV */
+  .ud-vid {
+    position: relative;
+    height: 216px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 4px 4px 0 0;
+    background: #111;
+  }
+  .ud-kb { position: absolute; inset: 0; }
+  .ud-kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ud-lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+  }
+  .ud-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(200, 220, 255, 0.06), transparent);
+    opacity: 0;
+  }
+  .ud-rec {
+    position: absolute;
+    top: 8px;
+    left: 9px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #fff;
+    text-shadow: 0 1px 2px #000;
+  }
+  .ud-rec::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4f; box-shadow: 0 0 6px #ff4d4f; }
+  .ud-box {
+    position: absolute;
+    border: 1px solid rgba(90, 169, 230, 0.85);
+    background:
+      linear-gradient(#8cc4f0, #8cc4f0) 0 0 / 8px 2px no-repeat, linear-gradient(#8cc4f0, #8cc4f0) 0 0 / 2px 8px no-repeat,
+      linear-gradient(#8cc4f0, #8cc4f0) 100% 100% / 8px 2px no-repeat, linear-gradient(#8cc4f0, #8cc4f0) 100% 100% / 2px 8px no-repeat;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ud-box em {
+    position: absolute;
+    left: -1px;
+    bottom: 100%;
+    margin-bottom: 2px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: rgba(30, 96, 170, 0.92);
+    color: #fff;
+    font: 600 10.5px/1.4 var(--font-sans);
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .ud-box.amb { border-color: #f2b544; background-color: rgba(242, 181, 68, 0.06); }
+  .ud-box.amb em { background: rgba(176, 116, 14, 0.95); }
+  .ud-rip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    border: 2px solid #5aa9e6;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ud-vbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 0 0 4px 4px;
+    background: #0a1220;
+    font-size: 13px;
+    color: #e3ecf7;
+  }
+  .ud-vbar svg { width: 15px; height: 15px; fill: none; stroke: #c9d7e8; stroke-width: 2; }
+
+  /* Document */
+  .ud-doc {
+    display: grid;
+    place-items: center;
+    height: 220px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: #2a3546;
+  }
+  .ud-page { position: relative; width: 248px; height: 220px; overflow: hidden; }
+  .ud-page img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ud-ocr i {
+    position: absolute;
+    border: 1px solid rgba(90, 169, 230, 0.9);
+    border-radius: 2px;
+    background: rgba(90, 169, 230, 0.18);
+  }
+  .ud-dscan { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .ud-dscan i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: #8cc4f0;
+    box-shadow: 0 0 12px 3px rgba(90, 169, 230, 0.6);
+  }
+  .ud-parsed {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    background: rgba(28, 120, 80, 0.95);
+    color: #e9fff4;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ud-pager { display: flex; justify-content: space-between; padding: 10px 10px 0; font-size: 13px; color: #b8c8db; }
+
+  /* Activity trend */
+  .ud-chart { width: 100%; height: 172px; margin-top: 6px; overflow: visible; }
+  /* Dots and date labels are redrawn by live.ts, so their rules must reach unscoped elements. */
+  .ud-chart :global(text) { fill: #8ea2bb; font: 500 11px var(--font-sans); }
+  .ud-yl text { text-anchor: end; }
+  .ud-xl :global(text) { text-anchor: middle; }
+  .ud-grid path { stroke: rgba(140, 180, 230, 0.1); stroke-width: 1; }
+  .ud-line { fill: none; stroke: #4aa3f0; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; }
+  .ud-dots :global(circle) { fill: #0f1b2d; stroke: #5ab0f5; stroke-width: 2; }
+  .ud-lastring { fill: none; stroke: #8cc4f0; stroke-width: 1.5; opacity: 0; }
+  .ud-read rect { fill: rgba(20, 40, 66, 0.95); stroke: rgba(90, 169, 230, 0.45); }
+  .ud-read text { fill: #e3ecf7 !important; text-anchor: middle; font-weight: 600 !important; }
+
+  /* Event types */
+  .ud-types { display: flex; align-items: center; gap: 26px; height: 160px; padding-left: 14px; }
+  .ud-donut { width: 124px; height: 124px; transform: rotate(-90deg); }
+  .ud-donut circle { fill: none; stroke-width: 14; }
+  .ud-dtrack { stroke: #17243a; }
+  .ud-seg0 { stroke: #3d95ea; }
+  .ud-seg1 { stroke: #2563a8; }
+  .ud-seg2 { stroke: #3fb58f; }
+  .ud-seg3 { stroke: #7c8da5; }
+  .ud-legend { flex: 1; display: grid; gap: 12px; font-size: 14px; color: #c9d7e8; }
+  .ud-legend li { display: flex; align-items: center; gap: 10px; }
+  .ud-legend i { width: 9px; height: 9px; border-radius: 50%; }
+  .ud-legend b { margin-left: auto; padding-right: 12px; font-weight: 600; color: #e3ecf7; }
+  .ud-dot0 { background: #3d95ea; }
+  .ud-dot1 { background: #2563a8; }
+  .ud-dot2 { background: #3fb58f; }
+  .ud-dot3 { background: #7c8da5; }
+
+  /* Evidence */
+  .ud-ev {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 64px);
+    gap: 10px 8px;
+    margin-top: 12px;
+  }
+  .ud-th {
+    position: relative;
+    height: 76px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1a2638;
+  }
+  .ud-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ud-ol { position: absolute; inset: 0; border: 2px solid #5aa9e6; border-radius: 4px; box-shadow: inset 0 0 10px rgba(90, 169, 230, 0.5); opacity: 0; }
+  .ud-more { display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #a9b9cc; border: 1px dashed rgba(140, 180, 230, 0.25); background: transparent; }
+  .ud-new {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #2f7fd0;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    opacity: 0;
+  }
+
+  /* Recent events */
+  .ud-thead,
+  .ud-row {
+    display: grid;
+    grid-template-columns: 84px 86px 152px 124px 1fr 28px;
+    align-items: center;
+    padding: 0 10px;
+  }
+  .ud-thead { height: 32px; margin-top: 10px; border-radius: 4px 4px 0 0; background: #142238; font-size: 13px; color: #c3d2e4; }
+  .ud-feed {
+    position: relative;
+    height: 112px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
+    mask-image: linear-gradient(180deg, #000 78%, transparent);
+  }
+  .ud-row {
+    position: relative;
+    height: 37px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(140, 180, 230, 0.08);
+    font-size: 13px;
+    color: #d3e0f0;
+    white-space: nowrap;
+  }
+  .ud-row:nth-child(even) { background: rgba(255, 255, 255, 0.015); }
+  .ud-row-hl { position: absolute; inset: 0; background: rgba(90, 169, 230, 0.22); opacity: 0; }
+  .ud-row > span { position: relative; overflow: hidden; text-overflow: ellipsis; }
+  .ud-more2 { color: #8ea2bb; letter-spacing: 1px; }
+  .ud-chip {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .ud-chip--new { color: #bfe0ff; background: rgba(47, 127, 208, 0.3); border: 1px solid rgba(90, 169, 230, 0.5); }
+  .ud-chip--rev { color: #ffd58a; background: rgba(176, 116, 14, 0.3); border: 1px solid rgba(242, 181, 68, 0.45); }
+  .ud-chip--ok { color: #8ff0c2; background: rgba(28, 120, 80, 0.32); border: 1px solid rgba(63, 181, 143, 0.45); }
+
+  /* Location */
+  .ud-map { position: relative; height: 140px; margin-top: 10px; overflow: hidden; border-radius: 4px; }
+  .ud-map svg { width: 100%; height: 100%; }
+  .ud-mapbg { fill: #101d30; }
+  .ud-streets path { fill: none; stroke: #2a4a72; stroke-width: 1; }
+  .ud-streets .ud-main-st { stroke: #3b6aa0; stroke-width: 2.2; }
+  .ud-mring { fill: none; stroke: #5aa9e6; stroke-width: 1.4; opacity: 0; }
+  .ud-pingdot { fill: #8cc4f0; opacity: 0; }
+  .ud-pin path { fill: #3d95ea; stroke: #bfe0ff; stroke-width: 1; }
+  .ud-pin circle { fill: #fff; }
+  .ud-zoom { position: absolute; right: 6px; bottom: 6px; display: grid; gap: 2px; }
+  .ud-zoom i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 3px; background: rgba(10, 18, 32, 0.85); color: #c9d7e8; font-style: normal; font-size: 14px; }
+
+  /* System health */
+  .ud-health { display: grid; gap: 15px; margin-top: 20px; }
+  .ud-health li { display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 10px; font-size: 13px; color: #c9d7e8; }
+  .ud-health i { height: 6px; border-radius: 3px; background: #17243a; overflow: hidden; }
+  .ud-health b { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #1f9d6e, #34c38f); transform-origin: 0 50%; }
+  .ud-health em { font-style: normal; text-align: right; color: #e3ecf7; font-weight: 600; }
+
+  /* Cursor and glass */
+  .ud-cur {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    width: 22px;
+    height: 22px;
+    margin: -3px 0 0 -5px;
+    fill: #f4f8fc;
+    stroke: #0b1220;
+    stroke-width: 1.2;
+    opacity: 0;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  }
+  .ud-click {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 2px solid rgba(140, 196, 240, 0.9);
+    border-radius: 50%;
+    opacity: 0;
+  }
+  .ud-glass {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background:
+      linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 30%, transparent 46%),
+      radial-gradient(130% 120% at 50% 45%, transparent 55%, rgba(2, 5, 10, 0.55) 100%),
+      radial-gradient(18% 14% at 17% 4%, rgba(90, 169, 230, 0.1), transparent),
+      radial-gradient(30% 26% at 30% 62%, rgba(74, 163, 240, 0.08), transparent),
+      radial-gradient(24% 30% at 56% 31%, rgba(140, 180, 230, 0.05), transparent),
+      rgba(6, 12, 22, 0.12);
+  }
+  .ud-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 </style>
+
+<script>
+  /* Map each dashboard onto its monitor (always, motion or not), then hand motion to live.ts. */
+  import { PHOTO, SCREEN, quadMatrix, type Quad } from './understand/homography';
+
+  const roots = document.querySelectorAll<HTMLElement>('[data-uw]');
+  const motion = () =>
+    document.documentElement.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  roots.forEach((root) => {
+    root.setAttribute('data-js', '');
+    const stage = root.querySelector<HTMLElement>('[data-ustage]')!;
+    const ud = root.querySelector<HTMLElement>('[data-ud]')!;
+    let quad: Quad = SCREEN;
+    const map = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      if (!w) return;
+      const q = quad.map(([x, y]) => [(x / PHOTO.w) * w, (y / PHOTO.h) * h]) as unknown as Quad;
+      ud.style.transform = quadMatrix(1440, 810, q);
+      ud.setAttribute('data-mapped', '');
+    };
+    new ResizeObserver(map).observe(stage);
+    map();
+
+    if (import.meta.env.DEV && new URLSearchParams(location.search).has('calibrate')) {
+      import('./understand/calibrate').then((m) => m.calibrate(stage, [...quad], (q) => ((quad = q), map())));
+    }
+
+    if (!motion()) return;
+    const frame = root.closest<HTMLElement>('[data-vframe]');
+    const vis = root.closest<HTMLElement>('[data-vis]');
+    let live: { play(): void; pause(): void } | undefined;
+    let loading = false;
+    const wanted = () =>
+      !document.hidden && !!frame?.hasAttribute('data-live') && (!vis || vis.hasAttribute('data-active'));
+    /* Load and build as soon as the frame is on screen (even behind another step), so the dashboard is
+       ready the moment step 02 becomes active; play only while it is wanted. */
+    const sync = async () => {
+      if (live) return wanted() ? live.play() : live.pause();
+      if (loading || !frame?.hasAttribute('data-live')) return;
+      loading = true;
+      const [{ gsap }, { init }] = await Promise.all([import('gsap'), import('./understand/live')]);
+      live = init(root, gsap, matchMedia('(max-width: 639px)').matches);
+      if (wanted()) live.play();
+    };
+    const mo = new MutationObserver(sync);
+    if (frame) mo.observe(frame, { attributes: true, attributeFilter: ['data-live'] });
+    if (vis) mo.observe(vis, { attributes: true, attributeFilter: ['data-active'] });
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  });
+</script>
