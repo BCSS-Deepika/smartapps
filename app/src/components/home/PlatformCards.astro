@@ -4,22 +4,24 @@
    logo is a small supporting mark below it (the dark-background versions, so no light plate).
    The whole card is one link. Hover (fine pointers only) lifts it 4px with a blue border; keyboard
    focus shows the same state; on touch a tap shows it while pressed. Grid: 1 column below 640px,
-   2 from 640px, 4 from 1024px. */
+   2 from 640px, 4 from 1024px.
+   Media: a short clip of the real product UI (scripts/clips/record-card-clips.cjs). The poster is the
+   first paint; the script below loads a clip only as its card nears the screen and plays at most two
+   at once. Reduced motion, Save-Data, slow connections and errors all leave the poster. */
 import Icon from '@/components/ui/Icon.astro';
 import { bySlug, productUrl } from '@/data/products';
 import { logoSize } from '@/lib/logos';
-import AccessGenie from '@/components/home/visuals/AccessGenie.astro';
-import BluraSaga from '@/components/home/visuals/BluraSaga.astro';
-import EduGenie from '@/components/home/visuals/EduGenie.astro';
-import Garuda from '@/components/home/visuals/Garuda.astro';
+import { clipSources } from '@/lib/clips';
 import * as h from '@/data/home';
 
 const logoW = (src: string, height: number) => {
   const [w, hh] = logoSize[src] ?? [height, height];
   return Math.round((w / hh) * height);
 };
-const visuals = { 'access-genie': AccessGenie, 'blura-saga': BluraSaga, edugenie: EduGenie, garuda: Garuda } as const;
-const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug), V: visuals[p.slug as keyof typeof visuals] }));
+const cards = h.platforms.map((p) => {
+  const base = `/media/clips/${p.slug}-card`;
+  return { ...p, product: bySlug(p.slug), base, sources: clipSources(base) };
+});
 ---
 
 <section id="platforms" class="pc section-y" aria-labelledby="platforms-h" data-title="Our platforms">
@@ -39,13 +41,29 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug), V: visual
             <img class="pc-logo" src={c.logoDark} alt="" width={logoW(c.logoDark, 28)} height={28} loading="lazy" decoding="async" />
             <p class="pc-line">{c.product.line}</p>
             <p class="pc-for"><span>For</span> {c.for}</p>
-            <span class="pc-frame"><c.V /></span>
+            <span class="pc-frame" data-pc-clip>
+              <img
+                src={`${c.base}-poster-640.webp`}
+                srcset={`${c.base}-poster-640.webp 640w, ${c.base}-poster.webp 960w`}
+                sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 88vw"
+                width="960"
+                height="600"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <video muted loop playsinline preload="none" width="960" height="600" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+                {c.sources.map((x) => <source data-src={x.src} type={x.type} />)}
+              </video>
+              <span class="pc-chip"><i></i>{c.clip}</span>
+              <i class="pc-bar" data-pc-bar></i>
+            </span>
             <span class="pc-go">Explore {c.product.name} <Icon name="arrow-right" size={16} /></span>
           </a>
         </li>
       ))}
     </ul>
-    <p class="pc-note">Illustrative, sample data</p>
+    <p class="pc-note">Product demos, sample data</p>
   </div>
 </section>
 
@@ -93,8 +111,54 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug), V: visual
     color: var(--color-ink-3);
   }
   .pc-frame {
+    position: relative;
     display: block;
+    aspect-ratio: 16 / 10;
     margin-top: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(90, 169, 230, 0.25);
+    border-radius: 14px;
+    background: #0a0f18;
+  }
+  .pc-frame img,
+  .pc-frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: opacity 0.35s var(--ease-out);
+  }
+  .pc-frame img { opacity: 0.85; }
+  .pc-frame video { opacity: 0; }
+  .pc-frame[data-playing] img,
+  .pc-frame[data-playing] video { opacity: 1; }
+  .pc-chip {
+    position: absolute;
+    left: 8px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(6, 10, 18, 0.88);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-white);
+  }
+  .pc-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+  .pc-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
   }
   .pc-go {
     display: inline-flex;
@@ -125,3 +189,105 @@ const cards = h.platforms.map((p) => ({ ...p, product: bySlug(p.slug), V: visual
     .pc-card, .pc-card:hover, .pc-card:focus-visible, .pc-card:active { transform: none; }
   }
 </style>
+
+<script>
+  /* The most visible cards play, two at most; a hovered or focused card always plays, from the start. */
+  const MAX = 2;
+  const frames = [...document.querySelectorAll<HTMLElement>('[data-pc-clip]')];
+  const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const posterOnly =
+    matchMedia('(prefers-reduced-motion: reduce)').matches || net?.saveData || /(^|-)[23]g$/.test(net?.effectiveType ?? '');
+
+  if (frames.length && !posterOnly && 'IntersectionObserver' in window) {
+    const clips = frames.map((frame) => ({
+      frame,
+      card: frame.closest<HTMLElement>('a')!,
+      video: frame.querySelector('video')!,
+      bar: frame.querySelector<HTMLElement>('[data-pc-bar]')!,
+      ratio: 0,
+      failed: false,
+    }));
+    type Clip = (typeof clips)[number];
+    let picked: Clip | undefined;
+    let raf = 0;
+
+    const load = (c: Clip) => {
+      const src = c.video.querySelectorAll<HTMLSourceElement>('source[data-src]');
+      if (!src.length) return;
+      src.forEach((s) => {
+        s.src = s.dataset.src!;
+        s.removeAttribute('data-src');
+      });
+      c.video.load();
+    };
+    const tick = () => {
+      let on = false;
+      clips.forEach((c) => {
+        if (c.video.paused) return;
+        on = true;
+        if (c.video.duration) c.bar.style.transform = `scaleX(${c.video.currentTime / c.video.duration})`;
+      });
+      raf = on ? requestAnimationFrame(tick) : 0;
+    };
+    const update = () => {
+      const inView = clips.filter((c) => c.ratio >= 0.5 && !c.failed).sort((a, b) => b.ratio - a.ratio);
+      const want = new Set(document.hidden ? [] : [...(picked && !picked.failed ? [picked] : []), ...inView.filter((c) => c !== picked)].slice(0, MAX));
+      clips.forEach((c) => !want.has(c) && c.video.pause());
+      want.forEach((c) => {
+        load(c);
+        if (c.video.paused) c.video.play().catch(() => {});
+      });
+    };
+
+    clips.forEach((c) => {
+      c.video.addEventListener('playing', () => {
+        c.frame.setAttribute('data-playing', '');
+        raf ||= requestAnimationFrame(tick);
+      });
+      c.video.addEventListener('pause', () => c.frame.removeAttribute('data-playing'));
+      /* Only the last source's error means that no format could play. */
+      c.video.querySelector('source:last-of-type')?.addEventListener('error', () => {
+        c.failed = true;
+        update();
+      });
+      const pick = () => {
+        if (picked === c) return;
+        picked = c;
+        c.video.currentTime = 0;
+        update();
+      };
+      const drop = () => {
+        if (picked === c) picked = undefined;
+        update();
+      };
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        c.card.addEventListener('pointerenter', pick);
+        c.card.addEventListener('pointerleave', drop);
+      }
+      c.card.addEventListener('focus', () => c.card.matches(':focus-visible') && pick());
+      c.card.addEventListener('blur', drop);
+    });
+
+    const near = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          near.unobserve(e.target);
+          load(clips.find((c) => c.frame === e.target)!);
+        }),
+      { rootMargin: '200px 0px' },
+    );
+    const view = new IntersectionObserver(
+      (es) => {
+        es.forEach((e) => (clips.find((c) => c.frame === e.target)!.ratio = e.isIntersecting ? e.intersectionRatio : 0));
+        update();
+      },
+      { threshold: [0, 0.5, 0.75, 1] },
+    );
+    clips.forEach((c) => {
+      near.observe(c.frame);
+      view.observe(c.frame);
+    });
+    document.addEventListener('visibilitychange', update);
+  }
+</script>

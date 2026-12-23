@@ -17,6 +17,8 @@ export const platforms: {
   alt: string;
   /** Logo height in px: GARUDA's edges fade out, so it is drawn taller to match the others. */
   logoH: number;
+  /** What the card's product clip shows, in up to three words. */
+  clip: string;
   /** Who the platform is for, in a few words: the card's first line. */
   for: string;
   accent: 'blue';
@@ -27,6 +29,7 @@ export const platforms: {
     logoDark: '/logos/access-genie.webp',
     alt: 'Access Genie',
     logoH: 44,
+    clip: 'Live camera wall',
     for: 'Teams running cameras, sensors and connected sites',
     accent: 'blue',
   },
@@ -36,6 +39,7 @@ export const platforms: {
     logoDark: '/logos/blura-saga-on-dark.webp',
     alt: 'Blura SAGA',
     logoH: 52,
+    clip: 'Sentiment alerts',
     for: 'Police, political, brand and reputation teams',
     accent: 'blue',
   },
@@ -45,6 +49,7 @@ export const platforms: {
     logoDark: '/logos/edugenie-on-dark.webp',
     alt: 'EduGenie',
     logoH: 52,
+    clip: 'Shared records',
     for: 'Institutions and businesses running their operations',
     accent: 'blue',
   },
@@ -54,6 +59,7 @@ export const platforms: {
     logoDark: '/logos/garuda-tile.webp',
     alt: 'GARUDA',
     logoH: 66,
+    clip: 'Incident map',
     for: 'Police forces',
     accent: 'blue',
   },
