@@ -7,7 +7,10 @@ Every colour keeps its WCAG luminance (same_contrast in demo-shell.py), so no co
   terracotta and its pale tints  -> the hue of the brand orange #F15B26 (charts and highlights need
                                     a second colour that is not another blue)
   reds, ambers, clear greens     -> unchanged: they mean status
-Surfaces stay light: the demos show product screens, and luminance is preserved.
+Surfaces keep their luminance.
+
+Superseded by demo-theme.py, which put the demos on the dark site theme: pages it has converted are
+skipped here, because these are light-surface colours.
 
 Stable: running it twice changes nothing more. Run from app/:
   python scripts/demos/demo-recolour.py            recolour every demo
@@ -100,6 +103,9 @@ if __name__ == '__main__':
     for slug in slugs:
         p = ROOT / slug / 'index.html'
         t = p.read_text(encoding='utf-8')
+        if 'name="sa-theme"' in t:
+            print(slug, 'skipped: on the dark theme')
+            continue
         if dry:
             total.update(survey(t))
             continue
