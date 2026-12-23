@@ -119,6 +119,7 @@ export const pillars: { title: string; text: string; accent: Accent; alt?: strin
     title: 'Prove it',
     text: 'Every search, match, draft and disclosure is logged, hashed and traceable, so the record is there when the work is examined in court, in audit or under RTI.',
     accent: 'field',
+    alt: 'Illustration: a case moves through signal, review, action and outcome. Each stage adds to an evidence pack, where source, timestamp, hash, human review, decision and outcome are checked. The pack is sealed only after a duty officer signs off the review.',
   },
 ];
 

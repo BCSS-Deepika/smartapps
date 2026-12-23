@@ -1,21 +1,20 @@
 ---
 /*
  * How it works: the four existing pillars (data/home.ts → pillars: See it, Understand it, Decide on
- * it, Prove it), each with a coded interface visual (components/home/visuals) or, for Prove it, the
- * SignalWorkflow illustration. One "Illustrative, sample data" caption covers the section.
+ * it, Prove it), each with a coded interface visual (components/home/visuals). One "Illustrative, sample data" caption covers the section.
  *
  * Desktop (1024px+, no reduced motion): the section pins with ScrollTrigger; each quarter of the
  * scroll distance activates one step. The active step turns blue on the left and the panel on the
  * right crossfades (400 ms) to its visual. Created with gsap.matchMedia, so it is killed below 1024px.
  * Otherwise, and before the script runs: no pin, the steps stack with their own visuals, all visible.
  */
-import SignalWorkflow from '@/components/illustrations/SignalWorkflow.astro';
 import SeeIt from '@/components/home/visuals/SeeIt.astro';
 import Understand from '@/components/home/visuals/Understand.astro';
 import Decide from '@/components/home/visuals/Decide.astro';
+import ProveIt from '@/components/home/visuals/ProveIt.astro';
 import * as h from '@/data/home';
 
-const visuals = [SeeIt, Understand, Decide, SignalWorkflow];
+const visuals = [SeeIt, Understand, Decide, ProveIt];
 const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
 ---
 

@@ -1,0 +1,555 @@
+---
+/* Step 04 "Prove it": four workflow nodes feed an evidence pack whose six checks resolve one by one.
+   Three layouts, picked from the container width (not the viewport): the 3:1 design from 900px, a
+   node row over a stacked panel from 480px, and a vertical flow below that. Each is drawn on its own
+   design grid, where --u is one design pixel (100cqi / grid width), so it scales without script.
+   The wiring is one SVG per layout with the same data attributes; only one is displayed.
+   The HTML is the story's end state (sealed), which is what reduced motion shows; prove/live.ts
+   (~14 s loop) animates into it. */
+import Frame from './Frame.astro';
+
+/* Rendered twice (mobile stack and desktop panel): SVG ids must not clash. */
+const u = `pi${Math.random().toString(36).slice(2, 8)}`;
+
+const nodes = ['Signal', 'Review', 'Action', 'Outcome'];
+const checks = [
+  { t: 'Source', d: ['m12 3 9 4.6-9 4.6-9-4.6z', 'm3.4 12 8.6 4.4 8.6-4.4', 'm3.4 16.3 8.6 4.4 8.6-4.4'] },
+  { t: 'Timestamp', d: ['M5.5 4.5h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2z', 'M3.5 9.5h17M8 2.5v4M16 2.5v4'], v: '14:27:09', k: 'time' },
+  {
+    t: 'Hash',
+    d: ['M2.5 12C2.5 6.8 6.8 2.5 12 2.5a9.5 9.5 0 0 1 7.6 3.8', 'M5 19.5C5.5 18 6 15 6 12c0-.7.1-1.4.3-2', 'M9 6.8a6 6 0 0 1 9 5.2c0 .5 0 1.2 0 2', 'M17.3 21c.1-.6.4-2.3.5-3', 'M12 10a2 2 0 0 0-2 2c0 1-.1 2.5-.3 4', 'M8.7 22c.2-.7.4-1.3.5-2', 'M14 13.1c0 2.4 0 6.4-1 8.9', 'M21.6 10c.2 1.5.2 4 0 6'],
+    v: 'a3f9...c21e',
+    k: 'hash',
+  },
+  { t: 'Human review', d: ['M12 3.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z', 'M4.5 20.5v-1.5a4.5 4.5 0 0 1 4.5-4.5h6a4.5 4.5 0 0 1 4.5 4.5v1.5'], human: true },
+  { t: 'Decision', d: ['M5.5 3.5h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z', 'm8 12.3 2.8 2.8L16 9.5'] },
+  { t: 'Outcome recorded', d: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', 'm8 12.3 2.8 2.8L16 9.5'] },
+];
+
+const gear = (() => {
+  const pts: string[] = [];
+  for (let i = 0; i < 8; i++)
+    for (const [r, a] of [[7, -14], [9.4, -9], [9.4, 9], [7, 14]]) {
+      const t = ((i * 45 + a - 90) * Math.PI) / 180;
+      pts.push(`${(12 + r * Math.cos(t)).toFixed(2)} ${(12 + r * Math.sin(t)).toFixed(2)}`);
+    }
+  return `M${pts.join('L')}z`;
+})();
+const wave = 'M2 12.5h3.5l1.8-3.5 2.4 8L13 4l2.7 14.5 2.2-6H20';
+
+/* Wiring per layout. spread: from each junction to where the bus meets the panel. */
+const across = (y: number, r: number, l: number, rt: number, top: number, xs: number[]) => ({
+  bus: `M${l} ${top}V${y + r}a${r} ${r} 0 0 1 ${r}-${r}H${rt - r}a${r} ${r} 0 0 1 ${r} ${r}V${top}`,
+  dots: xs.map((x) => [x, y]),
+  spread: xs.map((x) => [
+    `M${x} ${y}H${l + r}a${r} ${r} 0 0 0-${r} ${r}V${top}`,
+    `M${x} ${y}H${rt - r}a${r} ${r} 0 0 1 ${r} ${r}V${top}`,
+  ]),
+});
+const wx = [583, 987, 1400, 1816];
+const mx = [80, 240, 400, 560];
+const sy = [44, 116, 188, 260];
+const layouts = [
+  {
+    k: 'l', w: 2130, h: 628, s: 4, dot: 15, blur: 7,
+    conn: ['M796 131H912', 'M1226 131H1325', 'M1628 131H1736'],
+    drop: wx.map((x) => `M${x} 206V263`),
+    ...across(263, 30, 117, 2028, 307, wx),
+    panel: [26, 307, 2085, 250, 26],
+  },
+  {
+    k: 'm', w: 640, h: 400, s: 2, dot: 5, blur: 2.6,
+    conn: mx.slice(0, 3).map((x) => `M${x + 34} 56H${x + 126}`),
+    drop: mx.map((x) => `M${x} 118V142`),
+    ...across(142, 12, 34, 606, 164, mx),
+    panel: [16, 164, 608, 192, 14],
+  },
+  {
+    k: 's', w: 340, h: 592, s: 2, dot: 5, blur: 2.4,
+    conn: sy.slice(0, 3).map((y) => `M90 ${y + 26}V${y + 46}`),
+    drop: sy.map((y) => `M64 ${y}H30`),
+    bus: 'M30 44V306',
+    dots: sy.map((y) => [30, y]),
+    spread: sy.map((y) => [`M30 ${y}V306`]),
+    panel: [12, 306, 316, 238, 14],
+  },
+];
+---
+
+<Frame>
+  <div class="pi" data-pi>
+    <div class="pi-c">
+      {
+        layouts.map((L) => (
+          <svg class={`pi-wires pi-wires--${L.k}`} data-wires viewBox={`0 0 ${L.w} ${L.h}`} fill="none" stroke-width={L.s}>
+            <defs>
+              <filter id={`${u}-${L.k}`} filterUnits="userSpaceOnUse" x="0" y="0" width={L.w} height={L.h}>
+                <feGaussianBlur stdDeviation={L.blur} result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <g class="pi-dimw">
+              {L.conn.map((d) => <path d={d} />)}
+              {L.drop.map((d) => <path d={d} />)}
+              <path d={L.bus} />
+            </g>
+            <g class="pi-litw">
+              <path d={L.bus} data-bus />
+              {L.conn.map((d) => <path d={d} pathLength="1" data-conn />)}
+              {L.drop.map((d) => <path d={d} pathLength="1" data-drop />)}
+            </g>
+            <g class="pi-dots" filter={`url(#${u}-${L.k})`}>
+              {L.dots.map(([x, y]) => (
+                <>
+                  <circle cx={x} cy={y} r={L.dot * 0.6} class="pi-dotdim" />
+                  <circle cx={x} cy={y} r={L.dot} data-dot data-o={`${x} ${y}`} />
+                </>
+              ))}
+            </g>
+            <g class="pi-pulse" filter={`url(#${u}-${L.k})`} stroke-width={L.s * 1.4}>
+              {L.conn.map((d) => <path d={d} pathLength="1" data-pconn />)}
+              {L.drop.map((d) => <path d={d} pathLength="1" data-pdrop />)}
+              {L.spread.map((a, i) => a.map((d) => <path d={d} pathLength="1" data-pspread={i} />))}
+              <rect x={L.panel[0]} y={L.panel[1]} width={L.panel[2]} height={L.panel[3]} rx={L.panel[4]} pathLength="1" data-seal />
+            </g>
+          </svg>
+        ))
+      }
+
+      {
+        nodes.map((n, i) => (
+          <div class={`pi-node pi-node--${i}`}>
+            <span class="pi-box" data-box>
+              {i === 3 && <i class="pi-glow" data-glow />}
+              <svg class="pi-icon" viewBox="0 0 24 24">
+                {i === 0 && (
+                  <>
+                    <path d={wave} class="g base" />
+                    <path d={wave} class="g" pathLength="1" data-draw="0" />
+                    <circle cx="21.2" cy="12.5" r="1.5" class="f" />
+                  </>
+                )}
+                {i === 1 && (
+                  <>
+                    <path d="M4.5 5h10a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 3 18.5v-12A1.5 1.5 0 0 1 4.5 5zM6 9h4M6 12.5h5M6 16h7" class="d" />
+                    <g data-lens>
+                      <circle cx="14.5" cy="9.5" r="4.6" class="g lens" />
+                      <path d="m18.1 13.1 3.4 3.4" class="h" />
+                    </g>
+                  </>
+                )}
+                {i === 2 && (
+                  <g data-gear>
+                    <path d={gear} />
+                    <circle cx="12" cy="12" r="2.6" />
+                  </g>
+                )}
+                {i === 3 && (
+                  <>
+                    <path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 12.3l2.8 2.8L16 9.5" class="base" />
+                    <path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z" pathLength="1" data-draw="3" />
+                    <path d="m8 12.3 2.8 2.8L16 9.5" pathLength="1" data-draw="3" />
+                  </>
+                )}
+              </svg>
+              <svg class="pi-tick pi-badge" viewBox="0 0 24 24" data-badge>
+                <circle cx="12" cy="12" r="11" class="rip" data-rip />
+                <g data-chk><circle cx="12" cy="12" r="11" /><path d="m7.2 12.4 3.2 3.2 6.4-6.6" /></g>
+              </svg>
+            </span>
+            <span class="pi-name" data-name>{n}</span>
+          </div>
+        ))
+      }
+
+      <div class="pi-panel">
+        <div class="pi-thumbs">
+          <span class="pi-th">
+            <svg viewBox="0 0 250 100" data-tc>
+              <path class="tl" pathLength="1" data-tline d="M2 80c10 2 14 0 20-2 12-4 14-18 24-18s12 16 22 16 12-14 20-14 12 12 22 12 10-3 14-2 8 6 14 4 8-14 16-14 6 6 12 4c12-4 10-52 20-52s12 46 22 50c10 3 24-3 40-2" />
+              <circle cx="186" cy="14" r="11" class="or" data-pkr />
+              <circle cx="186" cy="14" r="8" class="of" data-pk />
+            </svg>
+          </span>
+          <span class="pi-th">
+            <svg viewBox="0 0 84 108" data-tc>
+              <path class="sheet" d="M4 1h54l25 25v78a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" /><path class="fold" d="M58 1v22a3 3 0 0 0 3 3h22z" />
+              {['M16 30h26', 'M16 44h52', 'M16 58h52', 'M16 72h52', 'M16 86h40'].map((d) => <path class="dl" d={d} pathLength="1" data-dl />)}
+            </svg>
+          </span>
+          <span class="pi-th pi-th--v">
+            <i class="pi-vid" data-tc><i class="pi-shim" data-shim></i></i>
+            <svg viewBox="0 0 64 64" class="pi-play" data-tc><g data-play><circle cx="32" cy="32" r="29" /><path d="M25 20.5 44 32 25 43.5z" /></g></svg>
+          </span>
+        </div>
+        <div class="pi-checks">
+          {
+            checks.map((c) => (
+              <div class:list={['pi-chk', c.human && 'pi-chk--h']} data-chkcol>
+                <svg class="pi-cicon" viewBox="0 0 24 24" data-lbl>{c.d.map((d) => <path d={d} />)}</svg>
+                <span class="pi-clabel" data-lbl>{c.t}</span>
+                {c.v && <span class="pi-cval" data-val={c.k}>{c.v}</span>}
+                <svg class="pi-tick pi-mark" viewBox="0 0 24 24" data-mark>
+                  <circle cx="12" cy="12" r="11" class="rip" data-rip />
+                  {c.human ? (
+                    <g class="pend" data-pend>
+                      <circle cx="12" cy="12" r="13" class="halo" data-halo />
+                      <circle cx="12" cy="12" r="10" class="ring" />
+                      <circle cx="12" cy="12" r="5" class="core" />
+                    </g>
+                  ) : (
+                    <circle cx="12" cy="12" r="10" class="dotted" data-ring />
+                  )}
+                  <g data-chk><circle cx="12" cy="12" r="11" /><path d="m7.2 12.4 3.2 3.2 6.4-6.6" /></g>
+                </svg>
+                {c.human && <span class="pi-tip" data-tip>Reviewed by: Duty officer</span>}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <span class="pi-chip" data-chip>
+        <svg viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 8 7 9.8 4.1-1.8 7-5.4 7-9.8V5.8zM8.8 12l2.3 2.3 4.2-4.4" /></svg>
+        Sealed - 6 of 6 checks passed
+      </span>
+    </div>
+  </div>
+</Frame>
+
+<style>
+  /* The layouts set the height; the frame matches the brief's 20px card. */
+  :global(.vf:has(> .pi)) {
+    aspect-ratio: auto;
+    border-radius: 20px;
+    background: #050b14;
+    box-shadow: inset 0 0 60px rgba(43, 181, 255, 0.06);
+  }
+  .pi {
+    container-type: inline-size;
+    --b: #2bb5ff;
+    --o: #ff8a2a;
+  }
+  .pi-c {
+    --u: calc(100cqi / 340);
+    position: relative;
+    height: calc(592 * var(--u));
+    color: #fff;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .pi svg { display: block; overflow: visible; }
+
+  /* ---------- Wiring ---------- */
+  .pi .pi-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pi .pi-wires--l,
+  .pi .pi-wires--m { display: none; }
+  .pi-dimw { stroke: #5aa9e6; opacity: 0.22; }
+  .pi-litw { stroke: var(--b); }
+  .pi-dots { fill: var(--b); }
+  .pi-dotdim { fill: #1d4a6b; }
+  .pi-litw [pathLength] { stroke-dasharray: 1 2; }
+  .pi-pulse { stroke: #a9e4ff; }
+  .pi-pulse > * { opacity: 0; }
+
+  /* ---------- Nodes ---------- */
+  .pi-box {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    left: calc(64 * var(--u));
+    width: calc(52 * var(--u));
+    height: calc(52 * var(--u));
+    border: max(1px, calc(1.5 * var(--u))) solid rgba(148, 178, 206, 0.35);
+    border-radius: calc(13 * var(--u));
+    background: #0c1119;
+  }
+  .pi-name {
+    position: absolute;
+    left: calc(132 * var(--u));
+    height: calc(22 * var(--u));
+    font-size: calc(18 * var(--u));
+  }
+  .pi-node--0 .pi-box { top: calc(18 * var(--u)); }
+  .pi-node--1 .pi-box { top: calc(90 * var(--u)); }
+  .pi-node--2 .pi-box { top: calc(162 * var(--u)); }
+  .pi-node--3 .pi-box { top: calc(234 * var(--u)); }
+  .pi-node--0 .pi-name { top: calc(33 * var(--u)); }
+  .pi-node--1 .pi-name { top: calc(105 * var(--u)); }
+  .pi-node--2 .pi-name { top: calc(177 * var(--u)); }
+  .pi-node--3 .pi-name { top: calc(249 * var(--u)); }
+  .pi-glow {
+    position: absolute;
+    inset: -1px;
+    border: max(1.5px, calc(2 * var(--u))) solid var(--b);
+    border-radius: inherit;
+    box-shadow: 0 0 14px rgba(43, 181, 255, 0.35), inset 0 0 10px rgba(43, 181, 255, 0.12);
+  }
+  .pi-icon {
+    width: 56%;
+    margin-top: 8%;
+    fill: none;
+    stroke: #45b4f5;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pi-icon .g { stroke: #aeb4bb; }
+  .pi-icon .d { stroke: #5d6671; stroke-width: 1.4; }
+  .pi-icon .h { stroke: var(--b); stroke-width: 2.4; }
+  .pi-icon .f { fill: var(--b); stroke: none; }
+  .pi-icon .lens { fill: rgba(12, 17, 25, 0.85); }
+  .pi-icon .base { opacity: 0.3; }
+  .pi-icon [data-draw] { stroke-dasharray: 1 2; }
+  .pi-tick circle { fill: var(--b); }
+  .pi-tick path { fill: none; stroke: #06121f; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pi-tick .rip { fill: none; stroke: var(--b); stroke-width: 1.5; opacity: 0; }
+  .pi-badge { position: absolute; top: 7%; right: 7%; width: 27%; }
+
+  /* ---------- Evidence pack ---------- */
+  .pi-panel {
+    position: absolute;
+    left: calc(12 * var(--u));
+    top: calc(306 * var(--u));
+    width: calc(316 * var(--u));
+    height: calc(238 * var(--u));
+    border: max(1px, calc(1.5 * var(--u))) solid rgba(90, 169, 230, 0.55);
+    border-radius: calc(14 * var(--u));
+    background: linear-gradient(180deg, rgba(8, 22, 36, 0.9), rgba(5, 13, 23, 0.9));
+  }
+  .pi-thumbs {
+    position: absolute;
+    left: calc(12 * var(--u));
+    right: calc(12 * var(--u));
+    top: calc(12 * var(--u));
+    height: calc(56 * var(--u));
+    display: grid;
+    grid-template-columns: 118fr 50fr 108fr;
+    gap: calc(8 * var(--u));
+  }
+  .pi-th {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(148, 178, 206, 0.3);
+    border-radius: calc(8 * var(--u));
+    background: #07101b;
+  }
+  .pi-th > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pi-th:nth-child(2) > svg { inset: 13% 0; height: 74%; }
+  .tl { fill: none; stroke: var(--b); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1 2; }
+  .of { fill: var(--o); }
+  .or { fill: none; stroke: var(--o); stroke-width: 2; opacity: 0; }
+  .sheet { fill: #6f93b3; }
+  .fold { fill: #c3d6e6; }
+  .dl { stroke: #10293f; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 2; }
+  .pi-vid {
+    position: absolute;
+    inset: 14% 0;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, transparent 19%, #6f9dbd 22% 27%, transparent 30% 74%, #6f9dbd 77% 82%, transparent 85%),
+      linear-gradient(180deg, #3e6480, #2b4a62 55%, #1b3347 56% 74%, #34566f 75%);
+  }
+  .pi-shim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgba(190, 228, 255, 0.45) 50%, transparent 65%);
+    opacity: 0;
+  }
+  .pi .pi-th > .pi-play { inset: 22% 0; height: 56%; }
+  .pi-play circle { fill: rgba(8, 18, 30, 0.55); stroke: #dbe9f5; stroke-width: 3; }
+  .pi-play path { fill: #fff; }
+
+  .pi-checks {
+    position: absolute;
+    left: calc(12 * var(--u));
+    right: calc(12 * var(--u));
+    top: calc(78 * var(--u));
+    bottom: calc(8 * var(--u));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(12 * var(--u));
+  }
+  .pi-chk {
+    position: relative;
+    display: grid;
+    grid-template: 'i v m' auto 'l l l' auto / auto 1fr auto;
+    align-content: center;
+    align-items: center;
+    gap: calc(4 * var(--u)) calc(7 * var(--u));
+    border-top: 1px solid rgba(90, 169, 230, 0.18);
+  }
+  .pi-cicon {
+    grid-area: i;
+    width: calc(19 * var(--u));
+    fill: none;
+    stroke: #45b4f5;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pi-clabel { grid-area: l; font-size: calc(14 * var(--u)); }
+  .pi-cval { grid-area: v; font: 500 calc(12 * var(--u)) / 1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: #a9d3f2; }
+  .pi-mark { grid-area: m; width: calc(18 * var(--u)); }
+  .pi-tick .dotted { fill: none; stroke: #5aa9e6; stroke-width: 2; stroke-dasharray: 2.5 3.8; opacity: 0; }
+  .pend { opacity: 0; }
+  .pi-tick .halo { fill: var(--o); opacity: 0.3; }
+  .pi-tick .ring { fill: #2a1608; stroke: var(--o); stroke-width: 2.6; }
+  .pi-tick .core { fill: #ffc08a; }
+  .pi-tip {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: calc(100% - 6 * var(--u));
+    padding: calc(5 * var(--u)) calc(9 * var(--u));
+    border: 1px solid rgba(90, 169, 230, 0.6);
+    border-radius: calc(7 * var(--u));
+    background: #0e2236;
+    font-size: calc(12 * var(--u));
+    opacity: 0;
+  }
+  .pi-chip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(11 * var(--u));
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    padding: calc(5 * var(--u)) calc(12 * var(--u));
+    border: 1px solid rgba(43, 181, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(43, 181, 255, 0.1);
+    font-size: calc(13 * var(--u));
+    color: #d6efff;
+    translate: -50% 0;
+  }
+  .pi-chip svg { width: calc(15 * var(--u)); fill: none; stroke: var(--b); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- 480–900: node row, stacked panel ---------- */
+  @container (min-width: 480px) {
+    .pi-c { --u: calc(100cqi / 640); height: calc(400 * var(--u)); }
+    .pi .pi-wires--s { display: none; }
+    .pi .pi-wires--m { display: block; }
+    .pi-node .pi-box { top: calc(22 * var(--u)); width: calc(68 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(16 * var(--u)); }
+    .pi-node .pi-name { top: calc(95 * var(--u)); width: calc(120 * var(--u)); text-align: center; font-size: calc(16 * var(--u)); }
+    .pi-node--0 .pi-box { left: calc(46 * var(--u)); }
+    .pi-node--1 .pi-box { left: calc(206 * var(--u)); }
+    .pi-node--2 .pi-box { left: calc(366 * var(--u)); }
+    .pi-node--3 .pi-box { left: calc(526 * var(--u)); }
+    .pi-node--0 .pi-name { left: calc(20 * var(--u)); }
+    .pi-node--1 .pi-name { left: calc(180 * var(--u)); }
+    .pi-node--2 .pi-name { left: calc(340 * var(--u)); }
+    .pi-node--3 .pi-name { left: calc(500 * var(--u)); }
+    .pi-panel { left: calc(16 * var(--u)); top: calc(164 * var(--u)); width: calc(608 * var(--u)); height: calc(192 * var(--u)); }
+    .pi-thumbs { height: calc(70 * var(--u)); grid-template-columns: 224fr 100fr 224fr; gap: calc(10 * var(--u)); }
+    .pi-checks { top: calc(88 * var(--u)); bottom: calc(5 * var(--u)); grid-template-columns: repeat(3, 1fr); column-gap: 0; }
+    .pi-chk {
+      grid-template: 'i l m' auto 'i v m' auto / auto 1fr auto;
+      gap: 0 calc(7 * var(--u));
+      padding-inline: calc(9 * var(--u));
+      border-top: 0;
+    }
+    .pi-chk:not(:has(.pi-cval)) .pi-clabel { grid-row: 1 / -1; }
+    .pi-chk:not(:nth-child(3n + 1)) { border-left: 1px solid rgba(90, 169, 230, 0.25); }
+    .pi-chk:nth-child(n + 4) { border-top: 1px solid rgba(90, 169, 230, 0.18); }
+    .pi-cicon { width: calc(22 * var(--u)); }
+    .pi-mark { width: calc(19 * var(--u)); }
+    .pi-tip { bottom: calc(100% - 8 * var(--u)); left: calc(12 * var(--u)); }
+    .pi-chip { bottom: calc(9 * var(--u)); }
+  }
+
+  /* ---------- 900+: the 3:1 design ---------- */
+  @container (min-width: 900px) {
+    .pi-c { --u: calc(100cqi / 2130); height: calc(628 * var(--u)); }
+    .pi .pi-wires--m { display: none; }
+    .pi .pi-wires--l { display: block; }
+    .pi-node .pi-box { top: calc(57 * var(--u)); width: calc(148 * var(--u)); height: calc(148 * var(--u)); border-width: max(1px, calc(3 * var(--u))); border-radius: calc(34 * var(--u)); }
+    .pi-node .pi-name { top: calc(108 * var(--u)); width: auto; height: auto; font-size: calc(36 * var(--u)); }
+    .pi-glow { border-width: calc(5 * var(--u)); }
+    .pi-node--0 .pi-box { left: calc(509 * var(--u)); }
+    .pi-node--1 .pi-box { left: calc(913 * var(--u)); }
+    .pi-node--2 .pi-box { left: calc(1326 * var(--u)); }
+    .pi-node--3 .pi-box { left: calc(1736 * var(--u)); width: calc(160 * var(--u)); }
+    .pi-node--0 .pi-name { left: calc(676 * var(--u)); }
+    .pi-node--1 .pi-name { left: calc(1087 * var(--u)); }
+    .pi-node--2 .pi-name { left: calc(1499 * var(--u)); }
+    .pi-node--3 .pi-name { left: calc(1920 * var(--u)); }
+    .pi-badge { width: 24%; }
+    .pi-panel { left: calc(26 * var(--u)); top: calc(307 * var(--u)); width: calc(2085 * var(--u)); height: calc(250 * var(--u)); border-width: max(1px, calc(3 * var(--u))); border-radius: calc(26 * var(--u)); }
+    .pi-thumbs { left: calc(25 * var(--u)); right: auto; top: calc(52 * var(--u)); width: calc(676 * var(--u)); height: calc(146 * var(--u)); grid-template-columns: 250fr 144fr 242fr; gap: calc(20 * var(--u)); }
+    .pi-th { border-radius: calc(18 * var(--u)); }
+    .pi-checks { left: calc(736 * var(--u)); right: 0; top: calc(34 * var(--u)); bottom: calc(22 * var(--u)); grid-template-columns: 185fr 220fr 176fr 265fr 209fr 292fr; }
+    .pi-chk {
+      grid-template: 'i' calc(56 * var(--u)) 'l' calc(48 * var(--u)) 'm' calc(52 * var(--u)) 'v' calc(30 * var(--u)) / 1fr;
+      align-content: start;
+      justify-items: center;
+      gap: 0;
+      padding: 0;
+    }
+    .pi-chk:nth-child(n) { border: 0; }
+    .pi-chk:not(:has(.pi-cval)) .pi-clabel { grid-row: l; }
+    .pi-chk::before { content: ''; position: absolute; left: 0; top: calc(16 * var(--u)); height: calc(132 * var(--u)); width: 1px; background: rgba(148, 190, 224, 0.35); }
+    .pi-chk:first-child::before { top: 0; height: calc(170 * var(--u)); }
+    .pi-cicon { width: calc(56 * var(--u)); }
+    .pi-clabel { font-size: calc(29 * var(--u)); }
+    .pi-cval { font-size: calc(23 * var(--u)); }
+    .pi-mark { width: calc(38 * var(--u)); }
+    .pi-tip { left: 50%; bottom: calc(100% + 2 * var(--u)); translate: -50% 0; padding: calc(9 * var(--u)) calc(18 * var(--u)); border-radius: calc(12 * var(--u)); font-size: calc(25 * var(--u)); }
+    .pi-chip { bottom: calc(13 * var(--u)); gap: calc(12 * var(--u)); padding: calc(7 * var(--u)) calc(24 * var(--u)); font-size: calc(25 * var(--u)); }
+    .pi-chip svg { width: calc(28 * var(--u)); }
+  }
+</style>
+
+<script>
+  /* Hand motion to prove/live.ts while step 04 is on screen and active; rebuild if the layout changes. */
+  const motion = () =>
+    document.documentElement.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-pi]').forEach((root) => {
+    if (!motion()) return;
+    const frame = root.closest<HTMLElement>('[data-vframe]');
+    const vis = root.closest<HTMLElement>('[data-vis]');
+    const key = () => (root.clientWidth >= 900 ? 3 : root.clientWidth >= 480 ? 2 : root.clientWidth ? 1 : 0);
+    let build: (() => { play(restart: boolean): void; pause(): void; destroy(): void }) | undefined;
+    let live: ReturnType<NonNullable<typeof build>> | undefined;
+    let built = 0;
+    let loading = false;
+    let wasShown = false;
+    const shown = () => !!frame?.hasAttribute('data-live') && (!vis || vis.hasAttribute('data-active'));
+    /* Restart each time step 04 comes back into view; resume (not restart) after a hidden tab. */
+    const sync = async () => {
+      if (!build) {
+        if (loading || !frame?.hasAttribute('data-live')) return;
+        loading = true;
+        const [{ gsap }, { init }] = await Promise.all([import('gsap'), import('./prove/live')]);
+        build = () => init(root, gsap);
+      }
+      const k = key();
+      if (k && k !== built) {
+        live?.destroy();
+        live = build();
+        built = k;
+        wasShown = false;
+      }
+      const s = shown();
+      if (s && !document.hidden) {
+        live?.play(!wasShown);
+        wasShown = true;
+      } else {
+        live?.pause();
+        if (!s) wasShown = false;
+      }
+    };
+    const mo = new MutationObserver(sync);
+    if (frame) mo.observe(frame, { attributes: true, attributeFilter: ['data-live'] });
+    if (vis) mo.observe(vis, { attributes: true, attributeFilter: ['data-active'] });
+    new ResizeObserver(() => built && key() !== built && sync()).observe(root);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  });
+</script>
