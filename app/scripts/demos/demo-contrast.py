@@ -5,6 +5,9 @@ Selectors get three :not(#id) clauses plus !important, so they win over
 the earlier fix-up rules in the demos. Safe to run again: the block is
 replaced, not duplicated.
 
+Superseded by demo-theme.py, which put the demos on the dark site theme: pages it has converted are
+skipped here, because these are light-surface colours.
+
 Run from app/:  python scripts/demos/demo-contrast.py
 """
 import pathlib, re
@@ -112,6 +115,9 @@ def selector(s):
 for slug, rules in FIX.items():
     f = ROOT / slug / "index.html"
     html = f.read_text(encoding="utf-8")
+    if 'name="sa-theme"' in html:
+        print(slug, "skipped: on the dark theme")
+        continue
     html = re.sub(r'\n?<style id="sa-contrast">.*?</style>', "", html, flags=re.S)
     css = "".join(f"{selector(k)}{{{v}}}" for k, v in rules.items())
     block = f'\n<style id="sa-contrast">{css}</style>'

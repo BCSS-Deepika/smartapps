@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--text);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:14px/1.45 'SA Outfit',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,select{font:inherit}
 .app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
 /* sidebar */
@@ -146,6 +146,8 @@ td img,td canvas{width:62px;height:40px;object-fit:cover;border-radius:6px;displ
 .wall > .cam, .g > .card { min-width: 0 }
 .legend div { grid-template-columns: 12px minmax(0,1fr) auto auto }
 </style>
+<meta name="sa-theme" content="dark">
+<link rel="stylesheet" href="/demos/_shell/theme.css">
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
 </head>
@@ -783,37 +785,37 @@ route();
 </script>
 
 <style id="sa-dark">
-:root{--bg:#0f1013;--card:#212225;--line:#333538;--line2:#0b4469;--text:#ebeef2;--text2:#c4c7ca;--muted:#8aadca;
-  --brand:#8fbbdf;--brand-soft:rgba(143,187,223,.14);--ok:#6FDCA4;--ok-soft:rgba(111,220,164,.14);
-  --warn:#FFC56E;--warn-soft:rgba(255,197,110,.14);--bad:#FF9494;--bad-soft:rgba(255,148,148,.14)}
+:root{--bg:var(--sa-bg);--card:var(--sa-card);--line:var(--sa-line);--line2:var(--sa-line-2);--text:var(--sa-ink);--text2:var(--sa-ink-2);--muted:var(--sa-ink-3);
+  --brand:var(--sa-accent);--brand-soft:var(--sa-tint);--ok:var(--sa-ok);--ok-soft:rgba(111,220,164,.14);
+  --warn:var(--sa-warn);--warn-soft:rgba(255,197,110,.14);--bad:var(--sa-bad);--bad-soft:rgba(255,148,148,.14)}
 body{background:var(--bg);color:var(--text)}
-.side{background:#16171a;border-right-color:var(--line)}
+.side{background:var(--sa-band);border-right-color:var(--line)}
 .nav a:hover{background:rgba(255,255,255,.06);color:#fff}
-.sel{background-color:#111215;color:var(--text);border-color:var(--line2);
+.sel{background-color:var(--sa-raised);color:var(--text);border-color:var(--line2);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B9C7DC' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-.sel option{background:#212225;color:#ebeef2}
+.sel option{background:var(--sa-card);color:var(--sa-ink)}
 .tabs button{background:transparent;color:var(--text2)}
-.tabs button.on{background:var(--brand);color:#0f1013}
-.chip.ok{color:#0f1013}
-th{background:#25272a;color:var(--text2)}
-td img,td canvas{background:#2a2c2f}
-.samples div{background:#25272a}
+.tabs button.on{background:var(--brand);color:var(--sa-cta-ink)}
+.chip.ok{color:var(--sa-cta-ink)}
+th{background:var(--sa-raised);color:var(--text2)}
+td img,td canvas{background:var(--sa-raised)}
+.samples div{background:var(--sa-raised)}
 .tip{background:#000}
 .cfgbox,.cfgbox b{color:#FFD9A0}
 .plate{color:#111}
 .kpi .ic{background:rgba(255,255,255,.07) !important}
 svg text[fill="#16171a"]{fill:#fff}
-svg text[fill="#525458"]{fill:#c4c7ca}
-svg text[fill="#929598"]{fill:#8aadca}
-svg [stroke="#eef1f5"]{stroke:#333538}
-svg circle.dot{stroke:#212225}
+svg text[fill="#525458"]{fill:var(--sa-ink-2)}
+svg text[fill="#929598"]{fill:var(--sa-ink-3)}
+svg [stroke="#eef1f5"]{stroke:var(--sa-line)}
+svg circle.dot{stroke:var(--sa-card)}
 </style>
 
 <style>
 /* Phones and tablets: the analytics menu folds away behind a button, so the dashboard comes first. */
 .sa-navtoggle{display:none}
 @media (max-width:900px){
-  .sa-navtoggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:10px 0 4px;padding:10px 14px;border:1px solid rgba(239,242,245,.18);border-radius:10px;background:rgba(239,242,245,.06);color:inherit;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+  .sa-navtoggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:10px 0 4px;padding:10px 14px;border:1px solid rgba(239,242,245,.18);border-radius:10px;background:rgba(239,242,245,.06);color:inherit;font:600 14px/1.2 'SA Outfit',system-ui,sans-serif;cursor:pointer}
   .sa-navtoggle::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
   .sa-navtoggle[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-3px)}
   .side .nav{display:none}
