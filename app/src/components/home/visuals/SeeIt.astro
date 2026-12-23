@@ -1,79 +1,349 @@
 ---
-/* Step 01 "See it": five devices (camera, environmental sensor, access reader, gateway, GPS tracker)
-   each with a thin blue line up to one node. A pulse runs each line to the node, 0.4s apart, every
-   3.2s; the node flashes orange once per cycle. Reduced motion: lines and node only, no pulses. */
+/* Step 01 "See it": a real photograph of the hub and five cabled devices (camera, environmental
+   sensor, radio, router, field case), brought to life with light that follows the photo itself.
+
+   Layers, bottom to top, inside the shared Frame:
+   1. .sih-stage: the photo plus an SVG overlay in the photo's own 1585×992 coordinate space
+      (preserveAspectRatio "meet" matches object-fit: contain), so every glow stays on its hardware at
+      any size. The Frame is 16:10 and the photo 1585:992, so "contain" letterboxes by under a pixel
+      and never crops a device; the Ken Burns scale covers that sliver. The overlay is screen-blended, so it reads as emitted light on the dark photo.
+   2. .sih-dust: a few drifting motes on their own layer, for depth.
+
+   Motion (html.motion only, one GSAP timeline per instance):
+   - Signals travel from each device up its cable to the hub. Each cable has its own period
+     (2.4–4.1 s, ±15% jitter) and a random phase; every 6–9 s one cable fires a double pulse.
+   - Arrival: the hub port flashes and the orange ring kicks; a ripple goes out at most every 1.4 s.
+   - The ring breathes (3.2 s), the hub's three LEDs blink irregularly, device LEDs and their desk
+     reflections breathe and flicker as a pulse leaves, the window light shimmers.
+   - A 26 s Ken Burns drift on the stage, and pointer parallax between stage and dust (desktop).
+   The cable paths were traced from the photo's pixels, so the pulses ride the real cables.
+
+   The timeline plays only while this instance is on screen (Frame's data-live), its How it works
+   panel is the active one (data-active on .how__vis, when it is in one), and the tab is visible.
+   Reduced motion: the static photo with the LEDs and ring lit; no pulses, drift or dust. */
 import Frame from './Frame.astro';
 
 interface Props {
   label?: string;
 }
 const { label } = Astro.props;
-const lines = [
-  'M39 148C39 104 150 98 160 66',
-  'M100 144C100 108 156 100 160 66',
-  'M160 140V66',
-  'M220 140C220 108 164 100 160 66',
-  'M280 154C280 104 170 98 160 66',
+/* SeeIt renders twice (mobile stack and desktop panel): ids must not clash. */
+const u = `si${Math.random().toString(36).slice(2, 8)}`;
+
+/* Device end → hub port, traced from the photo. */
+const cables = [
+  'M222 610C224 606 228 594 232 587C236 579 242 573 247 567C252 562 258 556 264 551C270 546 277 542 283 538C290 534 296 531 303 527C310 524 317 521 324 518C330 514 337 511 344 508C351 505 359 502 366 500C373 497 380 494 388 491C395 488 403 486 411 483C418 481 426 478 434 476C442 474 450 472 458 470C466 468 474 466 482 464C490 462 498 461 506 459C514 457 523 455 531 454C539 452 547 450 555 449C563 447 571 445 579 444C587 442 595 440 603 438C611 436 619 435 626 432C634 430 642 428 649 426C657 423 665 420 672 417C679 414 686 410 693 406C700 402 707 398 713 392C718 387 725 375 727 372',
+  'M512 625C513 622 514 614 515 608C516 603 516 597 516 592C517 587 518 581 520 576C522 571 524 566 526 561C528 557 531 552 534 547C537 543 540 539 544 534C548 530 551 526 556 522C560 519 564 515 569 512C573 509 578 505 583 502C587 499 592 496 597 493C602 490 606 487 611 484C616 481 621 478 626 475C631 472 636 469 641 467C646 464 651 461 656 459C661 456 666 454 671 451C676 449 681 446 686 444C690 441 695 438 699 436C704 433 708 430 712 428C716 425 720 422 724 420C727 417 731 414 734 411C737 408 740 405 742 402C745 399 747 396 749 393C751 390 753 387 755 385C756 382 759 379 760 378',
+  'M796 578C796 520 794 450 794 378',
+  'M1072 665C1072 662 1071 652 1071 645C1071 639 1072 633 1072 627C1072 622 1071 616 1070 611C1070 605 1068 600 1067 595C1065 590 1063 585 1061 580C1059 576 1057 571 1054 567C1052 562 1049 558 1046 554C1043 550 1039 546 1036 542C1032 538 1028 534 1025 531C1021 527 1017 524 1012 520C1008 517 1004 514 999 511C994 508 989 505 985 502C980 499 975 496 971 493C966 490 961 486 957 483C952 480 947 477 942 474C937 471 932 468 927 465C922 462 917 459 913 456C908 453 903 450 898 447C893 444 889 441 884 437C880 434 875 431 871 427C866 424 862 420 858 416C854 412 851 408 847 404C844 400 841 395 837 391C834 387 830 380 828 378',
+  'M1372 650C1372 645 1372 631 1369 622C1366 614 1361 606 1356 600C1351 593 1346 586 1340 581C1334 575 1327 570 1321 566C1314 561 1307 557 1301 553C1294 549 1288 545 1281 541C1274 538 1267 534 1260 530C1253 527 1246 523 1239 520C1231 517 1224 514 1216 511C1208 508 1201 505 1193 502C1185 500 1176 497 1168 495C1160 492 1152 490 1143 488C1135 485 1126 483 1118 481C1109 479 1101 477 1092 475C1084 473 1075 471 1067 469C1058 467 1049 465 1041 463C1032 460 1024 458 1016 456C1007 454 999 452 991 449C983 447 974 444 966 442C958 439 950 436 942 433C935 430 927 427 920 423C912 419 905 415 898 410C892 406 885 401 879 395C872 390 864 381 861 378',
+];
+const ports = [725, 760, 794, 828, 861];
+/* The LED (or, for the camera, the cable gland) on each device, and its streak on the glossy desk. */
+const leds: [number, number, number][] = [
+  [222, 604, 12],
+  [513, 776, 22],
+  [797, 631, 18],
+  [1182, 752, 22],
+  [1454, 760, 22],
+];
+const refl: ([number, number] | null)[] = [null, [513, 852], [797, 858], [1182, 836], [1455, 842]];
+const hubLeds = [890, 905, 920];
+const RING = { x: 790, y: 303.5 };
+/* Fixed mote positions (x, y, r) so both instances and every build look the same. */
+const motes = [
+  [180, 300, 2], [320, 210, 1.4], [460, 120, 1.8], [540, 330, 1.2], [640, 180, 2.2], [700, 520, 1.3],
+  [880, 140, 1.6], [960, 420, 1.2], [1040, 250, 2], [1150, 170, 1.4], [1230, 390, 1.8], [1320, 260, 1.2],
+  [1420, 140, 2.1], [1480, 470, 1.4], [260, 470, 1.5], [1000, 600, 1.3],
 ];
 ---
 
 <Frame label={label}>
-  <svg viewBox="0 0 320 200" class="si">
-    <g class="si-lines">
-      {lines.map((d) => <path d={d} />)}
-    </g>
-    <g class="si-pulses">
-      {lines.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
-    </g>
-    <circle cx="160" cy="58" r="22" class="si-halo" />
-    <circle cx="160" cy="58" r="10" class="si-node" />
-    <circle cx="160" cy="58" r="10" class="si-flash" />
-    <g class="si-dev">
-      <rect x="22" y="150" width="32" height="14" rx="4" /><circle cx="49" cy="157" r="3.5" class="si-led" /><path d="M32 164v10h14" />
-      <rect x="90" y="146" width="20" height="28" rx="7" /><path d="M93 154h14M93 160h14M93 166h14" />
-      <rect x="150" y="142" width="20" height="34" rx="4" /><path d="M155 153a7 7 0 0 1 10 0M157 157a4 4 0 0 1 6 0" /><circle cx="160" cy="168" r="2" class="si-led" />
-      <rect x="203" y="154" width="34" height="18" rx="3" /><path d="M210 154v-12M230 154v-12" /><circle cx="231" cy="163" r="2" class="si-led" />
-      <rect x="266" y="156" width="28" height="15" rx="5" /><circle cx="280" cy="163.5" r="2.2" class="si-led" />
-    </g>
-  </svg>
+  <div class="sih vf-fill" data-sih>
+    <div class="sih-stage" data-stage>
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/home/see-it-hub-760.webp 760w, /images/home/see-it-hub-1200.webp 1200w"
+          sizes="(min-width: 1024px) 640px, calc(100vw - 100px)"
+        />
+        <img
+          src="/images/home/see-it-hub.png"
+          width="1585"
+          height="992"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="sih-img"
+        />
+      </picture>
+      <svg viewBox="0 0 1585 992" preserveAspectRatio="xMidYMid meet" class="sih-fx">
+        <defs>
+          <radialGradient id={`${u}b`}>
+            <stop offset="0" stop-color="#8cc4f0" stop-opacity="0.9" />
+            <stop offset="0.35" stop-color="#5aa9e6" stop-opacity="0.4" />
+            <stop offset="1" stop-color="#5aa9e6" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id={`${u}o`}>
+            <stop offset="0" stop-color="#f79636" stop-opacity="0.8" />
+            <stop offset="0.45" stop-color="#c95d0a" stop-opacity="0.3" />
+            <stop offset="1" stop-color="#c95d0a" stop-opacity="0" />
+          </radialGradient>
+          <filter id={`${u}g`} x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b" />
+            <feFlood flood-color="#5aa9e6" />
+            <feComposite in2="b" operator="in" result="h" />
+            <feMerge><feMergeNode in="h" /><feMergeNode in="h" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id={`${u}s`} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+        </defs>
+
+        <ellipse cx="190" cy="112" rx="140" ry="62" fill={`url(#${u}o)`} class="sih-win" />
+
+        {refl.map((r, i) => r && (
+          <g class="sih-rg" data-i={i}>
+            <ellipse cx={r[0]} cy={r[1]} rx="18" ry="46" fill={`url(#${u}b)`} class="sih-refl" />
+          </g>
+        ))}
+        {leds.map(([x, y, r], i) => (
+          <g class="sih-lg" data-i={i}>
+            <circle cx={x} cy={y} r={r} fill={`url(#${u}b)`} class="sih-led" />
+          </g>
+        ))}
+        {hubLeds.map((x) => <circle cx={x} cy="298" r="9" fill={`url(#${u}b)`} class="sih-hub" />)}
+
+        <circle cx={RING.x} cy={RING.y} r="21" class="sih-ring" filter={`url(#${u}s)`} />
+        <circle cx={RING.x} cy={RING.y} r="21" class="sih-kick" filter={`url(#${u}s)`} />
+        <circle cx={RING.x} cy={RING.y} r="21" class="sih-ripple" />
+
+        {ports.map((x) => <circle cx={x} cy="372" r="18" fill={`url(#${u}b)`} class="sih-port" />)}
+
+        <g class="sih-pulses" filter={`url(#${u}g)`}>
+          {cables.map((d, i) => (
+            <>
+              <path d={d} data-c={i} />
+              <path d={d} data-c={i} />
+            </>
+          ))}
+        </g>
+      </svg>
+    </div>
+    <svg viewBox="0 0 1585 992" preserveAspectRatio="xMidYMid meet" class="sih-dust" data-dust>
+      {motes.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+    </svg>
+  </div>
 </Frame>
 
 <style>
-  .si-lines path { fill: none; stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 1.5; }
-  .si-pulses path {
+  .sih {
+    overflow: hidden;
+    background: #07090c;
+  }
+  .sih-stage {
+    position: absolute;
+    inset: 0;
+    transform-origin: 60% 50%;
+  }
+  .sih-img,
+  .sih-fx,
+  .sih-dust {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .sih-img {
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+  .sih-fx,
+  .sih-dust {
+    mix-blend-mode: screen;
+    overflow: visible;
+  }
+  /* Resting, "lit" state: what reduced motion shows, and where the timeline starts. */
+  .sih-win { opacity: 0.08; }
+  .sih-refl { opacity: 0.5; }
+  .sih-led { opacity: 0.7; }
+  .sih-hub { opacity: 0.8; }
+  .sih-ring { fill: none; stroke: #f79636; stroke-width: 9; opacity: 0.6; }
+  .sih-kick { fill: none; stroke: #f79636; stroke-width: 12; opacity: 0; }
+  .sih-ripple { fill: none; stroke: #f79636; stroke-width: 2.5; opacity: 0; }
+  .sih-port { opacity: 0; }
+  .sih-pulses path {
     fill: none;
-    stroke: var(--color-accent-soft);
-    stroke-width: 3;
+    stroke: #8cc4f0;
+    stroke-width: 3.5;
     stroke-linecap: round;
-    stroke-dasharray: 0.12 0.88;
-    stroke-dashoffset: 1;
     opacity: 0;
   }
-  .si-halo { fill: var(--color-accent); opacity: 0.12; }
-  .si-node { fill: var(--color-surface-2); stroke: var(--color-accent); stroke-width: 2; }
-  .si-flash { fill: var(--color-cta); opacity: 0; }
-  .si-dev rect { fill: var(--color-surface-2); stroke: var(--color-line-strong); stroke-width: 1.5; }
-  .si-dev path { fill: none; stroke: var(--color-line-strong); stroke-width: 1.5; stroke-linecap: round; }
-  .si-led { fill: var(--color-accent); }
-
-  :global(html.motion) .si-pulses path {
-    animation: si-pulse 3.2s linear calc(var(--i) * 0.4s) infinite paused;
-  }
-  :global(html.motion) .si-flash {
-    animation: si-flash 3.2s ease-out infinite paused;
-  }
-  :global(html.motion [data-live]) .si-pulses path,
-  :global(html.motion [data-live]) .si-flash {
-    animation-play-state: running;
-  }
-  @keyframes si-pulse {
-    0% { stroke-dashoffset: 1; opacity: 0; }
-    8% { opacity: 1; }
-    40% { stroke-dashoffset: 0.12; opacity: 1; }
-    46%, 100% { stroke-dashoffset: 0.12; opacity: 0; }
-  }
-  @keyframes si-flash {
-    0%, 70%, 100% { opacity: 0; }
-    80% { opacity: 0.9; }
-  }
+  .sih-dust { display: none; }
+  .sih-dust circle { fill: #cfe3f5; opacity: 0.15; }
+  :global(html.motion) .sih-dust { display: block; }
 </style>
+
+<script>
+  /* One GSAP timeline per instance; GSAP is imported only when an instance first needs to play. */
+  type G = typeof import('gsap').gsap;
+  const roots = document.querySelectorAll<HTMLElement>('[data-sih]');
+  const motion = () =>
+    document.documentElement.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (roots.length && motion()) {
+    let gP: Promise<G> | undefined;
+    const lib = () => (gP ??= import('gsap').then((m) => m.gsap));
+    const fine = matchMedia('(min-width: 1024px) and (pointer: fine)');
+
+    roots.forEach((root) => {
+      const frame = root.closest<HTMLElement>('[data-vframe]');
+      const vis = root.closest<HTMLElement>('[data-vis]');
+      let tl: gsap.core.Timeline | undefined;
+      let building = false;
+
+      const wanted = () =>
+        !document.hidden && !!frame?.hasAttribute('data-live') && (!vis || vis.hasAttribute('data-active'));
+
+      const sync = async () => {
+        if (!wanted()) return tl?.pause();
+        if (tl) return tl.play();
+        if (building) return;
+        building = true;
+        tl = build(root, await lib());
+        if (wanted()) tl.play();
+      };
+
+      const mo = new MutationObserver(sync);
+      if (frame) mo.observe(frame, { attributes: true, attributeFilter: ['data-live'] });
+      if (vis) mo.observe(vis, { attributes: true, attributeFilter: ['data-active'] });
+      document.addEventListener('visibilitychange', sync);
+      sync();
+
+      /* Pointer parallax: the stage and the dust move against each other (about 2.5% apart). */
+      root.addEventListener('pointermove', async (e) => {
+        if (!fine.matches || !tl) return;
+        const g = await lib();
+        const b = root.getBoundingClientRect();
+        const nx = (e.clientX - b.left) / b.width - 0.5;
+        const ny = (e.clientY - b.top) / b.height - 0.5;
+        par(root, g)(nx * b.width, ny * b.height);
+      });
+      root.addEventListener('pointerleave', async () => {
+        if (tl) par(root, await lib())(0, 0);
+      });
+    });
+
+    const parCache = new WeakMap<HTMLElement, (x: number, y: number) => void>();
+    function par(root: HTMLElement, g: G) {
+      let f = parCache.get(root);
+      if (!f) {
+        const st = root.querySelector('[data-stage]')!;
+        const du = root.querySelector('[data-dust]')!;
+        const o = { duration: 0.9, ease: 'power3.out' };
+        /* Pixels via x/y, so they compose with the Ken Burns xPercent/yPercent. */
+        const sx = g.quickTo(st, 'x', o), sy = g.quickTo(st, 'y', o);
+        const dx = g.quickTo(du, 'x', o), dy = g.quickTo(du, 'y', o);
+        f = (x, y) => { sx(x * 0.005); sy(y * 0.004); dx(-x * 0.02); dy(-y * 0.016); };
+        parCache.set(root, f);
+      }
+      return f;
+    }
+
+    function build(root: HTMLElement, g: G) {
+      const q = <T extends Element>(s: string) => [...root.querySelectorAll<T>(s)];
+      const R = g.utils.random;
+      const tl = g.timeline({ paused: true, autoRemoveChildren: true });
+      tl.to({}, { duration: 1e5 });
+      /* Schedule fn `d` seconds from the timeline's current time (so pausing pauses everything). */
+      const at = (d: number, fn: () => void) => tl.call(fn, undefined, tl.time() + d);
+      const add = (t: gsap.core.Animation) => tl.add(t, tl.time());
+
+      const stage = root.querySelector('[data-stage]')!;
+      const ring = root.querySelector('.sih-ring')!;
+      const kick = root.querySelector('.sih-kick')!;
+      const ripple = root.querySelector('.sih-ripple')!;
+      const ports = q('.sih-port');
+      const hub = q('.sih-hub');
+      const ledG = q<SVGGElement>('.sih-lg');
+      const reflG = q<SVGGElement>('.sih-rg');
+      const byDev = (els: SVGGElement[], i: number) => els.filter((e) => e.dataset.i === String(i));
+      const pulses = q<SVGPathElement>('.sih-pulses path');
+      const busy = new Set<SVGPathElement>();
+      const o = '790 303.5';
+
+      /* Ambient life. */
+      tl.fromTo(stage, { scale: 1.017 }, { scale: 1.035, xPercent: -0.4, yPercent: -0.3, duration: 26, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0);
+      tl.fromTo(ring, { opacity: 0.45, scale: 0.94, svgOrigin: o }, { opacity: 0.85, scale: 1.06, svgOrigin: o, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0);
+      ledG.forEach((el, i) => {
+        const r = byDev(reflG, Number(el.dataset.i));
+        tl.fromTo([el, ...r], { opacity: 0.6 }, { opacity: 1, duration: R(1.6, 2.6), ease: 'sine.inOut', yoyo: true, repeat: -1 }, R(0, 2) + i * 0.1);
+      });
+      q('.sih-dust circle').forEach((c) => {
+        tl.to(c, { x: R(-40, 40), y: R(-30, 10), duration: R(9, 16), ease: 'sine.inOut', yoyo: true, repeat: -1 }, R(0, 4));
+        tl.to(c, { opacity: R(0.05, 0.3), duration: R(3, 6), ease: 'sine.inOut', yoyo: true, repeat: -1 }, R(0, 3));
+      });
+      const win = root.querySelector('.sih-win')!;
+      const shimmer = () => {
+        add(g.to(win, { opacity: R(0.04, 0.18), duration: R(1.2, 2.6), ease: 'sine.inOut' }));
+        at(R(1.4, 3.6), shimmer);
+      };
+      shimmer();
+      hub.forEach((el) => {
+        const blink = () => {
+          add(g.timeline().to(el, { opacity: R(0.15, 0.4), duration: 0.05 }).to(el, { opacity: R(0.75, 1), duration: 0.08 }, `+=${R(0.04, 0.14)}`));
+          at(R(0.12, 1.4), blink);
+        };
+        at(R(0, 1), blink);
+      });
+
+      /* Arrival at the hub: port flash and a small ring kick every time. Signals land about 1.5 times
+         a second across five cables, so the ripple waits at least 1.4 s between rings to stay calm. */
+      let lastRipple = -9;
+      const arrive = (i: number) => {
+        add(g.timeline().to(ports[i], { opacity: 1, duration: 0.08 }).to(ports[i], { opacity: 0, duration: 0.17 }));
+        add(g.timeline().to(kick, { opacity: 0.35, duration: 0.1 }).to(kick, { opacity: 0, duration: 0.6, ease: 'power2.out' }));
+        if (tl.time() - lastRipple < 1.4) return;
+        lastRipple = tl.time();
+        add(g.fromTo(ripple, { opacity: 0.45, scale: 1, svgOrigin: o }, { opacity: 0, scale: 1.9, svgOrigin: o, duration: 0.9, ease: 'power2.out' }));
+      };
+
+      /* A signal leaves device i and runs up its cable. */
+      const fire = (i: number) => {
+        const el = pulses.filter((p) => p.dataset.c === String(i) && !busy.has(p))[0];
+        if (!el) return;
+        busy.add(el);
+        const len = el.getTotalLength();
+        const seg = R(60, 90);
+        const flick = byDev(ledG, i).concat(byDev(reflG, i)).map((g0) => g0.firstElementChild!);
+        add(g.timeline().to(flick, { opacity: 1, duration: 0.06 }).to(flick, { opacity: 0.35, duration: 0.05 }).to(flick, { opacity: 0.85, duration: 0.3 }));
+        g.set(el, { strokeDasharray: `${seg} ${len + seg}`, strokeDashoffset: seg, opacity: 0 });
+        add(
+          g.timeline({ onComplete: () => busy.delete(el) })
+            .to(el, { opacity: 1, duration: 0.15 }, 0)
+            .to(el, { strokeDashoffset: seg - len, duration: len / R(430, 520), ease: 'power1.out' }, 0)
+            .call(() => arrive(i))
+            .to(el, { strokeDashoffset: -len, opacity: 0, duration: 0.14, ease: 'power1.in' }),
+        );
+      };
+
+      /* Each cable keeps its own rhythm; no two share a period. */
+      g.utils.shuffle([2.4, 2.8, 3.2, 3.7, 4.1]).forEach((period, i) => {
+        const loop = () => {
+          fire(i);
+          at(period * R(0.85, 1.15), loop);
+        };
+        at(R(0.2, period), loop);
+      });
+      const burst = () => {
+        const i = R(0, 4, 1);
+        fire(i);
+        at(R(0.16, 0.26), () => fire(i));
+        at(R(6, 9), burst);
+      };
+      at(R(4, 7), burst);
+
+      return tl;
+    }
+  }
+</script>
