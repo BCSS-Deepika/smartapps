@@ -107,6 +107,7 @@ export const pillars: { title: string; text: string; accent: Accent; alt?: strin
     title: 'Decide on it',
     text: 'A finding reaches the one person accountable for it, with the evidence attached and a record of who decided what.',
     accent: 'draft',
+    alt: 'Illustration: an operations dashboard. A facility exception arrives with sensor readings, video, device health, location, a 24-hour trend and a service record attached. It is routed to the Facilities Operations Team, and a lead records the decision with that evidence.',
   },
   {
     title: 'Prove it',

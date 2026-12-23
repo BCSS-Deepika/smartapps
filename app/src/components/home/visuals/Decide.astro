@@ -1,68 +1,776 @@
 ---
-/* Step 03 "Decide on it": a case board of four columns with a blue arrow between each pair, one card
-   in the third column flagged in orange, and an approval panel with five checkboxes, three ticked.
-   On view the ticks draw in 0.3s apart; the flagged card's border pulses once every 4s.
-   Reduced motion: final frame. */
+/* Step 03 "Decide on it": a coded operations dashboard on a 1440×900 canvas, scaled to the Frame with
+   a CSS transform (set by the script below, so it stays crisp at any width).
+   The story (decide/live.ts, ~18 s loop): a facility exception arrives, its evidence fills in, it is
+   routed to an owner, and someone records the decision with the evidence attached.
+   The HTML here is the story's end state (decision recorded), which is what reduced motion shows; the
+   timeline animates into it from explicit start states, so every loop resets cleanly.
+   Below 640px the frame shows only the centre and Decision columns (no nav, no list).
+   The Video tile uses decide/storefront.webp, cropped from the design; drop in a sharper still at the
+   same name and aspect (726×318) if you have one. */
 import Frame from './Frame.astro';
 
 interface Props {
   label?: string;
 }
 const { label } = Astro.props;
-const cols = [12, 70, 128, 186];
-const cards = [[0, 1, 2], [0, 1], [0, 1, 2], [0]];
+/* Rendered twice (mobile stack and desktop panel): SVG ids must not clash. */
+const u = `dd${Math.random().toString(36).slice(2, 8)}`;
+
+const tabs = ['Connected devices', 'Retail', 'Enterprise operations', 'Public signals', 'Education', 'Healthcare', 'Government'];
+const steps = ['Collect evidence', 'Analyze with AI', 'Review'];
+const list = [
+  ['Today', '14:27', 'sel'],
+  ['Today', '13:58', 'b'],
+  ['Today', '11:42', 'b'],
+  ['Today', '10:21', 'b'],
+  ['Jan 15', '17:06', 'g'],
+  ['Jan 15', '15:37', 'g'],
+] as const;
+const chips = ['Sensor reading', 'Device health', 'Video', 'Trend', 'Record'];
+const trend = [10, 13, 9, 15, 11, 8, 12, 16, 10, 9, 14, 11, 8, 10, 13, 9, 12, 15, 11, 14, 18, 13, 17, 21, 26, 30, 44, 48];
+
+/* Telemetry: a seamless wave over two 340px periods (whole cycles only), and a separate spike. */
+const wave = (() => {
+  let d = '';
+  for (let x = 0; x <= 680; x += 4) {
+    const t = (x / 340) * Math.PI * 2;
+    const y = 108 + 4 * Math.sin(3 * t) + 2.2 * Math.sin(7 * t + 1) + 1.3 * Math.sin(13 * t + 2);
+    d += `${x ? 'L' : 'M'}${x} ${y.toFixed(1)}`;
+  }
+  return { line: d, area: `${d}L680 150L0 150Z` };
+})();
+const spike = (() => {
+  let d = '';
+  for (let x = 196; x <= 244; x += 2) {
+    const y = 108 - 86 * Math.exp(-(((x - 220) / 8.5) ** 2));
+    d += `${x === 196 ? 'M' : 'L'}${x} ${y.toFixed(1)}`;
+  }
+  return d;
+})();
 ---
 
 <Frame label={label}>
-  <svg viewBox="0 0 320 200" class="dc">
-    {cols.map((x, c) => (
-      <g>
-        <rect x={x} y="18" width="50" height="164" rx="6" class="dc-col" />
-        <rect x={x + 7} y="26" width="24" height="5" rx="2.5" class="dc-h" />
-        {cards[c].map((r) => (
-          <g>
-            <rect x={x + 5} y={40 + r * 44} width="40" height="36" rx="4" class="dc-card" />
-            <rect x={x + 10} y={48 + r * 44} width="26" height="4" rx="2" class="dc-bar" />
-            <rect x={x + 10} y={57 + r * 44} width="18" height="4" rx="2" class="dc-bar dc-bar2" />
-          </g>
+  <div class="dw vf-fill" data-dw>
+    <div class="dd" data-dd>
+      <!-- Nav: no brand mark, by design. -->
+      <header class="dd-nav">
+        <nav>{tabs.map((t) => <span class:list={{ on: t === 'Enterprise operations' }}>{t}</span>)}</nav>
+        <div class="dd-icons">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></svg>
+          <span class="dd-bell"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4" /></svg><b></b></span>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="10" r="3.2" /><path d="M6.5 18.2c1.4-2.2 3.3-3.2 5.5-3.2s4.1 1 5.5 3.2" /></svg>
+        </div>
+      </header>
+
+      <div class="dd-stepper">
+        {steps.map((s) => (
+          <>
+            <span class="dd-step"><i class="dd-tick"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></i>{s}</span>
+            <i class="dd-conn"></i>
+          </>
         ))}
-      </g>
-    ))}
-    {[62, 120, 178].map((x) => <path d={`M${x + 1} 100h6m-3-3 3 3-3 3`} class="dc-arrow" />)}
-    <rect x="131" y="83" width="44" height="40" rx="5" class="dc-flag" />
-    <rect x="131" y="83" width="44" height="40" rx="5" class="dc-flag dc-pulse" />
-    <rect x="138" y="113" width="20" height="6" rx="3" class="dc-tag" />
-    <rect x="246" y="18" width="62" height="164" rx="6" class="dc-col" />
-    <rect x="253" y="26" width="30" height="5" rx="2.5" class="dc-h" />
-    {[0, 1, 2, 3, 4].map((i) => (
-      <g>
-        <rect x="254" y={44 + i * 26} width="12" height="12" rx="3" class="dc-box" />
-        <rect x="272" y={48 + i * 26} width="28" height="4" rx="2" class="dc-bar" />
-        {i < 3 && <path d={`M257 ${50 + i * 26}l3 3 5-6`} pathLength="1" class="dc-tick" style={`--i:${i}`} />}
-      </g>
-    ))}
-  </svg>
+        <span class="dd-decide"><i class="dd-odot"><i class="dd-oring" data-oring></i></i>Decide on it</span>
+      </div>
+
+      <div class="dd-cols">
+        <!-- Left: exceptions list -->
+        <aside class="dd-panel dd-left">
+          <h4 class="dd-lh">
+            <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" /></svg>
+            Operational exceptions
+            <span class="dd-count"><b class="dd-c24" data-c24>(24)</b><b class="dd-c23" data-c23>(23)</b></span>
+          </h4>
+          <div class="dd-search">
+            <span class="dd-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></svg><i class="dd-bar" style="width:120px"></i></span>
+            <span class="dd-filter"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" /></svg></span>
+          </div>
+          <div class="dd-listview">
+            <div class="dd-list" data-list>
+              {list.map(([d, t, k]) => (
+                <div class:list={['dd-item', k === 'sel' && 'dd-item--sel']} data-item={k === 'sel' ? 'new' : undefined}>
+                  {k === 'sel' ? (
+                    <span class="dd-ldot"><i class="dd-ldot-o" data-ldot-o></i><i class="dd-ldot-g" data-ldot-g></i></span>
+                  ) : (
+                    <span class={`dd-ldot dd-ldot--${k}`}></span>
+                  )}
+                  <span class="dd-lbars"><i style="width:130px"></i><i style="width:150px"></i></span>
+                  <span class="dd-ltime">{d}<br />{t}{k === 'sel' && <em class="dd-resolved" data-resolved>Resolved</em>}</span>
+                  {k === 'sel' && <i class="dd-flash" data-flash></i>}
+                </div>
+              ))}
+              <div class="dd-item dd-item--feed" data-feed>
+                <span class="dd-ldot dd-ldot--g"></span>
+                <span class="dd-lbars"><i style="width:118px"></i><i style="width:146px"></i></span>
+                <span class="dd-ltime" data-feedt>Jan 15<br />14:52</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Centre: the exception and its evidence -->
+        <section class="dd-panel dd-centre" data-centre>
+          <div class="dd-head">
+            <h3><i class="dd-odot dd-odot--sm"></i>Operational exception — Facility operations</h3>
+            <span class="dd-more">···</span>
+            <p class="dd-meta">
+              <span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>Today, 14:27</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" /></svg><i class="dd-bar" style="width:118px"></i></span>
+              <span data-badge><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>Multi-source</span>
+              <span data-badge><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>Verified</span>
+            </p>
+          </div>
+
+          <div class="dd-grid">
+            <div class="dd-sub">
+              <article class="dd-card dd-sensor" data-card>
+                <p class="dd-ch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8" /></svg>Sensor telemetry<span class="dd-src">Sensor · 14:27 · <i class="dd-ver"></i>Verified</span></p>
+                <svg class="dd-tele" viewBox="0 0 340 150">
+                  <defs>
+                    <linearGradient id={`${u}w`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8cff" stop-opacity="0.32" /><stop offset="1" stop-color="#2f8cff" stop-opacity="0" /></linearGradient>
+                    <clipPath id={`${u}t`}><rect x="0" y="0" width="340" height="150" /></clipPath>
+                  </defs>
+                  <g class="dd-vgrid">{[68, 136, 204, 272].map((x) => <path d={`M${x} 4V140`} />)}</g>
+                  <g clip-path={`url(#${u}t)`}>
+                    <g data-wave>
+                      <path d={wave.area} fill={`url(#${u}w)`} />
+                      <path d={wave.line} class="dd-wline" />
+                    </g>
+                    <path d={`${spike}L244 150L196 150Z`} fill={`url(#${u}w)`} class="dd-spikefill" data-spike />
+                    <path d={spike} class="dd-wline dd-spike" data-spike />
+                  </g>
+                  <path d="M0 70H340" class="dd-thresh" data-thresh />
+                  <circle cx="220" cy="22" r="5" class="dd-peak" data-peak />
+                  <circle cx="220" cy="22" r="5" class="dd-peakring" data-peakring />
+                  <g class="dd-readout" data-readout><rect x="236" y="10" width="98" height="22" rx="5" /><text x="285" y="25"><tspan data-pct>+38%</tspan> over threshold</text></g>
+                </svg>
+              </article>
+              <article class="dd-card dd-health" data-card>
+                <p class="dd-ch"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" /></svg>Device health<span class="dd-src">Device · 14:27 · <i class="dd-ver"></i>Verified</span></p>
+                <div class="dd-hrow">
+                  <span class="dd-gcheck"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" pathLength="1" data-gcheck /></svg></span>
+                  <span class="dd-lbars dd-lbars--wide"><i style="width:220px"></i><i style="width:180px"></i><b class="dd-shim" data-shim></b></span>
+                </div>
+              </article>
+              <article class="dd-card dd-trend" data-card>
+                <p class="dd-ch"><svg viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-9M20 20V4" /></svg>Trend (24h)<span class="dd-src">Analytics · Today · <i class="dd-ver"></i>Verified</span></p>
+                <div class="dd-bars">{trend.map((h, i) => <i class:list={{ hot: i >= trend.length - 2 }} style={`height:${h}px`} data-tbar></i>)}</div>
+              </article>
+            </div>
+            <div class="dd-sub">
+              <article class="dd-card dd-video" data-card>
+                <p class="dd-ch"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2" /><path d="m16 10 5-3v10l-5-3z" /></svg>Video<span class="dd-src">Camera · 14:27 · <i class="dd-ver"></i>Verified</span></p>
+                <div class="dd-still">
+                  <img src="/images/home/decide/storefront.webp" width="726" height="318" alt="" loading="lazy" decoding="async" data-still />
+                  <span class="dd-det" data-det><em>Door held open 0.93</em></span>
+                </div>
+                <div class="dd-player">
+                  <svg viewBox="0 0 24 24" class="dd-play"><path d="M8 5.5v13l10-6.5z" /></svg>
+                  <span class="dd-scrub"><b data-scrub></b><i data-knob></i></span>
+                  <span class="dd-time"><span data-vt>0:12</span> / 0:12</span>
+                  <svg viewBox="0 0 24 24" class="dd-fs"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+                </div>
+              </article>
+              <article class="dd-card dd-loc" data-card>
+                <p class="dd-ch"><svg viewBox="0 0 24 24"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" /></svg>Location<span class="dd-src">Geo · 14:27 · <i class="dd-ver"></i>Verified</span></p>
+                <div class="dd-map">
+                  <svg viewBox="0 0 340 86" preserveAspectRatio="xMidYMid slice">
+                    <g data-mapg>
+                      <rect x="-30" y="-20" width="420" height="130" class="dd-road" />
+                      <g class="dd-blocks" transform="rotate(-28 170 43)">
+                        {Array.from({ length: 9 }, (_, c) => Array.from({ length: 5 }, (_, r) => <rect x={-40 + c * 48} y={-50 + r * 40} width="40" height="32" rx="2" class:list={{ park: (c === 2 && r === 2) || (c === 3 && r === 2) || (c === 7 && r === 1) }} />))}
+                      </g>
+                    </g>
+                    <circle cx="178" cy="48" r="8" class="dd-pring" data-pring />
+                    <circle cx="178" cy="48" r="8" class="dd-pring" data-pring />
+                    <g data-pin><circle cx="178" cy="48" r="8.5" class="dd-pin" /><circle cx="178" cy="48" r="3.2" class="dd-pinc" /></g>
+                  </svg>
+                </div>
+              </article>
+              <article class="dd-card dd-rec" data-card>
+                <p class="dd-ch"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></svg>Service record<span class="dd-src">Record · Updated 13:02 · <i class="dd-ver"></i>Verified</span></p>
+                <div class="dd-recrow" data-recrow>
+                  <i class="dd-recbar"></i>
+                  <svg viewBox="0 0 24 24" class="dd-doc"><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4" /><path d="M10 12h5M10 16h5" pathLength="1" data-docl /></svg>
+                  <span class="dd-lbars"><i style="width:150px"></i><i style="width:226px"></i></span>
+                  <svg viewBox="0 0 24 24" class="dd-chev" data-chev><path d="m9 6 6 6-6 6" /></svg>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="dd-pack" data-card>
+            <span class="dd-packh"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" /></svg>Evidence pack <em>(5)</em></span>
+            {chips.map((c) => (
+              <span class="dd-chip" data-chip><svg viewBox="0 0 24 24"><path d="m6 12.5 3.5 3.5L18 8" /></svg>{c}<i class="dd-chipglow"></i></span>
+            ))}
+          </div>
+        </section>
+
+        <!-- Right: decision -->
+        <aside class="dd-panel dd-right" data-right>
+          <h3 class="dd-rh">Decision</h3>
+          <div class="dd-routed">
+            <span class="dd-bigtick" data-rtick><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>
+            <div><p>Routed</p><span class="dd-lbars dd-lbars--light"><i style="width:200px"></i><i style="width:128px"></i></span></div>
+            <div class="dd-routed-pend" data-rpend><span class="dd-pendring"></span><div><p>Routing…</p><span class="dd-lbars"><i style="width:200px"></i><i style="width:128px"></i></span></div></div>
+            <i class="dd-ripple" data-rripple></i>
+          </div>
+
+          <div class="dd-owner">
+            <p class="dd-rlabel"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.6 2 3 4.4" /></svg>Assigned owner</p>
+            <div class="dd-select" data-select>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4" /></svg>
+              Facilities Operations Team
+              <svg viewBox="0 0 24 24" class="dd-caret"><path d="m7 10 5 5 5-5" /></svg>
+            </div>
+            <ul class="dd-menu" data-menu>
+              <li>Security Operations</li>
+              <li class="dd-menu-hl" data-menuhl>Facilities Operations Team</li>
+              <li>IT Service Desk</li>
+            </ul>
+          </div>
+
+          <p class="dd-rlabel dd-rlabel--na"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12h2M4 18h2" /></svg>Next action</p>
+          <div class="dd-next">
+            <span class="dd-ntick" data-ntick><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>
+            <div><p>Service task created</p><span class="dd-lbars"><i style="width:224px"></i><i style="width:150px"></i></span></div>
+            <div class="dd-skel" data-skel><i></i><i></i><i></i><b class="dd-shim" data-skelshim></b></div>
+          </div>
+
+          <ul class="dd-rows">
+            <li><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>Action time<b data-atime>Today, 14:31</b></li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.5" /></svg>Target<i class="dd-fill" data-rowbar></i></li>
+            <li><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></svg>Reference<i class="dd-fill" data-rowbar></i></li>
+          </ul>
+
+          <div class="dd-btn" data-btn>
+            <span class="dd-btn-g"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Decision recorded</span>
+            <span class="dd-btn-b" data-btnb><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Record decision</span>
+          </div>
+          <p class="dd-audit" data-audit>Decided by Facilities Lead · 14:31<br />Evidence attached (5)</p>
+        </aside>
+      </div>
+
+      <svg class="dd-cur" data-cursor viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.2L16 20l-2.6 1.2-3-6.6L5 19z" /></svg>
+    </div>
+  </div>
 </Frame>
 
 <style>
-  .dc-col { fill: var(--color-band); stroke: var(--color-line-strong); stroke-opacity: 0.35; }
-  .dc-h { fill: var(--color-line-strong); }
-  .dc-card { fill: var(--color-surface-2); stroke: var(--color-line-strong); stroke-opacity: 0.5; }
-  .dc-bar { fill: var(--color-line-strong); opacity: 0.8; }
-  .dc-bar2 { opacity: 0.45; }
-  .dc-arrow { fill: none; stroke: var(--color-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .dc-flag { fill: none; stroke: var(--color-cta); stroke-width: 1.6; }
-  .dc-pulse { opacity: 0; transform-box: fill-box; transform-origin: center; }
-  .dc-tag { fill: var(--color-cta); }
-  .dc-box { fill: none; stroke: var(--color-line-strong); stroke-width: 1.4; }
-  .dc-tick { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  .dw {
+    overflow: hidden;
+    background: #060b14;
+  }
+  /* ---------- Canvas: 1440×900, scaled by the script ---------- */
+  .dd {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    height: 900px;
+    transform-origin: 0 0;
+    visibility: hidden;
+    background: linear-gradient(180deg, #0b1424, #060b14 70%);
+    color: #dbe6f4;
+    font: 500 14px/1.25 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  .dd[data-scaled] { visibility: visible; }
+  .dd svg { display: block; flex: none; }
+  .dd p,
+  .dd h3,
+  .dd h4 { margin: 0; }
+  .dd-bar,
+  .dd-lbars i {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: #4d6787;
+  }
+  .dd-lbars { display: grid; gap: 9px; position: relative; overflow: hidden; }
+  .dd-lbars i + i { background: #33496a; }
+  .dd-lbars--light i { background: #8fb4dc; }
+  .dd-lbars--light i + i { background: #5d82ad; }
 
-  :global(html.motion [data-seen]) .dc-tick { animation: dc-draw 0.35s ease-out calc(0.3s + var(--i) * 0.3s) both; }
-  :global(html.motion) .dc-pulse { animation: dc-pulse 4s ease-out 1.4s infinite paused; }
-  :global(html.motion [data-live]) .dc-pulse { animation-play-state: running; }
-  @keyframes dc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes dc-pulse {
-    0% { opacity: 0.9; transform: scale(1); }
-    30%, 100% { opacity: 0; transform: scale(1.12); }
+  /* Nav */
+  .dd-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    padding: 0 26px 0 28px;
+    border-bottom: 1px solid rgba(90, 169, 230, 0.12);
+    background: rgba(8, 14, 26, 0.85);
+  }
+  .dd-nav nav { display: flex; gap: 46px; height: 100%; }
+  .dd-nav nav span { position: relative; display: flex; align-items: center; font-size: 16px; color: #c5d3e4; }
+  .dd-nav nav .on { color: #fff; font-weight: 600; }
+  .dd-nav nav .on::after { content: ''; position: absolute; left: -16px; right: -16px; bottom: 0; height: 3px; border-radius: 2px; background: #2f8cff; }
+  .dd-icons { display: flex; gap: 28px; }
+  .dd-icons svg { width: 26px; height: 26px; fill: none; stroke: #dbe6f4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-bell { position: relative; }
+  .dd-bell b { position: absolute; top: 0; right: 1px; width: 8px; height: 8px; border-radius: 50%; background: #2f8cff; box-shadow: 0 0 0 2px #0a1220; }
+
+  /* Stepper */
+  .dd-stepper {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: 62px;
+    margin: 19px 13px 0 14px;
+    padding: 0 60px 0 84px;
+    border: 1px solid rgba(90, 169, 230, 0.22);
+    border-radius: 10px;
+    background: #0c1628;
+  }
+  .dd-step { display: flex; align-items: center; gap: 22px; font-size: 18px; color: #e6eef8; white-space: nowrap; }
+  .dd-tick,
+  .dd-bigtick,
+  .dd-ntick {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #2f8cff;
+  }
+  .dd-tick svg,
+  .dd-bigtick svg,
+  .dd-ntick svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-conn { flex: 1; height: 2px; background: #2f8cff; opacity: 0.85; }
+  .dd-decide {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    height: 46px;
+    padding: 0 40px 0 12px;
+    border: 2px solid #ff8a2a;
+    border-radius: 23px;
+    background: rgba(255, 138, 42, 0.08);
+    font-size: 21px;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 138, 42, 0.25);
+  }
+  .dd-odot { position: relative; display: block; width: 22px; height: 22px; border: 3px solid #1c120a; border-radius: 50%; background: #ff8a2a; box-shadow: 0 0 0 2px #ff8a2a55; }
+  .dd-odot--sm { width: 18px; height: 18px; border: 0; box-shadow: none; }
+  .dd-oring { position: absolute; inset: -6px; border: 2px solid #ff8a2a; border-radius: 50%; opacity: 0; }
+
+  /* Columns */
+  .dd-cols {
+    display: grid;
+    grid-template-columns: 315px 760px 317px;
+    gap: 12px;
+    height: 663px;
+    margin: 23px 12px 0 12px;
+  }
+  .dd-panel {
+    position: relative;
+    border: 1px solid rgba(90, 169, 230, 0.22);
+    border-radius: 14px;
+    background: #0b1527;
+  }
+
+  /* Left */
+  .dd-left { padding: 18px 9px 0 9px; overflow: hidden; }
+  .dd-lh { display: flex; align-items: center; gap: 12px; padding: 0 6px; font-size: 18px; font-weight: 600; color: #fff; }
+  .dd-lh svg { width: 24px; height: 24px; fill: none; stroke: #dbe6f4; stroke-width: 1.6; stroke-linejoin: round; }
+  .dd-count { position: relative; margin-left: auto; font-weight: 500; color: #c5d3e4; }
+  .dd-count b { font-weight: 500; }
+  .dd-c24 { position: absolute; right: 0; opacity: 0; }
+  .dd-search { display: flex; gap: 14px; margin: 22px 3px 0 3px; }
+  .dd-field,
+  .dd-filter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 38px;
+    border: 1px solid rgba(140, 180, 230, 0.3);
+    border-radius: 8px;
+    background: #0d182b;
+  }
+  .dd-field { flex: 1; padding: 0 12px; }
+  .dd-filter { width: 40px; justify-content: center; }
+  .dd-field svg,
+  .dd-filter svg { width: 20px; height: 20px; fill: none; stroke: #dbe6f4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-listview { position: relative; height: 520px; margin-top: 24px; overflow: hidden; }
+  .dd-list { display: grid; gap: 11px; padding: 0 0 0 0; }
+  .dd-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 64px;
+    padding: 0 12px 0 22px;
+    border: 1px solid rgba(90, 169, 230, 0.18);
+    border-radius: 8px;
+    background: #0e192c;
+  }
+  .dd-item--sel {
+    border: 2px solid #2f8cff;
+    background: #102347;
+    box-shadow: 0 0 20px rgba(47, 140, 255, 0.35);
+  }
+  .dd-ldot { position: relative; width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .dd-ldot--b { background: #3d9cf5; }
+  .dd-ldot--g { background: #8a97a8; }
+  .dd-ldot i { position: absolute; inset: 0; border-radius: 50%; }
+  .dd-ldot-o { background: #ff8a2a; opacity: 0; }
+  .dd-ldot-g { background: #34c27a; box-shadow: 0 0 8px rgba(52, 194, 122, 0.6); }
+  .dd-lbars { flex: 1; }
+  .dd-ltime { position: relative; text-align: right; font-size: 14.5px; line-height: 1.45; color: #dbe6f4; }
+  .dd-resolved {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: -1px;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #34c27a;
+  }
+  .dd-item--sel .dd-ltime { transform: translateY(-5px); }
+  .dd-flash { position: absolute; inset: 0; border-radius: 7px; background: rgba(90, 169, 230, 0.28); opacity: 0; pointer-events: none; }
+
+  /* Centre */
+  .dd-centre { padding: 0 11px; }
+  .dd-head { position: relative; height: 92px; padding: 18px 12px 0 18px; border-bottom: 1px solid rgba(90, 169, 230, 0.14); }
+  .dd-head h3 { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 600; color: #fff; }
+  .dd-more { position: absolute; right: 8px; top: 14px; display: grid; place-items: center; width: 38px; height: 32px; border-radius: 8px; background: #16243b; color: #dbe6f4; letter-spacing: 1px; }
+  .dd-meta { display: flex; align-items: center; gap: 36px; margin-top: 16px; font-size: 15px; color: #c5d3e4; }
+  .dd-meta span { display: flex; align-items: center; gap: 12px; }
+  .dd-meta svg { width: 19px; height: 19px; fill: none; stroke: #c5d3e4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-grid { display: grid; grid-template-columns: 375px 352px; gap: 11px; margin-top: 16px; }
+  .dd-sub { display: flex; flex-direction: column; gap: 11px; }
+  .dd-card {
+    position: relative;
+    border: 1px solid rgba(90, 169, 230, 0.22);
+    border-radius: 10px;
+    background: #0f1a2e;
+    overflow: hidden;
+  }
+  .dd-ch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(90, 169, 230, 0.12);
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .dd-ch svg { width: 20px; height: 20px; fill: none; stroke: #dbe6f4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-src { display: flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; font-weight: 500; color: #c5d3e4; }
+  .dd-ver { width: 12px; height: 13px; margin-left: 2px; border: 1.5px solid #c5d3e4; border-radius: 3px 3px 6px 6px; }
+
+  .dd-sensor { height: 220px; }
+  .dd-tele { width: 340px; height: 150px; margin: 14px 0 0 22px; overflow: visible; }
+  .dd-vgrid path { stroke: rgba(140, 180, 230, 0.08); }
+  .dd-wline { fill: none; stroke: #2f8cff; stroke-width: 2.4; stroke-linejoin: round; }
+  .dd-spike { stroke: #4aa8ff; }
+  .dd-thresh { stroke: #a9bdd6; stroke-width: 1.4; stroke-dasharray: 7 6; opacity: 0.75; }
+  .dd-peak { fill: #ff8a2a; stroke: #0f1a2e; stroke-width: 2; }
+  .dd-peakring { fill: none; stroke: #ff8a2a; stroke-width: 1.5; opacity: 0; }
+  .dd-readout rect { fill: rgba(255, 138, 42, 0.14); stroke: rgba(255, 138, 42, 0.55); }
+  .dd-readout text { fill: #ffd2ad; font: 600 10.5px var(--font-sans); text-anchor: middle; }
+
+  .dd-health { height: 100px; }
+  .dd-hrow { display: flex; align-items: center; gap: 22px; padding: 16px 18px; }
+  .dd-gcheck { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #34c27a; }
+  .dd-gcheck svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  .dd-lbars--wide i { background: #3f5675; }
+  .dd-shim {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, rgba(200, 225, 255, 0.35), transparent);
+    opacity: 0;
+  }
+
+  .dd-trend { height: 118px; }
+  .dd-bars { display: flex; align-items: flex-end; gap: 4px; height: 56px; padding: 0 20px; margin-top: 10px; }
+  .dd-bars i { flex: 1; border-radius: 2px 2px 0 0; background: #3e5a85; transform-origin: 50% 100%; }
+  .dd-bars i:nth-last-child(-n + 6) { background: #4d76b5; }
+  .dd-bars i.hot { background: #2f8cff; box-shadow: 0 0 12px rgba(47, 140, 255, 0.7); }
+
+  .dd-video { height: 220px; }
+  .dd-still { position: relative; height: 140px; margin: 0 10px; overflow: hidden; }
+  .dd-still img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 55% 50%; }
+  .dd-det {
+    position: absolute;
+    left: 33%;
+    top: 10%;
+    width: 40%;
+    height: 78%;
+    border: 1.5px solid #5aa9e6;
+    box-shadow: 0 0 10px rgba(90, 169, 230, 0.4);
+  }
+  .dd-det em {
+    position: absolute;
+    left: -1.5px;
+    bottom: 100%;
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: rgba(25, 92, 170, 0.95);
+    color: #fff;
+    font: 600 10.5px/1.5 var(--font-sans);
+    white-space: nowrap;
+  }
+  .dd-player { display: flex; align-items: center; gap: 14px; height: 36px; padding: 0 14px; }
+  .dd-play { width: 18px; height: 18px; fill: #fff; }
+  .dd-fs { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; }
+  .dd-scrub { position: relative; flex: 1; height: 4px; border-radius: 2px; background: #36465e; }
+  .dd-scrub b { position: absolute; inset: 0; border-radius: 2px; background: #3d9cf5; transform-origin: 0 50%; }
+  .dd-scrub i { position: absolute; top: -4px; left: 100%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; }
+  .dd-time { font-size: 13px; color: #e6eef8; }
+
+  .dd-loc { height: 127px; }
+  .dd-map { height: 84px; overflow: hidden; }
+  .dd-map svg { width: 100%; height: 100%; }
+  .dd-road { fill: #8fa0b8; }
+  .dd-blocks rect { fill: #a9b8cb; }
+  .dd-blocks rect.park { fill: #5aa86a; }
+  .dd-pin { fill: #fff; stroke: #ff8a2a; stroke-width: 4; }
+  .dd-pinc { fill: #ff8a2a; }
+  .dd-pring { fill: none; stroke: #ff8a2a; stroke-width: 2; opacity: 0; }
+
+  .dd-rec { height: 93px; }
+  .dd-recrow { display: flex; align-items: center; gap: 14px; height: 50px; padding: 0 12px 0 14px; }
+  .dd-recbar { width: 4px; height: 40px; border-radius: 2px; background: #2f8cff; }
+  .dd-doc { width: 26px; height: 26px; fill: none; stroke: #dbe6f4; stroke-width: 1.6; stroke-linejoin: round; }
+  .dd-chev { width: 20px; height: 20px; fill: none; stroke: #dbe6f4; stroke-width: 2; }
+
+  .dd-pack {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    margin-top: 11px;
+    padding: 0 12px;
+  }
+  .dd-packh { display: flex; align-items: center; gap: 12px; margin-right: 6px; font-size: 16px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .dd-packh svg { width: 24px; height: 24px; fill: none; stroke: #dbe6f4; stroke-width: 1.6; stroke-linejoin: round; }
+  .dd-packh em { font-style: normal; font-weight: 500; color: #c5d3e4; }
+  .dd-chip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid rgba(140, 180, 230, 0.3);
+    border-radius: 6px;
+    background: #111e33;
+    font-size: 13px;
+    color: #e6eef8;
+    white-space: nowrap;
+  }
+  .dd-chip svg { width: 16px; height: 16px; fill: none; stroke: #3d9cf5; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-chipglow { position: absolute; inset: -1px; border: 1px solid #5aa9e6; border-radius: 6px; box-shadow: 0 0 10px rgba(90, 169, 230, 0.45); opacity: 0; }
+
+  /* Right */
+  .dd-right { padding: 18px 11px 0 11px; }
+  .dd-rh { padding-left: 6px; font-size: 22px; font-weight: 600; color: #fff; }
+  .dd-routed {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    height: 88px;
+    margin-top: 22px;
+    padding: 16px 16px 0 16px;
+    border: 1.5px solid #3d8ff0;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #123063, #0f2550);
+    overflow: hidden;
+  }
+  .dd-routed p { margin-bottom: 14px; font-size: 22px; font-weight: 600; color: #fff; }
+  .dd-bigtick { flex: none; width: 34px; height: 34px; margin-top: 6px; }
+  .dd-routed-pend {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 18px;
+    padding: 16px;
+    background: #111c2e;
+    opacity: 0;
+  }
+  .dd-routed-pend p { color: #9fb0c6; }
+  .dd-pendring { flex: none; width: 34px; height: 34px; margin-top: 6px; border: 2px dashed #6b7d95; border-radius: 50%; }
+  .dd-ripple { position: absolute; left: 33px; top: 39px; width: 60px; height: 60px; margin: -30px 0 0 -30px; border: 2px solid #8cc4f0; border-radius: 50%; opacity: 0; }
+
+  .dd-owner {
+    position: relative;
+    height: 104px;
+    margin-top: 16px;
+    padding: 16px 8px 0 8px;
+    border: 1px solid rgba(90, 169, 230, 0.18);
+    border-radius: 8px;
+  }
+  .dd-rlabel { display: flex; align-items: center; gap: 14px; padding-left: 4px; font-size: 17px; font-weight: 600; color: #fff; }
+  .dd-rlabel svg { width: 22px; height: 22px; fill: none; stroke: #dbe6f4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dd .dd-rlabel--na { margin: 22px 0 14px 4px; }
+  .dd-select {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 44px;
+    margin-top: 14px;
+    padding: 0 12px 0 16px;
+    border: 1px solid rgba(140, 180, 230, 0.3);
+    border-radius: 6px;
+    background: #0e192c;
+    font-size: 15px;
+    color: #e6eef8;
+  }
+  .dd-select svg { width: 20px; height: 20px; fill: none; stroke: #dbe6f4; stroke-width: 1.7; }
+  .dd-caret { margin-left: auto; }
+  .dd-menu {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 100px;
+    z-index: 3;
+    padding: 6px;
+    border: 1px solid rgba(140, 180, 230, 0.35);
+    border-radius: 6px;
+    background: #12203a;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    list-style: none;
+    font-size: 14px;
+    color: #c5d3e4;
+    opacity: 0;
+    transform-origin: 50% 0;
+  }
+  .dd-menu li { padding: 8px 10px; border-radius: 4px; }
+  .dd-menu-hl { position: relative; color: #fff; }
+  .dd-menu-hl::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 4px; background: rgba(47, 140, 255, 0.35); opacity: var(--hl, 0); }
+
+  .dd-next {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    height: 82px;
+    padding: 14px 14px 0 14px;
+    border: 1px solid rgba(90, 169, 230, 0.22);
+    border-radius: 8px;
+    background: #0e192c;
+    overflow: hidden;
+  }
+  .dd-next p { margin-bottom: 12px; font-size: 17px; font-weight: 600; color: #fff; }
+  .dd-ntick { width: 28px; height: 28px; background: #3d5272; }
+  .dd-skel { position: absolute; inset: 0; display: grid; align-content: center; gap: 10px; padding: 0 16px 0 58px; background: #0e192c; opacity: 0; overflow: hidden; }
+  .dd-skel i { display: block; height: 8px; border-radius: 4px; background: #24344d; }
+  .dd-skel i:nth-child(1) { width: 60%; }
+  .dd-skel i:nth-child(2) { width: 90%; }
+  .dd-skel i:nth-child(3) { width: 50%; }
+
+  .dd-rows {
+    display: grid;
+    gap: 0;
+    margin-top: 16px;
+    padding: 4px 14px;
+    border: 1px solid rgba(90, 169, 230, 0.18);
+    border-radius: 8px;
+    list-style: none;
+  }
+  .dd-rows li { display: flex; align-items: center; gap: 16px; height: 40px; font-size: 14.5px; color: #e6eef8; }
+  .dd-rows svg { width: 20px; height: 20px; fill: none; stroke: #dbe6f4; stroke-width: 1.7; }
+  .dd-rows b { margin-left: auto; font-weight: 500; }
+  .dd-fill { width: 120px; height: 6px; margin-left: auto; border-radius: 3px; background: #4d6787; transform-origin: 100% 50%; }
+
+  .dd-btn { position: relative; height: 54px; margin-top: 30px; }
+  .dd-btn > span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .dd-btn svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-btn-g { background: linear-gradient(180deg, #23a866, #1b8f55); box-shadow: 0 0 22px rgba(52, 194, 122, 0.35); }
+  .dd-btn-b { background: linear-gradient(180deg, #2f8cff, #1f6fe0); box-shadow: 0 0 22px rgba(47, 140, 255, 0.45); opacity: 0; }
+  .dd-audit { margin-top: 12px; text-align: center; font: 500 12px/1.6 var(--font-mono); color: #9fb0c6; }
+
+  .dd-cur {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    width: 26px;
+    height: 26px;
+    fill: #f4f8fc;
+    stroke: #0b1220;
+    stroke-width: 1.2;
+    opacity: 0;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  }
+
+  /* Phones: show the centre and Decision columns only (canvas x 332–1440, y 70–838). */
+  @media (max-width: 639px) {
+    :global(.vf:has(> .dw)) { aspect-ratio: 1108 / 768; }
   }
 </style>
+
+<script>
+  /* Scale each canvas to its frame (always), then hand motion to decide/live.ts. */
+  const roots = document.querySelectorAll<HTMLElement>('[data-dw]');
+  const motion = () =>
+    document.documentElement.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = matchMedia('(max-width: 639px)');
+
+  roots.forEach((root) => {
+    const dd = root.querySelector<HTMLElement>('[data-dd]')!;
+    const fit = () => {
+      const w = root.clientWidth;
+      if (!w) return;
+      dd.style.transform = phone.matches
+        ? `scale(${w / 1108}) translate(-332px, -70px)`
+        : `scale(${w / 1440})`;
+      dd.setAttribute('data-scaled', '');
+    };
+    new ResizeObserver(fit).observe(root);
+    phone.addEventListener('change', fit);
+    fit();
+
+    if (!motion()) return;
+    const frame = root.closest<HTMLElement>('[data-vframe]');
+    const vis = root.closest<HTMLElement>('[data-vis]');
+    let live: { play(restart: boolean): void; pause(): void } | undefined;
+    let loading = false;
+    let wasShown = false;
+    /* Shown: on screen and (on desktop) the active step. A hidden tab pauses without counting as "away". */
+    const shown = () => !!frame?.hasAttribute('data-live') && (!vis || vis.hasAttribute('data-active'));
+    /* Build once the frame is on screen; restart the story each time step 03 comes back into view, and
+       resume (not restart) after a hidden tab. */
+    const sync = async () => {
+      if (live) {
+        const s = shown();
+        if (s && !document.hidden) live.play(!wasShown);
+        else live.pause();
+        wasShown = s;
+        return;
+      }
+      if (loading || !frame?.hasAttribute('data-live')) return;
+      loading = true;
+      const [{ gsap }, { init }] = await Promise.all([import('gsap'), import('./decide/live')]);
+      live = init(root, gsap);
+      sync();
+    };
+    const mo = new MutationObserver(sync);
+    if (frame) mo.observe(frame, { attributes: true, attributeFilter: ['data-live'] });
+    if (vis) mo.observe(vis, { attributes: true, attributeFilter: ['data-active'] });
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  });
+</script>
