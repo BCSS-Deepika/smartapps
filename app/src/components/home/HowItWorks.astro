@@ -32,6 +32,7 @@ const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
               <div class="min-w-0">
                 <h3 class="how__t">{s.title}</h3>
                 <p class="how__p">{s.text}</p>
+                {s.alt && <p class="sr-only">{s.alt}</p>}
                 <div class="how__fig">
                   <s.V />
                 </div>
