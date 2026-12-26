@@ -1,26 +1,26 @@
 ---
 /*
- * Homepage hero: the four-platform portfolio. The SMARTAPPS wordmark, the H1 (split into words
- * server-side, one sentence per line), lede, a small "By Blue Cloud Softech" line and two CTAs, beside the portfolio
- * artwork (HeroPortfolio.astro: four equal panels around one core).
- * From 1024px the copy holds the left and the artwork the right; below that the artwork follows the
- * copy. Reduced motion: final states only. The script adds pointer parallax and the scroll fade.
+ * Homepage hero: the SMARTAPPS wordmark, the H1 tagline (split into words server-side), lede, a small
+ * "By Blue Cloud Softech" line and two CTAs, over the four-island artwork (HeroIslands.astro).
+ * From 1024px the copy holds the left and the islands fill the rest, bleeding off the right edge; the
+ * artwork's edges fade into a matching sky. Below that the islands follow the copy.
+ * Reduced motion: final states only. The script adds pointer parallax and the scroll fade.
  */
-import HeroPortfolio from './HeroPortfolio.astro';
+import HeroIslands from './HeroIslands.astro';
 
-const h1 = 'Four platforms. One smarter way to work.';
+const h1 = 'Building AI that Matters';
 const words = h1.split(' ');
 ---
 
 <section id="top" class="hero" aria-labelledby="hero-h" data-title="SMARTAPPS" data-hero>
   <div class="hero__media" data-hero-stage>
-    <div class="hero__fx" data-hero-fx><HeroPortfolio /></div>
+    <div class="hero__fx" data-hero-fx><HeroIslands /></div>
   </div>
 
   <div class="hero__copy wrap" data-hero-copy>
     <p class="hero__brand">SMARTAPPS</p>
     <h1 id="hero-h" class="hero__h1">
-      {words.map((w, i) => <><span class="hero__w" style={`--w:${i}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}{w.endsWith('.') && i < words.length - 1 && <br />}</>)}
+      {words.map((w, i) => <><span class="hero__w" style={`--w:${i}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</>)}
     </h1>
     <p class="hero__lede">
       SMARTAPPS brings together connected operations, digital intelligence, education and public safety.
@@ -47,17 +47,25 @@ const words = h1.split(' ');
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--ink);
+    background: linear-gradient(180deg, #050b1c 0%, #0a1734 45%, #14233f 78%, var(--ink) 100%);
     color: var(--text);
   }
 
   /* ---------- Artwork ---------- */
+  /* Phones and tablets: the islands only (the picture's empty left third is cropped away). */
   .hero__media {
     position: relative;
     width: 100%;
-    max-width: 560px;
-    margin-inline: auto;
-    padding: 8px var(--gutter) 40px;
+    aspect-ratio: 1190 / 800;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  }
+  .hero__fx {
+    position: absolute;
+    left: -40.5%;
+    top: -8%;
+    width: 140.5%;
   }
 
   /* ---------- Copy (mobile first: above the artwork) ---------- */
@@ -165,31 +173,45 @@ const words = h1.split(' ');
   /* ---------- Desktop: copy left, artwork right ---------- */
   @media (min-width: 1024px) {
     .hero {
-      --art: min(38vw, 550px);
       min-height: 84svh;
       justify-content: center;
-      background: radial-gradient(60% 80% at 76% 50%, #0b1628 0%, #08101c 45%, var(--ink) 85%);
+      background: linear-gradient(90deg, #040f2d 0%, #06143a 32%, #12234a 62%, #1c3050 100%);
     }
+    /* The picture is sized so its islands (from 30% of its width) start clear of the copy column. */
     .hero__media {
       position: absolute;
-      top: calc(50% + var(--nav-h) / 2);
-      right: calc(max(0px, (100% - 1280px) / 2) + var(--gutter));
-      width: var(--art);
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      translate: 0 -50%;
+      inset: 0;
+      aspect-ratio: auto;
+      container-type: size;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .hero__fx {
+      --copy-r: calc(max(var(--gutter), (100cqw - 1280px) / 2 + var(--gutter)) + min(40rem, 50vw));
+      --w: min(max(100cqw, 177.68cqh), calc((100cqw - var(--copy-r)) / 0.685));
+      width: var(--w);
+      left: calc(100cqw - var(--w) * 0.985);
+      top: calc((100cqh - var(--w) / 1.7768) * 0.6);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%), linear-gradient(transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 24%), linear-gradient(transparent, #000 12%, #000 88%, transparent);
+      mask-composite: intersect;
+    }
+    /* Settles the sky into the ink of the page, top (under the menu) and bottom. */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(6, 6, 6, 0.75), transparent 22%, transparent 78%, rgba(6, 6, 6, 0.85));
     }
     .hero__copy {
       order: 0;
       padding-block: calc(var(--nav-h) + 56px) 72px;
     }
     .hero__copy > * {
-      max-width: min(36rem, calc(100% - var(--art) - 32px));
-    }
-    /* Wide enough to keep the second sentence on one line. */
-    .hero__copy > .hero__h1 {
-      max-width: calc(100% - var(--art) - 32px);
+      max-width: min(36rem, 47vw);
     }
   }
 
