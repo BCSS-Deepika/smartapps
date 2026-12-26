@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GARUDA Ecosystem — Platform Architecture</title>
+<meta name="description" content="Interactive GARUDA demo: 13 connected products and 18 state data sources behind one login, with findings sent back to the same record. Sample data.">
+<link rel="icon" href="/logos/blue-cloud-mark.webp" type="image/webp">
 <style>
 :root{
   --navy:var(--sa-ink-3); --navy-900:var(--sa-ink-3); --navy-700:var(--sa-accent-soft); --navy-600:var(--sa-accent-soft);
@@ -533,7 +535,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
           <div class="deeplink" id="deeplink">bluflow/case?gid=GID-004521&amp;fir=FIR-2026-01147&amp;from=garuda</div></div></div>
       <div class="lvl card"><div class="lv">LEVEL 3 · DATA EXCHANGE</div><h3>Findings flow back</h3><p>Products publish what they find, such as alerts, flagged accounts, offender status and documents. Each item lands in GARUDA's alert feed and on the person's GARUDA ID.</p><div class="demo" id="evtFeed"></div></div>
     </div>
-    <table class="mtx" id="mtx"><thead><tr><th>Product</th><th>Sends to GARUDA</th><th>Uses from GARUDA</th><th>Opened from</th></tr></thead><tbody></tbody></table>
+    <table class="mtx" id="mtx" aria-label="What each product sends to and uses from GARUDA"><thead><tr><th>Product</th><th>Sends to GARUDA</th><th>Uses from GARUDA</th><th>Opened from</th></tr></thead><tbody></tbody></table>
   </div>
 </section>
 
@@ -947,6 +949,9 @@ function drawGid(){const box=document.getElementById('gidBox'),svg=document.getE
 const gobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){drawGid();gobs.disconnect();}});},{threshold:.2});
 gobs.observe(document.getElementById('gidBox'));
 addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{drawGid();document.querySelectorAll('.gid-chip').forEach(c=>c.classList.add('in'));},200);});
+
+/* ---------- wide table: reachable by keyboard while it scrolls sideways ---------- */
+new ResizeObserver(([{target:t}])=>{if(t.scrollWidth>t.clientWidth)t.tabIndex=0;else t.removeAttribute('tabindex');}).observe(document.getElementById('mtx'));
 
 /* ---------- scroll reveals ---------- */
 document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic)));
