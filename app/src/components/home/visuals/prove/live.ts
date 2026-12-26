@@ -1,4 +1,4 @@
-/* The "Prove it" story: one GSAP timeline, 14 s per loop. Tweens run from explicit dim states into the
+/* The "Account" story: one GSAP timeline, 14 s per loop. Tweens run from explicit dim states into the
    HTML's sealed end state, then fade back to dim at 13 s. The Human review marker is pending (orange)
    at both ends of the loop, so it stays visible across the repeat. */
 import type { gsap as Gsap } from 'gsap';

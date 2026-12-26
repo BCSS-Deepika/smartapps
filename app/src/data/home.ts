@@ -19,7 +19,9 @@ export const platforms: {
   logoH: number;
   /** What the card's product clip shows, in up to three words. */
   clip: string;
-  /** Who the platform is for, in a few words: the card's first line. */
+  /** What the platform does, in one sentence. Kept to a similar length on all four. */
+  text: string;
+  /** Who the platform is for, in one short line. */
   for: string;
   accent: 'blue';
 }[] = [
@@ -30,7 +32,8 @@ export const platforms: {
     alt: 'Access Genie',
     logoH: 44,
     clip: 'Live camera wall',
-    for: 'Teams running cameras, sensors and connected sites',
+    text: 'Connect cameras, sensors and devices to help teams understand activity across sites.',
+    for: 'Organisations managing connected spaces and operations.',
     accent: 'blue',
   },
   {
@@ -40,7 +43,8 @@ export const platforms: {
     alt: 'Blura SAGA',
     logoH: 52,
     clip: 'Sentiment alerts',
-    for: 'Police, political, brand and reputation teams',
+    text: 'Turn digital conversation into intelligence across police, political, brand and celebrity workspaces.',
+    for: 'Teams monitoring public conversation and reputation.',
     accent: 'blue',
   },
   {
@@ -50,7 +54,8 @@ export const platforms: {
     alt: 'EduGenie',
     logoH: 52,
     clip: 'Shared records',
-    for: 'Institutions and businesses running their operations',
+    text: 'Bring learning, institution management and business operations into one connected ecosystem.',
+    for: 'Education institutions and organisations managing complex operations.',
     accent: 'blue',
   },
   {
@@ -60,23 +65,56 @@ export const platforms: {
     alt: 'GARUDA',
     logoH: 66,
     clip: 'Incident map',
-    for: 'Police forces',
+    text: 'Connect policing work across detection, investigation, decision-making and citizen services.',
+    for: 'Police forces and public safety teams.',
     accent: 'blue',
   },
 ];
 
-/**
- * Homepage "problem" lead-in. Every string is existing approved copy: the eyebrow, heading and
- * paragraph from the About page's "What we solve" section (about.astro), and the three pain points
- * from the "before" column of beforeAfter below.
- */
-export const problem = {
-  eyebrow: 'What we solve',
-  title: 'What they lack is the layer that turns it into something a person can act on before the moment passes.',
-  text: 'Every organisation we work with already owns the raw material — cameras, records, helplines, public conversation, classrooms. That layer is what SmartApps builds.',
-  /** Indices into beforeAfter: helpline calls, offender registry, store monitoring. */
-  pains: [2, 4, 5],
+/** Homepage lead-in: what organisations need, with one example per flagship platform. */
+export const needs = {
+  eyebrow: 'What organisations need',
+  title: 'Turn disconnected work into clear next steps.',
+  text: 'Organisations already have data, people and systems in place. SMARTAPPS helps them connect what they know to the work that needs to happen next, from operating a site to supporting a learner, understanding public conversation or coordinating a police response.',
+  examples: [
+    { area: 'Connected operations', text: 'Bring cameras, sensors and site activity into a view teams can act on.' },
+    { area: 'Digital intelligence', text: 'Understand public conversation and reputation signals across four workspaces.' },
+    { area: 'Education and operations', text: 'Connect learning, institution management and business operations.' },
+    { area: 'Public safety', text: 'Coordinate intelligence, investigation, documentation and field response.' },
+  ],
 };
+
+/**
+ * Homepage "How SMARTAPPS works": four steps that hold for every platform. Each visual shows one
+ * example, so `example` names it and says what the same step looks like elsewhere in the portfolio.
+ * alt: a screen-reader description of the visual.
+ */
+export const steps: { title: string; text: string; example: string; alt: string }[] = [
+  {
+    title: 'Connect',
+    text: 'Bring together the systems, data and activity relevant to the work.',
+    example: 'Shown: devices on a connected site. It could equally be public posts, student records or case files.',
+    alt: 'Illustration: five devices on a desk, each cabled to one central hub, with light travelling along the cables to the hub.',
+  },
+  {
+    title: 'Understand',
+    text: 'Surface patterns, context and items that need attention.',
+    example: 'Shown: an investigation desk. It could equally be the tone of public conversation or a learner’s progress.',
+    alt: 'Illustration: an investigation dashboard on a desk monitor. CCTV frames mark a person and a vehicle, a receipt is read line by line, and new events arrive in a list for review.',
+  },
+  {
+    title: 'Act',
+    text: 'Help the right team review, decide and carry out the next step.',
+    example: 'Shown: a facilities team handling an exception. It could equally be a communications, admissions or police team.',
+    alt: 'Illustration: an operations dashboard. A facility exception arrives with sensor readings, video, device health, location, a 24-hour trend and a service record attached. It is routed to the Facilities Operations Team, and a lead records the decision with that evidence.',
+  },
+  {
+    title: 'Account',
+    text: 'Keep the evidence, decisions and outcomes traceable.',
+    example: 'Shown: one item, from signal to recorded outcome. The same trail suits a site event, an approval or a case.',
+    alt: 'Illustration: an item moves through signal, review, action and outcome. Each stage adds to an evidence pack, where source, timestamp, hash, human review, decision and outcome are checked. The pack is sealed only after a team lead signs off the review.',
+  },
+];
 
 /** Solutions: the four sectors. */
 export const solutions: { id: string; icon: 'shield' | 'file-check' | 'chart' | 'book'; title: string; text: string }[] = [
@@ -96,8 +134,8 @@ export const capabilities: { icon: 'cpu' | 'globe' | 'radio' | 'database' | 'wor
   { icon: 'network', title: 'Enterprise integration and deployment', text: 'Secure, scalable and adaptable for complex environments.' },
 ];
 
-/** alt: a screen-reader description of the step's decorative visual, when it shows something specific. */
-export const pillars: { title: string; text: string; accent: Accent; alt?: string }[] = [
+/** The operational idea on the About page. The homepage's own steps are `steps` above. */
+export const pillars: { title: string; text: string; accent: Accent }[] = [
   {
     title: 'See it',
     text: 'Cameras, calls, records and public conversation become signals the moment they occur, not entries someone reviews later.',
@@ -107,19 +145,16 @@ export const pillars: { title: string; text: string; accent: Accent; alt?: strin
     title: 'Understand it',
     text: 'AI reads language, documents, plates and behaviour, in the languages people actually use, and suggests matches, face matches included, as leads for a person to verify.',
     accent: 'invest',
-    alt: 'Illustration: an investigation dashboard on a desk monitor. CCTV frames mark a person and a vehicle, a receipt is read line by line, and new events arrive in a list for review.',
   },
   {
     title: 'Decide on it',
     text: 'A finding reaches the one person accountable for it, with the evidence attached and a record of who decided what.',
     accent: 'draft',
-    alt: 'Illustration: an operations dashboard. A facility exception arrives with sensor readings, video, device health, location, a 24-hour trend and a service record attached. It is routed to the Facilities Operations Team, and a lead records the decision with that evidence.',
   },
   {
     title: 'Prove it',
     text: 'Every search, match, draft and disclosure is logged, hashed and traceable, so the record is there when the work is examined in court, in audit or under RTI.',
     accent: 'field',
-    alt: 'Illustration: a case moves through signal, review, action and outcome. Each stage adds to an evidence pack, where source, timestamp, hash, human review, decision and outcome are checked. The pack is sealed only after a duty officer signs off the review.',
   },
 ];
 

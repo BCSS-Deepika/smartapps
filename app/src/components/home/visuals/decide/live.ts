@@ -1,4 +1,4 @@
-/* The "Decide on it" story, ~18 s per loop. One GSAP master timeline (S) tells it; a second, small
+/* The "Act" story, ~18 s per loop. One GSAP master timeline (S) tells it; a second, small
    timeline (A) runs the ambient loops (telemetry wave, the stepper's pulsing dot, the list feed).
    Every story change is a fromTo tween into the HTML's end state, so when S repeats it rewinds to the
    start states by itself; the few text counters are reset in onRepeat. */

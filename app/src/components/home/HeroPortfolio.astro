@@ -1,0 +1,194 @@
+---
+/* The hero artwork: the portfolio as one picture. Four panels of equal size, one for each flagship
+   platform's area of work (in the order used everywhere: Access Genie, Blura SAGA, EduGenie,
+   GARUDA), joined to one shared core. Coded SVG and CSS, no image. Decorative: the names and what
+   each platform does are in the page text, so the whole thing is hidden from screen readers.
+   Motion uses transform, opacity and dash offset only, and stops under reduced motion. */
+const areas = ['Connected operations', 'Digital intelligence', 'Education and operations', 'Public safety'];
+/* From each panel's inner corner to the core, in a 100 × 92 box. */
+const links = ['M43 36C47 36 46 42 50 46', 'M57 36C53 36 54 42 50 46', 'M43 56C47 56 46 50 50 46', 'M57 56C53 56 54 50 50 46'];
+---
+
+<div class="hp" aria-hidden="true">
+  <div class="hp-glow"></div>
+  <svg class="hp-links" viewBox="0 0 100 92" fill="none">
+    {links.map((d, i) => (
+      <>
+        <path d={d} class="hp-wire" />
+        <path d={d} class="hp-pulse" pathLength="1" style={`--i:${i}`} />
+      </>
+    ))}
+  </svg>
+
+  {areas.map((name, i) => (
+    <div class={`hp-panel hp-panel--${i}`} style={`--i:${i}`}>
+      <span class="hp-label">{name}</span>
+      <svg viewBox="0 0 200 104" fill="none" class="hp-pic">
+        {i === 0 && (
+          <>
+            {/* A site plan: rooms, with a camera and sensors reporting in. */}
+            <path class="dim" d="M14 10H186V94H14zM14 54H74M74 10V38M74 54V94M128 94V62M128 46V10M128 46H186" />
+            <path class="soft" d="M44 32 100 52 156 28M44 74 100 52 156 72" stroke-dasharray="3 4" />
+            <path class="fill" d="M100 52 74 38V10h32z" opacity=".14" />
+            {[[44, 32], [156, 28], [44, 74], [156, 72]].map(([x, y], n) => (
+              <><circle class="ping" cx={x} cy={y} r="9" style={`--n:${n}`} /><circle class="dot" cx={x} cy={y} r="4" /></>
+            ))}
+            <rect class="node" x="90" y="42" width="20" height="20" rx="5" />
+            <path class="lit" d="M95 52h10M100 47v10" />
+          </>
+        )}
+        {i === 1 && (
+          <>
+            {/* Public conversation, and its tone over time. */}
+            <path class="card" d="M20 8h70a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H40l-10 8v-8H20a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" />
+            <path class="line" d="M24 18h50M24 27h34" />
+            <path class="card" d="M118 18h62a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-8v8l-10-8h-44a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" />
+            <path class="line" d="M122 28h46M122 36h26" />
+            <path class="dim" d="M14 94H186" />
+            <path class="lit draw" pathLength="1" d="M14 84C30 82 38 72 52 74S76 88 92 82 116 60 132 66 160 74 186 58" />
+            <circle class="ping" cx="186" cy="58" r="8" style="--n:1" /><circle class="dot" cx="186" cy="58" r="4" />
+          </>
+        )}
+        {i === 2 && (
+          <>
+            {/* One shared record: a learner's courses beside the institution's week. */}
+            <path class="card" d="M20 8h64a6 6 0 0 1 6 6v74a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" />
+            <path class="lit" d="M52 18 72 26 52 34 32 26zM40 30v8c6 5 18 5 24 0v-8" />
+            {[56, 68, 80].map((y, n) => (
+              <><path class="track" d={`M26 ${y}H78`} /><path class="bar" d={`M26 ${y}H${[70, 56, 64][n]}`} style={`--n:${n}`} /></>
+            ))}
+            {[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => (
+              <rect class={(r * 3 + c * 2) % 5 === 0 ? 'slot on' : 'slot'} x={106 + c * 21} y={10 + r * 21.5} width="16" height="16" rx="4" style={`--n:${r + c}`} />
+            )))}
+          </>
+        )}
+        {i === 3 && (
+          <>
+            {/* A district map: an incident, and the nearest unit on its way. */}
+            <path class="dim" d="M14 30C50 22 80 40 116 32S170 20 186 24M14 72C46 80 74 62 110 70S160 84 186 74M50 8C56 40 44 66 54 96M104 8C98 36 112 66 106 96M152 8C158 40 146 70 154 96" />
+            <path class="lit draw" pathLength="1" d="M50 74C70 72 90 64 107 69 108 54 102 44 103 34 120 33 138 26 155 25" />
+            <circle class="node" cx="50" cy="74" r="8" /><path class="lit" d="m46 74 3 3 5-6" />
+            <circle class="ping" cx="155" cy="25" r="10" style="--n:2" />
+            <path class="pin" d="M155 27c-6-7-9-10-9-15a9 9 0 0 1 18 0c0 5-3 8-9 15z" /><circle class="hole" cx="155" cy="12" r="3" />
+          </>
+        )}
+      </svg>
+    </div>
+  ))}
+
+  <div class="hp-core">
+    <svg viewBox="0 0 120 120" fill="none">
+      <path class="c3" d="M60 60 108 84 60 108 12 84z" />
+      <path class="c2" d="M60 40 108 64 60 88 12 64z" />
+      <path class="c1" d="M60 20 108 44 60 68 12 44z" />
+      <path class="c0" d="M60 34 80 44 60 54 40 44z" />
+    </svg>
+  </div>
+</div>
+
+<style>
+  .hp {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 100 / 92;
+  }
+  .hp-glow {
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(90, 169, 230, 0.34), rgba(90, 169, 230, 0.1) 55%, transparent);
+  }
+  .hp-links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .hp-wire { stroke: rgba(140, 196, 240, 0.5); stroke-width: 0.4; }
+  .hp-pulse { stroke: #e4f3ff; stroke-width: 1; stroke-linecap: round; stroke-dasharray: 0.3 1.7; opacity: 0; }
+
+  /* All four panels share one size and one treatment. */
+  .hp-panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    width: 45%;
+    height: 42.4%;
+    padding: clamp(10px, 1.1vw, 16px);
+    border: 1px solid rgba(140, 196, 240, 0.32);
+    border-radius: clamp(12px, 1.3vw, 18px);
+    background: linear-gradient(160deg, rgba(28, 48, 74, 0.92), rgba(11, 18, 29, 0.94));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 48px -24px rgba(0, 0, 0, 0.9);
+  }
+  .hp-panel--0 { left: 0; top: 0; }
+  .hp-panel--1 { right: 0; top: 0; }
+  .hp-panel--2 { left: 0; bottom: 0; }
+  .hp-panel--3 { right: 0; bottom: 0; }
+  /* Labels sit on the outer edge, clear of the core. */
+  .hp-panel--2,
+  .hp-panel--3 { flex-direction: column-reverse; }
+  .hp-label {
+    font-size: clamp(0.75rem, 1.05vw, 0.9375rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-white);
+  }
+  .hp-pic { flex: 1; min-height: 0; width: 100%; overflow: visible; }
+
+  .hp-pic :is(path, rect, circle) { stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hp-pic .dim { stroke: rgba(140, 196, 240, 0.28); }
+  .hp-pic .soft { stroke: rgba(140, 196, 240, 0.65); }
+  .hp-pic .line { stroke: rgba(228, 243, 255, 0.55); stroke-width: 2.4; }
+  .hp-pic .lit { stroke: var(--color-accent-soft); stroke-width: 2.2; }
+  .hp-pic .fill { fill: var(--color-accent); }
+  .hp-pic .card { fill: rgba(90, 169, 230, 0.12); stroke: rgba(140, 196, 240, 0.4); }
+  .hp-pic .node { fill: #14304a; stroke: var(--color-accent-soft); }
+  .hp-pic .dot { fill: #e4f3ff; }
+  .hp-pic .ping { stroke: var(--color-accent); opacity: 0.5; transform-box: fill-box; transform-origin: center; }
+  .hp-pic .track { stroke: rgba(140, 196, 240, 0.2); stroke-width: 4; }
+  .hp-pic .bar { stroke: var(--color-accent); stroke-width: 4; transform-box: fill-box; transform-origin: 0 50%; }
+  .hp-pic .slot { fill: rgba(90, 169, 230, 0.12); stroke: rgba(140, 196, 240, 0.3); }
+  .hp-pic .slot.on { fill: var(--color-accent); stroke: var(--color-accent-soft); }
+  .hp-pic .pin { fill: #e4f3ff; }
+  .hp-pic .hole { fill: #14304a; }
+
+  .hp-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 25%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .hp-core svg { width: 100%; height: 100%; filter: drop-shadow(0 0 14px rgba(90, 169, 230, 0.6)); }
+  .hp-core path { stroke: var(--color-accent-soft); stroke-width: 1.4; stroke-linejoin: round; }
+  .hp-core .c3 { fill: #0d1f33; }
+  .hp-core .c2 { fill: #17395a; }
+  .hp-core .c1 { fill: #2a6a9f; }
+  .hp-core .c0 { fill: #e4f3ff; stroke: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hp-panel { animation: hp-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.25s + var(--i) * 0.12s) both; }
+    .hp-core { animation: hp-core 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+    .hp-core .c1, .hp-core .c0 { animation: hp-lift 4s ease-in-out infinite; }
+    .hp-core .c3 { animation: hp-lift 4s ease-in-out infinite reverse; }
+    .hp-glow { animation: hp-breathe 4s ease-in-out infinite; }
+    .hp-pulse { animation: hp-pulse 3.2s linear calc(1.4s + var(--i) * 0.8s) infinite; }
+    .hp-pic .ping { animation: hp-ping 2.8s ease-out calc(1.2s + var(--n) * 0.7s) infinite; }
+    .hp-pic .draw { stroke-dasharray: 1; animation: hp-draw 7s ease-in-out 1s infinite both; }
+    .hp-pic .bar { animation: hp-bar 7s ease-in-out calc(1s + var(--n) * 0.2s) infinite both; }
+    .hp-pic .slot.on { animation: hp-slot 3.5s ease-in-out calc(var(--n) * 0.4s) infinite; }
+  }
+  @keyframes hp-in { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
+  @keyframes hp-core { from { opacity: 0; transform: scale(0.7); } }
+  @keyframes hp-lift { 50% { transform: translateY(-5px); } }
+  @keyframes hp-breathe { 0%, 100% { opacity: 0.65; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+  @keyframes hp-pulse { 0% { stroke-dashoffset: 0.3; opacity: 0; } 8% { opacity: 1; } 40% { opacity: 1; } 48%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+  @keyframes hp-ping { 0% { transform: scale(0.4); opacity: 0.9; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+  @keyframes hp-draw { 0% { stroke-dashoffset: 1; } 35%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes hp-bar { 0% { transform: scaleX(0); } 25%, 90% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+  @keyframes hp-slot { 50% { opacity: 0.45; } }
+</style>
