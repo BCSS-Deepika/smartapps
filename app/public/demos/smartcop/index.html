@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartCOP — Platform Architecture</title>
+<meta name="description" content="Interactive SmartCOP demo: 19 police modules on one shared platform, integrated with CCTNS, ICJS and ERSS, with centralised data and intelligence.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNzM0NUEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwRTI1NDUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZD0iTTMyIDMuNSA1OC41IDEyLjJWMzIuNEM1OC41IDQ2LjYgNDYuOSA1Ni44IDMyIDYwLjUgMTcuMSA1Ni44IDUuNSA0Ni42IDUuNSAzMi40VjEyLjJaIiBmaWxsPSJ1cmwoI2cpIi8+CjxwYXRoIGQ9Ik0xOSAzMS41IDMyIDIxbDEzIDEwLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1ODEyMCIgc3Ryb2tlLXdpZHRoPSI2LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTkgNDQgMzIgMzMuNSA0NSA0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjYuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==">
 <style>
 /* ══════════════════════════════════════════════════════════════════════
@@ -724,7 +725,7 @@ footer { background: var(--sa-band); color: #fff; padding: 46px 0 40px; }
 .cand-body { display: grid; gap: 4px; align-content: center; }
 .cand-body .nm { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--sa-ink); }
 .cand-body .rec { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--sa-ink-3); }
-.cand-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin-top: 8px; }
+.cand-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 8px 0 0; }
 .cand-fields div { display: grid; gap: 1px; }
 .cand-fields dt { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--sa-ink-3); }
 .cand-fields dd { margin: 0; font-size: 12.5px; color: var(--sa-ink); font-weight: 500; }
@@ -1159,12 +1160,12 @@ footer { background: var(--sa-band); color: #fff; padding: 46px 0 40px; }
             <div class="cand-body">
               <span class="nm" id="frsName">—</span>
               <span class="rec" id="frsRec">AWAITING SEARCH</span>
-              <div class="cand-fields">
+              <dl class="cand-fields">
                 <div><dt>Record type</dt><dd id="frsType">—</dd></div>
                 <div><dt>Last seen</dt><dd id="frsSeen">—</dd></div>
                 <div><dt>Linked FIRs</dt><dd id="frsFir">—</dd></div>
                 <div><dt>Gallery</dt><dd id="frsSrc">—</dd></div>
-              </div>
+              </dl>
             </div>
           </div>
 
@@ -1347,8 +1348,8 @@ footer { background: var(--sa-band); color: #fff; padding: 46px 0 40px; }
         <p>The modules are what the officer sees. Underneath sits the platform that makes them work together: shared services, integration with the state's existing systems, one data and intelligence layer, and security and infrastructure running through all of it.</p>
       </div>
 
-      <div class="arch-tabs" role="tablist" aria-label="Architecture views">
-        <button class="on" data-jump="#architecture">The stack</button>
+      <div class="arch-tabs" role="group" aria-label="Architecture views">
+        <button class="on" aria-current="true" data-jump="#architecture">The stack</button>
         <button data-jump="#dataflow">Information flow</button>
         <button data-jump="#integrations">Integration landscape</button>
         <button data-jump="#components">Platform components</button>
@@ -1918,8 +1919,9 @@ footer { background: var(--sa-band); color: #fff; padding: 46px 0 40px; }
   }
   $$('.arch-tabs button').forEach(b => {
     b.addEventListener('click', () => {
-      $$('.arch-tabs button').forEach(x => x.classList.remove('on'));
+      $$('.arch-tabs button').forEach(x => { x.classList.remove('on'); x.removeAttribute('aria-current'); });
       b.classList.add('on');
+      b.setAttribute('aria-current', 'true');
       const t = $(b.dataset.jump);
       if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
