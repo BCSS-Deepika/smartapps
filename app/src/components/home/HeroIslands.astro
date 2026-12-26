@@ -1,0 +1,147 @@
+---
+/* The hero artwork: four islands, one for each flagship platform's area of work, floating over a dusk
+   sky and joined by lines of light. The picture is cut into a sky and four island layers by
+   scripts/hero/cut-islands.py; everything here is placed in the picture's own 1672 × 941 space, so it
+   lines up at any size. Lights that belong to an island sit in its layer and float with it.
+   Decorative: the page text carries the meaning. Motion stops under reduced motion. */
+const D = '/images/home/hero/';
+const sizes = '(min-width: 1024px) 28vw, 52vw';
+/* Box in % of the picture, printed by the cut script; bob is the float period in seconds. */
+const islands = [
+  { k: 'ops', l: 31.1, t: 12.115, w: 35.706, iw: 597, ih: 343, bob: 7 },
+  { k: 'digital', l: 67.703, t: 12.327, w: 32.117, iw: 537, ih: 340, bob: 8.5 },
+  { k: 'education', l: 29.127, t: 47.928, w: 38.278, iw: 640, ih: 374, bob: 9 },
+  { k: 'safety', l: 67.584, t: 50.266, w: 32.416, iw: 542, ih: 362, bob: 7.8 },
+];
+const links = [
+  'M828 427C890 487 1010 476 1061 497',
+  'M1407 427C1345 488 1270 482 1213 495',
+  'M1061 497C1090 460 1112 449 1133 449',
+  'M1213 495C1192 470 1165 449 1133 449',
+  'M1052 408C1064 436 1105 448 1133 449',
+  'M1210 418C1200 434 1170 449 1133 449',
+  'M1050 762C1075 782 1105 789 1131 789',
+  'M1206 764C1188 780 1160 789 1131 789',
+];
+const nodes = [[828, 427], [1407, 427], [1061, 497], [1213, 495], [1133, 449], [1131, 789]];
+/* The four media streams running down into the Blura SAGA building. */
+const streams = [
+  ['#7fd0ff', 'M1200 206C1202 262 1325 272 1345 322', 'M1236 206C1240 254 1338 268 1350 322'],
+  ['#c3b0ff', 'M1326 206C1328 256 1380 276 1381 322', 'M1366 206C1368 252 1388 276 1387 322'],
+  ['#dc9cf5', 'M1450 206C1452 254 1408 276 1408 322', 'M1490 206C1490 256 1416 276 1413 322'],
+  ['#ffc978', 'M1574 206C1572 256 1440 270 1436 322', 'M1616 206C1612 268 1452 272 1441 322'],
+];
+const pins = [[1339, 558], [1261, 601], [1424, 617]];
+---
+
+<div class="hi" aria-hidden="true">
+  <img class="hi-sky" src={`${D}base-sm.webp`} srcset={`${D}base-sm.webp 920w, ${D}base.webp 1672w`} sizes="(min-width: 1024px) 75vw, 145vw" width="1672" height="941" alt="" decoding="async" />
+  <svg class="hi-svg" viewBox="0 0 1672 941" fill="none">
+    {links.map((d) => <path class="hi-wire" d={d} />)}
+    {links.map((d, i) => <path class="hi-pulse" d={d} pathLength="1" style={`--i:${i}`} />)}
+  </svg>
+  {islands.map((s, i) => (
+    <div class="hi-isle" style={`--bob:${s.bob}s;--i:${i}`}>
+      <img
+        style={`left:${s.l}%;top:${s.t}%;width:${s.w}%`}
+        src={`${D}${s.k}-sm.webp`}
+        srcset={`${D}${s.k}-sm.webp ${Math.round(s.iw * 0.55)}w, ${D}${s.k}.webp ${s.iw}w`}
+        sizes={sizes}
+        width={s.iw}
+        height={s.ih}
+        alt=""
+        decoding="async"
+      />
+      <svg class="hi-svg" viewBox="0 0 1672 941" fill="none">
+        {s.k === 'ops' && (
+          <>
+            <circle class="hi-beacon" cx="602" cy="248" r="5" />
+            <circle class="hi-led" cx="880" cy="180" r="6" style="--n:0" />
+            <circle class="hi-led" cx="1025" cy="238" r="6" style="--n:1" />
+            <circle class="hi-led" cx="683" cy="279" r="6" style="--n:2" />
+            <ellipse class="hi-warm" cx="960" cy="374" rx="95" ry="30" />
+          </>
+        )}
+        {s.k === 'digital' && (
+          <>
+            {streams.map(([c, ...ds], n) => ds.map((d, m) => <path class="hi-stream" d={d} stroke={c} pathLength="100" style={`--n:${n * 2 + m}`} />))}
+            <ellipse class="hi-pool" cx="1394" cy="323" rx="70" ry="9" />
+          </>
+        )}
+        {s.k === 'education' && (
+          <>
+            <ellipse class="hi-warm" cx="650" cy="678" rx="62" ry="40" />
+            <ellipse class="hi-warm" cx="1000" cy="660" rx="70" ry="48" style="--n:1" />
+          </>
+        )}
+        {s.k === 'safety' && (
+          <>
+            {pins.map(([x, y], n) => (
+              <>
+                <ellipse class="hi-ping" cx={x} cy={y} rx="24" ry="11" style={`--n:${n}`} />
+                <ellipse class="hi-ping" cx={x} cy={y} rx="24" ry="11" style={`--n:${n + 1.5}`} />
+              </>
+            ))}
+            <circle class="hi-beacon" cx="1619" cy="603" r="5" style="--n:1" />
+          </>
+        )}
+      </svg>
+    </div>
+  ))}
+  <svg class="hi-svg" viewBox="0 0 1672 941" fill="none">
+    {nodes.map(([x, y], i) => (
+      <>
+        <circle class="hi-halo" cx={x} cy={y} r="17" style={`--i:${i}`} />
+        <circle class="hi-node" cx={x} cy={y} r="4.5" />
+      </>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .hi { position: relative; width: 100%; aspect-ratio: 1672 / 941; }
+  .hi-sky, .hi-svg, .hi-isle { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hi-sky { max-width: none; object-fit: fill; }
+  .hi-isle img { position: absolute; height: auto; max-width: none; }
+  .hi-svg { overflow: visible; }
+  .hi-wire { stroke: rgba(255, 236, 214, 0.6); stroke-width: 1.8; }
+  .hi-pulse { stroke: #ffe2b8; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 0.16 1.84; opacity: 0; }
+  .hi-node { fill: #fff4e2; }
+  .hi-halo { fill: rgba(255, 186, 106, 0.45); }
+  .hi-stream { stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 11.9; opacity: 0.9; }
+  .hi-pool { fill: rgba(150, 215, 255, 0.5); }
+  .hi-warm { fill: rgba(255, 196, 110, 0.28); opacity: 0; }
+  .hi-ping { stroke: #ffc15e; stroke-width: 3; opacity: 0; }
+  .hi-beacon { fill: #ff6a5c; opacity: 0; }
+  .hi-led { fill: #a9dcff; opacity: 0; }
+  .hi-halo, .hi-pool, .hi-warm, .hi-ping, .hi-beacon, .hi-led { transform-box: fill-box; transform-origin: center; }
+  .hi-halo, .hi-pool, .hi-warm { filter: blur(7px); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hi-isle { animation: hi-bob var(--bob) ease-in-out calc(var(--i) * -2.3s) infinite alternate; will-change: transform; }
+    .hi-isle img { animation: hi-in 1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i) * 0.14s) both; }
+    .hi-pulse { animation: hi-pulse 3.6s linear calc(1.2s + var(--i) * 0.45s) infinite; }
+    .hi-halo { animation: hi-halo 3.6s ease-in-out calc(var(--i) * 0.5s) infinite; }
+    .hi-stream { animation: hi-stream 1.5s linear calc(var(--n) * -0.37s) infinite; }
+    .hi-pool { animation: hi-halo 2.2s ease-in-out infinite; }
+    .hi-warm { animation: hi-warm 5s ease-in-out calc(var(--n, 0) * -2s) infinite; }
+    .hi-ping { animation: hi-ping 3s ease-out calc(1s + var(--n) * 1s) infinite; }
+    .hi-beacon { animation: hi-blink 2.2s ease-in-out calc(var(--n, 0) * 1.1s) infinite; }
+    .hi-led { animation: hi-blink 3s ease-in-out calc(var(--n) * 0.9s) infinite; }
+  }
+  /* Phones: the small artwork keeps the float, pulses and pings; the finer lights rest. */
+  @media (max-width: 1023px) {
+    .hi-halo, .hi-pool, .hi-warm { filter: none; animation: none; }
+    .hi-warm, .hi-led { display: none; }
+    .hi-halo { fill: rgba(255, 186, 106, 0.3); }
+    .hi-stream { stroke-width: 7; }
+  }
+  @keyframes hi-bob { from { transform: translateY(-1.1%); } to { transform: translateY(1.1%); } }
+  @keyframes hi-in { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes hi-pulse { 0% { stroke-dashoffset: 0.16; opacity: 0; } 6% { opacity: 1; } 46% { opacity: 1; } 54%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+  @keyframes hi-halo { 0%, 100% { opacity: 0.55; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.35); } }
+  @keyframes hi-stream { to { stroke-dashoffset: -12; } }
+  @keyframes hi-warm { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+  @keyframes hi-ping { 0% { opacity: 0.95; transform: scale(0.2); } 75%, 100% { opacity: 0; transform: scale(1.6); } }
+  @keyframes hi-blink { 0%, 60%, 100% { opacity: 0; } 25% { opacity: 1; } }
+</style>
