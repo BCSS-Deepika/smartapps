@@ -1,22 +1,21 @@
 ---
-/* Problem lead-in: what organisations already have, and what is missing. The heading reveals word by
-   word (80 ms apart, once, at 10% in view); three pain points sit in a row on desktop and stack on
-   phones. All copy is existing approved wording (data/home.ts → problem). */
+/* Lead-in: what organisations need, with one example for each flagship platform. The heading reveals
+   word by word (80 ms apart, once, at 10% in view); the four examples are equal cards: one column on
+   phones, two from 640px, four from 1024px. Copy: data/home.ts → needs. */
 import * as h from '@/data/home';
-const pains = h.problem.pains.map((i) => h.beforeAfter[i]);
 ---
-<section id="problem" class="pb-section" aria-labelledby="problem-h" data-title="What we solve">
+<section id="problem" class="pb-section" aria-labelledby="problem-h" data-title="What organisations need">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>{h.problem.eyebrow}</p>
+    <p class="eyebrow" data-reveal>{h.needs.eyebrow}</p>
     <h2 id="problem-h" class="mt-4 max-w-[22ch] text-home font-semibold text-white md:max-w-[26ch]" data-split>
-      {h.problem.title}
+      {h.needs.title}
     </h2>
-    <p class="mt-6 max-w-2xl text-lede text-ink-2" data-reveal>{h.problem.text}</p>
+    <p class="mt-6 max-w-2xl text-lede text-ink-2" data-reveal>{h.needs.text}</p>
     <ul class="pb-grid mt-12" data-stagger>
-      {pains.map(([area, before]) => (
+      {h.needs.examples.map((e) => (
         <li class="pb-card">
-          <p class="eyebrow !text-ink-3">{area}</p>
-          <p class="mt-3 text-[1.0625rem] leading-snug text-white">{before}</p>
+          <h3 class="pb-area">{e.area}</h3>
+          <p class="mt-3 text-[1.0625rem] leading-snug text-ink-2">{e.text}</p>
         </li>
       ))}
     </ul>
@@ -31,8 +30,17 @@ const pains = h.problem.pains.map((i) => h.beforeAfter[i]);
     display: grid;
     gap: 16px;
   }
-  @media (min-width: 900px) {
-    .pb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (min-width: 640px) {
+    .pb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .pb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  }
+  .pb-area {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-white);
   }
   .pb-card {
     padding: 24px;

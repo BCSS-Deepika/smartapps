@@ -1,7 +1,8 @@
 ---
 /*
- * How it works: the four existing pillars (data/home.ts → pillars: See it, Understand it, Decide on
- * it, Prove it), each with a coded interface visual (components/home/visuals). One "Illustrative, sample data" caption covers the section.
+ * How SMARTAPPS works: four steps that hold for every platform (data/home.ts → steps: Connect,
+ * Understand, Act, Account), each with a coded visual (components/home/visuals) and a caption that
+ * names the example shown and what the same step looks like on the other platforms. One "Illustrative, sample data" caption covers the section.
  *
  * Desktop (1024px+, no reduced motion): the section pins with ScrollTrigger; each quarter of the
  * scroll distance activates one step. The active step turns blue on the left and the panel on the
@@ -15,15 +16,15 @@ import ProveIt from '@/components/home/visuals/ProveIt.astro';
 import * as h from '@/data/home';
 
 const visuals = [SeeIt, Understand, Decide, ProveIt];
-const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
+const steps = h.steps.map((p, i) => ({ ...p, V: visuals[i] }));
 ---
 
 <section id="how" class="how" aria-labelledby="how-h" data-title="How it works" data-how>
   <div class="how__pin" data-how-pin>
     <div class="wrap how__grid">
       <div class="how__left">
-        <p class="eyebrow" data-reveal>How it works</p>
-        <h2 id="how-h" class="mt-4 text-home font-semibold text-white" data-reveal>From signal to action.</h2>
+        <p class="eyebrow" data-reveal>How SMARTAPPS works</p>
+        <h2 id="how-h" class="mt-4 text-home font-semibold text-white" data-reveal>Different work. A clear path from information to outcome.</h2>
         <ol class="how__steps">
           {steps.map((s, i) => (
             <li class="how__step" data-step={i}>
@@ -31,9 +32,10 @@ const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
               <div class="min-w-0">
                 <h3 class="how__t">{s.title}</h3>
                 <p class="how__p">{s.text}</p>
-                {s.alt && <p class="sr-only">{s.alt}</p>}
+                <p class="sr-only">{s.alt}</p>
                 <div class="how__fig">
                   <s.V />
+                  <p class="how__eg">{s.example}</p>
                 </div>
               </div>
             </li>
@@ -41,10 +43,11 @@ const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
         </ol>
         <p class="how__cap">Illustrative, sample data</p>
       </div>
-      <div class="how__panel" aria-hidden="true">
+      <div class="how__panel">
         {steps.map((s, i) => (
           <div class="how__vis" data-vis={i}>
             <s.V />
+            <p class="how__eg">{s.example}</p>
           </div>
         ))}
       </div>
@@ -89,6 +92,12 @@ const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
   .how__fig {
     margin-top: 18px;
   }
+  .how__eg {
+    margin-top: 12px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
   .how__cap {
     margin-top: 20px;
     font-size: var(--text-small);
@@ -123,6 +132,12 @@ const steps = h.pillars.map((p, i) => ({ ...p, V: visuals[i] }));
     border-radius: 14px;
     border: 1px solid transparent;
     transition: border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+  }
+  /* Small laptops and landscape tablets: tighter, so the whole list fits a 768px-high screen. */
+  @media (max-width: 1279px) {
+    :global(.how--pin) .how__steps { margin-top: 20px; gap: 2px; }
+    :global(.how--pin) .how__step { padding: 8px 14px; }
+    :global(.how--pin) .how__cap { margin-top: 10px; }
   }
   /* Inactive steps dim by colour, not opacity, so their text stays above 4.5:1. */
   :global(.how--pin) .how__step .how__t,

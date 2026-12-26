@@ -1,6 +1,6 @@
 ---
-/* The four flagship platforms: Access Genie, Blura SAGA, EduGenie, GARUDA. Name, line and link come
-   from data/products.ts; the logo and who it is for from data/home.ts. The name leads each card; the
+/* The four flagship platforms: Access Genie, Blura SAGA, EduGenie, GARUDA. Name and link come
+   from data/products.ts; the logo, description and who it is for from data/home.ts. The name leads each card; the
    logo is a small supporting mark below it (the dark-background versions, so no light plate).
    The whole card is one link. Hover (fine pointers only) lifts it 4px with a blue border; keyboard
    focus shows the same state; on touch a tap shows it while pressed. Grid: 1 column below 640px,
@@ -39,7 +39,7 @@ const cards = h.platforms.map((p) => {
           <a class="pc-card" href={productUrl(c.slug)}>
             <h3 class="pc-name">{c.product.name}</h3>
             <img class="pc-logo" src={c.logoDark} alt="" width={logoW(c.logoDark, 28)} height={28} loading="lazy" decoding="async" />
-            <p class="pc-line">{c.product.line}</p>
+            <p class="pc-line">{c.text}</p>
             <p class="pc-for"><span>For</span> {c.for}</p>
             <span class="pc-frame" data-pc-clip>
               <img
@@ -98,7 +98,7 @@ const cards = h.platforms.map((p) => {
   }
   .pc-name { font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-white); }
   .pc-logo { display: block; height: 28px; width: auto; max-width: 70%; margin-top: 12px; object-fit: contain; object-position: left; }
-  .pc-line { margin-top: 14px; font-size: var(--text-small); color: var(--color-accent-soft); }
+  .pc-line { margin-top: 14px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
   .pc-for { margin-top: 14px; flex: 1; font-size: var(--text-small); font-weight: 500; color: var(--color-white); }
   .pc-for span {
     display: block;
