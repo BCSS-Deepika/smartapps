@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BCSS Access Genie — Retail Infrastructure</title>
+<meta name="description" content="Interactive Access Genie Retail demo: one AI camera platform for a 56-store jewellery chain, with 16 KPIs across sales, risk and operations. Sample data.">
+<link rel="icon" href="/logos/blue-cloud-mark.webp" type="image/webp">
 <style>
 :root{
   --navy-950:var(--sa-ink-3); --navy-900:var(--sa-ink-3); --navy:var(--sa-ink-3); --navy-700:var(--sa-accent-soft); --navy-600:var(--sa-accent-soft);
@@ -500,7 +502,7 @@ footer .base{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,
     <p class="lead">The complete delivery summary of all 16 KPIs and 3 foundation systems: what each one monitors, its trigger logic, the evidence it archives and the surface it is delivered to. Select any node to inspect it, or open its full KPI card.</p>
     <div class="ring-box">
       <div class="ring-hint">SELECT ANY DELIVERABLE TO INSPECT</div>
-      <svg id="ring" class="ring-svg" viewBox="0 0 1100 700" role="img" aria-label="Access Genie delivery ecosystem: 16 KPIs and 3 foundation systems around the Access Genie platform"></svg>
+      <svg id="ring" class="ring-svg" viewBox="0 0 1100 700" role="group" aria-label="Access Genie delivery ecosystem: 16 KPIs and 3 foundation systems around the Access Genie platform"></svg>
       <div class="legend" id="legend"></div>
     </div>
     <div class="eco-detail" id="ecoDetail"></div>
@@ -845,13 +847,13 @@ K.forEach((k,i)=>{const q=POS[k.id];
   el('line',{x1:CX,y1:CY,x2:q.x,y2:q.y,class:'spoke'},gS);
   const pid='sp'+k.id;el('path',{id:pid,d:`M${CX},${CY} L${q.x},${q.y}`,fill:'none'},gS);
   const d=el('circle',{r:3.2,fill:k.cc},gS);const am=el('animateMotion',{dur:(2.4+((i*7)%10)/6).toFixed(2)+'s',repeatCount:'indefinite',begin:((i*3)%10/5).toFixed(2)+'s'},d);el('mpath',{href:'#'+pid},am);
-  const g=el('g',{class:'node','data-id':k.id,transform:`translate(${q.x},${q.y})`,tabindex:0,role:'button','aria-label':k.name},gN);
+  const g=el('g',{class:'node','data-id':k.id,transform:`translate(${q.x},${q.y})`,tabindex:0,role:'button','aria-label':`${k.short} ${k.code}: ${k.name}`},gN);
   el('circle',{class:'halo',r:28,stroke:k.cc},g);el('circle',{class:'bg',r:26,stroke:k.cc},g);el('circle',{r:26,fill:k.cc,opacity:.08},g);
   const ig=el('g',{class:'ig',transform:'translate(-12,-12)',style:`color:${k.cc}`},g);ig.innerHTML=ICON[k.ic];
   const below=q.y>CY+20,side=Math.abs(Math.cos(q.a))>.8;
   const ly=side?(below?46:-36):(below?46:-40);
   el('text',{class:'lbl',y:ly},g).textContent=k.short;
-  el('text',{class:'sub',y:ly+14},g).textContent=k.code;
+  g.append(' ');el('text',{class:'sub',y:ly+14},g).textContent=k.code;
 });
 const hub=el('g',{class:'node hub',transform:`translate(${CX},${CY})`},gN);
 el('circle',{class:'hubpulse',r:70},hub);
@@ -865,7 +867,7 @@ let selId=null,auto=true,ai=0;
 function select(id){selId=id;const k=K.find(x=>x.id===id);ring.classList.add('dim');ring.querySelectorAll('.node').forEach(n=>n.classList.toggle('sel',n.dataset.id===id));
   det.style.setProperty('--cc',k.cc);
   det.innerHTML=`<div><div class="code">${k.code} · ${CL[k.c].name}</div><h4 aria-level="3">${k.name}</h4><p>${k.cam}</p><a class="go" href="#k-${k.id}">OPEN FULL KPI CARD ↑</a></div><div><small>Trigger &amp; Rules</small><p>${k.trigger}</p></div><div><small>Archived Evidence Proof</small><p>${k.proof}</p></div><div><small>Delivery Surface</small><p>${k.channels}</p></div>`}
-ring.querySelectorAll('.node[data-id]').forEach(n=>{const go=()=>{auto=false;select(n.dataset.id)};n.addEventListener('click',go);n.addEventListener('mouseenter',go);n.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+ring.querySelectorAll('.node[data-id]').forEach(n=>{const go=()=>{auto=false;select(n.dataset.id)};n.addEventListener('click',go);n.addEventListener('mouseenter',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 ring.addEventListener('mouseleave',()=>{auto=true});
 select(K[0].id);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(auto){ai=(K.findIndex(k=>k.id===selId)+1)%K.length;select(K[ai].id)}},2600);
