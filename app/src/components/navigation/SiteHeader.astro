@@ -1,24 +1,28 @@
 ---
-import { nav } from '@/data/nav';
+import { nav, ecosystemNav } from '@/data/nav';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 interface Props { overlay?: boolean }
 /* overlay: the header starts transparent over the page's hero (the homepage) and turns solid on scroll. */
 const { overlay = false } = Astro.props;
 const current = Astro.url.pathname;
+const landing = current === '/';
+const items = landing ? ecosystemNav : nav;
 ---
 <header class="site-header dark sticky top-0 z-50" data-site-header data-overlay={overlay ? '' : undefined} data-top="">
   <div class="wrap relative flex h-[var(--nav-h)] items-center gap-4">
     <!-- The Blue Cloud logo in its colours, laid out in a row for the header (scripts/logos/brand.cjs). -->
     <a href="/" class="flex min-h-11 min-w-0 shrink items-center no-underline">
-      <img src="/logos/blue-cloud-header-dark.webp" alt="Blue Cloud Softech Solutions Limited — home" width="1120" height="120"
-           class="h-[clamp(22px,6.4vw,32px)] w-auto max-w-full object-contain object-left" />
+      {landing ? (
+        <span class="eco-brand"><img src="/logos/blue-cloud-mark.webp" width="50" height="46" alt="" /><span><strong>Access Genie</strong><small>AIoT Platform</small></span></span>
+      ) : <img src="/logos/blue-cloud-header-dark.webp" alt="Blue Cloud Softech Solutions Limited — home" width="1120" height="120"
+           class="h-[clamp(22px,6.4vw,32px)] w-auto max-w-full object-contain object-left" />}
     </a>
 
     <span aria-hidden="true" class="ml-1 hidden h-7 w-px bg-line xl:block"></span>
     <nav aria-label="Main" class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-0">
-        {nav.map((item, i) => (
+        {items.map((item, i) => (
           <li class="relative" data-menu>
             {item.href ? (
               <a href={item.href} aria-current={current === item.href ? 'page' : undefined} data-nav-key={item.label.toLowerCase()}
@@ -30,7 +34,7 @@ const current = Astro.url.pathname;
                   {item.label}<Icon name="chevron-down" size={14} class="opacity-70 transition-transform [[aria-expanded=true]>&]:rotate-180" />
                 </button>
                 <div id={`menu-${i}`} hidden data-menu-panel
-                  class={`absolute top-[calc(100%+8px)] w-80 rounded-card border border-line bg-surface p-2.5 shadow-raised ${i === nav.length - 1 ? 'right-0' : 'left-0'}`}>
+                  class={`absolute top-[calc(100%+8px)] w-80 rounded-card border border-line bg-surface p-2.5 shadow-raised ${i === items.length - 1 ? 'right-0' : 'left-0'}`}>
                   {
                     item.groups!.map((g) => (
                       <div class="mb-1">
@@ -52,7 +56,9 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-3">
-      <span class="hidden md:block"><Button href="/contact/" size="sm" class="min-h-9! px-3! text-[0.8125rem]!">Request a demonstration</Button></span>
+      {landing && <button class="eco-search" type="button" aria-label="Search products and solutions" aria-haspopup="dialog" data-eco-search><Icon name="search" size={20} /></button>}
+      {landing && <a class="eco-contact hidden lg:inline-flex" href="/contact/">Contact Us</a>}
+      <span class="hidden md:block"><Button href="/contact/" size="sm" class="min-h-9! px-3! text-[0.8125rem]!">{landing ? 'Request Demo' : 'Request a demonstration'}</Button></span>
       <button type="button" class="nav-burger grid size-10 place-items-center rounded-[10px] border border-line-strong text-white xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
         <span class="nav-burger__i" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
@@ -68,7 +74,7 @@ const current = Astro.url.pathname;
     <div class="nav-card dark absolute inset-x-3 top-2 flex max-h-[calc(100%-16px)] flex-col overflow-hidden rounded-[18px] border border-[rgba(255,255,255,0.14)] bg-[#0d0d0d] shadow-raised">
       <nav aria-label="Main menu" class="flex-1 overflow-y-auto overscroll-contain p-2">
         <ul class="space-y-1">
-          {nav.map((item) => (
+          {items.map((item) => (
             <li>
               {item.href ? (
                 <a href={item.href} aria-current={current === item.href ? 'page' : undefined} class="flex min-h-14 items-center rounded-xl px-4 text-[1.125rem] font-medium text-white no-underline hover:bg-white/5">{item.label}</a>
@@ -94,7 +100,7 @@ const current = Astro.url.pathname;
           ))}
         </ul>
       </nav>
-      <div class="border-t border-line p-3"><Button href="/contact/" class="w-full">Request a demonstration</Button></div>
+      <div class="border-t border-line p-3"><Button href="/contact/" class="w-full">{landing ? 'Request Demo' : 'Request a demonstration'}</Button></div>
     </div>
   </div>
 
@@ -236,7 +242,7 @@ const current = Astro.url.pathname;
   };
   drawer.addEventListener('keydown', trap);
   opener.addEventListener('keydown', trap);
-  matchMedia('(min-width: 1280px)').addEventListener('change', (m) => { if (m.matches) closeDrawer(); });
+  matchMedia(document.querySelector('.ecosystem') ? '(min-width: 1024px)' : '(min-width: 1280px)').addEventListener('change', (m) => { if (m.matches) closeDrawer(); });
 
   // Scroll states: data-top while at the top (transparent over an overlay hero), data-hidden while
   // scrolling down past the hero, shown again on any scroll up. Never hidden with a menu open or focus inside.
