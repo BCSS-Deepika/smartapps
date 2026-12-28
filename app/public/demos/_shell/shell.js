@@ -103,11 +103,37 @@
       }
     }
   }
+  // Some demos skip the layout of sections and cards that are far from the view (content-visibility).
+  // Reading text sizes there would undo that, so each one is scanned when it comes near instead.
+  var asleep = new WeakSet(), awake = new WeakSet();
+  var near = 'IntersectionObserver' in window && new IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      near.unobserve(x.target);
+      asleep.delete(x.target);
+      awake.add(x.target);
+      scan(x.target);
+    });
+  }, { rootMargin: '600px 0px' });
+  function sleeps(e) {
+    if (!near || awake.has(e) || !e.matches('section, article, .card')) return false;
+    if (asleep.has(e)) return true;
+    if (getComputedStyle(e).contentVisibility !== 'auto') { awake.add(e); return false; }
+    asleep.add(e);
+    near.observe(e);
+    return true;
+  }
+  function inSleeping(e) {
+    for (; e; e = e.parentElement) if (asleep.has(e)) return true;
+    return false;
+  }
   function scan(root) {
-    if (root.nodeType !== 1) return;
-    check(root);
-    var els = root.getElementsByTagName('*');
-    for (var i = 0; i < els.length; i++) check(els[i]);
+    if (root.nodeType === 1 && !inSleeping(root)) walk(root);
+  }
+  function walk(e) {
+    if (sleeps(e)) return;
+    check(e);
+    for (var c = e.firstElementChild; c; c = c.nextElementSibling) walk(c);
   }
   scan(document.body);
   // Later content only: each mutation scans just the nodes it added, and each element is checked once.
@@ -127,7 +153,7 @@
       for (var k = 0; k < q.length; k++) {
         var n = q[k];
         if (n.nodeType === 3) n = n.parentElement;
-        if (n && n.nodeType === 1) { if (n === q[k]) scan(n); else check(n); }
+        if (n && n.nodeType === 1) { if (n === q[k]) scan(n); else if (!inSleeping(n)) check(n); }
       }
     });
   }).observe(document.body, { childList: true, subtree: true });
