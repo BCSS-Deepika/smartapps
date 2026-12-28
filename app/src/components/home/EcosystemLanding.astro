@@ -1,0 +1,116 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { products, productUrl } from '@/data/products';
+import '@/styles/ecosystem.css';
+
+const facts = [
+  ['layers', '12+', 'Integrated products'],
+  ['network', '50+', 'Data sources'],
+  ['landmark', 'Governance ready', 'Public & enterprise'],
+  ['cpu', 'AI-powered', 'Real-time intelligence'],
+] as const;
+
+const featured = [
+  ['access-genie', 'Access Genie', 'Connect cameras, sensors and devices in one AIoT platform.'],
+  ['bluflow', 'BluFlow', 'Trace transactions across accounts and spot financial risk.'],
+  ['blura-saga', 'Blura SAGA', 'Monitor sentiment, brand reputation and public safety signals.'],
+] as const;
+
+const sectors = [
+  ['shield', 'Public Safety', '/products/garuda/', 'public-safety'],
+  ['landmark', 'Governance', '/workflows/', 'government'],
+  ['building', 'Enterprises', '/products/access-genie-retail/', 'enterprise'],
+  ['layers', 'Industry', '/industries/', 'industry'],
+] as const;
+
+const results = [
+  ...products.map(p => ({ name: p.name, detail: p.line, href: productUrl(p.slug) })),
+  ...sectors.map(([, name, href]) => ({ name, detail: 'Industry and solutions', href })),
+  { name: 'Education', detail: 'EduGenie platform', href: '/products/edugenie/' },
+  { name: 'Interactive demos', detail: 'Try the products', href: '/demos/' },
+];
+---
+<div class="ecosystem">
+  <section class="eco-hero" aria-labelledby="eco-title" data-title="Overview">
+    <div class="eco-wrap eco-copy">
+      <p class="eco-kicker">The unified AIoT ecosystem</p>
+      <h1 id="eco-title">Intelligence for a<br/>Safer, <em>Smarter World</em></h1>
+      <p class="eco-intro">A unified AIoT platform that connects data, devices and intelligence to solve real-world challenges across public safety, governance and enterprises.</p>
+      <div class="eco-actions">
+        <a class="eco-primary" href="#platforms">Explore the Platform <Icon name="arrow-right" /></a>
+        <button type="button" class="eco-secondary" aria-haspopup="dialog" data-overview><Icon name="play" size={16} /> Watch Overview</button>
+      </div>
+    </div>
+  </section>
+  <div class="eco-wrap eco-body">
+    <ul class="eco-facts" aria-label="Ecosystem at a glance">
+      {facts.map(([icon, label, detail]) => <li><Icon name={icon} size={36} /><span><strong>{label}</strong><small>{detail}</small></span></li>)}
+    </ul>
+    <section id="platforms" aria-labelledby="platform-title" data-title="The platform">
+      <div class="eco-section-head">
+        <div><p class="eco-kicker">The platform</p><h2 id="platform-title">A Unified Intelligence Layer</h2></div>
+        <p>Modular, scalable and AI-driven products that work together as one connected ecosystem.</p>
+      </div>
+      <div class="eco-cards">
+        {featured.map(([slug, name, summary]) => (
+          <a class="eco-card" href={productUrl(slug)}>
+            <img src={`/images/home/ecosystem-${slug}.webp`} width="360" height="360" alt="" />
+            <div><h3>{name}</h3><p>{summary}</p><span class="eco-arrow"><Icon name="arrow-right" size={17} /></span></div>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section id="solutions" class="eco-impact" aria-labelledby="impact-title" data-title="Solutions">
+      <div><p class="eco-kicker">Built for impact</p><h2 id="impact-title">Solving Real-World Challenges</h2></div>
+      <ul>{sectors.map(([icon, label, href, id]) => <li id={id}><a href={href}><Icon name={icon} size={28}/>{label}</a></li>)}</ul>
+    </section>
+  </div>
+</div>
+<dialog class="eco-dialog eco-video" id="eco-overview" aria-labelledby="overview-title">
+  <div class="eco-dialog-head"><h2 id="overview-title">Access Genie overview</h2><form method="dialog"><button aria-label="Close overview"><Icon name="close"/></button></form></div>
+  <video controls playsinline preload="none" poster="/media/clips/access-genie-card-poster.webp" aria-label="Access Genie product walkthrough">
+    <source src="/media/clips/access-genie-card.webm" type="video/webm"/>
+    <source src="/media/clips/access-genie-card.mp4" type="video/mp4"/>
+  </video>
+  <a href="/demos/traffic-analytics/">Explore the interactive demo <Icon name="arrow-right" size={16}/></a>
+</dialog>
+<dialog class="eco-dialog" id="eco-finder" aria-labelledby="finder-title">
+  <div class="eco-dialog-head"><h2 id="finder-title">Search products and solutions</h2><form method="dialog"><button aria-label="Close search"><Icon name="close"/></button></form></div>
+  <input type="search" aria-label="Search products and solutions" placeholder="Search products, solutions…" autofocus />
+  <ul>{results.map(r => <li><a href={r.href}><strong>{r.name}</strong><small>{r.detail}</small></a></li>)}</ul>
+  <p data-empty hidden role="status">No matches. Try a product name or industry.</p>
+</dialog>
+<script>
+  const overview = document.querySelector<HTMLDialogElement>('#eco-overview')!;
+  const video = overview.querySelector('video')!;
+  document.querySelector('[data-overview]')?.addEventListener('click', () => {
+    overview.showModal();
+    video.play().catch(() => {});
+  });
+  overview.addEventListener('close', () => video.pause());
+  const finder = document.querySelector<HTMLDialogElement>('#eco-finder')!;
+  const input = finder.querySelector('input')!;
+  document.querySelector('[data-eco-search]')?.addEventListener('click', () => {
+    finder.showModal();
+    input.focus();
+  });
+  const rows = Array.from(finder.querySelectorAll('li'));
+  input.addEventListener('input', () => {
+    const term = input.value.trim().toLowerCase();
+    for (const row of rows) row.hidden = !row.textContent?.toLowerCase().includes(term);
+    finder.querySelector<HTMLElement>('[data-empty]')!.hidden = rows.some(row => !row.hidden);
+  });
+  for (const dialog of [finder, overview]) {
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+  }
+</script>
