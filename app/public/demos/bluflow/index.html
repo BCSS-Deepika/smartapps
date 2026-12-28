@@ -1002,9 +1002,9 @@ const VIEWS=[
   Object.entries(MP).forEach(([id,[x,y]])=>{const c=AC[id],col=AD[c.d].c;const g=el('g',{class:'mnode',tabindex:0,role:'button','aria-label':c.n},svg);
     el('circle',{cx:x,cy:y,r:28,class:'halo',stroke:col},g);el('circle',{cx:x,cy:y,r:24,class:'bg',stroke:col},g);
     const fo=el('foreignObject',{x:x-11,y:y-11,width:22,height:22},g);fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="color:${col};font-size:20px;line-height:0">${ic(({bank:'bank',erp:'db',ops:'cart',docs:'doc',ext:'link',intake:'plug',extract:'scan',norm:'check',model:'layers',entity:'users',context:'link',analytics:'chart',graph:'graph',ai:'spark',explore:'search',invest:'folder',reports:'report',users:'user',gov:'shield'})[id])}</div>`;
-    const t1=el('text',{x,y:y+42},g),t2=el('text',{x,y:y+55,class:'t2'},g);nodes[id]={g,t1,t2};
+    const t1=el('text',{x,y:y+42},g),t2=el('text',{x,y:y+55,class:'t2'},g);t1.after(' ');nodes[id]={g,t1,t2};
     g.addEventListener('click',()=>{tour=false;select(id);});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tour=false;select(id);}});});
-  function labels(){Object.entries(nodes).forEach(([id,n])=>{const c=AC[id];n.t1.textContent=c.n;n.t2.textContent=isTech()?({core:'CORE',scope:'SCOPED PER DEPLOYMENT'})[c.cred]:c.s;});}
+  function labels(){Object.entries(nodes).forEach(([id,n])=>{const c=AC[id];n.t1.textContent=c.n;n.t2.textContent=isTech()?({core:'CORE',scope:'SCOPED PER DEPLOYMENT'})[c.cred]:c.s;n.g.setAttribute('aria-label',`${c.n} ${n.t2.textContent}`);});}
   const vb=$('#views');vb.innerHTML=VIEWS.map((v,i)=>`<button data-v="${i}">${v[0]}</button>`).join('');
   function view(i){const v=VIEWS[i],set=new Set(v[2]);vb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===i));
     svg.classList.toggle('filt',i!==0);Object.entries(nodes).forEach(([id,n])=>n.g.classList.toggle('dim',!set.has(id)));
