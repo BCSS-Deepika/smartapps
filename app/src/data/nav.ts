@@ -69,22 +69,6 @@ export const nav: NavItem[] = [
   },
 ];
 
-export const ecosystemNav: NavItem[] = [
-  { ...nav[0], label: 'Platform' },
-  { label: 'Products', groups: [{ heading: 'Featured products', links: [
-    link('access-genie', 'Connected cameras and devices'),
-    link('bluflow', 'Financial intelligence'),
-    link('blura-saga', 'Digital intelligence'),
-  ] }] },
-  nav[1],
-  { label: 'Industries', href: '/industries/' },
-  { label: 'Resources', groups: [{ heading: 'Explore', links: [
-    { label: 'Interactive demos', href: '/demos/' },
-    { label: 'Technology', href: '/technology/' },
-    { label: 'Deployment results', href: '/about/' },
-  ] }] },
-];
-
 /** The compact footer's one row of links. */
 export const footerLinks: NavLink[] = [
   { label: 'Platforms', href: '/#platforms' },

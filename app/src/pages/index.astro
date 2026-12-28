@@ -1,11 +1,26 @@
 ---
+/* The homepage answers four questions in order: what SMARTAPPS is (the hero), which platform fits
+   (four cards, each with who it is for and its own screen), what proof there is (four reference
+   figures), and what to do next (one demonstration request). Sectors, technology and workflows get a
+   short introduction each and a link to their own page. */
 import MainLayout from '@/layouts/MainLayout.astro';
-import EcosystemLanding from '@/components/home/EcosystemLanding.astro';
+import Hero from '@/components/home/Hero.astro';
+import FlagshipStrip from '@/components/home/FlagshipStrip.astro';
+import Problem from '@/components/home/Problem.astro';
+import HowItWorks from '@/components/home/HowItWorks.astro';
+import PlatformCards from '@/components/home/PlatformCards.astro';
+import StatsStrip from '@/components/home/StatsStrip.astro';
+import LogoStrip from '@/components/home/LogoStrip.astro';
+import Faq from '@/components/home/Faq.astro';
+import ClosingCta from '@/components/home/ClosingCta.astro';
+import Icon from '@/components/ui/Icon.astro';
+import * as h from '@/data/home';
 ---
+
 <MainLayout
-  title="Access Genie | Intelligence for a Safer, Smarter World"
-  description="Explore the Access Genie AIoT ecosystem for connected devices, public safety, governance and enterprise intelligence from Blue Cloud Softech Solutions."
-  image="/images/home/ecosystem-hero.webp"
+  title="SMARTAPPS — Building AI that matters | Blue Cloud Softech Solutions"
+  description="SMARTAPPS by Blue Cloud Softech Solutions builds AI that matters: enterprise AI for public safety, digital intelligence, education and connected operations, through Access Genie, Blura SAGA, EduGenie and GARUDA."
+  image="/og/home.jpg"
   overlayHeader
 >
   <script is:inline>
@@ -14,7 +29,6 @@ import EcosystemLanding from '@/components/home/EcosystemLanding.astro';
       var id = location.hash.slice(1);
       var to = {
         overview: '/about/#what-we-solve',
-        education: '/products/edugenie/',
         value: '/about/#proof',
         scenarios: '/workflows/',
         technology: '/technology/',
@@ -32,5 +46,151 @@ import EcosystemLanding from '@/components/home/EcosystemLanding.astro';
       if (to) location.replace(to);
     })();
   </script>
-  <EcosystemLanding />
+
+  <!-- ========== Hero: the edge-hub artwork with live copy and a light motion overlay ========== -->
+  <Hero />
+  <FlagshipStrip />
+  <Problem />
+  <HowItWorks />
+
+  <PlatformCards />
+
+  <StatsStrip />
+  <LogoStrip />
+
+  <!-- ========== 03 · Go deeper: sectors, technology and workflows, each a short introduction and its own page ========== -->
+  <section id="solutions" data-title="Go deeper" class="mo-band section-y">
+    <div class="wrap">
+      <div class="ed-head" data-reveal>
+        <div>
+          <p class="eyebrow">Go deeper</p>
+          <h2 class="mt-4 text-home font-semibold text-white">Where it fits, and how it works.</h2>
+        </div>
+      </div>
+      <div class="mo-grid">
+        <div class="mo-card" data-reveal>
+          <h3>Sectors we serve</h3>
+          <ul class="mo-sectors">
+            {h.solutions.map((sol) => (
+              <li id={sol.id}><b>{sol.title}</b> {sol.text}</li>
+            ))}
+          </ul>
+        </div>
+        <a class="mo-card mo-link" href="/technology/" data-reveal>
+          <h3>Technology</h3>
+          <p>The engineering underneath: AI, connected devices, data and integration, and how each deployment runs on-premise, in a private cloud or both.</p>
+          <span class="mo-go">See the technology <Icon name="arrow-right" size={16} /></span>
+        </a>
+        <a class="mo-card mo-link" href="/workflows/" data-reveal>
+          <h3>Connected workflows</h3>
+          <p>How the products hand work to each other, from the first signal to a recorded outcome, with each connection marked live or proposed.</p>
+          <span class="mo-go">See the workflows <Icon name="arrow-right" size={16} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Faq />
+
+  <ClosingCta />
 </MainLayout>
+
+<style>
+  /* ---------- Section head (Go deeper) ---------- */
+  .ed-head {
+    display: grid;
+    gap: 20px 64px;
+  }
+  @media (min-width: 1024px) {
+    .ed-head {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 0.6fr);
+      align-items: end;
+    }
+  }
+  /* ---------- Go deeper: three short cards, two of them links to their own page ---------- */
+  .mo-band {
+    background: var(--color-bg-alt);
+  }
+  .mo-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(28px, 3.5vw, 44px);
+  }
+  @media (min-width: 900px) {
+    .mo-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .mo-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 2.4vw, 26px);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-surface);
+    text-decoration: none;
+    color: inherit;
+  }
+  .mo-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .mo-card p {
+    margin-top: 10px;
+    font-size: var(--text-small);
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+  .mo-sectors {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .mo-sectors li {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+  .mo-sectors b {
+    color: var(--color-white);
+  }
+  .mo-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-orange-ink);
+    transition: gap 0.2s ease;
+  }
+  .mo-link {
+    transition: border-color 0.2s ease;
+  }
+  .mo-link:hover,
+  .mo-link:focus-visible {
+    border-color: rgba(90, 169, 230, 0.55);
+  }
+  .mo-link:hover .mo-go,
+  .mo-link:focus-visible .mo-go {
+    gap: 12px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .mo-link:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mo-link, .mo-go { transition: none; }
+    .mo-link:hover .mo-go { gap: 8px; }
+  }
+</style>
+
+<script>
+  /* Smooth scrolling (Lenis) on the homepage only, desktop only; see scripts/home-scroll.ts. */
+  import { startLenis } from '@/scripts/home-scroll';
+  startLenis();
+</script>
