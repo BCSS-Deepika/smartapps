@@ -64,8 +64,8 @@ const current = Astro.url.pathname;
 <!-- Mobile menu: a dropdown card under the header (outside it, whose backdrop blur would trap a fixed
      child). Sections expand in place. Modal while open: focus stays in the card and the menu button. -->
   <div id="drawer" hidden data-drawer class="fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-40 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="nav-scrim absolute inset-0 bg-[rgba(6,6,6,0.6)]" data-drawer-close></div>
-    <div class="nav-card dark absolute inset-x-3 top-2 flex max-h-[calc(100%-16px)] flex-col overflow-hidden rounded-[18px] border border-[rgba(255,255,255,0.14)] bg-[#0d0d0d] shadow-raised">
+    <div class="nav-scrim absolute inset-0 bg-[rgba(11,31,59,0.6)]" data-drawer-close></div>
+    <div class="nav-card dark absolute inset-x-3 top-2 flex max-h-[calc(100%-16px)] flex-col overflow-hidden rounded-[18px] border border-[rgba(255,255,255,0.14)] bg-[#0b1f3b] shadow-raised">
       <nav aria-label="Main menu" class="flex-1 overflow-y-auto overscroll-contain p-2">
         <ul class="space-y-1">
           {nav.map((item) => (
@@ -102,14 +102,14 @@ const current = Astro.url.pathname;
   /* Header: solid ink glass; transparent over the hero at the top of an overlay page; slides away while
      scrolling down and returns on scroll up. Transform and colour only. */
   .site-header {
-    background: rgba(6, 6, 6, 0.78);
+    background: rgba(11, 31, 59, 0.78);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
     backdrop-filter: blur(14px) saturate(1.2);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
   }
   .site-header[data-overlay][data-top] {
-    background: linear-gradient(rgba(6, 6, 6, 0.7), rgba(6, 6, 6, 0));
+    background: linear-gradient(rgba(11, 31, 59, 0.7), rgba(11, 31, 59, 0));
     border-color: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

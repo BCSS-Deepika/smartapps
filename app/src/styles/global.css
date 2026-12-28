@@ -1,17 +1,6 @@
 @import 'tailwindcss';
 
-/* =====================================================================
-   SmartApps design tokens · dark, benchmarked on blurasaga.com
-   Ink base #060606, text #F5F5F4, muted #A5A09B, faint #8A857F, hairlines
-   white at 8% and 14%. Blue Cloud blue #5AA9E6 is the accent: links,
-   eyebrows, product highlights, categories. Orange #F15B26 is for primary
-   calls to action only (hover #FF7A45, pressed #C4441A), with dark text on
-   it: white on #F15B26 is 3.2:1. Status: ok #5FD08A, warn #F5A524,
-   crit #FF4D1F. Product logos keep their own colours.
-   Every text pair below is >= 4.5:1 on the base and on cards (#111111).
-   The token names (navy, sky, cloud, paper, light...) are kept so
-   components need no change; their values follow this palette.
-   ===================================================================== */
+/* Shared palette. Light content surfaces pair with midnight heroes and navigation. */
 @font-face { font-family: 'Outfit'; font-weight: 300 700; font-display: swap; src: url('/fonts/outfit-latin-variable.woff2') format('woff2'); }
 @font-face { font-family: 'Roboto Mono'; font-weight: 400; font-display: swap; src: url('/fonts/roboto-mono-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Roboto Mono'; font-weight: 500; font-display: swap; src: url('/fonts/roboto-mono-latin-500-normal.woff2') format('woff2'); }
@@ -20,83 +9,82 @@
   /* reset Tailwind's default palette so only these colours exist */
   --color-*: initial;
 
-  /* surfaces: one ink base, cards a step up */
-  --color-base: #060606;
-  --color-deep: #060606;
-  --color-bg: #060606;
-  --color-band: #0b0b0b;
-  --color-bg-alt: #0b0b0b;
-  --color-surface: #111111;
-  --color-surface-2: #181818;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-soft: rgba(255, 255, 255, 0.06);
-  --color-line-strong: #6e6a66;  /* 3:1+ non-text contrast for fields and bordered controls */
+  /* Light page surfaces and midnight feature bands. */
+  --color-base: #fafcff;
+  --color-deep: #0b1f3b;
+  --color-bg: #fafcff;
+  --color-band: #e4effc;
+  --color-bg-alt: #f0f6ff;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8f2ff;
+  --color-line: #c6d9ed;
+  --color-line-soft: #d9e6f4;
+  --color-line-strong: #6884a1;  /* 3:1+ non-text contrast for fields and bordered controls */
 
   /* text */
-  --color-text: #f5f5f4;
-  --color-muted: #a5a09b;
-  --color-faint: #8a857f;
-  --color-ink: #f5f5f4;
-  --color-ink-2: #a5a09b;
-  --color-ink-3: #8a857f;
-  --color-white: #f5f5f4;
-  --color-paper: #0b0b0b;
-  --color-paper-ink: #f5f5f4;
-  --color-paper-ink-2: #a5a09b;
-  --color-paper-ink-3: #8a857f;
-  --color-paper-line: rgba(255, 255, 255, 0.08);
-  --color-navy: #0b0b0b;
-  --color-navy-deep: #060606;
+  --color-text: #0b1f3b;
+  --color-muted: #354e6b;
+  --color-faint: #49627e;
+  --color-ink: #0b1f3b;
+  --color-ink-2: #354e6b;
+  --color-ink-3: #49627e;
+  --color-white: #0b1f3b;
+  --color-paper: #f0f6ff;
+  --color-paper-ink: #0b1f3b;
+  --color-paper-ink-2: #354e6b;
+  --color-paper-ink-3: #49627e;
+  --color-paper-line: #c6d9ed;
+  --color-navy: #0f3458;
+  --color-navy-deep: #0b1f3b;
 
   /* accent: Blue Cloud blue; orange only on primary actions */
-  --color-accent: #5aa9e6;
-  --color-accent-soft: #8cc4f0;
-  --color-cta: #f15b26;
-  --color-cta-hover: #ff7a45;
-  --color-cta-pressed: #c4441a;
-  --color-cta-ink: #0b0b0b;
-  --color-orange: #5aa9e6;      /* decorative accent (rules, icons, large words): blue; orange is for CTAs only */
-  --color-orange-ink: #8cc4f0;
-  --color-blue: #5aa9e6;
-  --color-brand: #f15b26;
-  --color-brand-hover: #ff7a45;
-  --color-brand-soft: #5aa9e6;
-  --color-brand-ink: #0b0b0b;
-  --color-cloud: #2f7fc0;
-  --color-sky: #5aa9e6;
+  --color-accent: #0f4c81;
+  --color-accent-soft: #105e9f;
+  --color-cta: #e28a3b;
+  --color-cta-hover: #ffc694;
+  --color-cta-pressed: #d78335;
+  --color-cta-ink: #0b1f3b;
+  --color-orange: #e28a3b;      /* Warm rules and icons. */
+  --color-orange-ink: #874210;
+  --color-blue: #1976d2;
+  --color-brand: #e28a3b;
+  --color-brand-hover: #ffc694;
+  --color-brand-soft: #0f4c81;
+  --color-brand-ink: #0b1f3b;
+  --color-cloud: #1976d2;
+  --color-sky: #0f4c81;
 
   /* product accents: blue shades (logos keep their own colours) */
-  --color-ag: #5aa9e6;  --color-ag-text: #8cc4f0;
-  --color-saga: #5aa9e6;  --color-saga-text: #8cc4f0;
-  --color-edu: #5aa9e6;  --color-edu-text: #8cc4f0;
-  --color-garuda: #5aa9e6;  --color-garuda-text: #8cc4f0;
-  --color-smartcop: #5aa9e6;  --color-smartcop-text: #8cc4f0;
-  --color-bluvaani: #5aa9e6;  --color-bluvaani-text: #8cc4f0;
-  --color-bluflow: #5aa9e6;  --color-bluflow-text: #8cc4f0;
-  --color-blugo: #5aa9e6;  --color-blugo-text: #8cc4f0;
+  --color-ag: #1976d2;  --color-ag-text: #0f4c81;
+  --color-saga: #1976d2;  --color-saga-text: #0f4c81;
+  --color-edu: #1976d2;  --color-edu-text: #0f4c81;
+  --color-garuda: #1976d2;  --color-garuda-text: #0f4c81;
+  --color-smartcop: #1976d2;  --color-smartcop-text: #0f4c81;
+  --color-bluvaani: #1976d2;  --color-bluvaani-text: #0f4c81;
+  --color-bluflow: #1976d2;  --color-bluflow-text: #0f4c81;
+  --color-blugo: #1976d2;  --color-blugo-text: #0f4c81;
 
-  /* GARUDA divisions: blue, light blue and two neutrals (grey, ivory), always with their names.
-     Every pair is at least ΔE 23 apart as dots and as label text. */
-  --color-watch: #5aa9e6;  --color-watch-text: #5aa9e6;
-  --color-invest: #a7d3f5; --color-invest-text: #a7d3f5;
-  --color-draft: #a5a09b;  --color-draft-text: #c9c5c0;
-  --color-field: #f5f5f4;  --color-field-text: #f5f5f4;
+  /* GARUDA division colors appear alongside the division names. */
+  --color-watch: #1976d2;  --color-watch-text: #0f4c81;
+  --color-invest: #66b2ff; --color-invest-text: #135b99;
+  --color-draft: #b96a22;  --color-draft-text: #874210;
+  --color-field: #0b1f3b;  --color-field-text: #0b1f3b;
 
   /* EduGenie industries: the same four, always labelled */
-  --color-ind-health: #5aa9e6; --color-ind-health-text: #8cc4f0;
-  --color-ind-gov: #a7d3f5;    --color-ind-gov-text: #a7d3f5;
-  --color-ind-edu: #a5a09b;    --color-ind-edu-text: #c9c5c0;
-  --color-ind-ent: #3d8fd0;    --color-ind-ent-text: #8cc4f0;
+  --color-ind-health: #1976d2; --color-ind-health-text: #0f4c81;
+  --color-ind-gov: #0f4c81;    --color-ind-gov-text: #0f4c81;
+  --color-ind-edu: #b96a22;    --color-ind-edu-text: #874210;
+  --color-ind-ent: #135b99;    --color-ind-ent-text: #135b99;
 
   /* integration maturity, so a proposed link never reads as live */
-  --color-established: #5fd08a;
-  --color-integration: #8cc4f0;
-  --color-proposed: #f5a524;
+  --color-established: #146741;
+  --color-integration: #0f4c81;
+  --color-proposed: #835000;
 
   /* status */
-  --color-success: #5fd08a;
-  --color-warning: #f5a524;
-  --color-error: #ff4d1f;
+  --color-success: #146741;
+  --color-warning: #835000;
+  --color-error: #ac3036;
 
   /* type */
   --font-display: 'Outfit', 'Segoe UI', Arial, sans-serif;
@@ -132,9 +120,9 @@
   --radius-chip: 6px;
   --radius-card: 14px;
   --radius-panel: 22px;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 26px rgba(0, 0, 0, 0.28);
-  --shadow-raised: 0 2px 6px rgba(0, 0, 0, 0.4), 0 22px 56px rgba(0, 0, 0, 0.42);
-  --shadow-brand: 0 4px 18px rgba(241, 91, 38, 0.35);
+  --shadow-card: 0 1px 2px rgba(11, 31, 59, 0.10), 0 8px 26px rgba(11, 31, 59, 0.12);
+  --shadow-raised: 0 2px 6px rgba(11, 31, 59, 0.14), 0 22px 56px rgba(11, 31, 59, 0.18);
+  --shadow-brand: 0 4px 18px rgba(226, 138, 59, 0.35);
 
   /* layout */
   --container-page: 1280px;
@@ -157,7 +145,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --nav-h: 58px;
     --section-y: clamp(48px, 8vw, 104px);
     --gutter: clamp(16px, 4vw, 32px);
@@ -176,7 +164,7 @@
   p { text-wrap: pretty; }
   a { color: var(--color-sky); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
-  ::selection { background: rgba(90, 169, 230, 0.35); color: #fff; }
+  ::selection { background: #0f4c81; color: #fafcff; }
   img, svg, video { max-width: 100%; }
   [hidden] { display: none !important; }
 }
@@ -188,18 +176,18 @@
 /* Accents (lib/accent.ts) resolve on every element, so a product's accent set once at the top of a page
    still turns light-on-charcoal inside a dark band below it. --dk-* are each accent's dark-band values. */
 :root {
-  --dk-ag: #5aa9e6; --dk-ag-text: #8cc4f0;
-  --dk-saga: #5aa9e6; --dk-saga-text: #8cc4f0;
-  --dk-smartcop: #5aa9e6; --dk-smartcop-text: #8cc4f0;
-  --dk-edu: #5aa9e6; --dk-edu-text: #8cc4f0;
-  --dk-garuda: #5aa9e6; --dk-garuda-text: #8cc4f0;
-  --dk-bluvaani: #5aa9e6; --dk-bluvaani-text: #8cc4f0;
-  --dk-bluflow: #5aa9e6; --dk-bluflow-text: #8cc4f0;
-  --dk-blugo: #5aa9e6; --dk-blugo-text: #8cc4f0;
-  --dk-watch: #5aa9e6; --dk-watch-text: #5aa9e6;
-  --dk-invest: #a7d3f5; --dk-invest-text: #a7d3f5;
-  --dk-draft: #a5a09b; --dk-draft-text: #c9c5c0;
-  --dk-field: #f5f5f4; --dk-field-text: #f5f5f4;
+  --dk-ag: #66b2ff; --dk-ag-text: #a0d1ff;
+  --dk-saga: #66b2ff; --dk-saga-text: #a0d1ff;
+  --dk-smartcop: #66b2ff; --dk-smartcop-text: #a0d1ff;
+  --dk-edu: #66b2ff; --dk-edu-text: #a0d1ff;
+  --dk-garuda: #66b2ff; --dk-garuda-text: #a0d1ff;
+  --dk-bluvaani: #66b2ff; --dk-bluvaani-text: #a0d1ff;
+  --dk-bluflow: #66b2ff; --dk-bluflow-text: #a0d1ff;
+  --dk-blugo: #66b2ff; --dk-blugo-text: #a0d1ff;
+  --dk-watch: #66b2ff; --dk-watch-text: #66b2ff;
+  --dk-invest: #a0d1ff; --dk-invest-text: #a0d1ff;
+  --dk-draft: #ffc694; --dk-draft-text: #ffe2c8;
+  --dk-field: #fafcff; --dk-field-text: #fafcff;
 }
 * { --accent: var(--acc); --accent-text: var(--acc-text); }
 .dark, .dark * { --accent: var(--acc-dk, var(--acc)); --accent-text: var(--acc-text-dk, var(--acc-text)); }
@@ -232,56 +220,48 @@
   background-clip: text;
   color: transparent;
 }
-/* An ivory band: the default now, kept so sections can say so explicitly inside a dark area. */
+/* Existing section tones share the same surface and text roles. */
 @utility paper {
   background: var(--color-paper);
-  color: var(--color-text);
-  color-scheme: dark;
-  --color-white: #f5f5f4;
-  --color-ink: #f5f5f4;
-  --color-ink-2: #a5a09b;
-  --color-ink-3: #8a857f;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-soft: rgba(255, 255, 255, 0.06);
-  --color-line-strong: #6e6a66;
-  --color-surface: #111111;
-  --color-surface-2: #181818;
-  --color-bg: #0b0b0b;
-  --color-bg-alt: #101010;
+  color: var(--color-paper-ink);
+  color-scheme: light;
 }
-/* The white header, menus and drawer. */
 @utility light {
-  background: #0b0b0b;
-  color: var(--color-text);
-  color-scheme: dark;
-  --color-white: #f5f5f4;
-  --color-ink: #f5f5f4;
-  --color-ink-2: #a5a09b;
-  --color-ink-3: #8a857f;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-soft: rgba(255, 255, 255, 0.06);
-  --color-line-strong: #6e6a66;
-  --color-surface: #111111;
-  --color-surface-2: #181818;
-  --color-bg: #0b0b0b;
-  --color-bg-alt: #121212;
+  background: #fafcff;
+  color: #0b1f3b;
+  color-scheme: light;
 }
-/* Deep charcoal bands (heroes, feature bands, the call to action, the footer) and dark cards:
-   the tokens flip to light on charcoal, with terracotta and sage lightened for text. */
 @utility dark {
   color: var(--color-text);
   color-scheme: dark;
-  --color-white: #f5f5f4;
-  --color-ink: #f5f5f4;
-  --color-ink-2: #a5a09b;
-  --color-ink-3: #8a857f;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-soft: rgba(255, 255, 255, 0.06);
-  --color-line-strong: #6e6a66;
-  --color-surface: #111111;
-  --color-surface-2: #181818;
-  --color-bg: #060606;
-  --color-bg-alt: #0b0b0b;
+  --color-base: #0b1f3b;
+  --color-bg: #0b1f3b;
+  --color-bg-alt: #103153;
+  --color-band: #0e2b4b;
+  --color-surface: #113454;
+  --color-surface-2: #184468;
+  --color-line: #355677;
+  --color-line-soft: #264767;
+  --color-line-strong: #7e9bb7;
+  --color-ink: #fafcff;
+  --color-white: #fafcff;
+  --color-text: #fafcff;
+  --color-ink-2: #d7e7f7;
+  --color-ink-3: #b6cbe1;
+  --color-muted: #d7e7f7;
+  --color-faint: #b6cbe1;
+  --color-accent: #66b2ff;
+  --color-accent-soft: #a0d1ff;
+  --color-sky: #66b2ff;
+  --color-brand-soft: #a0d1ff;
+  --color-orange-ink: #ffc694;
+  --color-blue: #66b2ff;
+  --color-established: #83dfb4;
+  --color-integration: #a0d1ff;
+  --color-proposed: #ffc694;
+  --color-success: #83dfb4;
+  --color-warning: #ffc694;
+  --color-error: #ffa08b;
 }
 @utility eyebrow {
   font-family: var(--font-mono);

@@ -37,17 +37,17 @@ const words = h1.split(' ');
 
 <style>
   .hero {
-    --ink: var(--color-base, #060606);
-    --text: var(--color-text, #f5f5f4);
-    --muted: var(--color-muted, #a5a09b);
+    --ink: #0b1f3b;
+    --text: #fafcff;
+    --muted: #c7ddf2;
     --cta: var(--color-cta, #f15b26);
     --cta-hover: var(--color-cta-hover, #ff7a45);
-    --blue: var(--color-accent, #5aa9e6);
+    --blue: #66b2ff;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(180deg, #050b1c 0%, #0a1734 45%, #14233f 78%, var(--ink) 100%);
+    background: linear-gradient(180deg, #0b1f3b 0%, #0b3156 45%, #0f4c81 78%, var(--ink) 100%);
     color: var(--text);
   }
 
@@ -122,7 +122,7 @@ const words = h1.split(' ');
     max-width: 34rem;
     font-size: clamp(1rem, 1.25vw, 1.125rem);
     line-height: 1.6;
-    color: #d6d3cf;
+    color: #e0ecf8;
   }
   .hero__ctas {
     display: flex;
@@ -145,7 +145,7 @@ const words = h1.split(' ');
   /* Dark text on the orange: white on #F15B26 is only 3.2:1. */
   .hero__btn--pri {
     background: var(--cta);
-    color: #0b0b0b;
+    color: #0b1f3b;
   }
   .hero__btn--pri:hover {
     background: var(--cta-hover);
@@ -156,7 +156,7 @@ const words = h1.split(' ');
   .hero__btn--sec {
     border: 1px solid rgba(255, 255, 255, 0.28);
     color: var(--text);
-    background: rgba(6, 6, 6, 0.35);
+    background: rgba(11, 31, 59, 0.35);
   }
   .hero__btn--sec:hover {
     border-color: var(--blue);
@@ -175,7 +175,7 @@ const words = h1.split(' ');
     .hero {
       min-height: 84svh;
       justify-content: center;
-      background: linear-gradient(90deg, #040f2d 0%, #06143a 32%, #12234a 62%, #1c3050 100%);
+      background: linear-gradient(90deg, #0b1f3b 0%, #0b2949 32%, #0d3a64 62%, #0f4c81 100%);
     }
     /* The picture is sized so its islands (from 30% of its width) start clear of the copy column. */
     .hero__media {
@@ -204,7 +204,7 @@ const words = h1.split(' ');
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(6, 6, 6, 0.75), transparent 22%, transparent 78%, rgba(6, 6, 6, 0.85));
+      background: linear-gradient(180deg, rgba(11, 31, 59, 0.75), transparent 22%, transparent 78%, rgba(11, 31, 59, 0.85));
     }
     .hero__copy {
       order: 0;
