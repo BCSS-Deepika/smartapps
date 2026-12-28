@@ -76,7 +76,10 @@
   });
   addEventListener('scroll', function () { if (!menu.hidden) place(); }, { passive: true });
   addEventListener('resize', sync);
-  sync();
+  // The first check waits for the browser's own layout (still before the first paint): measuring here
+  // would force an extra layout of the whole page while it loads.
+  btn.hidden = true;
+  new ResizeObserver(sync).observe(src.parentElement);
 })();
 
 /* The SMARTAPPS demo shell, part 3: a readable minimum text size on phones.
