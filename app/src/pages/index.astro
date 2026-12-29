@@ -21,7 +21,7 @@ import * as h from '@/data/home';
 <MainLayout
   title="SMARTAPPS — Building AI that matters | Blue Cloud Softech Solutions"
   description="SMARTAPPS by Blue Cloud Softech Solutions builds AI that matters: enterprise AI for public safety, digital intelligence, education and connected operations, through Access Genie, Blura SAGA, EduGenie and GARUDA."
-  image="/images/home/city-hero-wide.webp"
+  image="/og/home.jpg"
   overlayHeader
 >
   <script is:inline>
@@ -193,4 +193,12 @@ import * as h from '@/data/home';
   /* Smooth scrolling (Lenis) on the homepage only, desktop only; see scripts/home-scroll.ts. */
   import { startLenis } from '@/scripts/home-scroll';
   startLenis();
+</script>
+
+<script>
+  const textureSections = document.querySelectorAll('.pb-section, .how__pin, .pc.section-y, .mo-band, .faq');
+  const textureObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.toggleAttribute('data-texture-active', entry.isIntersecting);
+  });
+  textureSections.forEach(section => textureObserver.observe(section));
 </script>
