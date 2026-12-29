@@ -68,6 +68,7 @@ main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq):
 }
 main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)::after {
   inset: 8% 6%;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 72%);
   background:
     radial-gradient(ellipse at 15% 28%, rgb(102 178 255 / .17), transparent 48%),
     radial-gradient(ellipse at 88% 74%, rgb(255 198 148 / .13), transparent 42%);
