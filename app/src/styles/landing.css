@@ -77,7 +77,7 @@ main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq):
     animation: landing-light-drift 18s ease-in-out infinite alternate;
     animation-play-state: paused;
   }
-  main:has(.home-hero) [data-texture-active]::after { animation-play-state: running; }
+  main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)[data-texture-active]::after { animation-play-state: running; }
 }
 @keyframes landing-light-drift {
   from { transform: translate3d(-2%, -2%, 0); opacity: .65; }
