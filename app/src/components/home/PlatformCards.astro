@@ -37,10 +37,6 @@ const cards = h.platforms.map((p) => {
       {cards.map((c) => (
         <li>
           <a class="pc-card" href={productUrl(c.slug)}>
-            <h3 class="pc-name">{c.product.name}</h3>
-            <img class="pc-logo" src={c.logoDark} alt="" width={logoW(c.logoDark, 28)} height={28} loading="lazy" decoding="async" />
-            <p class="pc-line">{c.text}</p>
-            <p class="pc-for"><span>For</span> {c.for}</p>
             <span class="pc-frame" data-pc-clip>
               <img
                 src={`${c.base}-poster-640.webp`}
@@ -58,6 +54,10 @@ const cards = h.platforms.map((p) => {
               <span class="pc-chip"><i></i>{c.clip}</span>
               <i class="pc-bar" data-pc-bar></i>
             </span>
+            <h3 class="pc-name">{c.product.name}</h3>
+            <img class="pc-logo" src={c.logoDark} alt="" width={logoW(c.logoDark, 28)} height={28} loading="lazy" decoding="async" />
+            <p class="pc-line">{c.text}</p>
+            <p class="pc-for"><span>For</span> {c.for}</p>
             <span class="pc-go">Explore {c.product.name} <Icon name="arrow-right" size={16} /></span>
           </a>
         </li>

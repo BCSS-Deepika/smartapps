@@ -3,6 +3,7 @@
    (four cards, each with who it is for and its own screen), what proof there is (four reference
    figures), and what to do next (one demonstration request). Sectors, technology and workflows get a
    short introduction each and a link to their own page. */
+import '@/styles/landing.css';
 import MainLayout from '@/layouts/MainLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import FlagshipStrip from '@/components/home/FlagshipStrip.astro';
@@ -20,7 +21,7 @@ import * as h from '@/data/home';
 <MainLayout
   title="SMARTAPPS — Building AI that matters | Blue Cloud Softech Solutions"
   description="SMARTAPPS by Blue Cloud Softech Solutions builds AI that matters: enterprise AI for public safety, digital intelligence, education and connected operations, through Access Genie, Blura SAGA, EduGenie and GARUDA."
-  image="/og/home.jpg"
+  image="/images/home/city-hero-wide.webp"
   overlayHeader
 >
   <script is:inline>
@@ -47,7 +48,6 @@ import * as h from '@/data/home';
     })();
   </script>
 
-  <!-- ========== Hero: the edge-hub artwork with live copy and a light motion overlay ========== -->
   <Hero />
   <FlagshipStrip />
   <Problem />
