@@ -46,3 +46,41 @@ main:has(.home-hero) {
     .pb-section .wrap > p:not(.eyebrow) { align-self: end; margin-bottom: .2rem; }
   }
 }
+
+
+/* A fine dot texture and slowly drifting light sit behind light-section content. */
+main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq) {
+  position: relative;
+  isolation: isolate;
+}
+main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)::before,
+main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)::before {
+  background-image: radial-gradient(circle, rgb(15 76 129 / .15) .7px, transparent 1px);
+  background-size: 19px 19px;
+  mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+}
+main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)::after {
+  inset: 8% 6%;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 72%);
+  background:
+    radial-gradient(ellipse at 15% 28%, rgb(102 178 255 / .17), transparent 48%),
+    radial-gradient(ellipse at 88% 74%, rgb(255 198 148 / .13), transparent 42%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)::after {
+    animation: landing-light-drift 18s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  main:has(.home-hero) :is(.pb-section, .how__pin, .pc.section-y, .mo-band, .faq)[data-texture-active]::after { animation-play-state: running; }
+}
+@keyframes landing-light-drift {
+  from { transform: translate3d(-2%, -2%, 0); opacity: .65; }
+  to { transform: translate3d(2%, 2%, 0); opacity: 1; }
+}
