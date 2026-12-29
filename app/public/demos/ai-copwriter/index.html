@@ -54,9 +54,7 @@ body::before {
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(140deg, rgba(247,250,253,0.30), rgba(247,250,253,0.12)),
-    url("media/ce53faaf8f0d.jpg") center / cover no-repeat;
-  animation: bgPulse 12s ease-in-out infinite alternate;
+    linear-gradient(140deg, rgba(247,250,253,0.30), rgba(247,250,253,0.12));
 }
 body::after {
   content: "";
@@ -78,11 +76,9 @@ p { margin: 0; }
 .wrap-wide { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
 section { padding: 64px 0; }
 .glass {
-  background: rgba(24,24,24,0.8);
+  background: rgb(20,20,20);
   border: 1px solid rgba(38,38,38,0.13);
   box-shadow: var(--shadow-md);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 .eyebrow {
   font-size: 12.5px;
@@ -124,7 +120,7 @@ section { padding: 64px 0; }
 
 /* ── Hero ─────────────────────────────────── */
 .hero { position: relative; overflow: hidden; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero canvas { position: absolute; left: 0; top: calc(70% - 48px); width: 100%; height: calc(8% + 112px); pointer-events: none; }
 .hero .wrap { position: relative; z-index: 1; }
 .hero-grid {
   display: grid;
@@ -142,7 +138,8 @@ section { padding: 64px 0; }
   font-weight: 600;
   transition: opacity .35s ease, transform .35s ease;
 }
-.hero h1 .lang.out { opacity: 0; transform: translateY(-14px); }
+.hero h1 .langline { display: block; height: 1.15em; white-space: nowrap; }
+.hero h1 .lang.swap { opacity: 0; transform: translateY(-14px); }
 .hero .lede { font-size: 17.5px; color: var(--sa-ink-2); max-width: 33em; }
 .hero .lede strong { color: var(--sa-ink); font-weight: 600; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -189,10 +186,12 @@ section { padding: 64px 0; }
 .wave { display: flex; align-items: center; gap: 4px; height: 44px; }
 .wave i {
   flex: 1;
+  height: 100%;
   border-radius: 3px;
-  background: linear-gradient(180deg, var(--sa-fill), var(--sa-fill));
+  background: var(--sa-fill);
   opacity: .45;
-  transition: height .3s ease, opacity .3s ease;
+  transform: scaleY(var(--r, .4));
+  transition: opacity .3s ease;
 }
 .demo.is-recording .wave i { opacity: 1; animation: bar .9s ease-in-out infinite alternate; }
 
@@ -208,6 +207,8 @@ section { padding: 64px 0; }
 .label .spk { color: var(--sa-accent); text-transform: none; letter-spacing: 0; }
 .te { font-family: var(--font-telugu); font-size: 17px; line-height: 1.7; min-height: 3.4em; }
 .en { font-size: 15px; color: var(--sa-ink-2); min-height: 3.2em; }
+
+.te .off, .en .off { visibility: hidden; }
 
 .wgrid { display: grid; gap: 6px; }
 .wrow {
@@ -240,10 +241,17 @@ section { padding: 64px 0; }
 .wrow.flag { border-color: rgba(255,132,102,0.35); }
 .wrow.just-filled { background: var(--sa-tint); }
 .wrow.pending .val {
+  position: relative;
+  overflow: hidden;
   color: transparent;
   border-radius: 6px;
-  background: linear-gradient(90deg, rgba(66,68,71,.05), rgba(66,68,71,.13), rgba(66,68,71,.05));
-  background-size: 200% 100%;
+}
+.wrow.pending .val::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -200%;
+  width: 400%;
+  background: linear-gradient(90deg, rgba(66,68,71,.05), rgba(66,68,71,.13), rgba(66,68,71,.05)) 0 0 / 50% 100%;
   animation: shimmer 1.2s linear infinite;
 }
 .wrow.pending .st { opacity: 0; }
@@ -420,7 +428,17 @@ section { padding: 64px 0; }
   padding: 12px 18px;
   min-width: 116px;
   border-radius: 14px;
-  animation: glow 7.7s ease-in-out infinite;
+  position: relative;
+}
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px rgba(0,81,131,.14);
+  opacity: 0;
+  pointer-events: none;
+  animation: glow 7.7s ease-in-out var(--d, 0s) infinite;
 }
 .chip .native { font-size: 21px; font-weight: 600; line-height: 1.3; }
 .chip .en-name { font-size: 11px; font-weight: 600; color: var(--sa-ink-3); letter-spacing: .1em; text-transform: uppercase; }
@@ -449,13 +467,12 @@ footer { padding: 8px 0 48px; }
 
 /* ── Motion ───────────────────────────────── */
 @keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
-@keyframes bgPulse { from { transform: scale(1); } to { transform: scale(1.04); } }
 @keyframes pulse { 50% { opacity: .35; } }
-@keyframes bar { from { height: 14%; } to { height: var(--h, 70%); } }
-@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes bar { from { transform: scaleY(.14); } to { transform: scaleY(var(--p, .7)); } }
+@keyframes shimmer { to { transform: translateX(50%); } }
 @keyframes glow {
-  0%, 12%, 100% { border-color: rgba(38,38,38,0.13); }
-  5% { border-color: var(--sa-accent); box-shadow: 0 0 0 3px rgba(0,81,131,.14), var(--shadow-md); }
+  0%, 12%, 100% { opacity: 0; }
+  5% { opacity: 1; }
 }
 @keyframes speak {
   0%   { opacity: 0; transform: translateX(-4px) scale(.85); }
@@ -464,6 +481,12 @@ footer { padding: 8px 0 48px; }
 }
 @keyframes talk { from { transform: scaleY(.4); } to { transform: scaleY(1.2); } }
 
+/* off screen: sections are not laid out until they come near, and motion rests */
+.rest *, .rest *::before { animation-play-state: paused !important; }
+main section { content-visibility: auto; contain-intrinsic-size: auto var(--sec-h, 700px); }
+#why { --sec-h: 430px; } #how { --sec-h: 653px; } #languages { --sec-h: 361px; } #features { --sec-h: 431px; }
+@media (max-width: 1000px) { #why { --sec-h: 614px; } #how { --sec-h: 1748px; } #languages { --sec-h: 420px; } #features { --sec-h: 576px; } }
+@media (max-width: 600px) { #why { --sec-h: 900px; } #how { --sec-h: 1838px; } #languages { --sec-h: 711px; } #features { --sec-h: 1004px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -499,6 +522,12 @@ footer { padding: 8px 0 48px; }
 <link rel="stylesheet" href="/demos/_shell/theme.css">
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
+<!-- SmartApps shared design layer (added) -->
+<link rel="preload" href="/fonts/outfit-latin-variable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Roboto Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/roboto-mono-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Roboto Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/roboto-mono-latin-500-normal.woff2") format("woff2")}</style><style>:root{--font-display:"SA Outfit","Segoe UI",Arial,sans-serif;--font-body:"SA Outfit",-apple-system,"Segoe UI",system-ui,sans-serif}html,body{overflow-x:clip}canvas{max-width:100%}.win,.win-body{max-width:100%;overflow:hidden}.navlinks,.nav-links{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:none}:focus-visible{outline:3px solid var(--sa-accent) !important;outline-offset:3px}a:focus-visible,button:focus-visible{border-radius:6px}.demo-top span.example-tag:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}
+.frow b:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}
+.frow.miss b:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}
+.chip.glass span.en-name:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}body::before{background:radial-gradient(120% 80% at 85% 0%,rgba(6,6,6,1) 0%,rgba(6,6,6,0) 55%),linear-gradient(160deg,rgba(6,6,6,1) 0%,rgba(6,6,6,1) 100%) !important;animation:none !important}</style>
+<style id="sa-theme-extra">.glass{border-color:var(--sa-line)!important}.btn{background:var(--sa-cta)!important;color:var(--sa-cta-ink)!important}.brand-tile,.org-tile{border:1px solid var(--sa-line)}</style>
 </head>
 <body>
 <!-- SMARTAPPS demo shell -->
@@ -531,14 +560,14 @@ footer { padding: 8px 0 48px; }
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="eyebrow">For police stations · Web, Android, iOS · Illustrative demo</div>
-        <h1>Complaint in <span class="lang out" id="heroLang">ਪੰਜਾਬੀ</span>.<br>FIR draft in English.</h1>
+        <h1>Complaint in <span class="langline"><span class="lang" id="heroLang">ਪੰਜਾਬੀ</span>.</span>FIR draft in English.</h1>
         <p class="lede">
           AI-CopWriter listens to the complainant, writes down every word, translates it to English and
           <strong>fills in the 5W + 1H that every FIR needs</strong>. It then flags what is missing,
           so the officer can ask before the FIR is filed.
         </p>
         <div class="hero-cta">
-          <a class="btn" href="https://aicopwriter.blurasaga.com/demo/#how">See how it works
+          <a class="btn" href="#how">See how it works
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
           <span class="hero-note">11 Indian languages · Officer reviews every draft</span>
@@ -546,39 +575,39 @@ footer { padding: 8px 0 48px; }
       </div>
 
       <!-- Product example: plays on a loop, rests fully filled -->
-      <div class="demo glass is-recording" id="demo" role="img" aria-label="Example: a spoken Telugu complaint about a phone snatching becomes an English FIR draft with 5W + 1H fields and a quality check.">
+      <div class="demo glass" id="demo" role="img" aria-label="Example: a spoken Telugu complaint about a phone snatching becomes an English FIR draft with 5W + 1H fields and a quality check.">
         <div class="demo-top">
-          <span class="rec"><span class="rec-dot"></span><span id="recLabel">Recording</span></span>
-          <span class="timer" id="timer">00:12</span>
+          <span class="rec"><span class="rec-dot"></span><span id="recLabel">Draft ready</span></span>
+          <span class="timer" id="timer">00:14</span>
           <span class="example-tag">Example · fictional complaint</span>
         </div>
 
-        <div class="wave" id="wave" aria-hidden="true"><i style="--h: 30%; animation-delay: 0s; height: 14%;"></i><i style="--h: 94%; animation-delay: -0.13s; height: 45%;"></i><i style="--h: 47%; animation-delay: -0.26s; height: 53%;"></i><i style="--h: 90%; animation-delay: -0.39s; height: 31%;"></i><i style="--h: 62%; animation-delay: -0.52s; height: 32%;"></i><i style="--h: 82%; animation-delay: -0.65s; height: 53%;"></i><i style="--h: 75%; animation-delay: -0.78s; height: 45%;"></i><i style="--h: 70%; animation-delay: 0s; height: 15%;"></i><i style="--h: 86%; animation-delay: -0.13s; height: 46%;"></i><i style="--h: 56%; animation-delay: -0.26s; height: 53%;"></i><i style="--h: 92%; animation-delay: -0.39s; height: 30%;"></i><i style="--h: 40%; animation-delay: -0.52s; height: 32%;"></i><i style="--h: 95%; animation-delay: -0.65s; height: 53%;"></i><i style="--h: 37%; animation-delay: -0.78s; height: 44%;"></i><i style="--h: 93%; animation-delay: 0s; height: 15%;"></i><i style="--h: 53%; animation-delay: -0.13s; height: 46%;"></i><i style="--h: 87%; animation-delay: -0.26s; height: 53%;"></i><i style="--h: 68%; animation-delay: -0.39s; height: 30%;"></i><i style="--h: 77%; animation-delay: -0.52s; height: 33%;"></i><i style="--h: 80%; animation-delay: -0.65s; height: 53%;"></i><i style="--h: 64%; animation-delay: -0.78s; height: 44%;"></i><i style="--h: 89%; animation-delay: 0s; height: 16%;"></i><i style="--h: 49%; animation-delay: -0.13s; height: 47%;"></i><i style="--h: 94%; animation-delay: -0.26s; height: 52%;"></i><i style="--h: 33%; animation-delay: -0.39s; height: 29%;"></i><i style="--h: 95%; animation-delay: -0.52s; height: 33%;"></i><i style="--h: 44%; animation-delay: -0.65s; height: 53%;"></i><i style="--h: 91%; animation-delay: -0.78s; height: 44%;"></i><i style="--h: 60%; animation-delay: 0s; height: 17%;"></i><i style="--h: 83%; animation-delay: -0.13s; height: 47%;"></i><i style="--h: 74%; animation-delay: -0.26s; height: 52%;"></i><i style="--h: 72%; animation-delay: -0.39s; height: 29%;"></i><i style="--h: 84%; animation-delay: -0.52s; height: 34%;"></i><i style="--h: 58%; animation-delay: -0.65s; height: 54%;"></i><i style="--h: 92%; animation-delay: -0.78s; height: 43%;"></i><i style="--h: 42%; animation-delay: 0s; height: 17%;"></i><i style="--h: 95%; animation-delay: -0.13s; height: 47%;"></i><i style="--h: 34%; animation-delay: -0.26s; height: 52%;"></i><i style="--h: 94%; animation-delay: -0.39s; height: 28%;"></i><i style="--h: 51%; animation-delay: -0.52s; height: 35%;"></i></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
 
         <div class="block">
           <div class="label">Transcript · Telugu <span class="spk">Speaker 1 · Complainant</span></div>
-          <p class="te" id="te"></p>
+          <p class="te" id="te">నిన్న రాత్రి 10 గంటలకు అమీర్‌పేట దగ్గర ఇద్దరు వ్యక్తులు నా ఫోన్ లాక్కొని పారిపోయారు.</p>
         </div>
 
         <div class="block">
           <div class="label">English translation</div>
-          <p class="en" id="en"></p>
+          <p class="en" id="en">Last night at 10 pm near Central Market, two persons snatched my phone and ran away.</p>
         </div>
 
         <div class="block">
           <div class="label">FIR details · 5W + 1H</div>
           <div class="wgrid">
-            <div class="wrow pending"><b>WHAT</b><span class="val">Snatching of mobile phone</span><span class="st ok">Present</span></div>
-            <div class="wrow pending"><b>WHERE</b><span class="val">Near Central Market bus stop</span><span class="st ok">Present</span></div>
-            <div class="wrow pending"><b>WHEN</b><span class="val">15-11-2026, about 22:00</span><span class="st ok">Present</span></div>
-            <div class="wrow pending"><b>WHO</b><span class="val">Unknown accused, two persons on a motorcycle</span><span class="st partial">Partial</span></div>
-            <div class="wrow pending"><b>WHOM</b><span class="val">Complainant / Victim</span><span class="st ok">Present</span></div>
-            <div class="wrow flag pending"><b>WHY</b><span class="val">Not stated. Ask the complainant.</span><span class="st missing">Missing</span></div>
-            <div class="wrow pending"><b>HOW</b><span class="val">Came on a motorcycle, snatched the phone from the complainant's hand and fled</span><span class="st ok">Present</span></div>
+            <div class="wrow"><b>WHAT</b><span class="val">Snatching of mobile phone</span><span class="st ok">Present</span></div>
+            <div class="wrow"><b>WHERE</b><span class="val">Near Central Market bus stop</span><span class="st ok">Present</span></div>
+            <div class="wrow"><b>WHEN</b><span class="val">15-11-2026, about 22:00</span><span class="st ok">Present</span></div>
+            <div class="wrow"><b>WHO</b><span class="val">Unknown accused, two persons on a motorcycle</span><span class="st partial">Partial</span></div>
+            <div class="wrow"><b>WHOM</b><span class="val">Complainant / Victim</span><span class="st ok">Present</span></div>
+            <div class="wrow flag"><b>WHY</b><span class="val">Not stated. Ask the complainant.</span><span class="st missing">Missing</span></div>
+            <div class="wrow"><b>HOW</b><span class="val">Came on a motorcycle, snatched the phone from the complainant's hand and fled</span><span class="st ok">Present</span></div>
           </div>
         </div>
 
-        <div class="audit pending" id="audit">
+        <div class="audit" id="audit">
           <span class="verdict">Quality check: WHY missing</span>
           <span>Delay in reporting: no significant delay (11 hours)</span>
         </div>
@@ -703,7 +732,7 @@ footer { padding: 8px 0 48px; }
             <div class="out" data-o="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M8.5 16v-4h1.5a1.2 1.2 0 0 1 0 2.4H8.5"></path></svg>PDF</div>
             <div class="out" data-o="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="m8 12 1.3 5 1.7-4 1.7 4 1.3-5"></path></svg>Word</div>
             <div class="out" data-o="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-.8-.4-1.5-1.1-1.9-1.9l.8-1-1-2z"></path></svg>WhatsApp</div>
-            <div class="out hit" data-o="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"></path></svg>Saved</div>
+            <div class="out" data-o="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"></path></svg>Saved</div>
           </div>
         </div>
       </div>
@@ -725,17 +754,17 @@ footer { padding: 8px 0 48px; }
         <h2>The complainant speaks the language they are comfortable in.</h2>
       </div>
       <div class="langs">
-        <div class="chip glass" style="animation-delay: 0s;"><span class="native">తెలుగు</span><span class="en-name">Telugu</span></div>
-        <div class="chip glass" style="animation-delay: 0.7s;"><span class="native">हिन्दी</span><span class="en-name">Hindi</span></div>
-        <div class="chip glass" style="animation-delay: 1.4s;"><span class="native">English</span><span class="en-name">English</span></div>
-        <div class="chip glass" style="animation-delay: 2.1s;"><span class="native">தமிழ்</span><span class="en-name">Tamil</span></div>
-        <div class="chip glass" style="animation-delay: 2.8s;"><span class="native">ಕನ್ನಡ</span><span class="en-name">Kannada</span></div>
-        <div class="chip glass" style="animation-delay: 3.5s;"><span class="native">മലയാളം</span><span class="en-name">Malayalam</span></div>
-        <div class="chip glass" style="animation-delay: 4.2s;"><span class="native">मराठी</span><span class="en-name">Marathi</span></div>
-        <div class="chip glass" style="animation-delay: 4.9s;"><span class="native">বাংলা</span><span class="en-name">Bengali</span></div>
-        <div class="chip glass" style="animation-delay: 5.6s;"><span class="native">ગુજરાતી</span><span class="en-name">Gujarati</span></div>
-        <div class="chip glass" style="animation-delay: 6.3s;"><span class="native">ଓଡ଼ିଆ</span><span class="en-name">Odia</span></div>
-        <div class="chip glass" style="animation-delay: 7s;"><span class="native">ਪੰਜਾਬੀ</span><span class="en-name">Punjabi</span></div>
+        <div class="chip glass" style="--d:0s;"><span class="native">తెలుగు</span><span class="en-name">Telugu</span></div>
+        <div class="chip glass" style="--d:0.7s;"><span class="native">हिन्दी</span><span class="en-name">Hindi</span></div>
+        <div class="chip glass" style="--d:1.4s;"><span class="native">English</span><span class="en-name">English</span></div>
+        <div class="chip glass" style="--d:2.1s;"><span class="native">தமிழ்</span><span class="en-name">Tamil</span></div>
+        <div class="chip glass" style="--d:2.8s;"><span class="native">ಕನ್ನಡ</span><span class="en-name">Kannada</span></div>
+        <div class="chip glass" style="--d:3.5s;"><span class="native">മലയാളം</span><span class="en-name">Malayalam</span></div>
+        <div class="chip glass" style="--d:4.2s;"><span class="native">मराठी</span><span class="en-name">Marathi</span></div>
+        <div class="chip glass" style="--d:4.9s;"><span class="native">বাংলা</span><span class="en-name">Bengali</span></div>
+        <div class="chip glass" style="--d:5.6s;"><span class="native">ગુજરાતી</span><span class="en-name">Gujarati</span></div>
+        <div class="chip glass" style="--d:6.3s;"><span class="native">ଓଡ଼ିଆ</span><span class="en-name">Odia</span></div>
+        <div class="chip glass" style="--d:7s;"><span class="native">ਪੰਜਾਬੀ</span><span class="en-name">Punjabi</span></div>
       </div>
       <p class="lang-note">The language can also be detected automatically.</p>
     </div>
@@ -799,15 +828,23 @@ footer { padding: 8px 0 48px; }
 <script>
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // waits, and keeps waiting while the top of the page is off screen
+  const hero = document.querySelector('.hero');
+  let heroOn = true, wake = [];
+  const sleep = ms => new Promise(r => setTimeout(() => heroOn ? r() : wake.push(r), ms));
+  new IntersectionObserver(es => {
+    heroOn = es[es.length - 1].isIntersecting;
+    hero.classList.toggle('rest', !heroOn);
+    if (heroOn) { wake.splice(0).forEach(r => r()); startWaves(); }
+  }).observe(hero);
 
   /* ════════ Hero: waveform bars ════════ */
   const wave = document.getElementById('wave');
   for (let i = 0; i < 40; i++) {
     const bar = document.createElement('i');
-    bar.style.setProperty('--h', (30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 65)) + '%');
+    bar.style.setProperty('--p', (30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 65)) / 100);
     bar.style.animationDelay = (i % 7) * -0.13 + 's';
-    bar.style.height = (14 + Math.round(Math.abs(Math.sin(i * 0.9)) * 40)) + '%';
+    bar.style.setProperty('--r', (14 + Math.round(Math.abs(Math.sin(i * 0.9)) * 40)) / 100);
     wave.appendChild(bar);
   }
 
@@ -815,18 +852,18 @@ footer { padding: 8px 0 48px; }
   const words = ['తెలుగు', 'हिन्दी', 'தமிழ்', 'ಕನ್ನಡ', 'മലയാളം', 'मराठी', 'বাংলা', 'ગુજરાતી', 'ଓଡ଼ିଆ', 'ਪੰਜਾਬੀ'];
   const heroLang = document.getElementById('heroLang');
   if (!reduce) {
-    let w = 0;
-    setInterval(async () => {
-      heroLang.classList.add('out');
-      await sleep(350);
-      w = (w + 1) % words.length;
-      heroLang.textContent = words[w];
-      heroLang.classList.remove('out');
-    }, 2200);
+    let w = words.length - 1;
+    (async () => {
+      for (;;) {
+        await sleep(1850);
+        heroLang.classList.add('swap');
+        await sleep(350);
+        w = (w + 1) % words.length;
+        heroLang.textContent = words[w];
+        heroLang.classList.remove('swap');
+      }
+    })();
   }
-
-  /* ════════ Language chips: highlight walks across ════════ */
-  document.querySelectorAll('.chip').forEach((c, i) => { c.style.animationDelay = (i * 0.7) + 's'; });
 
   /* ════════ Hero demo loop: record → transcribe → translate → fill → audit ════════ */
   const demo = document.getElementById('demo');
@@ -836,19 +873,24 @@ footer { padding: 8px 0 48px; }
   const en = document.getElementById('en');
   const rows = [...document.querySelectorAll('.wrow')];
   const audit = document.getElementById('audit');
-  const teText = te.textContent.trim();
-  const enText = en.textContent.trim();
-
-  async function typeWords(el, text, delay) {
-    const parts = text.split(' ');
-    el.textContent = '';
-    for (let i = 0; i < parts.length; i++) {
-      el.textContent += (i ? ' ' : '') + parts[i];
-      await sleep(delay);
-    }
+  // the full sentence is always laid out; its words are shown one by one, so nothing moves
+  const split = el => {
+    const parts = el.textContent.trim().split(' ');
+    el.replaceChildren(...parts.flatMap((t, i) => {
+      const x = document.createElement('span');
+      x.textContent = t;
+      return i ? [' ', x] : [x];
+    }));
+    return [...el.children];
+  };
+  const hide = list => list.forEach(x => x.classList.add('off'));
+  async function typeWords(list, delay) {
+    for (const x of list) { x.classList.remove('off'); await sleep(delay); }
   }
+  let teWords, enWords;
   async function play() {
-    te.textContent = ''; en.textContent = '';
+    teWords ??= split(te); enWords ??= split(en);
+    hide(teWords); hide(enWords);
     rows.forEach(r => r.classList.add('pending'));
     audit.classList.add('pending');
 
@@ -862,11 +904,11 @@ footer { padding: 8px 0 48px; }
 
     demo.classList.add('is-working');
     recLabel.textContent = 'Transcribing';
-    await typeWords(te, teText, 170);
+    await typeWords(teWords, 170);
     await sleep(300);
 
     recLabel.textContent = 'Translating';
-    await typeWords(en, enText, 85);
+    await typeWords(enWords, 85);
     await sleep(300);
 
     recLabel.textContent = 'Filling 5W + 1H';
@@ -883,17 +925,18 @@ footer { padding: 8px 0 48px; }
     await sleep(6000);
     play();
   }
-  if (!reduce) setTimeout(play, 2500);
+  if (!reduce) sleep(2500).then(play);
 
   /* ════════ Hero background: slow sound-wave lines ════════ */
   const canvas = document.getElementById('waves');
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, t = 0;
-  function size() {
-    const r = canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-    W = r.width; H = r.height;
-    canvas.width = W * d; canvas.height = H * d;
+  function size(w, h, full) {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = full;
+    canvas.width = W * d; canvas.height = h * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.translate(0, 48 - H * .7);
   }
   const lines = [
     { amp: 34, freq: 0.006, speed: 0.6, y: 0.70, color: 'rgba(0,81,131,0.30)' },
@@ -901,7 +944,7 @@ footer { padding: 8px 0 48px; }
     { amp: 46, freq: 0.004, speed: 0.4, y: 0.78, color: 'rgba(0,81,131,0.16)' },
   ];
   function draw() {
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, H * .7 - 48, W, H * .08 + 112);
     for (const l of lines) {
       ctx.beginPath();
       for (let x = 0; x <= W; x += 6) {
@@ -915,10 +958,22 @@ footer { padding: 8px 0 48px; }
       ctx.stroke();
     }
   }
-  function heroLoop() { t += 0.016; draw(); requestAnimationFrame(heroLoop); }
-  size(); draw();
-  new ResizeObserver(() => { size(); draw(); }).observe(canvas);
-  if (!reduce) requestAnimationFrame(heroLoop);
+  // slow lines: 30 pictures a second are enough
+  let waving = false, last = 0;
+  function heroLoop(now) {
+    if (!heroOn) { waving = false; return; }
+    t += Math.min(now - last, 50) * 0.00096; last = now; draw();
+    setTimeout(requestAnimationFrame, 24, heroLoop);
+  }
+  function startWaves() {
+    if (reduce || waving || !W) return;
+    waving = true;
+    requestAnimationFrame(heroLoop);
+  }
+  new ResizeObserver(([e]) => {
+    const { width, height } = e.contentRect;
+    size(width, height, (height - 112) / .08); draw(); startWaves();
+  }).observe(canvas);
 
   /* ════════ Living diagram: each word travels Telugu → English → FIR field → output ════════ */
   const flow = document.getElementById('flow');
@@ -947,13 +1002,34 @@ footer { padding: 8px 0 48px; }
     doc: { trail: '109,115,88' },
   };
   const DUR = 1500, HOP = 260, EVERY = 1700;
-  let tokens = [], nextWord = 0, nextOut = 0, lastSpawn = -1e9, flowW = 0, flowH = 0, visible = true;
+  let tokens = [], nextWord = 0, nextOut = 0, lastSpawn = -1e9, flowW = 0, flowH = 0, visible = false;
 
   function fsize() {
-    const r = fcv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    const r = fcv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
     flowW = r.width; flowH = r.height;
+    tokens = []; sprites.clear();
     fcv.width = flowW * d; fcv.height = flowH * d;
     fx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  // each label is drawn once with its shadow, then moved as a picture
+  const sprites = new Map();
+  function sprite(key, w, h, paint) {
+    let c = sprites.get(key);
+    if (!c) {
+      const d = Math.min(window.devicePixelRatio || 1, 2), g = (c = document.createElement('canvas')).getContext('2d');
+      c.w = w + 40; c.h = h + 40;
+      c.width = Math.ceil(c.w * d); c.height = Math.ceil(c.h * d);
+      g.scale(d, d); g.translate(c.w / 2, c.h / 2);
+      g.shadowBlur = 12; g.shadowOffsetY = 4;
+      paint(g);
+      sprites.set(key, c);
+    }
+    return c;
+  }
+  function stamp(c, x, y, s, alpha) {
+    fx.globalAlpha = alpha;
+    fx.drawImage(c, x - c.w * s / 2, y - c.h * s / 2, c.w * s, c.h * s);
+    fx.globalAlpha = 1;
   }
   function centre(el) {
     const r = el.getBoundingClientRect(), c = fcv.getBoundingClientRect();
@@ -984,34 +1060,31 @@ footer { padding: 8px 0 48px; }
                { x: a.x + dx * .75 + nx * lift, y: a.y + dy * .75 + ny * lift }, b];
   }
   function pill(x, y, label, st, s, alpha) {
-    fx.save();
-    fx.globalAlpha = alpha;
-    fx.translate(x, y); fx.scale(s, s);
     fx.font = st.font;
-    const w = fx.measureText(label).width + 20, h = 26;
-    fx.shadowColor = 'rgba(35,36,39,0.28)'; fx.shadowBlur = 12; fx.shadowOffsetY = 4;
-    fx.beginPath();
-    if (fx.roundRect) fx.roundRect(-w / 2, -h / 2, w, h, 13); else fx.rect(-w / 2, -h / 2, w, h);
-    fx.fillStyle = st.fill; fx.fill();
-    fx.shadowColor = 'transparent';
-    fx.lineWidth = 1.3; fx.strokeStyle = st.stroke; fx.stroke();
-    fx.fillStyle = st.text; fx.textAlign = 'center'; fx.textBaseline = 'middle';
-    fx.fillText(label, 0, 1);
-    fx.restore();
+    const w = sprites.get(label)?.w - 40 || fx.measureText(label).width + 20, h = 26;
+    stamp(sprite(label, w, h, g => {
+      g.font = st.font;
+      g.shadowColor = 'rgba(35,36,39,0.28)';
+      g.beginPath();
+      if (g.roundRect) g.roundRect(-w / 2, -h / 2, w, h, 13); else g.rect(-w / 2, -h / 2, w, h);
+      g.fillStyle = st.fill; g.fill();
+      g.shadowColor = 'transparent';
+      g.lineWidth = 1.3; g.strokeStyle = st.stroke; g.stroke();
+      g.fillStyle = st.text; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, 0, 1);
+    }), x, y, s, alpha);
   }
   function docIcon(x, y, s, alpha) {
-    fx.save();
-    fx.globalAlpha = alpha;
-    fx.translate(x, y); fx.scale(s, s);
-    fx.shadowColor = 'rgba(35,36,39,0.3)'; fx.shadowBlur = 12; fx.shadowOffsetY = 4;
-    fx.beginPath();
-    fx.moveTo(-10, -13); fx.lineTo(4, -13); fx.lineTo(11, -6); fx.lineTo(11, 13); fx.lineTo(-10, 13); fx.closePath();
-    fx.fillStyle = '#f4f7fb'; fx.fill();
-    fx.shadowColor = 'transparent';
-    fx.strokeStyle = '#8cc4f0'; fx.lineWidth = 1.6; fx.stroke();
-    fx.beginPath(); fx.moveTo(-5, -3); fx.lineTo(6, -3); fx.moveTo(-5, 2); fx.lineTo(6, 2); fx.moveTo(-5, 7); fx.lineTo(2, 7);
-    fx.stroke();
-    fx.restore();
+    stamp(sprite('doc', 24, 28, g => {
+      g.shadowColor = 'rgba(35,36,39,0.3)';
+      g.beginPath();
+      g.moveTo(-10, -13); g.lineTo(4, -13); g.lineTo(11, -6); g.lineTo(11, 13); g.lineTo(-10, 13); g.closePath();
+      g.fillStyle = '#f4f7fb'; g.fill();
+      g.shadowColor = 'transparent';
+      g.strokeStyle = '#8cc4f0'; g.lineWidth = 1.6; g.stroke();
+      g.beginPath(); g.moveTo(-5, -3); g.lineTo(6, -3); g.moveTo(-5, 2); g.lineTo(6, 2); g.moveTo(-5, 7); g.lineTo(2, 7);
+      g.stroke();
+    }), x, y, s, alpha);
   }
   function spawn(stage, i, start) {
     tokens.push({ stage, i, start, o: stage === 3 ? (nextOut++ % 4) : 0 });
@@ -1020,8 +1093,10 @@ footer { padding: 8px 0 48px; }
     const m = MAP[tok.i];
     return tok.stage === 0 ? m.te : tok.stage === 1 ? m.en : m.w;
   }
+  let running = false;
   function flowFrame(now) {
-    if (visible) {
+    if (!visible) { running = false; return; }
+    {
       if (now - lastSpawn > EVERY) {
         lastSpawn = now;
         spawn(0, nextWord++ % MAP.length, now);
@@ -1034,9 +1109,8 @@ footer { padding: 8px 0 48px; }
         const t = (now - tok.start) / DUR;
         if (t < 0) { keep.push(tok); continue; }
         const S = STAGES[tok.stage];
-        const srcEl = S.src(tok.i), dstEl = S.dst(tok.i, tok.o);
-        if (!srcEl || !dstEl) continue;
-        const pts = curve(centre(srcEl), centre(dstEl), tok.i);
+        const dstEl = S.dst(tok.i, tok.o);
+        const pts = tok.pts ??= curve(centre(S.src(tok.i)), centre(dstEl), tok.i);   // measured once per trip
         if (t >= 1) {
           flash(dstEl, 'hit', 1100);
           flash(nodes[tok.stage + 1], 'recv', 700);
@@ -1066,23 +1140,13 @@ footer { padding: 8px 0 48px; }
     requestAnimationFrame(flowFrame);
   }
   if (!reduce) {
-    fsize();
     new ResizeObserver(fsize).observe(flow);
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    new IntersectionObserver(es => {
+      visible = es[es.length - 1].isIntersecting;
       if (!visible) { tokens = []; fx.clearRect(0, 0, flowW, flowH); }
+      else if (!running) { running = true; requestAnimationFrame(flowFrame); }
     }).observe(flow);
-    requestAnimationFrame(flowFrame);
   }
 })();
 </script>
-
-
-
-<!-- SmartApps shared design layer (added) -->
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Roboto Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/roboto-mono-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Roboto Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/roboto-mono-latin-500-normal.woff2") format("woff2")}</style><style>:root{--font-display:"SA Outfit","Segoe UI",Arial,sans-serif;--font-body:"SA Outfit",-apple-system,"Segoe UI",system-ui,sans-serif}html,body{overflow-x:clip}canvas{max-width:100%}.win,.win-body{max-width:100%;overflow:hidden}.navlinks,.nav-links{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:none}:focus-visible{outline:3px solid var(--sa-accent) !important;outline-offset:3px}a:focus-visible,button:focus-visible{border-radius:6px}.demo-top span.example-tag:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}
-.frow b:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}
-.frow.miss b:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}
-.chip.glass span.en-name:not(.on):not(.active):not(.sel):not(.selected):not(.open):not(.hot):not(.current):not(.is-active):not(.is-on):not(.pri):not([aria-selected=true]):not([aria-pressed=true]){font-size:11.5px !important}body::before{background:radial-gradient(120% 80% at 85% 0%,rgba(6,6,6,1) 0%,rgba(6,6,6,0) 55%),linear-gradient(160deg,rgba(6,6,6,1) 0%,rgba(6,6,6,1) 100%) !important;animation:none !important}</style>
-<style id="sa-theme-extra">.glass{border-color:var(--sa-line)!important}.btn{background:var(--sa-cta)!important;color:var(--sa-cta-ink)!important}.brand-tile,.org-tile{border:1px solid var(--sa-line)}</style>
 </body></html>
