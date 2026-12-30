@@ -61,7 +61,7 @@ const current = Astro.url.pathname;
 
 </header>
 
-<!-- Mobile menu: a dropdown card under the header (outside it, whose backdrop blur would trap a fixed
+<!-- Mobile menu: a dropdown card under the header (outside it, whose transform would trap a fixed
      child). Sections expand in place. Modal while open: focus stays in the card and the menu button. -->
   <div id="drawer" hidden data-drawer class="fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-40 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="nav-scrim absolute inset-0 bg-[rgba(11,31,59,0.6)]" data-drawer-close></div>
@@ -99,20 +99,17 @@ const current = Astro.url.pathname;
   </div>
 
 <style is:global>
-  /* Header: solid ink glass; transparent over the hero at the top of an overlay page; slides away while
-     scrolling down and returns on scroll up. Transform and colour only. */
+  /* Header: solid navy, so the logo and links read the same over light and dark sections; transparent
+     over the hero at the top of an overlay page; slides away while scrolling down and returns on scroll
+     up. Transform and colour only. */
   .site-header {
-    background: rgba(11, 31, 59, 0.78);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
+    background: #0b1f3b;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
   }
   .site-header[data-overlay][data-top] {
     background: linear-gradient(rgba(11, 31, 59, 0.7), rgba(11, 31, 59, 0));
     border-color: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
   .site-header[data-hidden] { transform: translateY(-100%); }
   .nav-top { position: relative; }

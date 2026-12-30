@@ -234,7 +234,7 @@
    "id": null,
    "tone": "base",
    "tight": true,
-   "html": "<div class=\"card\"><h4>How it connects to GARUDA</h4><div class=\"tbl-w\" tabindex=\"0\"><table><tbody><tr><td><b>Sends to GARUDA</b></td><td>Flagged accounts and money links into the network graph</td></tr><tr><td><b>Uses from GARUDA</b></td><td>Bank data received under authorisation</td></tr><tr><td><b>Opened from</b></td><td>Subject → Financial tab → “Analyse in BluFlow”</td></tr></tbody></table></div></div>"
+   "html": "<div class=\"card\"><h3 class=\"lv4\">How it connects to GARUDA</h3><div class=\"tbl-w\" tabindex=\"0\"><table><tbody><tr><td><b>Sends to GARUDA</b></td><td>Flagged accounts and money links into the network graph</td></tr><tr><td><b>Uses from GARUDA</b></td><td>Bank data received under authorisation</td></tr><tr><td><b>Opened from</b></td><td>Subject → Financial tab → “Analyse in BluFlow”</td></tr></tbody></table></div></div>"
   }
  ],
  "demo": {
