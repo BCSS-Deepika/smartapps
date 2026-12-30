@@ -39,7 +39,7 @@ const h1 = 'Building AI that Matters';
       repeating-linear-gradient(120deg, #1976d20b 0 1px, transparent 1px 70px);
     mask-image: radial-gradient(ellipse at left, black, transparent 78%);
   }
-  .hero__copy { padding-block: calc(var(--nav-h) + 3rem) 5.5rem; }
+  .hero__copy { padding-block: 3rem 5.5rem; min-height: min(35vw, 34rem); }
   .hero__brand, .hero__by { color: #0f4c81; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
   .hero__brand { font-size: 1.12rem; }
   h1 { color: #0b1f3b; font-size: clamp(3rem,5vw,5rem); line-height: 1.02; letter-spacing: -.04em; max-width: 11ch; margin: 1rem 0; }
@@ -74,7 +74,7 @@ const h1 = 'Building AI that Matters';
     .hero__ctas { font-size: clamp(.84rem,1.12vw,1rem); }
   }
   @media (max-width: 959px) {
-    .hero__copy { padding-block: calc(var(--nav-h) + 2rem) 1rem; }
+    .hero__copy { padding-block: 2rem 1rem; }
     .art { position: relative; width: 126%; margin-left: -26%; transform: none; padding: 0; margin-bottom: 2.25rem; }
     .hero__btn { text-align: center; }
   }
