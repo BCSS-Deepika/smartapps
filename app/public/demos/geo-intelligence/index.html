@@ -1021,7 +1021,7 @@ $('#lineage').innerHTML=LIN.map(l=>`<div class="lc card reveal" style="--cc:${l.
 
 /* ===================== scenarios ===================== */
 (function scenarios(){
- let g='all',cur=0,timer=null,vis=false;
+ let g='all',cur=0,timer=null,vis=false,stay=false;
  const list=$('#sxList');
  $('#sxg').innerHTML=SG.map(s=>`<button data-g="${s[0]}"${s[0]==='all'?' class="on"':''}>${s[1]}</button>`).join('');
  function filtered(){return g==='all'?SCN:SCN.filter(s=>s.g===g);}
@@ -1040,11 +1040,11 @@ $('#lineage').innerHTML=LIN.map(l=>`<div class="lc card reveal" style="--cc:${l.
   lanes.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),120+i*230));
   if(vis&&!RM)timer=setTimeout(()=>{cur++;play();},lanes.length*230+2300);
  }
- $('#sxg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;$$('#sxg button').forEach(x=>x.classList.toggle('on',x===b));paint();});
- list.addEventListener('click',e=>{const c=e.target.closest('.sx-card');if(!c)return;cur=+c.dataset.i;clearTimeout(timer);
+ $('#sxg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;$$('#sxg button').forEach(x=>x.classList.toggle('on',x===b));stay=false;paint();});
+ list.addEventListener('click',e=>{const c=e.target.closest('.sx-card');if(!c)return;cur=+c.dataset.i;stay=true;clearTimeout(timer);
   $$('.sx-card').forEach(x=>{x.classList.remove('on');x.querySelectorAll('.lane').forEach(l=>l.classList.remove('on'));});
   c.classList.add('on');[...c.querySelectorAll('.lane')].forEach((l,i)=>setTimeout(()=>l.classList.add('on'),100+i*200));});
- paint();whileSeen(list,on=>{vis=on;clearTimeout(timer);if(on)play();});
+ paint();whileSeen(list,on=>{vis=on;clearTimeout(timer);if(on&&!stay)play();});
 })();
 
 /* ===================== scope ===================== */
