@@ -39,7 +39,6 @@ main:has(.home-hero) {
   .faq .faq-item:last-child { border-bottom: 0; }
   .cta .cta-inner { padding-block: clamp(4.5rem,8vw,8rem); }
   .cta .cta-text { color: #e0edf8; }
-  .cta.cta::before { background: linear-gradient(90deg,#0b1f3be6,#0b1f3bb8 52%,#0b1f3b99); }
   @media(min-width: 900px) {
     .pb-section > .wrap { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: clamp(3rem,8vw,8rem); }
     .pb-section .eyebrow, .pb-section .pb-grid { grid-column: 1 / -1; }
