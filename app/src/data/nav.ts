@@ -62,7 +62,7 @@ export const nav: NavItem[] = [
           { label: 'About us', href: 'https://bluecloudsoftech.com', note: 'The company, on bluecloudsoftech.com' },
           { label: 'Proof from deployments', href: '/about/', note: 'Figures from live deployments' },
           { label: 'Interactive demonstrations', href: '/demos/', note: 'Try the products in your browser' },
-          { label: 'Contact', href: '/contact/', note: 'Talk to the SmartApps team' },
+          { label: 'Contact', href: '/contact/', note: 'Talk to the SMARTAPPS team' },
         ],
       },
     ],
