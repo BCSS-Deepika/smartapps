@@ -420,4 +420,45 @@ import DemoClip from '@/components/media/DemoClip.astro';
     .ag-more:hover { gap: 8px; }
     .ag-areas a:hover :global(.ag-areas-i) { transform: none; }
   }
+  /* Keep the image and scan aligned as the hero changes aspect ratio. */
+  .agh-pic { position: relative; overflow: hidden; }
+  @media (min-width: 1024px) { .agh .agh-pic { position: absolute; } }
+  .ag-sec { background-image: radial-gradient(ellipse at 95% 40%, #66b2ff24, transparent 48%), radial-gradient(ellipse at 0 90%, #ffc69419, transparent 36%); }
+  .ag-sec::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(#0f4c8121 .8px, transparent 1px) 0 0 / 21px 21px;
+    mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+  }
+  .ag-sec { position: relative; }
+  @media (prefers-reduced-motion: no-preference) {
+    .agh-img { animation: camera-drift 12s ease-in-out infinite alternate; }
+    .agh-pic::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(transparent 41%, #66b2ff26 49.7%, #c4edff99 50%, transparent 50.4%);
+      mask-image: linear-gradient(90deg, transparent, black 40%, black 92%, transparent);
+      animation: camera-sweep 8s ease-in-out infinite;
+    }
+    .ag-flow-ic { animation: step-light 8s ease-out infinite; }
+    .ag-flow li:nth-child(2) .ag-flow-ic { animation-delay: 2s; }
+    .ag-flow li:nth-child(3) .ag-flow-ic { animation-delay: 4s; }
+    .ag-flow li:nth-child(4) .ag-flow-ic { animation-delay: 6s; }
+    .ag-sec::before { animation: texture-fade 10s ease-in-out infinite alternate; }
+  }
+  @keyframes camera-drift { from { transform: scale(1); } to { transform: scale(1.035); } }
+  @keyframes camera-sweep {
+    0% { transform: translateY(-45%); opacity: 0; }
+    12%, 55% { opacity: .8; }
+    68%, 100% { transform: translateY(44%); opacity: 0; }
+  }
+  @keyframes step-light {
+    0%, 25%, 100% { background-color: var(--color-surface); }
+    10% { background-color: #ffdfbd; box-shadow: 0 0 0 9px #e28a3b26; }
+  }
+  @keyframes texture-fade { from { opacity: .3; } to { opacity: 1; } }
 </style>
