@@ -1,8 +1,8 @@
 ---
 /* The homepage's last step: one primary action (back to the four platforms, dark text on orange) and
    one secondary link to request a demonstration.
-   Behind it, a dusk skyline whose middle is dark, so the centred text stays readable; a scrim darkens
-   it a little more and blends its edges into the page. It drifts slowly (transform only) and stays
+   Behind it, a dusk skyline whose middle is dark, so the centred text stays readable; a light
+   navy scrim sits behind the text and blends the lower edge into the footer. It drifts slowly (transform only) and stays
    still under reduced motion. */
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -76,6 +76,8 @@ import Icon from '@/components/ui/Icon.astro';
     max-width: none;
     object-fit: cover;
     object-position: 50% 48%;
+    /* The picture is a night scene: lifted so the skyline reads against the navy page. */
+    filter: brightness(1.45);
     animation: cta-drift 24s ease-in-out infinite alternate;
   }
   .cta::before {
@@ -84,13 +86,13 @@ import Icon from '@/components/ui/Icon.astro';
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(180deg, #060606 0%, transparent 24%, transparent 76%, #060606 100%),
-      radial-gradient(60% 80% at 50% 50%, rgba(4, 12, 28, 0.6), transparent);
+      linear-gradient(180deg, transparent 72%, #0b1f3b 100%),
+      radial-gradient(46% 70% at 50% 50%, rgba(11, 31, 59, 0.7), transparent);
   }
   /* Phones see one side of the skyline, so the text gets a stronger scrim. */
   @media (max-width: 767px) {
     .cta-bg { object-position: 97% 50%; }
-    .cta::before { background: linear-gradient(180deg, #060606 0%, rgba(4, 12, 28, 0.46) 24%, rgba(4, 12, 28, 0.46) 76%, #060606 100%); }
+    .cta::before { background: linear-gradient(180deg, rgba(11, 31, 59, 0.5) 0%, rgba(11, 31, 59, 0.5) 72%, #0b1f3b 100%); }
   }
   @keyframes cta-drift { from { transform: scale(1.02); } to { transform: scale(1.08) translate3d(0.8%, -0.8%, 0); } }
   @media (prefers-reduced-motion: reduce) {

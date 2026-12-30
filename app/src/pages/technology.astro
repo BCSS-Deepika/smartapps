@@ -30,7 +30,7 @@ const description =
         <li>
           <Card accent={o.accent} class="h-full">
             <span class="font-mono text-label text-[var(--accent-text)]">{o.n}</span>
-            <h3 class="mt-2 text-card">{o.title}</h3>
+            <h2 class="mt-2 text-card">{o.title}</h2>
             <p class="mt-2 text-small">{o.text}</p>
           </Card>
         </li>
@@ -42,10 +42,10 @@ const description =
         ['Evidence that holds up', h.evidence, 'check'],
       ].map(([title, items, icon]) => (
         <div class="rounded-panel border border-line bg-surface p-6 md:p-7">
-          <h3 class="flex items-center gap-2.5 text-card">
+          <h2 class="flex items-center gap-2.5 text-card">
             <Icon name={icon as 'shield'} size={20} class="text-brand-soft" />
             {title as string}
-          </h3>
+          </h2>
           <ul class="mt-4 space-y-3">
             {(items as string[][]).map(([k, v]) => (
               <li class="text-small text-ink-2">

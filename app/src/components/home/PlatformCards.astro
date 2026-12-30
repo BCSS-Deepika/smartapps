@@ -1,7 +1,7 @@
 ---
 /* The four flagship platforms: Access Genie, Blura SAGA, EduGenie, GARUDA. Name and link come
    from data/products.ts; the logo, description and who it is for from data/home.ts. The name leads each card; the
-   logo is a small supporting mark below it (the dark-background versions, so no light plate).
+   logo is a small supporting mark below it (the light-background versions, straight on the white card).
    The whole card is one link. Hover (fine pointers only) lifts it 4px with a blue border; keyboard
    focus shows the same state; on touch a tap shows it while pressed. Grid: 1 column below 640px,
    2 from 640px, 4 from 1024px.
@@ -55,7 +55,7 @@ const cards = h.platforms.map((p) => {
               <i class="pc-bar" data-pc-bar></i>
             </span>
             <h3 class="pc-name">{c.product.name}</h3>
-            <img class="pc-logo" src={c.logoDark} alt="" width={logoW(c.logoDark, 28)} height={28} loading="lazy" decoding="async" />
+            <img class="pc-logo" src={c.logo} alt="" width={logoW(c.logo, 28)} height={28} loading="lazy" decoding="async" />
             <p class="pc-line">{c.text}</p>
             <p class="pc-for"><span>For</span> {c.for}</p>
             <span class="pc-go">Explore {c.product.name} <Icon name="arrow-right" size={16} /></span>
@@ -97,7 +97,7 @@ const cards = h.platforms.map((p) => {
     transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
   }
   .pc-name { font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-white); }
-  .pc-logo { background-color: var(--color-navy-deep); display: block; height: 28px; width: auto; max-width: 70%; margin-top: 12px; object-fit: contain; object-position: left; }
+  .pc-logo { border-radius: 4px; display: block; height: 28px; width: auto; max-width: 70%; margin-top: 12px; object-fit: contain; object-position: left; }
   .pc-line { margin-top: 14px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-2); }
   .pc-for { margin-top: 14px; flex: 1; font-size: var(--text-small); font-weight: 500; color: var(--color-white); }
   .pc-for span {

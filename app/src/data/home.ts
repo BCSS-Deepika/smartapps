@@ -12,7 +12,7 @@ import type { Accent, Maturity } from '@/types/product';
 export const platforms: {
   slug: string;
   logo: string;
-  /** The logo version drawn on the dark platform cards (no light plate behind it). */
+  /** The logo version drawn on the dark logo strip (no light plate behind it). */
   logoDark: string;
   alt: string;
   /** Logo height in px: GARUDA's edges fade out, so it is drawn taller to match the others. */
