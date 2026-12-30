@@ -18,7 +18,10 @@ const h1 = 'Building AI that Matters';
       {[[1659,344],[1779,315],[1773,436]].map(([cx,cy],i) => (
         <circle cx={cx} cy={cy} r="14" stroke="#ff841e" stroke-width="3" style={'animation-delay:'+i*1.6+'s'} />
       ))}
-      <path d="M1550 711 L1585 668 L1616 681 L1657 646 L1682 657 L1707 609" stroke="#fff2cf" stroke-width="4" stroke-linecap="round" pathLength="100"/>
+      <path class="flow" d="M520 719 C820 726 872 534 1110 647 S1660 797 1852 672" stroke="#e8f7ff" stroke-width="5" stroke-linecap="round" pathLength="100"/>
+      <path class="route" d="M1622 469 L1661 448 L1681 403 L1731 390 L1778 372 L1779 331" stroke="#ff9b38" stroke-width="6" stroke-linecap="round" pathLength="100"/>
+      <circle class="gauge" cx="1327" cy="111" r="33" stroke="#ffa135" stroke-width="6" stroke-dasharray="50 160"/>
+      <path class="trend" d="M1550 711 L1585 668 L1616 681 L1657 646 L1682 657 L1707 609" stroke="#fff2cf" stroke-width="4" stroke-linecap="round" pathLength="100"/>
     </svg>
   </div>
 </section>
@@ -55,10 +58,36 @@ const h1 = 'Building AI that Matters';
   .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   circle, path { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    circle { transform-box: fill-box; transform-origin: center; animation: signal 6s ease-out infinite; }
-    path { stroke-dasharray: 12 110; animation: trend 7s linear infinite; }
+    .art { animation: float-art 7s ease-in-out infinite alternate; }
+    .hero__brand::after {
+      content: '';
+      display: inline-block;
+      margin-left: .8rem;
+      vertical-align: middle;
+      width: 3rem;
+      height: 3px;
+      background: var(--color-cta);
+      transform-origin: left;
+      animation: draw-rule .85s ease-out both;
+    }
+    .hero__btn { transition: transform .22s ease, box-shadow .22s ease; }
+    .hero__btn:is(:hover,:focus-visible) { transform: translateY(-3px); box-shadow: 0 8px 18px #0b1f3b22; }
+    .art .flow { stroke-dasharray: 8 110; animation: trend 8s linear infinite; }
+    .art .route { stroke-dasharray: 24 110; animation: trend 5s linear infinite; }
+    .art .gauge { transform-origin: 1327px 111px; animation: gauge-light 5s ease-in-out infinite alternate; }
+    circle:not(.gauge) { transform-box: fill-box; transform-origin: center; animation: signal 6s ease-out infinite; }
+    .trend { stroke-dasharray: 12 110; animation: trend 7s linear infinite; }
     .hero::before { animation: breathe 9s ease-in-out alternate infinite; }
   }
+  @keyframes float-art {
+    from { translate: 0 -4px; }
+    to { translate: 0 6px; }
+  }
+  @keyframes gauge-light {
+    from { transform: rotate(-145deg); opacity: .2; }
+    to { transform: rotate(-45deg); opacity: .9; }
+  }
+  @keyframes draw-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes signal {
     0% { transform: scale(.8); opacity: .85; }
     35%,100% { transform: scale(2); opacity: 0; }
