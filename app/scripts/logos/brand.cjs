@@ -5,6 +5,8 @@
 //                            mark, then the name with the tagline beneath it, in the official colour logo's
 //                            colours (public/logos/blue-cloud.webp): the mark orange and blue, the name dark
 //                            grey, the tagline blue
+//   blue-cloud-header-dark.webp  the same row for the navy header: the name near-white, the tagline in the
+//                            site's light blue (the logo's own blue is only 2.9:1 on the navy)
 //   blue-cloud-white.webp    the white logo as drawn (mark, name, tagline stacked), trimmed, for the footer
 //   blura-saga-on-dark.webp  the Blura SAGA logo with its navy (the SAGA wordmark and the microphone
 //                            handle) turned near-white, so it reads on the dark surface
@@ -12,6 +14,7 @@ const fs = require('fs');
 const s = require('sharp');
 const out = 'public/logos';
 const ORANGE = [228, 98, 43], BLUE = [27, 106, 170], NAME = [34, 34, 34];
+const NAME_DARK = [239, 239, 239], TAG_DARK = [102, 178, 255];
 
 // Recolours a white-on-transparent cut: every pixel keeps its alpha and takes colourAt(x, y).
 const tint = async (buf, colourAt) => {
@@ -43,15 +46,17 @@ const tint = async (buf, colourAt) => {
     return ref[i] > ref[i + 2] ? ORANGE : BLUE;
   });
 
-  await s({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  const lockup = async (nameColour, tagColour, file, alphaQuality = 100) => s({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([
       { input: markCut, left: 0, top: 0 },
-      { input: await tint(await s(src).extract(name).toBuffer(), () => NAME), left: markW + pad, top },
-      { input: await tint(await s(src).extract(tag).toBuffer(), () => BLUE), left: markW + pad + 4, top: top + name.height + gap },
+      { input: await tint(await s(src).extract(name).toBuffer(), () => nameColour), left: markW + pad, top },
+      { input: await tint(await s(src).extract(tag).toBuffer(), () => tagColour), left: markW + pad + 4, top: top + name.height + gap },
     ])
     .png()
     .toBuffer()
-    .then((b) => s(b).resize({ height: 120 }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${out}/blue-cloud-header.webp`));
+    .then((b) => s(b).resize({ height: 120 }).webp({ quality: 92, alphaQuality }).toFile(`${out}/${file}`));
+  await lockup(NAME, BLUE, 'blue-cloud-header.webp');
+  await lockup(NAME_DARK, TAG_DARK, 'blue-cloud-header-dark.webp', 80);
 
   await s(src).trim().resize({ height: 216 }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${out}/blue-cloud-white.webp`);
 
@@ -64,7 +69,7 @@ const tint = async (buf, colourAt) => {
   }
   await s(px, { raw: saga.info }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${out}/blura-saga-on-dark.webp`);
 
-  for (const f of ['blue-cloud-header.webp', 'blue-cloud-white.webp', 'blura-saga-on-dark.webp']) {
+  for (const f of ['blue-cloud-header.webp', 'blue-cloud-header-dark.webp', 'blue-cloud-white.webp', 'blura-saga-on-dark.webp']) {
     const m = await s(`${out}/${f}`).metadata();
     console.log(f, m.width, m.height, Math.round(fs.statSync(`${out}/${f}`).size / 1024) + ' KB');
   }
