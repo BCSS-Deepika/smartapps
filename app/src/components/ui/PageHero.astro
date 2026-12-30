@@ -9,7 +9,7 @@ interface Props {
   parent?: { label: string; href: string };
 }
 const { eyebrow, title, crumb, parent } = Astro.props;
-const crumbs = [{ label: 'SmartApps', href: '/' }, ...(parent ? [parent] : []), { label: crumb }];
+const crumbs = [{ label: 'SMARTAPPS', href: '/' }, ...(parent ? [parent] : []), { label: crumb }];
 ---
 
 <section data-title={title} class="dark relative overflow-hidden bg-deep">
