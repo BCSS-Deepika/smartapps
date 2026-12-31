@@ -2,6 +2,12 @@
 
 /* Shared palette. Light content surfaces pair with midnight heroes and navigation. */
 @font-face { font-family: 'Outfit'; font-weight: 300 700; font-display: swap; src: url('/fonts/outfit-latin-variable.woff2') format('woff2'); }
+/* Stand-ins shown until Outfit arrives, scaled to its widths and line height so text does not move when it swaps in.
+   Arial covers Windows, macOS and iOS; Roboto covers Android. */
+@font-face { font-family: 'Outfit Fallback'; font-weight: 300 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); size-adjust: 96.9%; ascent-override: 103.2%; descent-override: 26.83%; line-gap-override: 0%; }
+@font-face { font-family: 'Outfit Fallback'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); size-adjust: 96.5%; ascent-override: 103.63%; descent-override: 26.94%; line-gap-override: 0%; }
+@font-face { font-family: 'Outfit Fallback Roboto'; font-weight: 300 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 97.4%; ascent-override: 102.67%; descent-override: 26.69%; line-gap-override: 0%; }
+@font-face { font-family: 'Outfit Fallback Roboto'; font-weight: 600 700; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 100.95%; ascent-override: 99.06%; descent-override: 25.76%; line-gap-override: 0%; }
 @font-face { font-family: 'Roboto Mono'; font-weight: 400; font-display: swap; src: url('/fonts/roboto-mono-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Roboto Mono'; font-weight: 500; font-display: swap; src: url('/fonts/roboto-mono-latin-500-normal.woff2') format('woff2'); }
 
@@ -87,8 +93,8 @@
   --color-error: #ac3036;
 
   /* type */
-  --font-display: 'Outfit', 'Segoe UI', Arial, sans-serif;
-  --font-sans: 'Outfit', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Outfit Fallback', 'Outfit Fallback Roboto', 'Segoe UI', Arial, sans-serif;
+  --font-sans: 'Outfit', 'Outfit Fallback', 'Outfit Fallback Roboto', -apple-system, 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, Menlo, monospace;
 
   /* fluid type: every heading scales with clamp() */
