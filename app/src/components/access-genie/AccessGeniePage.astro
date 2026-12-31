@@ -316,7 +316,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
     /* Anchored to the bottom so the row of devices stays whole when the hero is shorter than the image. */
     .agh-img { height: 100%; object-fit: cover; object-position: 70% 100%; }
     /* The image's own dark left side carries the copy; the scrim only deepens it for contrast. */
-    .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #e6f3ff 0%, #e6f3ff 36%, #e6f3fff5 43%, #e6f3ff00 57%); }
+    .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #e6f3ffdb 0%, #e6f3ffbf 27%, #e6f3ffb8 42%, #e6f3ff70 49%, transparent 60%); }
     .agh-copy { width: 100%; }
     .agh-copy > * { max-width: min(540px, 42vw); }
   }
@@ -432,7 +432,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
     opacity: .78;
     pointer-events: none;
   }
-  .agh-pic::after { z-index: 2; }
+
   @media (max-width: 1023px) {
     .agh-pic { mask-image: linear-gradient(transparent, black 18%); }
   }
@@ -448,27 +448,16 @@ import DemoClip from '@/components/media/DemoClip.astro';
   }
   .ag-sec { position: relative; }
   @media (prefers-reduced-motion: no-preference) {
-    .agh-img { animation: camera-drift 12s ease-in-out infinite alternate; }
-    .agh-pic::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(transparent 41%, #66b2ff26 49.7%, #c4edff99 50%, transparent 50.4%);
-      mask-image: linear-gradient(90deg, transparent, black 40%, black 92%, transparent);
-      animation: camera-sweep 8s ease-in-out infinite;
-    }
+    .agh-img { animation: artwork-arrive 1.4s ease-out both; }
     .ag-flow-ic { animation: step-light 8s ease-out infinite; }
     .ag-flow li:nth-child(2) .ag-flow-ic { animation-delay: 2s; }
     .ag-flow li:nth-child(3) .ag-flow-ic { animation-delay: 4s; }
     .ag-flow li:nth-child(4) .ag-flow-ic { animation-delay: 6s; }
     .ag-sec::before { animation: texture-fade 10s ease-in-out infinite alternate; }
   }
-  @keyframes camera-drift { from { transform: scale(1); } to { transform: scale(1.035); } }
-  @keyframes camera-sweep {
-    0% { transform: translateY(-45%); opacity: 0; }
-    12%, 55% { opacity: .8; }
-    68%, 100% { transform: translateY(44%); opacity: 0; }
+  @keyframes artwork-arrive {
+    from { opacity: .55; transform: translateX(1.2%); }
+    to { opacity: 1; transform: translateX(0); }
   }
   @keyframes step-light {
     0%, 25%, 100% { background-color: var(--color-surface); }
