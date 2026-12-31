@@ -88,11 +88,7 @@
       "label": "Safeguard",
       "text": "Face recognition is used within the legal authorisation and procedures the organisation sets."
      }
-    ],
-    "maturity": {
-     "kind": "established",
-     "label": "Established"
-    }
+    ]
    },
    {
     "id": "m-anpr",
@@ -118,11 +114,7 @@
       "label": "How an alert reaches the team",
       "text": "Plate read → rule check → ticket raised with images → SMS, email and messaging to the officers."
      }
-    ],
-    "maturity": {
-     "kind": "established",
-     "label": "Established"
-    }
+    ]
    },
    {
     "id": "m-vms",
@@ -152,11 +144,7 @@
       "label": "Device management",
       "text": "ONVIF discovery and onboarding, bulk import, firmware upgrades and remote reboot. Existing recordings stay usable."
      }
-    ],
-    "maturity": {
-     "kind": "established",
-     "label": "Established"
-    }
+    ]
    },
    {
     "id": "m-frs",
@@ -196,11 +184,7 @@
       "label": "Architecture",
       "text": "Enterprise storage chassis with room for GPU configurations, expandable high-density storage, open and Kubernetes-ready."
      }
-    ],
-    "maturity": {
-     "kind": "established",
-     "label": "Established"
-    }
+    ]
    },
    {
     "id": "m-field-devices",
@@ -226,11 +210,7 @@
       "label": "AI-VPU edge unit",
       "text": "Runs several violation models at the roadside with up to 1 TB local storage, sending only results over wired or 4G links."
      }
-    ],
-    "maturity": {
-     "kind": "established",
-     "label": "Established"
-    }
+    ]
    },
    {
     "id": "m-access-genie-retail",
