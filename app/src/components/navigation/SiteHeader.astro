@@ -1,11 +1,21 @@
 ---
-import { nav } from '@/data/nav';
+import { nav as siteNav } from '@/data/nav';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 interface Props { overlay?: boolean }
 /* overlay: the header starts transparent over the page's hero (the homepage) and turns solid on scroll. */
 const { overlay = false } = Astro.props;
 const current = Astro.url.pathname;
+// Keep the Access Genie product page focused on its own portfolio in both menus.
+const nav = current === '/products/access-genie/' ? siteNav.map(item => ({
+  ...item,
+  groups: item.groups?.map(group => ({
+    ...group,
+    links: group.links.filter(link => link.href !== '/products/garuda/').map(link =>
+      link.label === 'Access Genie across industries' ? { ...link, href: '#where', note: 'Explore seven industry families' } : link
+    ),
+  })),
+})) : siteNav;
 ---
 <header class="site-header dark sticky top-0 z-50" data-site-header data-overlay={overlay ? '' : undefined} data-top="">
   <div class="wrap relative flex h-[var(--nav-h)] items-center gap-4">
