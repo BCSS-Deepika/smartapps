@@ -1,6 +1,6 @@
 {
  "slug": "access-genie",
- "description": "Access Genie is a master AIoT platform: it connects cameras, IoT sensors and other devices, analyses their data, and presents insights and workflows through unified dashboards, across industries.",
+ "description": "Explore Access Genie across nine core industries. Connect cameras, sensors and business records to detect events, review evidence and coordinate a response.",
  "accent": "ag",
  "hero": {
   "crumbs": [
@@ -13,15 +13,15 @@
     "href": null
    }
   ],
-  "tag": "Master AIoT platform",
+  "tag": "AIoT for security and operations",
   "h1": "Access Genie",
-  "tagline": "One platform. Every connected device.",
-  "lede": "Access Genie connects cameras, IoT sensors, radar and other devices, analyses every signal they send, and turns that data into unified dashboards and workflows, across industries.",
+  "tagline": "From a device alert to a team response.",
+  "lede": "Access Genie brings camera feeds, sensor readings and business records together. Teams can check what happened, assign the right person and track the response across sites.",
   "chips": [],
   "actions": [
    {
-    "label": "Explore the 14 modules",
-    "href": "#modules",
+    "label": "Explore industries",
+    "href": "#where",
     "primary": true
    },
    {
@@ -33,26 +33,13 @@
   "logo": "/logos/access-genie.webp",
   "icon": null,
   "round": false,
-  "facts": [
-   {
-    "value": "2",
-    "label": "divisions"
-   },
-   {
-    "value": "3",
-    "label": "core modules"
-   },
-   {
-    "value": "8",
-    "label": "enterprise lines and industries"
-   }
-  ],
-  "art": "/og/access-genie.jpg"
+  "facts": [],
+  "art": "/images/products/access-genie-operations-1672.webp"
  },
  "modules": {
   "eyebrow": "Module explorer",
-  "title": "One platform, two divisions",
-  "lede": "The core modules and hardware run on the cameras an organisation already has. Above them sit two divisions: Policing & public safety, and Enterprise & industry.",
+  "title": "Explore the platform",
+  "lede": "Search by device, capability or industry. Open an entry to see its scope and share its link.",
   "groups": [
    {
     "name": "Core platform",
@@ -63,13 +50,8 @@
     "sub": "Supplied and installed by the same team"
    },
    {
-    "name": "Policing & public safety",
-    "sub": "Delivered through GARUDA, a separate policing vertical",
-    "id": "policing"
-   },
-   {
     "name": "Enterprise & industry",
-    "sub": "Division · for businesses and institutions",
+    "sub": "Industry configurations and connected products",
     "id": "enterprise"
    }
   ],
@@ -118,7 +100,7 @@
     "name": "ANPR & vehicle intelligence",
     "tag": "Every plate, read and checked",
     "group": "Core platform",
-    "summary": "Every vehicle that passes a camera is read, logged and checked against the rules an organisation sets, day and night.",
+    "summary": "Read vehicle number plates at a gate or on a road and check them against authorised vehicle records.",
     "details": [
      {
       "label": "What is captured",
@@ -177,8 +159,26 @@
     }
    },
    {
+    "id": "m-frs",
+    "name": "Facial recognition (FRS)",
+    "tag": "Authorised identity checks",
+    "group": "Core platform",
+    "summary": "Compare a face against an authorised reference set. A trained reviewer checks possible matches before taking action.",
+    "details": [
+     {
+      "label": "Access decisions",
+      "text": "Review a potential match alongside the entry record and the site?s access policy."
+     },
+     {
+      "label": "Privacy controls",
+      "text": "Agree on the legal basis, permitted locations, retention period and reviewer permissions before enabling this feature."
+     }
+    ],
+    "n": "04"
+   },
+   {
     "id": "m-bluedge",
-    "n": "04",
+    "n": "05",
     "name": "BluEdge server",
     "tag": "Sovereign on-premises AI",
     "group": "Hardware",
@@ -204,7 +204,7 @@
    },
    {
     "id": "m-field-devices",
-    "n": "05",
+    "n": "06",
     "name": "Field devices",
     "tag": "Capture on roads and checkpoints",
     "group": "Hardware",
@@ -230,18 +230,6 @@
     "maturity": {
      "kind": "established",
      "label": "Established"
-    }
-   },
-   {
-    "id": "m-garuda",
-    "n": "06",
-    "name": "GARUDA",
-    "tag": "Blue Cloud's Policing Operating Ecosystem",
-    "group": "Policing & public safety",
-    "summary": "Access Genie's video AI and operational products reach police forces through GARUDA, Blue Cloud's Policing Operating Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login.",
-    "go": {
-     "label": "Open the GARUDA page →",
-     "href": "/products/garuda/"
     }
    },
    {
@@ -329,129 +317,19 @@
  },
  "pager": [],
  "cta": {
-  "title": "See Access Genie running on your own data.",
-  "text": "We start with the devices, systems and operational needs you already have, not with a platform rollout. Tell us what you are trying to change.",
+  "title": "What would you like to monitor?",
+  "text": "Tell us about your industry, your existing equipment and one decision your team needs to make. We will tailor a demonstration to that workflow.",
   "subject": "Access Genie demonstration request"
  },
  "theme": "access-genie",
  "page": {
-  "glance": {
-   "title": "Platform at a glance",
-   "items": [
-    {
-     "value": "{modules}",
-     "label": "Access Genie modules in the explorer below"
-    },
-    {
-     "value": "{core}",
-     "label": "core platform modules: video analytics, ANPR and video management"
-    },
-    {
-     "value": "2",
-     "label": "divisions: policing and public safety, and enterprise and industry"
-    },
-    {
-     "value": "{enterprise}",
-     "label": "of those modules are enterprise and industry areas, from retail to education"
-    }
-   ]
-  },
-  "how": {
-   "eyebrow": "How it works",
-   "title": "From device to decision, in one sequence.",
-   "lede": "Every deployment follows the same path, whatever the industry. What changes is the devices, the models, the dashboard and who receives the alert.",
-   "steps": [
-    {
-     "name": "Connect devices",
-     "text": "Cameras, recorders, ANPR and radar, edge units and other sensors and devices stream into one platform. Existing recorders and wiring stay where they are."
-    },
-    {
-     "name": "Analyse data",
-     "text": "Models run on the zones, time windows and thresholds the organisation sets, at the edge, on a BluEdge server or in the cluster."
-    },
-    {
-     "name": "See insights",
-     "text": "Detections, trends and device health come together in unified dashboards, maps and reports, by site, zone and alert type."
-    },
-    {
-     "name": "Take action",
-     "text": "Each alert carries its evidence and goes to whoever owns it: a dispatch, a ticket, a case or a floor-team instruction, then closed and logged."
-    }
-   ]
-  },
-  "enables": {
-   "eyebrow": "What the platform enables",
-   "title": "Five capabilities, one platform.",
-   "lede": "Cameras are one connected device type among several. The same platform takes in sensors, radar and edge equipment, and treats every source the same way.",
-   "items": [
-    {
-     "icon": "device",
-     "name": "Device connectivity",
-     "text": "IP, analog and PTZ cameras, DVRs and NVRs, ANPR cameras, 4D radar, edge AI units and other sensors, onboarded with ONVIF discovery, bulk import and remote device management."
-    },
-    {
-     "icon": "chart",
-     "name": "Analytics",
-     "text": "Video analytics for identity, public order, threats and site rules; ANPR rules for watchlists, time windows and tampered plates; pattern alerts for loitering and repeat movement."
-    },
-    {
-     "icon": "grid",
-     "name": "Unified dashboards",
-     "text": "A browser console with video walls, maps and floor plans, a central alert centre, device and storage health, scheduled reports and KPI views, such as Retail’s sixteen."
-    },
-    {
-     "icon": "bell",
-     "name": "Alerts",
-     "text": "A detection becomes a prioritised alert with its evidence attached, sent by SMS, email and messaging, then assigned, acknowledged, resolved or marked a false positive to improve tuning."
-    },
-    {
-     "icon": "flow",
-     "name": "Workflow integration",
-     "text": "Alerts land in the work that follows. Access Genie reads from and writes to the systems already in use, and each connection is scoped, tested and approved before it goes live."
-    }
-   ]
-  },
-  "where": {
-   "eyebrow": "Where it applies",
-   "title": "Two divisions, one detection engine.",
-   "lede": "For police forces, Access Genie is delivered through GARUDA. For businesses and institutions, it is configured industry by industry.",
-   "policing": {
-    "k": "Division · Policing and public safety",
-    "name": "Delivered through GARUDA",
-    "text": "Access Genie’s video AI and operational products reach police forces through GARUDA, Blue Cloud’s Policing Operating Ecosystem. GARUDA is a separate vertical that also draws on Blura SAGA and EduGenie, with thirteen connected products behind one login. Those thirteen are GARUDA’s products, not Access Genie modules, so they are not part of the count above. Traffic enforcement runs alongside it.",
-    "links": [
-     {
-      "label": "Open GARUDA",
-      "href": "/products/garuda/"
-     },
-     {
-      "label": "Open Traffic AI Analytics",
-      "href": "/demos/traffic-analytics/"
-     }
-    ]
-   },
-   "enterprise": {
-    "k": "Division · Enterprise and industry",
-    "name": "Configured for each industry",
-    "text": "Retail, logistics and six more areas. Each has its own model set, KPIs and workflow on the same platform.",
-    "link": {
-     "label": "See all industries",
-     "href": "/industries/"
-    }
-   }
-  },
-  "explorer": {
-   "eyebrow": "Module explorer",
-   "title": "Every module, by group.",
-   "lede": "The {modules} modules are Access Genie’s own: {core} core platform, {hardware} hardware, {policing} policing and {enterprise} enterprise and industry areas. GARUDA’s thirteen policing products are a separate count, on the GARUDA page. Search or filter by group, and open a module for what it does; each has its own link you can share."
-  },
   "deploy": {
    "eyebrow": "Deployment and safeguards",
    "title": "Runs where you decide, on what you already have.",
    "options": [
     {
      "name": "On-premises",
-     "text": "Access Genie runs on a BluEdge server inside the organisation’s premises, so sensitive data never has to leave."
+     "text": "Run AI on a BluEdge server at your site. Keep video and sensitive records on infrastructure you control."
     },
     {
      "name": "Private cloud",
@@ -462,7 +340,7 @@
      "text": "Inference at the edge, with central correlation and reporting. What crosses the network, whether metadata, alert snapshots or video, is agreed for each deployment."
     }
    ],
-   "note": "For most government deployments, video, records and evidence are processed and stored on infrastructure the department owns.",
+   "note": "Choose which video, snapshots and event records can leave each site, who can review them and how long they are retained.",
    "existing": {
     "title": "Works with existing infrastructure",
     "items": [
