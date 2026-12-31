@@ -88,7 +88,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
 
 <div class="ag" style={accentStyle(c.accent)}>
   <!-- ========== 1 · Hero: the copy over the image's dark left side, the devices and dashboard on the right ========== -->
-  <section data-title={h.h1} class="agh dark">
+  <section data-title={h.h1} class="agh">
     <picture class="agh-pic">
       <source type="image/webp" srcset="/images/products/access-genie-hero-960.webp 960w, /images/products/access-genie-hero-1672.webp 1672w" sizes="(min-width: 1024px) 100vw, 100vw" />
       <img class="agh-img" src="/images/products/access-genie-hero.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
@@ -297,18 +297,18 @@ import DemoClip from '@/components/media/DemoClip.astro';
   .ag-more:hover { gap: 12px; text-decoration: underline; text-underline-offset: 4px; }
 
   /* ---------- 1 · Hero ---------- */
-  .agh { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: var(--color-navy); color: #fff; }
+  .agh { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: #e6f3ff; color: #0b1f3b; }
   .agh-pic { order: 2; display: block; }
   .agh-img { display: block; width: 100%; height: auto; }
   .agh-scrim { display: none; }
   .agh-copy { position: relative; padding-block: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 32px); }
   .agh-logo { display: inline-flex; align-items: center; margin-top: 24px; }
   .agh-logo img { height: 34px; width: auto; }
-  .agh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
-  .agh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #d6d3cf; }
+  .agh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #0b1f3b; }
+  .agh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #354e6b; }
   .agh-act { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
-  .agh :global(.agh-btn2) { background: rgba(6, 6, 6, 0.6); border-color: rgba(255, 255, 255, 0.45); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .agh :global(.agh-btn2:hover) { background: rgba(6, 6, 6, 0.8); border-color: rgba(255, 255, 255, 0.7); }
+  .agh :global(.agh-btn2) { background: #fafcff; border-color: #0f4c81; color: #0b1f3b; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .agh :global(.agh-btn2:hover) { background: #cfe7ff; border-color: #0f4c81; }
   @media (min-width: 640px) { .agh-act { flex-direction: row; flex-wrap: wrap; } }
   @media (min-width: 1024px) {
     .agh { justify-content: center; min-height: clamp(560px, calc(100svh - var(--nav-h)), 820px); }
@@ -316,7 +316,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
     /* Anchored to the bottom so the row of devices stays whole when the hero is shorter than the image. */
     .agh-img { height: 100%; object-fit: cover; object-position: 70% 100%; }
     /* The image's own dark left side carries the copy; the scrim only deepens it for contrast. */
-    .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 6, 6, 0.95) 0%, rgba(6, 6, 6, 0.88) 34%, rgba(6, 6, 6, 0.4) 48%, rgba(6, 6, 6, 0) 60%); }
+    .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #e6f3ff 0%, #e6f3ff 36%, #e6f3fff5 43%, #e6f3ff00 57%); }
     .agh-copy { width: 100%; }
     .agh-copy > * { max-width: min(540px, 42vw); }
   }
@@ -421,7 +421,21 @@ import DemoClip from '@/components/media/DemoClip.astro';
     .ag-areas a:hover :global(.ag-areas-i) { transform: none; }
   }
   /* Keep the image and scan aligned as the hero changes aspect ratio. */
-  .agh-pic { position: relative; overflow: hidden; }
+  .agh-pic { position: relative; overflow: hidden; isolation: isolate; }
+  .agh-pic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #0f4c81;
+    mix-blend-mode: color;
+    opacity: .78;
+    pointer-events: none;
+  }
+  .agh-pic::after { z-index: 2; }
+  @media (max-width: 1023px) {
+    .agh-pic { mask-image: linear-gradient(transparent, black 18%); }
+  }
   @media (min-width: 1024px) { .agh .agh-pic { position: absolute; } }
   .ag-sec { background-image: radial-gradient(ellipse at 95% 40%, #66b2ff24, transparent 48%), radial-gradient(ellipse at 0 90%, #ffc69419, transparent 36%); }
   .ag-sec::before {
