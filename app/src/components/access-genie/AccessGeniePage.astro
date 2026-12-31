@@ -116,7 +116,7 @@ const rollouts = [
         <div>
           <div class="result"><span role="status" data-count-label>{industries.length} industries</span><button type="button" data-reset>Reset filters</button></div>
           {industries.map((item,i)=>(
-            <details class="sector" data-group={item.family} data-core={item.core?'yes':'no'} name="ag-industry" open={i===0}>
+            <details class="sector" data-search={families[item.family].name} data-group={item.family} data-core={item.core?'yes':'no'} name="ag-industry" open={i===0}>
               <summary><span>{item.name}</span>{item.core && <small>Core</small>}<Icon name="chevron-down" size={20}/></summary>
               <div class="use">
                 <p>{item.example}</p>
@@ -229,14 +229,14 @@ const rollouts = [
     for (const row of sectors) {
       row.hidden = (family !== 'all' && row.dataset.group !== family)
         || (coreOnly.checked && row.dataset.core !== 'yes')
-        || !row.textContent?.toLowerCase().includes(term);
+        || ![row.dataset.search, row.textContent].join(' ').toLowerCase().includes(term);
       if (!row.hidden) matches++;
     }
     count.textContent = matches + (matches === 1 ? ' industry' : ' industries');
     empty.hidden = matches > 0;
     filters.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.family === family)));
     const first = sectors.find(row => !row.hidden);
-    if (first) first.open = true;
+    if (first && !sectors.some(row => row.open && !row.hidden)) first.open = true;
   }
   filters.forEach(button => button.addEventListener('click', () => {
     family = button.dataset.family!;

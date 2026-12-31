@@ -1,4 +1,4 @@
-﻿/** Examples describe possible configurations. Only the nine portfolio entries carry a core flag. */
+/** Examples describe possible configurations. Only the nine portfolio entries carry a core flag. */
 import type { IconName } from '@/components/ui/Icon.astro';
 
 export const families = [
@@ -116,7 +116,7 @@ export const industries: Industry[] = [
     family: 5, name: 'Temples & public gatherings', core: true,
     example: 'When a queue grows near an entrance, event staff can check crowd density and redirect visitors to an open lane.',
     uses: ['Estimate footfall, waiting time and crowd surges.', 'Coordinate restricted access, parking and emergency teams.', 'Support authorised missing-person searches and review possible falls.'],
-    scope: 'The event organiser sets thresholds, escalation procedures and staffing for each venue.',
+    scope: 'Proposed for large gatherings. The organiser sets crowd thresholds, escalation procedures and staffing for each venue.',
   },
   {
     family: 5, name: 'Amusement parks & recreation',

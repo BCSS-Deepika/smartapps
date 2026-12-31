@@ -167,7 +167,7 @@
     "details": [
      {
       "label": "Access decisions",
-      "text": "Review a potential match alongside the entry record and the site?s access policy."
+      "text": "Review a potential match alongside the entry record and the site’s access policy."
      },
      {
       "label": "Privacy controls",
@@ -310,7 +310,7 @@
  "demo": {
   "title": "Traffic AI Analytics",
   "kicker": "Live analytics demo",
-  "heading": "Traffic AI Analytics, on real Indian road footage",
+  "heading": "Traffic AI Analytics",
   "text": "40 cameras, 20 traffic analytics: detection, counting, density, ANPR, helmets, triple riding, speed and more. Opens as its own page.",
   "button": "Open the dashboard →",
   "href": "/demos/traffic-analytics/"
