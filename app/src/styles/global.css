@@ -10,75 +10,75 @@
   --color-*: initial;
 
   /* Light page surfaces and midnight feature bands. */
-  --color-base: #fafcff;
+  --color-base: #ffffff;
   --color-deep: #0b1f3b;
-  --color-bg: #fafcff;
-  --color-band: #e4effc;
-  --color-bg-alt: #f0f6ff;
+  --color-bg: #ffffff;
+  --color-band: #e5e9ef;
+  --color-bg-alt: #f3f4f6;
   --color-surface: #ffffff;
-  --color-surface-2: #e8f2ff;
-  --color-line: #c6d9ed;
-  --color-line-soft: #d9e6f4;
-  --color-line-strong: #6884a1;  /* 3:1+ non-text contrast for fields and bordered controls */
+  --color-surface-2: #edf0f4;
+  --color-line: #cbd2dc;
+  --color-line-soft: #e1e5eb;
+  --color-line-strong: #697687;  /* 3:1+ non-text contrast for fields and bordered controls */
 
   /* text */
   --color-text: #0b1f3b;
-  --color-muted: #354e6b;
-  --color-faint: #49627e;
+  --color-muted: #37465b;
+  --color-faint: #4c596b;
   --color-ink: #0b1f3b;
-  --color-ink-2: #354e6b;
-  --color-ink-3: #49627e;
+  --color-ink-2: #37465b;
+  --color-ink-3: #4c596b;
   --color-white: #0b1f3b;
-  --color-paper: #f0f6ff;
+  --color-paper: #f3f4f6;
   --color-paper-ink: #0b1f3b;
-  --color-paper-ink-2: #354e6b;
-  --color-paper-ink-3: #49627e;
-  --color-paper-line: #c6d9ed;
-  --color-navy: #0f3458;
+  --color-paper-ink-2: #37465b;
+  --color-paper-ink-3: #4c596b;
+  --color-paper-line: #cbd2dc;
+  --color-navy: #133763;
   --color-navy-deep: #0b1f3b;
 
   /* accent: Blue Cloud blue; orange only on primary actions */
-  --color-accent: #0f4c81;
-  --color-accent-soft: #105e9f;
-  --color-cta: #e28a3b;
-  --color-cta-hover: #ffc694;
-  --color-cta-pressed: #d78335;
+  --color-accent: #124985;
+  --color-accent-soft: #1558ac;
+  --color-cta: #ff872e;
+  --color-cta-hover: #ffab61;
+  --color-cta-pressed: #f47922;
   --color-cta-ink: #0b1f3b;
-  --color-orange: #e28a3b;      /* Warm rules and icons. */
+  --color-orange: #ff872e;      /* Warm rules and icons. */
   --color-orange-ink: #874210;
-  --color-blue: #1976d2;
-  --color-brand: #e28a3b;
-  --color-brand-hover: #ffc694;
-  --color-brand-soft: #0f4c81;
+  --color-blue: #1762be;
+  --color-brand: #ff872e;
+  --color-brand-hover: #ffab61;
+  --color-brand-soft: #124985;
   --color-brand-ink: #0b1f3b;
-  --color-cloud: #1976d2;
-  --color-sky: #0f4c81;
+  --color-cloud: #1762be;
+  --color-sky: #124985;
 
   /* product accents: blue shades (logos keep their own colours) */
-  --color-ag: #1976d2;  --color-ag-text: #0f4c81;
-  --color-saga: #1976d2;  --color-saga-text: #0f4c81;
-  --color-edu: #1976d2;  --color-edu-text: #0f4c81;
-  --color-garuda: #1976d2;  --color-garuda-text: #0f4c81;
-  --color-smartcop: #1976d2;  --color-smartcop-text: #0f4c81;
-  --color-bluvaani: #1976d2;  --color-bluvaani-text: #0f4c81;
-  --color-bluflow: #1976d2;  --color-bluflow-text: #0f4c81;
-  --color-blugo: #1976d2;  --color-blugo-text: #0f4c81;
+  --color-ag: #1762be;  --color-ag-text: #124985;
+  --color-saga: #1762be;  --color-saga-text: #124985;
+  --color-edu: #1762be;  --color-edu-text: #124985;
+  --color-garuda: #1762be;  --color-garuda-text: #124985;
+  --color-smartcop: #1762be;  --color-smartcop-text: #124985;
+  --color-bluvaani: #1762be;  --color-bluvaani-text: #124985;
+  --color-bluflow: #1762be;  --color-bluflow-text: #124985;
+  --color-blugo: #1762be;  --color-blugo-text: #124985;
 
   /* GARUDA division colors appear alongside the division names. */
-  --color-watch: #1976d2;  --color-watch-text: #0f4c81;
-  --color-invest: #66b2ff; --color-invest-text: #135b99;
+  --color-watch: #1762be;  --color-watch-text: #124985;
+  --color-invest: #77baff; --color-invest-text: #135b99;
   --color-draft: #b96a22;  --color-draft-text: #874210;
   --color-field: #0b1f3b;  --color-field-text: #0b1f3b;
 
   /* EduGenie industries: the same four, always labelled */
-  --color-ind-health: #1976d2; --color-ind-health-text: #0f4c81;
-  --color-ind-gov: #0f4c81;    --color-ind-gov-text: #0f4c81;
+  --color-ind-health: #1762be; --color-ind-health-text: #124985;
+  --color-ind-gov: #124985;    --color-ind-gov-text: #124985;
   --color-ind-edu: #b96a22;    --color-ind-edu-text: #874210;
   --color-ind-ent: #135b99;    --color-ind-ent-text: #135b99;
 
   /* integration maturity, so a proposed link never reads as live */
   --color-established: #146741;
-  --color-integration: #0f4c81;
+  --color-integration: #124985;
   --color-proposed: #835000;
 
   /* status */
@@ -164,7 +164,7 @@
   p { text-wrap: pretty; }
   a { color: var(--color-sky); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
-  ::selection { background: #0f4c81; color: #fafcff; }
+  ::selection { background: #124985; color: #ffffff; }
   img, svg, video { max-width: 100%; }
   [hidden] { display: none !important; }
 }
@@ -176,18 +176,18 @@
 /* Accents (lib/accent.ts) resolve on every element, so a product's accent set once at the top of a page
    still turns light-on-charcoal inside a dark band below it. --dk-* are each accent's dark-band values. */
 :root {
-  --dk-ag: #66b2ff; --dk-ag-text: #a0d1ff;
-  --dk-saga: #66b2ff; --dk-saga-text: #a0d1ff;
-  --dk-smartcop: #66b2ff; --dk-smartcop-text: #a0d1ff;
-  --dk-edu: #66b2ff; --dk-edu-text: #a0d1ff;
-  --dk-garuda: #66b2ff; --dk-garuda-text: #a0d1ff;
-  --dk-bluvaani: #66b2ff; --dk-bluvaani-text: #a0d1ff;
-  --dk-bluflow: #66b2ff; --dk-bluflow-text: #a0d1ff;
-  --dk-blugo: #66b2ff; --dk-blugo-text: #a0d1ff;
-  --dk-watch: #66b2ff; --dk-watch-text: #66b2ff;
+  --dk-ag: #77baff; --dk-ag-text: #a0d1ff;
+  --dk-saga: #77baff; --dk-saga-text: #a0d1ff;
+  --dk-smartcop: #77baff; --dk-smartcop-text: #a0d1ff;
+  --dk-edu: #77baff; --dk-edu-text: #a0d1ff;
+  --dk-garuda: #77baff; --dk-garuda-text: #a0d1ff;
+  --dk-bluvaani: #77baff; --dk-bluvaani-text: #a0d1ff;
+  --dk-bluflow: #77baff; --dk-bluflow-text: #a0d1ff;
+  --dk-blugo: #77baff; --dk-blugo-text: #a0d1ff;
+  --dk-watch: #77baff; --dk-watch-text: #77baff;
   --dk-invest: #a0d1ff; --dk-invest-text: #a0d1ff;
-  --dk-draft: #ffc694; --dk-draft-text: #ffe2c8;
-  --dk-field: #fafcff; --dk-field-text: #fafcff;
+  --dk-draft: #ffab61; --dk-draft-text: #ffe2c8;
+  --dk-field: #ffffff; --dk-field-text: #ffffff;
 }
 * { --accent: var(--acc); --accent-text: var(--acc-text); }
 .dark, .dark * { --accent: var(--acc-dk, var(--acc)); --accent-text: var(--acc-text-dk, var(--acc-text)); }
@@ -227,7 +227,7 @@
   color-scheme: light;
 }
 @utility light {
-  background: #fafcff;
+  background: #ffffff;
   color: #0b1f3b;
   color-scheme: light;
 }
@@ -237,30 +237,30 @@
   --color-base: #0b1f3b;
   --color-bg: #0b1f3b;
   --color-bg-alt: #103153;
-  --color-band: #0e2b4b;
-  --color-surface: #113454;
-  --color-surface-2: #184468;
+  --color-band: #112948;
+  --color-surface: #14345b;
+  --color-surface-2: #1b477c;
   --color-line: #355677;
   --color-line-soft: #264767;
   --color-line-strong: #7e9bb7;
-  --color-ink: #fafcff;
-  --color-white: #fafcff;
-  --color-text: #fafcff;
-  --color-ink-2: #d7e7f7;
+  --color-ink: #ffffff;
+  --color-white: #ffffff;
+  --color-text: #ffffff;
+  --color-ink-2: #e0e6ef;
   --color-ink-3: #b6cbe1;
-  --color-muted: #d7e7f7;
+  --color-muted: #e0e6ef;
   --color-faint: #b6cbe1;
-  --color-accent: #66b2ff;
+  --color-accent: #77baff;
   --color-accent-soft: #a0d1ff;
-  --color-sky: #66b2ff;
+  --color-sky: #77baff;
   --color-brand-soft: #a0d1ff;
-  --color-orange-ink: #ffc694;
-  --color-blue: #66b2ff;
+  --color-orange-ink: #ffab61;
+  --color-blue: #77baff;
   --color-established: #83dfb4;
   --color-integration: #a0d1ff;
-  --color-proposed: #ffc694;
+  --color-proposed: #ffab61;
   --color-success: #83dfb4;
-  --color-warning: #ffc694;
+  --color-warning: #ffab61;
   --color-error: #ffa08b;
 }
 @utility eyebrow {

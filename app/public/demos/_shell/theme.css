@@ -5,22 +5,22 @@
   /* surfaces */
   --sa-bg: #0b1f3b;
   --sa-band: #0e2946;
-  --sa-card: #113454;
-  --sa-raised: #184468;
+  --sa-card: #14345b;
+  --sa-raised: #1b477c;
   --sa-line: #305171;
   --sa-line-2: #496987;
   /* text */
-  --sa-ink: #fafcff;
+  --sa-ink: #ffffff;
   --sa-ink-2: #dfedfa;
-  --sa-ink-3: #bdd2e8;
+  --sa-ink-3: #c3cfdf;
   /* accent, and orange for primary actions only (with dark text) */
-  --sa-accent: #66b2ff;
+  --sa-accent: #77baff;
   --sa-accent-soft: #a0d1ff;
-  --sa-fill: #0f4c81;          /* accent as a solid fill: white text on it is 4.9:1 */
+  --sa-fill: #124985;          /* accent as a solid fill: white text on it is 4.9:1 */
   --sa-on: #135780;            /* a selected tab or toggle */
   --sa-tint: #163a60;
   --sa-tint-line: #376790;
-  --sa-cta: #e28a3b;
+  --sa-cta: #ff872e;
   --sa-cta-ink: #0e2946;
   /* status */
   --sa-ok: #5fd08a;     --sa-ok-fill: #1e7f4f;   --sa-ok-tint: #0e2217;

@@ -297,7 +297,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
   .ag-more:hover { gap: 12px; text-decoration: underline; text-underline-offset: 4px; }
 
   /* ---------- 1 · Hero ---------- */
-  .agh { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: #e6f3ff; color: #0b1f3b; }
+  .agh { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: #f3f4f6; color: #0b1f3b; }
   .agh-pic { order: 2; display: block; }
   .agh-img { display: block; width: 100%; height: auto; }
   .agh-scrim { display: none; }
@@ -305,10 +305,10 @@ import DemoClip from '@/components/media/DemoClip.astro';
   .agh-logo { display: inline-flex; align-items: center; margin-top: 24px; }
   .agh-logo img { height: 34px; width: auto; }
   .agh-h1 { margin-top: 10px; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: #0b1f3b; }
-  .agh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #354e6b; }
+  .agh-lede { margin-top: 18px; max-width: 36rem; font-size: var(--text-lede); line-height: 1.6; color: #233650; }
   .agh-act { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
-  .agh :global(.agh-btn2) { background: #fafcff; border-color: #0f4c81; color: #0b1f3b; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .agh :global(.agh-btn2:hover) { background: #cfe7ff; border-color: #0f4c81; }
+  .agh :global(.agh-btn2) { background: #ffffff; border-color: #124985; color: #0b1f3b; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .agh :global(.agh-btn2:hover) { background: #e5edf9; border-color: #124985; }
   @media (min-width: 640px) { .agh-act { flex-direction: row; flex-wrap: wrap; } }
   @media (min-width: 1024px) {
     .agh { justify-content: center; min-height: clamp(560px, calc(100svh - var(--nav-h)), 820px); }
@@ -316,7 +316,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
     /* Anchored to the bottom so the row of devices stays whole when the hero is shorter than the image. */
     .agh-img { height: 100%; object-fit: cover; object-position: 70% 100%; }
     /* The image's own dark left side carries the copy; the scrim only deepens it for contrast. */
-    .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #e6f3ffdb 0%, #e6f3ffbf 27%, #e6f3ffb8 42%, #e6f3ff70 49%, transparent 60%); }
+    .agh-scrim { display: block; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #ffffffeb 0%, #f4f5f7d9 27%, #eef1f5ce 42%, #dbe6f574 49%, transparent 60%); }
     .agh-copy { width: 100%; }
     .agh-copy > * { max-width: min(540px, 42vw); }
   }
@@ -427,9 +427,9 @@ import DemoClip from '@/components/media/DemoClip.astro';
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: #0f4c81;
+    background: #124985;
     mix-blend-mode: color;
-    opacity: .78;
+    opacity: .43;
     pointer-events: none;
   }
 
@@ -437,13 +437,13 @@ import DemoClip from '@/components/media/DemoClip.astro';
     .agh-pic { mask-image: linear-gradient(transparent, black 18%); }
   }
   @media (min-width: 1024px) { .agh .agh-pic { position: absolute; } }
-  .ag-sec { background-image: radial-gradient(ellipse at 95% 40%, #66b2ff24, transparent 48%), radial-gradient(ellipse at 0 90%, #ffc69419, transparent 36%); }
+  .ag-sec { background-image: radial-gradient(ellipse at 95% 40%, #175eb516, transparent 48%), radial-gradient(ellipse at 0 90%, #ff872e1c, transparent 36%); }
   .ag-sec::before {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(#0f4c8121 .8px, transparent 1px) 0 0 / 21px 21px;
+    background: radial-gradient(#12498521 .8px, transparent 1px) 0 0 / 21px 21px;
     mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
   }
   .ag-sec { position: relative; }
