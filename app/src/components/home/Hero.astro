@@ -30,7 +30,7 @@ const h1 = 'Building AI that Matters';
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: #e6f3ff;
+    background: linear-gradient(110deg, #fff 4%, #f2f3f5 35%, #deebfa 80%);
     color: #0b1f3b;
   }
   .hero::before {
@@ -43,14 +43,14 @@ const h1 = 'Building AI that Matters';
     mask-image: radial-gradient(ellipse at left, black, transparent 78%);
   }
   .hero__copy { padding-block: 3rem 5.5rem; min-height: min(35vw, 34rem); }
-  .hero__brand, .hero__by { color: #0f4c81; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .hero__brand, .hero__by { color: #124985; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
   .hero__brand { font-size: 1.12rem; }
   h1 { color: #0b1f3b; font-size: clamp(3rem,5vw,5rem); line-height: 1.02; letter-spacing: -.04em; max-width: 11ch; margin: 1rem 0; }
   .hero__lede { max-width: 32rem; font-size: 1.125rem; line-height: 1.55; }
   .hero__by { font-size: .76rem; margin-top: 1rem; }
   .hero__ctas { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.6rem; }
-  .hero__btn { padding: .85rem 1rem; border-radius: 10px; border: 1px solid #0f4c81; color: #0b1f3b; background: #fafcff; font-weight: 600; text-decoration: none; }
-  .hero__btn:hover { background: #cfe7ff; }
+  .hero__btn { padding: .85rem 1rem; border-radius: 10px; border: 1px solid #124985; color: #0b1f3b; background: #ffffff; font-weight: 600; text-decoration: none; }
+  .hero__btn:hover { background: #e5edf9; }
   .primary { background: var(--color-cta); border-color: transparent; }
   .primary:hover { background: var(--color-cta-hover); }
   .art { position: absolute; right: 0; width: min(76%,1180px); top: 50%; transform: translateY(-50%); z-index: -1; mask-image: linear-gradient(90deg, transparent 16%, black 26%), linear-gradient(transparent,black 6%,black 93%,transparent); mask-composite: intersect; }
