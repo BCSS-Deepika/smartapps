@@ -228,9 +228,9 @@
     "id": "m-blugo",
     "n": "08",
     "name": "BluGo",
-    "tag": "Logistics & mobility",
+    "tag": "Access Genie ecosystem product",
     "group": "Enterprise & industry",
-    "summary": "One platform for goods transport, fleet and labour.",
+    "summary": "BluGo is the logistics and mobility product in the Access Genie ecosystem. It helps dispatchers assign drivers, coordinate loading crews and track deliveries.",
     "go": {
      "label": "Open the BluGo page →",
      "href": "/products/blugo/"

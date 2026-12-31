@@ -1,6 +1,6 @@
 {
  "slug": "blugo",
- "description": "The movement side of enterprise operations. The logistics and mobility line within Access Genie: a multi-role platform for goods transport, fleet operations and labour coordination, using the sa",
+ "description": "BluGo is the logistics and mobility product in the Access Genie ecosystem. Coordinate goods transport, fleet operations and workforce assignments.",
  "accent": "blugo",
  "hero": {
   "crumbs": [
@@ -13,10 +13,6 @@
     "href": "/products/access-genie/"
    },
    {
-    "label": "Enterprise",
-    "href": "/products/access-genie/#enterprise"
-   },
-   {
     "label": "BluGo",
     "href": null
    }
@@ -24,10 +20,10 @@
   "tag": "Logistics & mobility",
   "h1": "BluGo",
   "tagline": "The movement side of enterprise operations.",
-  "lede": "The logistics and mobility line within Access Genie: a multi-role platform for goods transport, fleet operations and labour coordination, using the same identity, tracking and evidence layer as the rest of the platform.",
+  "lede": "BluGo is the logistics and mobility product in the Access Genie ecosystem. It provides a multi-role platform for goods transport, fleet operations and labour coordination, using the same identity, tracking and evidence layer as the rest of the platform.",
   "chips": [
    {
-    "text": "Access Genie · Enterprise & industry",
+    "text": "Access Genie ecosystem",
     "division": true
    }
   ],
