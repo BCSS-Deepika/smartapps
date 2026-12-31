@@ -2,7 +2,6 @@
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
-import ModuleExplorer from '@/components/module/ModuleExplorer';
 import DemoClip from '@/components/media/DemoClip.astro';
 import { accentStyle } from '@/lib/accent';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
@@ -14,7 +13,7 @@ interface Props {
   productName: string;
   c: typeof content & { accent: Accent; modules: { groups: ModuleGroup[]; items: ModuleItem[] } };
 }
-const { c, productName } = Astro.props;
+const { c } = Astro.props;
 const { hero, modules, page: { deploy }, demo } = c;
 const crumbs = hero.crumbs.map(x => ({ label: x.label, href: x.href ?? undefined }));
 
@@ -124,20 +123,33 @@ const rollouts = [
       <div class="three">{rollouts.map(([title,description])=><article><h3>{title}</h3><p>{description}</p></article>)}</div>
     </div>
   </section>
-  <section class="block" id="modules" data-title="Modules">
-    <div class="wrap">
-      <p class="eyebrow">Access Genie Core</p>
-      <h2>Choose the tools your sites need</h2>
-      <p class="intro-text">The video management system (VMS) organises feeds and recordings. Add video analytics, automatic number plate recognition (ANPR) or authorised facial recognition (FRS) according to your requirements.</p>
-      <ModuleExplorer client:idle modules={modules.items} groups={modules.groups} productName={productName} layout="columns" />
-      <div class="integrations">
-        <h3>Connected applications</h3>
-        <p>Teams can add approved integrations to a workflow. Each connection is scoped separately.</p>
-        <dl>{extensions.map(([name,body])=><div><dt>{name}</dt><dd>{body}</dd></div>)}</dl>
-        <details>
-          <summary>Public safety and investigation integrations <Icon name="chevron-down"/></summary>
-          <p>Authorised agencies can connect traffic enforcement (DTES), drug intelligence (DOPAMS), digital forensics and geographic analysis (GeoIntel). FIR Automation, AI CopWriter, Complaint Memo and SSOR support documentation, transcription and reporting.</p>
-          <p>Blura SAGA can provide digital intelligence. EduGenie can connect learning and administration records where authorised. Each is a separate SMARTAPPS platform.</p>
+  <section class="block" id="modules" data-title="Capabilities">
+    <div class="wrap capabilities">
+      <div>
+        <p class="eyebrow">Platform capabilities</p>
+        <h2>What can Access Genie do?</h2>
+        <div id="enterprise" class="products">
+          <h3>Access Genie ecosystem products</h3>
+          {modules.items.map(item => item.go && (
+            <a id={item.id} href={item.go.href}>{item.name}<Icon name="arrow-right" size={17}/></a>
+          ))}
+        </div>
+      </div>
+      <div class="tools">
+        {modules.items.filter(item => item.group !== 'Enterprise & industry').map(item => (
+          <details id={item.id} name="ag-capability">
+            <summary>{item.name}<Icon name="chevron-down"/></summary>
+            <p>{item.summary}</p>
+            {item.details?.map(detail => <p><strong>{detail.label}.</strong> {detail.text}</p>)}
+          </details>
+        ))}
+        <details name="ag-capability">
+          <summary>Connected applications <Icon name="chevron-down"/></summary>
+          <dl>{extensions.map(([name,body])=><div><dt>{name}</dt><dd>{body}</dd></div>)}</dl>
+        </details>
+        <details name="ag-capability">
+          <summary>Public safety integrations <Icon name="chevron-down"/></summary>
+          <p>Authorised agencies can connect traffic enforcement, digital forensics, geographic analysis and case reporting tools. Each integration requires separate approval.</p>
         </details>
       </div>
     </div>
@@ -301,7 +313,7 @@ const rollouts = [
   .ag summary:hover,.ag details[open] > summary { color:var(--blue); }
   .safety a { margin-top:16px; color:var(--blue); }
   .ag .safety a:hover { text-decoration:underline; }
-  .compare,.integrations { margin-top:36px; }
+  .compare { margin-top:36px; }
   .compare > :is(p,.three,.table-scroll) { margin:0 22px 22px; }
   .table-scroll { overflow:auto; max-height:440px; }
   table { width:100%; text-align:left; font-size:.92rem; border-collapse:collapse; }
@@ -311,13 +323,17 @@ const rollouts = [
   .exception { font-weight:600; color:#934407; }
   .three article { padding:26px; background:white; border:1px solid var(--color-line); border-radius:16px; }
   .proof article { background:transparent; border:none; border-top:2px solid #ffa057; padding:22px 0 0; border-radius:0; }
-  .integrations { background:#f4f6f9; padding:clamp(20px,3vw,40px); border-radius:18px; }
-  .integrations dl { margin-top:20px; }
-  .integrations dl div { display:grid; grid-template-columns:1fr 4fr; padding-block:14px; border-top:1px solid var(--color-line); gap:12px; }
-  dt { font-weight:650; color:var(--blue); }
-  dd { color:var(--color-ink-2); }
-  .integrations summary { padding-inline:0; border-top:1px solid var(--color-line); }
-  .integrations details p + p { margin-top:14px; }
+  .capabilities { display:grid; grid-template-columns:1fr 1.4fr; gap:clamp(28px,5vw,76px); }
+  .products { margin-top:30px; scroll-margin-top:calc(var(--nav-h) + 20px); }
+  .products h3 { font-size:1rem; margin-bottom:10px; }
+  .products a { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--blue); font-weight:600; width:fit-content; }
+  .tools details { border-bottom:1px solid var(--color-line); }
+  .tools summary { padding-inline:0; }
+  .tools p,.tools dl { margin:0 0 16px; }
+  .tools dl div { padding-bottom:12px; }
+  .tools dt { font-weight:600; color:var(--blue); }
+  .tools dd { color:var(--color-ink-2); }
+  @media (max-width:760px) { .capabilities { grid-template-columns:1fr; } }
   .safety { display:flex; gap:18px; margin-top:32px; }
   .safety > :global(svg) { color:var(--blue); }
   .closing { padding-block:clamp(52px,6vw,88px); }
@@ -331,13 +347,13 @@ const rollouts = [
     .quick a { min-height:46px; font-size:.9rem; }
   }
   @media (max-width:700px) {
-    .process,.three,.scenario ol,.integrations dl div { grid-template-columns:1fr; }
+    .process,.three,.scenario ol { grid-template-columns:1fr; }
     .process li { padding-left:64px; }
     .symbol { position:absolute; left:0; width:46px; height:46px; }
     .process li:not(:last-child)::after { display:block; width:2px; top:53px; bottom:-22px; left:22px; height:auto; }
     .actions :global(a) { width:100%; }
     .ag summary { padding:16px; font-size:1rem; gap:7px; }
-    .integrations summary { padding-inline:0; }
+    .tools summary { padding-inline:0; }
     .quick .wrap { justify-content:flex-start; gap:0 16px; }
     .scene { margin-inline:-4vw; }
   }
