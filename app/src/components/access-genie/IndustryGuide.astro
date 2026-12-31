@@ -1,0 +1,172 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { families, industries } from './industries';
+
+const stories = [
+  { picture: 'retail', label: 'Retail', title: 'Which counter needs another colleague?', cues: ['Queue length', 'Wait time', 'Staff allocation'] },
+  { picture: 'factory', label: 'Manufacturing', title: 'Is the team ready to enter the work zone?', cues: ['Safety gear', 'Video review', 'Supervisor check'] },
+  { picture: 'terminal', label: 'Transport', prefix: 'Airports', title: 'Where should the next steward go?', cues: ['Passenger counts', 'Queue density', 'Staff dispatch'] },
+  { picture: 'server', label: 'Data centres', title: 'Who entered the server room?', cues: ['Badge swipe', 'Entry footage', 'Access review'] },
+];
+const examples = stories.map(story => {
+  const item = industries.find(i => i.name.startsWith(story.prefix ?? story.label));
+  if (!item) throw new Error('Missing industry example: ' + story.label);
+  return { ...story, item };
+});
+---
+<div class="guide">
+  <p class="eyebrow">Access Genie across industries</p>
+  <h2>How teams use Access Genie</h2>
+  <div class="spotlight">
+    <div role="group" aria-label="Featured industry examples" class="switcher">
+      {examples.map((story,i) => (
+        <button type="button" data-story aria-pressed={i===0?'true':'false'} aria-controls={'ag-story-'+i}>
+          {story.label}
+        </button>
+      ))}
+    </div>
+    <div aria-live="polite">
+      {examples.map((story,i) => (
+        <article id={'ag-story-'+i} hidden={i!==0} data-story-panel>
+          <img src={'/images/products/ag-field-'+story.picture+'.webp'} width="600" height="600" alt="" loading="lazy" />
+          <div>
+            <h3>{story.title}</h3>
+            <p>{story.item.example}</p>
+            <ol>{story.cues.map((cue,index) => <li>{index>0 && <Icon name="arrow-right" size={16}/>}{cue}</li>)}</ol>
+            <a href="/contact/">Discuss this workflow <Icon name="arrow-right" size={17}/></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="directory">
+    <h3>Explore all {industries.length} industries</h3>
+    <p>Find a sector or search for a task to see use cases, site requirements and proposed applications.</p>
+    <div class="tools">
+      <label><Icon name="search" size={20}/><input type="search" aria-label="Search industries and use cases" placeholder="Search by industry or task" id="industry-query"/></label>
+      <select aria-label="Industry family" id="industry-family">
+        <option value="all">All industry families</option>
+        {families.map((family,i)=><option value={i}>{family.name}</option>)}
+      </select>
+    </div>
+    <div class="results"><span role="status" data-count-label>{industries.length} industries</span><button type="button" data-reset>Reset filters</button></div>
+    <div class="sectors">
+      {industries.map(item=>(
+        <details class="sector" data-group={item.family} data-search={families[item.family].name} name="ag-industry">
+          <summary>
+            <span class="symbol"><Icon name={item.icon} size={23}/></span>
+            <span>{item.name}</span>
+            <Icon name="chevron-down" size={18}/>
+          </summary>
+          <div class="use">
+            <p>{item.example}</p>
+            <ul>{item.uses.map(use=><li>{use}</li>)}</ul>
+            {item.scope && <p class="scope">{item.scope}</p>}
+            <a href="/contact/">Discuss this use case <Icon name="arrow-right" size={16}/></a>
+          </div>
+        </details>
+      ))}
+    </div>
+    <p data-empty hidden>Try another search or reset the filters to see all industries.</p>
+  </div>
+</div>
+<script>
+  const stories = document.querySelectorAll<HTMLButtonElement>('[data-story]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-story-panel]');
+  stories.forEach((button,index) => button.addEventListener('click', () => {
+    stories.forEach(other => other.setAttribute('aria-pressed',String(button === other)));
+    panels.forEach((panel,i) => panel.hidden = i !== index);
+  }));
+
+  // Expanding a card can move its row above the sticky navigation.
+  document.querySelectorAll<HTMLDetailsElement>('.sector').forEach(row => {
+    row.addEventListener('toggle', () => {
+      if (row.open && row.contains(document.activeElement) && row.getBoundingClientRect().top < (document.querySelector('header')?.offsetHeight ?? 0)) {
+        row.scrollIntoView({block:'start'});
+      }
+    });
+  });
+  const query = document.querySelector<HTMLInputElement>('#industry-query')!;
+  const family = document.querySelector<HTMLSelectElement>('#industry-family')!;
+  const sectors = document.querySelectorAll<HTMLDetailsElement>('.sector');
+  const count = document.querySelector<HTMLElement>('[data-count-label]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  function filterIndustries() {
+    const term = query.value.trim().toLowerCase();
+    let matches = 0;
+    for (const row of sectors) {
+      const description = [row.dataset.search, row.textContent].join(' ').toLowerCase();
+      row.hidden = (family.value !== 'all' && row.dataset.group !== family.value) || !description.includes(term);
+      if (row.hidden) row.open = false;
+      else matches++;
+    }
+    count.textContent = matches + (matches === 1 ? ' industry' : ' industries');
+    empty.hidden = matches > 0;
+  }
+  query.addEventListener('input',filterIndustries);
+  family.addEventListener('change',filterIndustries);
+  document.querySelector('[data-reset]')?.addEventListener('click', () => {
+    query.value = '';
+    family.value = 'all';
+    filterIndustries();
+    query.focus({preventScroll:true});
+  });
+</script>
+<style>
+  .guide [hidden] { display:none; }
+  .guide h2 { font-size:clamp(1.85rem,3.2vw,3.05rem); letter-spacing:-.03em; line-height:1.1; font-weight:650; margin:12px 0 30px; }
+  .spotlight { background:white; border:1px solid var(--color-line); border-radius:20px; overflow:hidden; box-shadow:0 12px 34px #0b1f3b0a; }
+  .switcher { display:grid; grid-template-columns:repeat(4,1fr); background:var(--navy); }
+  .guide button { cursor:pointer; }
+  .switcher button { min-height:58px; font-weight:600; padding:10px; color:#e6efff; }
+  .switcher button:hover { background:#17436e; }
+  .switcher button[aria-pressed=true] { background:#124985; box-shadow:inset 0 -4px var(--orange); color:white; }
+  .switcher button:focus-visible { outline:2px solid white; outline-offset:-5px; }
+  .spotlight article { display:grid; grid-template-columns:38% 1fr; align-items:center; gap:clamp(20px,4vw,64px); padding:clamp(22px,3vw,44px); }
+  .spotlight img { width:100%; max-width:370px; justify-self:center; height:auto; }
+  .guide h3 { font-size:clamp(1.6rem,2.45vw,2.5rem); line-height:1.13; letter-spacing:-.025em; font-weight:650; }
+  .spotlight h3 { max-width:26ch; }
+  .guide p { color:var(--color-ink-2); margin-top:12px; line-height:1.6; }
+  .spotlight p { font-size:1.1rem; max-width:55ch; }
+  .spotlight ol,.spotlight li,.guide a,.results,.tools label,summary { display:flex; align-items:center; gap:10px; }
+  .spotlight ol { flex-wrap:wrap; margin-block:24px; color:var(--blue); font-weight:600; }
+  .spotlight li :global(svg) { color:#bd570b; }
+  .guide a { width:fit-content; color:var(--blue); font-weight:600; text-underline-offset:4px; }
+  .directory { margin-top:clamp(44px,5vw,76px); }
+  .tools { display:grid; grid-template-columns:1.6fr 1fr; gap:16px; margin-top:22px; }
+  .tools label,select { background:white; border:1px solid var(--color-line-strong); border-radius:10px; padding:0 15px; min-height:52px; min-width:0; }
+  .tools input { min-width:0; width:100%; padding-block:12px; }
+  .tools label:focus-within { outline:2px solid var(--blue); outline-offset:2px; }
+  .results { justify-content:space-between; min-height:56px; font-weight:600; }
+  .results button { color:var(--blue); text-decoration:underline; text-underline-offset:4px; padding:10px 0; }
+  .sectors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:start; }
+  .sector { background:white; border:1px solid var(--color-line); border-radius:14px; scroll-margin-top:calc(var(--nav-h) + 16px); }
+  .sector[open] { grid-column:1/-1; border-color:#87b1de; }
+  summary { cursor:pointer; padding:16px; list-style:none; min-height:98px; font-weight:600; font-size:1.05rem; line-height:1.24; }
+  summary::-webkit-details-marker { display:none; }
+  .symbol { display:grid; place-items:center; border-radius:12px; width:44px; height:44px; flex:none; background:#e9f3ff; color:var(--blue); }
+  .sector:nth-child(3n+2) .symbol { background:#fff0e3; color:#a34800; }
+  summary > :global(svg) { margin-left:auto; flex:none; color:var(--blue); }
+  .sector[open] summary > :global(svg) { transform:rotate(180deg); }
+  .sector:hover, .sector:focus-within { border-color:var(--blue); }
+  .use { padding:0 24px 24px; }
+  .use p { margin-top:0; }
+  .use ul { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-block:20px; }
+  .use li { border-left:3px solid var(--orange); padding-left:14px; }
+  .use .scope { padding:12px 16px; background:#fff6eb; font-size:.94rem; margin-bottom:16px; }
+  @media (max-width:1000px) { .sectors { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:740px) {
+    .tools,.sectors,.use ul,.spotlight article { grid-template-columns:1fr; }
+    .switcher { grid-template-columns:repeat(2,1fr); }
+    .switcher button { min-height:46px; font-size:.93rem; }
+    .spotlight img { max-width:235px; }
+    summary { min-height:76px; font-size:1rem; padding:12px; }
+    .use { padding:0 16px 20px; }
+    .spotlight ol { font-size:.92rem; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .spotlight article,.sector[open] .use { animation:appear .3s ease-out; }
+    .sector, .switcher button { transition:background-color .2s, border-color .2s; }
+    @keyframes appear { from {opacity:.3; transform:translateY(5px);} to {opacity:1; transform:none;} }
+  }
+</style>
