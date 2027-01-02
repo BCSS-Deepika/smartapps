@@ -1,0 +1,111 @@
+﻿---
+import Icon, {type IconName} from '@/components/ui/Icon.astro';
+import { categories, common, sectors } from './kpis.json';
+
+const total = categories.reduce((n,group)=>n+group.items.length,0);
+const markets = Object.entries(sectors);
+---
+<div class="catalogue">
+  <p class="eyebrow">AI video analytics</p>
+  <h2>What can your cameras measure?</h2>
+  <p class="intro-text">Explore {total} video analytics across {categories.length} categories. Pick an industry to see the checks that fit your site, from queue times to protective equipment.</p>
+  <div class="controls">
+    <label>Search the catalogue
+      <input type="search" id="kpi-search" placeholder="Try smoke, queue or ANPR" />
+    </label>
+    <label>Industry
+      <select id="kpi-industry">
+        <option value="all">All 51 analytics</option>
+        <option value="shared">Common across industries</option>
+        {markets.map(([name])=><option value={name}>{name}</option>)}
+      </select>
+    </label>
+    <button type="button" data-clear-kpi>Reset</button>
+  </div>
+  <p class="counts" role="status">{total} results</p>
+  <div class="groups">
+    {categories.map(group=>(
+      <details class="kpi-group">
+        <summary>
+          <span class="badge"><Icon name={group.icon as IconName} size={22}/></span>
+          <span>{group.label}</span>
+          <small>{group.items.length}</small>
+          <Icon name="chevron-down"/>
+        </summary>
+        <dl>{group.items.map(item=>(
+          <div data-kpi={item.id} data-markets={markets.filter(([,ids])=>ids.includes(item.id)).map(([name])=>name).join('|')} data-shared={common.includes(item.id)?'yes':'no'}>
+            <dt>{item.name}</dt>
+            <dd>{item.description}</dd>
+          </div>
+        ))}</dl>
+      </details>
+    ))}
+  </div>
+  <p class="note">Each industry selection includes {common.length} common checks. Camera placement and site rules affect which analytics you can use. Identity and demographic analysis require legal authorisation, privacy controls and human review.</p>
+</div>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#kpi-search')!;
+  const market = document.querySelector<HTMLSelectElement>('#kpi-industry')!;
+  const groups = document.querySelectorAll<HTMLDetailsElement>('.kpi-group');
+  const status = document.querySelector<HTMLElement>('.catalogue .counts')!;
+  function updateCatalogue() {
+    const term = search.value.toLowerCase().trim();
+    let total = 0;
+    for (const group of groups) {
+      let matches = 0;
+      const title = group.querySelector('summary span:nth-child(2)')!.textContent;
+      for (const row of group.querySelectorAll<HTMLElement>('[data-kpi]')) {
+        const relevant = market.value === 'all' || row.dataset.shared === 'yes'
+          || row.dataset.markets?.split('|').includes(market.value);
+        row.hidden = !relevant || ![title,row.textContent,row.dataset.markets].join(' ').toLowerCase().includes(term);
+        if (!row.hidden) matches++;
+      }
+      group.hidden = matches === 0;
+      group.open = matches > 0 && (term.length > 0 || market.value !== 'all');
+      group.querySelector('small')!.textContent = String(matches);
+      total += matches;
+    }
+    status.textContent = total ? total + (total === 1 ? ' result' : ' results') : 'No matches. Try another term or reset the filters.';
+  }
+  search.addEventListener('input',updateCatalogue);
+  market.addEventListener('change',updateCatalogue);
+  document.querySelector('[data-clear-kpi]')?.addEventListener('click',()=>{
+    search.value='';
+    market.value='all';
+    updateCatalogue();
+    search.focus({preventScroll:true});
+  });
+</script>
+<style>
+  .catalogue [hidden] { display:none; }
+  .catalogue h2 { font-size:clamp(1.85rem,3.2vw,3.05rem); margin:12px 0 18px; line-height:1.1; font-weight:650; letter-spacing:-.03em; }
+  .intro-text { max-width:66ch; font-size:1.125rem; line-height:1.6; }
+  .controls,.groups { display:grid; gap:16px; }
+  .controls { grid-template-columns:1.2fr 1fr auto; align-items:end; margin-top:28px; }
+  label { font-weight:600; min-width:0; }
+  input,select { display:block; width:100%; padding:12px; margin-top:6px; border:1px solid var(--color-line-strong); background:white; border-radius:10px; font-weight:400; height:50px; }
+  button { color:var(--blue); font-weight:600; text-decoration:underline; cursor:pointer; height:50px; padding-inline:8px; }
+  .counts { font-weight:600; margin:18px 0 12px; }
+  .groups { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  .kpi-group { background:white; border-radius:14px; border:1px solid var(--color-line); }
+  .kpi-group summary { display:flex; align-items:center; gap:12px; list-style:none; padding:18px; font-size:1.12rem; font-weight:600; cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  .badge { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:#e6f1ff; color:var(--blue); flex:none; }
+  .kpi-group:nth-child(even) .badge { background:#fff0e0; color:#a54800; }
+  small { margin-left:auto; color:var(--blue); font-variant-numeric:tabular-nums; }
+  summary > :global(svg) { flex:none; }
+  details[open] summary > :global(svg) { transform:rotate(180deg); }
+  .kpi-group:hover,.kpi-group[open] { border-color:#75a4d4; }
+  dl { padding-inline:20px; max-height:390px; overflow:auto; }
+  dl div { border-top:1px solid var(--color-line); padding-block:14px; }
+  dt { font-weight:600; color:var(--blue); }
+  dd,.note { color:var(--color-ink-2); line-height:1.5; }
+  .note { max-width:90ch; margin-top:22px; font-size:.94rem; }
+  @media(max-width:760px) {
+    .groups { grid-template-columns:1fr; }
+    .controls { grid-template-columns:minmax(0,1fr) auto; gap:10px; }
+    .controls label:first-child { grid-column:1/-1; }
+    .kpi-group summary { font-size:1rem; padding:12px; gap:8px; }
+    dl { max-height:none; }
+  }
+</style>

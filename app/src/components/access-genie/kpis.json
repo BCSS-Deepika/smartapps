@@ -1,0 +1,418 @@
+{
+  "categories": [
+    {
+      "label": "Security & surveillance",
+      "icon": "shield",
+      "items": [
+        {
+          "id": 1,
+          "name": "Vault opening",
+          "description": "Record vault openings and flag activity outside authorised hours."
+        },
+        {
+          "id": 2,
+          "name": "Store opening",
+          "description": "Compare the first store opening with the scheduled time."
+        },
+        {
+          "id": 3,
+          "name": "Security checks",
+          "description": "Check whether guards complete scheduled security rounds."
+        },
+        {
+          "id": 4,
+          "name": "Bag frisking",
+          "description": "Check that bags are screened at the entrance."
+        },
+        {
+          "id": 5,
+          "name": "Intruder detection",
+          "description": "Flag a person entering a restricted area or crossing a perimeter."
+        },
+        {
+          "id": 6,
+          "name": "Loitering",
+          "description": "Flag a stay that exceeds the time set for a sensitive area."
+        },
+        {
+          "id": 7,
+          "name": "Security guard absence",
+          "description": "Alert a supervisor when a guard post is unattended."
+        },
+        {
+          "id": 8,
+          "name": "Empty racks",
+          "description": "Identify empty shelves or display racks."
+        },
+        {
+          "id": 9,
+          "name": "After-hour activity",
+          "description": "Flag movement on site outside business hours."
+        },
+        {
+          "id": 10,
+          "name": "Face recognition",
+          "description": "Flag potential matches against an authorised reference list for human review."
+        },
+        {
+          "id": 11,
+          "name": "Person search",
+          "description": "Find possible matches across camera feeds using appearance cues."
+        },
+        {
+          "id": 12,
+          "name": "Camera tampering",
+          "description": "Alert operators when a camera moves, loses focus or is covered."
+        },
+        {
+          "id": 13,
+          "name": "Tailgating",
+          "description": "Flag multiple people entering on a single access approval."
+        },
+        {
+          "id": 14,
+          "name": "Unattended / abandoned object",
+          "description": "Identify bags or other items left unattended."
+        },
+        {
+          "id": 15,
+          "name": "Violence / fight detection",
+          "description": "Flag possible fights or aggressive behaviour for review."
+        }
+      ]
+    },
+    {
+      "label": "Sales & customer experience",
+      "icon": "chart",
+      "items": [
+        {
+          "id": 16,
+          "name": "Walk-ins / Footfall",
+          "description": "Count visitors entering and leaving a location."
+        },
+        {
+          "id": 17,
+          "name": "Display ornaments",
+          "description": "Track how often staff show jewellery to shoppers."
+        },
+        {
+          "id": 18,
+          "name": "Try on",
+          "description": "Count occasions when customers try on an item at a counter."
+        },
+        {
+          "id": 19,
+          "name": "Queue length",
+          "description": "Measure how many people are waiting and how long they wait."
+        },
+        {
+          "id": 20,
+          "name": "Heat map & dwell time",
+          "description": "Show which areas attract visitors and how long they stay."
+        },
+        {
+          "id": 21,
+          "name": "Customer demographics (age / gender)",
+          "description": "Estimate the distribution of visitor age groups and gender. Estimates can be inaccurate."
+        }
+      ]
+    },
+    {
+      "label": "Store & business operations",
+      "icon": "workflow",
+      "items": [
+        {
+          "id": 22,
+          "name": "Service on time",
+          "description": "Count customers served within the target time."
+        },
+        {
+          "id": 23,
+          "name": "Service late",
+          "description": "Flag waits that exceed the service target."
+        },
+        {
+          "id": 24,
+          "name": "Meet and greet",
+          "description": "Check whether staff greet customers as they enter."
+        },
+        {
+          "id": 25,
+          "name": "Clear counter",
+          "description": "Check whether staff keep service counters clear."
+        },
+        {
+          "id": 26,
+          "name": "Floor mopping",
+          "description": "Check cleaning activity against the floor maintenance schedule."
+        },
+        {
+          "id": 27,
+          "name": "Staff gathering",
+          "description": "Flag groups of staff at service points for a supervisor to review."
+        },
+        {
+          "id": 28,
+          "name": "Service completed",
+          "description": "Record when a service interaction ends."
+        },
+        {
+          "id": 29,
+          "name": "Idle time",
+          "description": "Measure periods of inactivity for staff or equipment."
+        },
+        {
+          "id": 30,
+          "name": "Mobile usage",
+          "description": "Flag phone use during a shift for review against site policy."
+        },
+        {
+          "id": 31,
+          "name": "Loading bay monitoring",
+          "description": "Track vehicle arrivals, docking time and loading activity."
+        },
+        {
+          "id": 32,
+          "name": "Machine area occupancy",
+          "description": "Monitor how many people are in a machine or work zone."
+        },
+        {
+          "id": 33,
+          "name": "Seat occupancy",
+          "description": "Count occupied and available seats."
+        },
+        {
+          "id": 34,
+          "name": "Student and staff attendance",
+          "description": "Record attendance using authorised facial matching with a process for correcting errors."
+        }
+      ]
+    },
+    {
+      "label": "Safety & compliance",
+      "icon": "bell",
+      "items": [
+        {
+          "id": 35,
+          "name": "Fire detection",
+          "description": "Flag visible flames in the camera view."
+        },
+        {
+          "id": 36,
+          "name": "PPE compliance",
+          "description": "Check for protective clothing, gloves, footwear and goggles."
+        },
+        {
+          "id": 37,
+          "name": "Helmet violation",
+          "description": "Flag workers who may be missing a safety helmet in a designated zone."
+        },
+        {
+          "id": 38,
+          "name": "Fall detection",
+          "description": "Alert staff to a possible fall so they can check on the person."
+        },
+        {
+          "id": 39,
+          "name": "Water level detection",
+          "description": "Compare the water level with a marked threshold."
+        },
+        {
+          "id": 40,
+          "name": "Smoke detection",
+          "description": "Flag visible smoke for immediate review."
+        },
+        {
+          "id": 41,
+          "name": "Smoking detection",
+          "description": "Detect possible smoking in a designated smoke-free area."
+        }
+      ]
+    },
+    {
+      "label": "Traffic & vehicles",
+      "icon": "globe",
+      "items": [
+        {
+          "id": 42,
+          "name": "ANPR",
+          "description": "Read vehicle registration plates using automatic number plate recognition."
+        },
+        {
+          "id": 43,
+          "name": "No helmet",
+          "description": "Flag a two-wheeler rider who appears to be travelling without a helmet."
+        },
+        {
+          "id": 44,
+          "name": "Triple riding",
+          "description": "Flag more than two people riding one two-wheeler."
+        },
+        {
+          "id": 45,
+          "name": "Wrong route",
+          "description": "Identify vehicles moving against the permitted direction."
+        },
+        {
+          "id": 46,
+          "name": "No parking zone",
+          "description": "Flag vehicles parked in a restricted area."
+        },
+        {
+          "id": 47,
+          "name": "Vehicle counting & classification",
+          "description": "Count cars, buses, motorcycles and trucks by type."
+        },
+        {
+          "id": 48,
+          "name": "Over-speeding",
+          "description": "Estimate vehicle speed and flag readings above the configured limit for review."
+        }
+      ]
+    },
+    {
+      "label": "Crowds, objects & cleanliness",
+      "icon": "layers",
+      "items": [
+        {
+          "id": 49,
+          "name": "Crowd gathering",
+          "description": "Alert staff when a gathering exceeds a configured threshold."
+        },
+        {
+          "id": 50,
+          "name": "Object detection",
+          "description": "Detect objects selected for a particular camera view."
+        },
+        {
+          "id": 51,
+          "name": "Garbage / litter detection",
+          "description": "Identify discarded rubbish and overflowing bins."
+        }
+      ]
+    }
+  ],
+  "common": [
+    3,
+    5,
+    7,
+    9,
+    12,
+    30,
+    35,
+    40,
+    50
+  ],
+  "sectors": {
+    "Banking & finance": [
+      1,
+      2,
+      6,
+      10,
+      13,
+      16,
+      19,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28
+    ],
+    "Education": [
+      11,
+      15,
+      33,
+      34,
+      41,
+      49
+    ],
+    "Government offices": [
+      4,
+      10,
+      13,
+      14,
+      33,
+      34,
+      46,
+      51
+    ],
+    "Healthcare": [
+      11,
+      19,
+      26,
+      38,
+      41
+    ],
+    "Manufacturing & industrial": [
+      4,
+      13,
+      29,
+      31,
+      32,
+      36,
+      37,
+      38,
+      41
+    ],
+    "Police & public safety": [
+      6,
+      10,
+      11,
+      14,
+      15,
+      42,
+      49
+    ],
+    "Retail & jewellery": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "Traffic & smart cities": [
+      14,
+      19,
+      33,
+      39,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      51
+    ],
+    "Utilities": [
+      36,
+      37,
+      39
+    ],
+    "Warehousing & logistics": [
+      8,
+      29,
+      31,
+      36,
+      42,
+      47
+    ]
+  }
+}
