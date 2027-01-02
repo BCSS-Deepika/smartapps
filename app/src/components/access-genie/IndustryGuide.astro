@@ -71,6 +71,26 @@ const examples = stories.map(story => {
   </div>
 </div>
 <script>
+  // Preserve previously shared module links after moving sectors into the guide.
+  const previousLinks: Record<string,string> = {
+    'm-airports':'Airports', 'm-infrastructure':'Data centres', 'm-communities':'Gated communities',
+    'm-healthcare':'Healthcare', 'm-finance':'Banking', 'm-education':'Education',
+  };
+  function openSharedEntry() {
+    const id = location.hash.slice(1);
+    if (!id.startsWith('m-')) return;
+    const prefix = previousLinks[id];
+    const entry = prefix
+      ? Array.from(document.querySelectorAll<HTMLDetailsElement>('.sector')).find(el => el.querySelector('summary span:nth-child(2)')?.textContent?.startsWith(prefix))
+      : document.getElementById(id);
+    if (!(entry instanceof HTMLDetailsElement)) return;
+    if (entry.hidden) document.querySelector<HTMLButtonElement>('[data-reset]')?.click();
+    entry.open = true;
+    entry.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange',openSharedEntry);
+  openSharedEntry();
+
   const stories = document.querySelectorAll<HTMLButtonElement>('[data-story]');
   const panels = document.querySelectorAll<HTMLElement>('[data-story-panel]');
   stories.forEach((button,index) => button.addEventListener('click', () => {
