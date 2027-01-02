@@ -497,7 +497,7 @@ footer .fl img{height:28px;width:auto}
    Plain/Technical toggle and the Sections button both fit. */
 @media (max-width:379px){.brand b{display:none}}
 </style>
-<meta name="sa-theme" content="dark">
+<meta name="sa-theme" content="light">
 <link rel="stylesheet" href="/demos/_shell/theme.css">
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
@@ -1121,7 +1121,7 @@ $('#aiuses').innerHTML=[['scan','Document and statement extraction'],['layers','
   let s=`<svg viewBox="0 0 560 360" role="img" aria-label="BluFlow sits above existing systems">`;
   s+=`<rect x="20" y="20" width="520" height="70" rx="14" fill="#0e2217" stroke="#5fd08a" stroke-width="2"/><text x="280" y="50" text-anchor="middle" font-family="SA Outfit,sans-serif" font-weight="700" font-size="18" fill="#f5f5f4">BluFlow · financial intelligence layer</text><text x="280" y="72" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="11" fill="#5fd08a" letter-spacing="1">CONNECT · UNDERSTAND · INVESTIGATE · REPORT</text>`;
   s+=`<rect x="20" y="300" width="520" height="44" rx="12" fill="#181818" stroke="#3a3a3a"/><text x="280" y="327" text-anchor="middle" font-family="SA Outfit,sans-serif" font-weight="600" font-size="13" fill="#c9c5c0">People: finance · audit · procurement · estate · management · investigators</text>`;
-  sys.forEach((x,i)=>{const cx=20+i*88+40;s+=`<path d="M${cx} 196 C ${cx} 150, 280 140, 280 92" fill="none" stroke="#3a3a3a" stroke-width="1.4" stroke-dasharray="4 6" class="medge"/><rect x="${cx-40}" y="196" width="80" height="72" rx="12" fill="#111111" stroke="#262626" stroke-width="1.5"/><foreignObject x="${cx-12}" y="206" width="24" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#5aa9e6;font-size:22px;line-height:0">${ic(x[1])}</div></foreignObject><text x="${cx}" y="252" text-anchor="middle" font-family="SA Outfit,sans-serif" font-weight="600" font-size="11" fill="#f5f5f4">${x[0].split(' ')[0]}</text>`;});
+  sys.forEach((x,i)=>{const cx=20+i*88+40;s+=`<path d="M${cx} 196 C ${cx} 150, 280 140, 280 92" fill="none" stroke="#3a3a3a" stroke-width="1.4" stroke-dasharray="4 6" class="medge"/><rect x="${cx-40}" y="196" width="80" height="72" rx="12" fill="#111111" stroke="#262626" stroke-width="1.5"/><foreignObject x="${cx-12}" y="206" width="24" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#2070b3;font-size:22px;line-height:0">${ic(x[1])}</div></foreignObject><text x="${cx}" y="252" text-anchor="middle" font-family="SA Outfit,sans-serif" font-weight="600" font-size="11" fill="#f5f5f4">${x[0].split(' ')[0]}</text>`;});
   s+=`<text x="280" y="186" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="10.5" fill="#a5a09b" letter-spacing="1">EXISTING SYSTEMS KEEP THEIR JOBS · BLUFLOW READS FROM THEM</text></svg>`;
   $('#stack').innerHTML=s;})();
 $('#deploy').innerHTML=[['API-led integration','Where source systems expose usable interfaces.'],['File-based ingestion','For statements and structured exports where APIs are not available.'],['Document ingestion','For PDFs and scanned records.'],['Incremental onboarding','Start with one financial domain and expand.'],['Controlled deployment','Options appropriate to data sensitivity and the validated architecture.'],['One common data model','New sources become additions to the same environment.']].map(d=>`<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join('');

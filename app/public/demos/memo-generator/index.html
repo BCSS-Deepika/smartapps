@@ -354,7 +354,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
   .lb{font-size:13px;flex-wrap:wrap}
 }
 </style>
-<meta name="sa-theme" content="dark">
+<meta name="sa-theme" content="light">
 <link rel="stylesheet" href="/demos/_shell/theme.css">
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
@@ -509,8 +509,8 @@ h2{font-size:clamp(28px,3.8vw,46px)}
     </div>
     <div class="lgroup"><span>— MEMO STATUS —</span><span>— COMPLIANCE —</span></div>
     <div class="branches">
-      <div class="branch"><span class="itile" style="--cc:#f5a524" data-ic="pause"></span><div><b style="color:#f5a524">ON HOLD</b><p>The Commissioner parks a memo for more facts. It returns to review when ready.</p></div></div>
-      <div class="branch"><span class="itile" style="--cc:#ff8466" data-ic="x"></span><div><b style="color:#ff9c84">REJECTED</b><p>The lapse is not upheld. No memo is issued and it does not count towards escalation.</p></div></div>
+      <div class="branch"><span class="itile" style="--cc:#f5a524" data-ic="pause"></span><div><b style="color:#a54805">ON HOLD</b><p>The Commissioner parks a memo for more facts. It returns to review when ready.</p></div></div>
+      <div class="branch"><span class="itile" style="--cc:#ff8466" data-ic="x"></span><div><b style="color:#b42336">REJECTED</b><p>The lapse is not upheld. No memo is issued and it does not count towards escalation.</p></div></div>
     </div>
   </div>
 </div></section>
@@ -559,7 +559,7 @@ h2{font-size:clamp(28px,3.8vw,46px)}
         <div class="kpis"><div>Received<b>2</b></div><div>Pending<b>1</b></div><div>Warnings<b>2/3</b></div></div>
         <div class="wr"><span class="t">Memo 2026/1147 · Gambling</span><span class="pill p-a">Awaiting reply</span></div>
         <div class="wr"><span class="t">Memo 2026/0982 · Hookah</span><span class="pill p-g">Complied</span></div>
-        <div class="wr" style="justify-content:center;color:#5aa9e6;font-weight:600"><span data-ic="upload"></span>Upload compliance</div></div></div></div>
+        <div class="wr" style="justify-content:center;color:#2070b3;font-weight:600"><span data-ic="upload"></span>Upload compliance</div></div></div></div>
   </div>
 </div></section>
 
@@ -720,7 +720,7 @@ if(RM){lk=ln.length-1;runLife();}else loop(document.getElementById('ltrack'),run
 
 /* escalation */
 const slots=[...document.querySelectorAll('#slots .slot')],cap=document.getElementById('esccap');
-const caps=['<b>13 Aug</b> · Hookah centre in Sector 3 · warning approved','<b>21 Sep</b> · Gambling in Sector 3 · second warning approved','<b>18 Oct</b> · Gaming den in Sector 3 · third warning approved','<b>13 Nov</b> · Fourth lapse · <b style="color:#ff8466">charge memo raised for the Commissioner</b>','Cycle closed · the warning count starts again from zero'];
+const caps=['<b>13 Aug</b> · Hookah centre in Sector 3 · warning approved','<b>21 Sep</b> · Gambling in Sector 3 · second warning approved','<b>18 Oct</b> · Gaming den in Sector 3 · third warning approved','<b>13 Nov</b> · Fourth lapse · <b style="color:#b42336">charge memo raised for the Commissioner</b>','Cycle closed · the warning count starts again from zero'];
 cap.innerHTML=caps.map(c=>`<span>${c}</span>`).join('');
 const say=k=>[...cap.children].forEach((c,i)=>c.classList.toggle('on',i===k));
 let ek=-1;function runEsc(){ek=(ek+1)%6;if(ek===5){slots.forEach(s=>s.classList.remove('on'));say(4);return;}slots.forEach((s,i)=>s.classList.toggle('on',i<=ek));say(ek);}

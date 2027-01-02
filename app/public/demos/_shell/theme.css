@@ -1,29 +1,135 @@
-/* The site's colours for the interactive demos: the same values as src/styles/global.css (@theme).
-   The demos are standalone pages, so they read them from here. Added by scripts/demos/demo-theme.py. */
+/* GARUDA architecture palette shared by the standalone interactive demos. */
 :root {
-  color-scheme: dark;
-  /* surfaces */
-  --sa-bg: #0b1f3b;
-  --sa-band: #0e2946;
-  --sa-card: #14345b;
-  --sa-raised: #1b477c;
-  --sa-line: #305171;
-  --sa-line-2: #496987;
-  /* text */
-  --sa-ink: #ffffff;
-  --sa-ink-2: #dfedfa;
-  --sa-ink-3: #c3cfdf;
-  /* accent, and orange for primary actions only (with dark text) */
-  --sa-accent: #77baff;
-  --sa-accent-soft: #a0d1ff;
-  --sa-fill: #124985;          /* accent as a solid fill: white text on it is 4.9:1 */
-  --sa-on: #135780;            /* a selected tab or toggle */
-  --sa-tint: #163a60;
-  --sa-tint-line: #376790;
-  --sa-cta: #ff872e;
-  --sa-cta-ink: #0e2946;
-  /* status */
-  --sa-ok: #5fd08a;     --sa-ok-fill: #1e7f4f;   --sa-ok-tint: #0e2217;
-  --sa-warn: #f5a524;   --sa-warn-fill: #8a5b00; --sa-warn-tint: #281d0a;
-  --sa-bad: #ff8466;    --sa-bad-fill: #b42336;  --sa-bad-tint: #2a1212;
+  color-scheme: light;
+  --sa-navy: #0e2545;
+  --sa-navy-deep: #081b37;
+  --sa-navy-light: #183e6a;
+  --sa-blue: #2070b3;
+  --sa-orange: #f58120;
+  --sa-bg: #fff;
+  --sa-band: #f6f9fc;
+  --sa-card: #fff;
+  --sa-raised: #f1f6fc;
+  --sa-line: #dbe2ed;
+  --sa-line-2: #cbd6e4;
+  --sa-ink: var(--sa-navy);
+  --sa-ink-2: #2e4566;
+  --sa-ink-3: #5d6776;
+  --sa-accent: var(--sa-blue);
+  --sa-accent-soft: #195086;
+  --sa-fill: var(--sa-blue);
+  --sa-on: var(--sa-navy);
+  --sa-tint: #e9f3ff;
+  --sa-tint-line: #a6d1f0;
+  --sa-cta: var(--sa-orange);
+  --sa-cta-ink: var(--sa-navy-deep);
+  --sa-ok: #1e7f4f;
+  --sa-ok-fill: #1e7f4f;
+  --sa-ok-tint: #e7f6ee;
+  --sa-warn: #a54805;
+  --sa-warn-fill: #a54805;
+  --sa-warn-tint: #fff1e7;
+  --sa-bad: #b42336;
+  --sa-bad-fill: #b42336;
+  --sa-bad-tint: #fff0f1;
+  --sa-shadow: 0 2px 4px rgba(14,37,69,.05), 0 8px 24px rgba(14,37,69,.08);
 }
+
+html body { background: var(--sa-bg); color: var(--sa-ink); }
+body :is(nav.top, nav.nav, .topbar.glass) {
+  background: #fff;
+  color: var(--sa-navy);
+  border-color: var(--sa-line);
+  box-shadow: 0 2px 8px rgba(14,37,69,.05);
+}
+body :is(.navlinks,.nav-links) a { color: #2e4566; }
+body :is(.navlinks,.nav-links) a:is(:hover,.on,.active) {
+  background: var(--sa-raised);
+  color: var(--sa-blue);
+  border-bottom-color: var(--sa-orange);
+}
+body :is(.toggle,.switch) button.on { background:var(--sa-navy); color:white; }
+
+/* Dark feature bands have their own foreground and control colours. */
+body :is(header.hero,section.dark,.band-navy,.band-dark,footer,.ticker,.map-story,.console,.toast,.map-hud,.cine-cap,.cam) {
+  color-scheme: dark;
+  --sa-bg:#081b37;
+  --sa-band:#0e2545;
+  --sa-card:#183e6a;
+  --sa-raised:#195086;
+  --sa-line:#385578;
+  --sa-line-2:#6084ab;
+  --sa-ink:#fff;
+  --sa-ink-2:#e4effb;
+  --sa-ink-3:#ccddef;
+  --sa-accent:#a6d1f0;
+  --sa-accent-soft:#cce8ff;
+  --sa-tint:#163a60;
+  --sa-tint-line:#47729e;
+  --sa-ok:#7fe0b0;
+  --sa-warn:#ffb774;
+  --sa-bad:#ff9a8d;
+  --sa-ok-tint:#113e34;
+  --sa-warn-tint:#402e21;
+  --sa-bad-tint:#471e2e;
+}
+body :is(header.hero, section.dark, .band-dark, .band-navy, footer, .ticker) {
+  background: radial-gradient(ellipse at 76% 44%,rgb(32 112 179 / .5),transparent 62%),
+              linear-gradient(160deg,#081b37,#0e2545 55%,#183e6a);
+  color:white;
+}
+body header.hero h1 { color:white; }
+body header.hero h1 :is(em,span),body .hero .rule,body .hero .hero-rule { color:var(--sa-orange); }
+body .hero :is(.rule,.hero-rule,.htag),body .eyebrow::before { background:var(--sa-orange); }
+body .hero .htag { color:var(--sa-cta-ink); }
+body :is(.card,.pcard,.why-card,.feature,.panel,.ring-box,.glass,.kpi) { box-shadow:var(--sa-shadow); }
+body :is(.alt,.band-paper) { background:var(--sa-band); }
+body :is(.eyebrow,.section-head .eyebrow) { color:var(--sa-accent); }
+body :is(.hbtn.pri,.btn.pri,.btn.primary,.btn-primary) { background:var(--sa-cta); color:var(--sa-cta-ink); }
+body :is(.hbtn.pri,.btn.pri,.btn.primary,.btn-primary):hover { background:#ff993f; }
+body :focus-visible { outline-color:var(--sa-accent); }
+
+/* Local aliases in the demo exports are inherited from :root. Bind them here
+   so that embedded panels and their own light backgrounds agree. */
+:root {
+  --navy:var(--sa-navy); --navy-900:var(--sa-navy-deep);
+  --navy-700:var(--sa-navy-light); --navy-600:#195086;
+  --blue:var(--sa-blue); --blue-500:#3e86c7; --blue-200:#a6d1f0;
+  --orange:var(--sa-orange); --orange-600:#de6c0e; --orange-tint:#fff1e7;
+  --ink:var(--sa-ink); --ink-2:var(--sa-ink-2); --mist:#5d6776;
+  --paper:var(--sa-band); --paper-2:var(--sa-raised);
+  --line:var(--sa-line); --line-2:var(--sa-line-2);
+  --violet:#5b3fa8; --cyan:#0a7c8c; --green:#1e7f4f;
+  --shadow:var(--sa-shadow);
+  --shadow-sm:0 1px 2px rgba(14,37,69,.06),0 2px 8px rgba(14,37,69,.05);
+}
+body :is(.why-card,.node,.feature,.out,.frow,.wrow,.foot).glass,
+body .glass:not(.hero *) { background:#fff; border-color:var(--sa-line); }
+body :is(.feature:hover,.node:hover,.why-card:hover) { background:var(--sa-raised); }
+body :is(.wf-top,.wft,.fhd,.wsrow,.rail-spine,.mt,.scr .bar,.off .av,.ofhead .av,.bp-panel) {
+  background:var(--sa-navy); color:white;
+}
+body :is(.wf-top,.rail-spine,.bp-panel,.mt,.wsrow,.fhd,.wft) :is(span,small,b,p,.ttl,.srch,.pn) { color:#e2efff; }
+body :is(.comp .rank,.ticket .pri,.detbox b,.layer .ln,.js .n,.sa-open) { color:white !important; }
+body .map-story,body .toast { background-color:var(--sa-navy); }
+body :is(.filters,.views,.sxg,.ffilter,.arch-tabs,.bp-tabs) button.on,
+body :is(.filters,.views,.sxg,.ffilter,.arch-tabs,.bp-tabs) button.on b { background-color:var(--sa-navy); color:white; }
+body .c-ctrl button.pri,body .c-ctrl button.pri span { color:var(--sa-navy-deep); }
+body .app .tabs button.on,body .app .chip.ok { color:white; }
+body .app .side { background:white; }
+
+body .app .nav .grp { color:var(--sa-ink-3); }
+body .app .nav a:hover { background:var(--sa-raised); }
+body .app .nav a.on { box-shadow:inset 3px 0 var(--sa-orange); background:var(--sa-tint); color:var(--sa-blue); }
+body .app .nav a.on svg { stroke:var(--sa-blue); }
+body :is(.brand-sub,.bp-legend span,.map-legend span,.legend span) { color:var(--sa-ink-3); }
+body :is(.jr-anim .k,.wr,.dt,.door .rt,.sub-h b,.jwho,.ft b,.top .kk) { color:var(--sa-accent); }
+body .dchip { background:var(--sa-fill); color:white; }
+body .js .n,body .layer .ln { background:var(--sa-blue); }
+body .ticket .pri { background:var(--sa-bad-fill); }
+body .comp .rank { background:var(--sa-blue); }
+body .sa-open { background:var(--sa-fill); }
+body :is(.cluster h3,.chips .chip,.plist .pgroup,.jcol h4,.hb-row .s,.mg .gt,.lc .lt,.strack .snode,.count b,.ev .n),
+body .glass :is(.code,.tag),body .foot :is(p,strong,.made-by span) { color:#195086 !important; }
+body :is(.toast small,.float small,.bp-panel .w,.pt em,.sh em,.hh em,.bar em) { color:#cce5ff; }
+body .js .n { background-color:#195086 !important; }

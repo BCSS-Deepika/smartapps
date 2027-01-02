@@ -246,7 +246,7 @@ nav.top .wrap{display:flex;align-items:center;gap:16px;height:66px}
 .bub small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;opacity:.7;margin-bottom:2px}
 .bub.ai{background:rgba(161,206,242,.12);border:1px solid rgba(90,169,230,0.28);border-bottom-left-radius:4px;align-self:flex-start}
 .bub.citizen{background:rgba(90,169,230,0.16);border:1px solid rgba(90,169,230,0.35);border-bottom-right-radius:4px;align-self:flex-end}
-.bub.speaking::after{content:'▍';animation:blinkdot .8s infinite;margin-left:2px;color:#a1cef2}
+.bub.speaking::after{content:'▍';animation:blinkdot .8s infinite;margin-left:2px;color:#195086}
 .bub.sys{align-self:center;background:none;border:1px dashed rgba(255,255,255,.2);font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);max-width:100%}
 @keyframes bubin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 .c-ctrl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
@@ -532,7 +532,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
 .orb.cz i:nth-child(3){border-color:rgba(90,169,230,0.55)}
 .orb .core{width:118px;height:118px;border-radius:50%;background:var(--sa-card);display:grid;place-items:center;box-shadow:0 0 calc(30px + var(--lv)*70px) rgba(161,206,242,.55);transition:box-shadow .08s linear}
 .who{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:rgba(255,255,255,.75);min-height:20px}
-.who b.ai{color:#a1cef2}.who b.ct{color:var(--sa-accent-soft)}
+.who b.ai{color:#195086}.who b.ct{color:var(--sa-accent-soft)}
 .tlist{display:flex;flex-direction:column;gap:12px;align-self:center;max-height:62vh;overflow:hidden;justify-content:flex-end}
 .tl{padding:14px 18px;border-radius:16px;font-size:clamp(16px,1.55vw,22px);line-height:1.4;animation:bubin .45s ease both;transition:opacity .5s;border:1px solid}
 .tl small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;opacity:.7;margin-bottom:4px}
@@ -628,7 +628,7 @@ footer b{color:#fff;font-family:var(--display);font-weight:600}
    past the screen edge. */
 @media (max-width:599px){.gate{grid-template-columns:minmax(0,1fr);padding:22px 16px}.conds{width:100%}}
 </style>
-<meta name="sa-theme" content="dark">
+<meta name="sa-theme" content="light">
 <link rel="stylesheet" href="/demos/_shell/theme.css">
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
@@ -1243,7 +1243,7 @@ const SysMap=(function(){
     $('#mapStory').innerHTML=`<b>${v[2]}</b>${v[3]}`;}
   vb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){view(+b.dataset.v);}});
   function select(id,quiet){sel=id;Object.entries(nodes).forEach(([k,n])=>n.g.classList.toggle('sel',k===id));const c=C[id],col=DOM[c.d].hex,box=$('#insp');box.style.setProperty('--cc',col);
-    box.innerHTML=`<div class="${quiet?'':'jr-anim'}"><span class="cred cred-${c.cred}">${c.cred}</span> <span class="st st-info" style="margin-left:4px">${DOM[c.d].name}</span><h3>${tile(c.ic,col,'md')}${c.n}</h3><div class="tn">${c.t}</div><p>${c.p}</p><p style="color:#a5a09b;font-size:13.5px"><b style="color:#f5f5f4">Why it exists:</b> ${c.w}</p></div>
+    box.innerHTML=`<div class="${quiet?'':'jr-anim'}"><span class="cred cred-${c.cred}">${c.cred}</span> <span class="st st-info" style="margin-left:4px">${DOM[c.d].name}</span><h3>${tile(c.ic,col,'md')}${c.n}</h3><div class="tn">${c.t}</div><p>${c.p}</p><p style="color:#5d6776;font-size:13.5px"><b style="color:#0e2545">Why it exists:</b> ${c.w}</p></div>
       <div class="io ${quiet?'':'jr-anim'}"><div class="sub-h">Takes in</div><div class="chips">${c.i.map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="arrow">▼ PRODUCES</div><div class="chips">${c.o.map(x=>`<span class="chip" style="border-color:${col};color:${col}">${x}</span>`).join('')}</div></div>
       <div class="${quiet?'':'jr-anim'}"><div class="sub-h">When something goes wrong</div>${c.f?`<div class="fail"><div><b>WHAT HAPPENS</b>${c.f[0]}</div><div><b>HOW IT'S SPOTTED</b>${c.f[1]}</div><div><b>RECOVERY</b>${c.f[2]}</div></div>`:`<div class="ok-box">No special failure path. It works on records that are already stored.</div>`}</div>`;}
   view(0);select('fraud',true);
@@ -1287,7 +1287,7 @@ const waChat=(id='CASE-KA-BLR-77821',amt='₹25,000')=>`<div class="scr"><div cl
       const ty=out.querySelector('.wa-typing'),m=out.querySelector('.wa-msg'),tk=out.querySelector('.ticks');
       setTimeout(()=>{if(my===seq)ty.classList.add('on');},250);setTimeout(()=>{if(my!==seq)return;ty.classList.remove('on');m.classList.add('on');},1300);setTimeout(()=>{if(my===seq)tk.classList.add('read');},2400);}
     else{const reasons=CONDS.map((c,i)=>on[i]?null:`${c.k}=${val[i]}`).filter(Boolean);
-      out.innerHTML=`<div><div class="phone"><div class="scr" style="background:#181818"><div class="wa-h" style="background:#3a3a3a"><span class="av" style="color:#a5a09b">${ic('chat')}</span><div><b>No automated message</b><small>whatsappEligible = false</small></div></div><div class="blocked"><div class="big">${ic('x')}</div><b>WhatsApp skipped</b><p>The case is still recorded and an officer follows up.</p>${reasons.map((r,j)=>`<span class="st st-fail" style="animation:pop .4s ${j*.12}s cubic-bezier(.2,.9,.3,1.3) both">${r}</span>`).join('')}</div></div></div><div class="wa-tag">REASONS EXACTLY AS THE RULE REPORTS THEM</div></div>`;}}
+      out.innerHTML=`<div><div class="phone"><div class="scr" style="background:#181818"><div class="wa-h" style="background:#3a3a3a"><span class="av" style="color:#5d6776">${ic('chat')}</span><div><b>No automated message</b><small>whatsappEligible = false</small></div></div><div class="blocked"><div class="big">${ic('x')}</div><b>WhatsApp skipped</b><p>The case is still recorded and an officer follows up.</p>${reasons.map((r,j)=>`<span class="st st-fail" style="animation:pop .4s ${j*.12}s cubic-bezier(.2,.9,.3,1.3) both">${r}</span>`).join('')}</div></div></div><div class="wa-tag">REASONS EXACTLY AS THE RULE REPORTS THEM</div></div>`;}}
   cw.addEventListener('click',e=>{const c=e.target.closest('.cond');if(!c)return;const i=+c.dataset.i;if(val[i]===CONDS[i].on){val[i]=offv[i];}else{offv[i]=val[i];val[i]=CONDS[i].on;}render();});
   $$('[data-pre]').forEach(b=>b.addEventListener('click',()=>{val=PRE[+b.dataset.pre].slice();CONDS.forEach((c,i)=>{if(val[i]!==c.on)offv[i]=val[i];});render();}));
   whenVisible($('#gate'),render,.3);
