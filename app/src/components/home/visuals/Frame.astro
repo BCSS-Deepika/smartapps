@@ -23,6 +23,9 @@ const { label, class: cls } = Astro.props;
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
+    /* Skip laying out and drawing the contents until the frame is near the screen. Its size comes from
+       its shape, not its contents, so nothing on the page moves when they appear (ProveIt is the exception and opts out). */
+    content-visibility: auto;
     border: 1px solid rgba(90, 169, 230, 0.25);
     border-radius: 14px;
     background:

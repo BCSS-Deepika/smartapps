@@ -783,8 +783,8 @@ const streets = [
       ud.style.transform = quadMatrix(1440, 810, q);
       ud.setAttribute('data-mapped', '');
     };
+    /* Runs once by itself before the next paint; calling map() here too would force an extra page layout. */
     new ResizeObserver(map).observe(stage);
-    map();
 
     if (import.meta.env.DEV && new URLSearchParams(location.search).has('calibrate')) {
       import('./understand/calibrate').then((m) => m.calibrate(stage, [...quad], (q) => ((quad = q), map())));

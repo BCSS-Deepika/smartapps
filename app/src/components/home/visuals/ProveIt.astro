@@ -220,6 +220,8 @@ const layouts = [
   /* The layouts set the height; the frame matches the brief's 20px card. */
   :global(.vf:has(> .pi)) {
     aspect-ratio: auto;
+    /* This frame is as tall as its contents, so they must always be laid out. */
+    content-visibility: visible;
     border-radius: 20px;
     background: #050b14;
     box-shadow: inset 0 0 60px rgba(43, 181, 255, 0.06);
