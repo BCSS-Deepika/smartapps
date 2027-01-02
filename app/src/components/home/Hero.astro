@@ -1,5 +1,16 @@
 ---
 const h1 = 'Building AI that Matters';
+
+/* Lights that travel along lines in the picture. Each finished line sits in a box cropped to it (x, y,
+   w, h in the picture's 1944×810 space) and a narrow window slides across while the line inside moves
+   back by the same amount. Only transform and opacity change, so phones do not redraw every frame,
+   which animating stroke-dashoffset made them do. `len` is the light's length, in % of the line. */
+const lights = [
+  { len: 8, secs: 8, box: [510, 540, 1352, 220], d: 'M520 719 C820 726 872 534 1110 647 S1660 797 1852 672', stroke: '#e8f7ff', width: 5 },
+  { len: 24, secs: 5, box: [1612, 321, 177, 158], d: 'M1622 469 L1661 448 L1681 403 L1731 390 L1778 372 L1779 331', stroke: '#ff9b38', width: 6 },
+  { len: 12, secs: 7, box: [1540, 599, 177, 122], d: 'M1550 711 L1585 668 L1616 681 L1657 646 L1682 657 L1707 609', stroke: '#fff2cf', width: 4 },
+];
+const pct = (n: number, of: number) => `${+((n / of) * 100).toFixed(3)}%`;
 ---
 <section id="top" class="hero home-hero" aria-labelledby="hero-h" data-title="SMARTAPPS" data-hero>
   <div class="hero__copy wrap">
@@ -18,11 +29,17 @@ const h1 = 'Building AI that Matters';
       {[[1659,344],[1779,315],[1773,436]].map(([cx,cy],i) => (
         <circle cx={cx} cy={cy} r="14" stroke="#ff841e" stroke-width="3" style={'animation-delay:'+i*1.6+'s'} />
       ))}
-      <path class="flow" d="M520 719 C820 726 872 534 1110 647 S1660 797 1852 672" stroke="#e8f7ff" stroke-width="5" stroke-linecap="round" pathLength="100"/>
-      <path class="route" d="M1622 469 L1661 448 L1681 403 L1731 390 L1778 372 L1779 331" stroke="#ff9b38" stroke-width="6" stroke-linecap="round" pathLength="100"/>
       <circle class="gauge" cx="1327" cy="111" r="33" stroke="#ffa135" stroke-width="6" stroke-dasharray="50 160"/>
-      <path class="trend" d="M1550 711 L1585 668 L1616 681 L1657 646 L1682 657 L1707 609" stroke="#fff2cf" stroke-width="4" stroke-linecap="round" pathLength="100"/>
     </svg>
+    {lights.map(({ len, secs, box: [x, y, w, h], d, stroke, width }) => (
+      <div class="ray" style={`left:${pct(x, 1944)};top:${pct(y, 810)};width:${pct(w, 1944)};height:${pct(h, 810)};--len:${len};--secs:${secs}s`}>
+        <div class="ray-win">
+          <svg viewBox={`${x} ${y} ${w} ${h}`} fill="none" preserveAspectRatio="none">
+            <path d={d} stroke={stroke} stroke-width={width} stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    ))}
   </div>
 </section>
 <style>
@@ -55,8 +72,11 @@ const h1 = 'Building AI that Matters';
   .primary:hover { background: var(--color-cta-hover); }
   .art { position: absolute; right: 0; width: min(76%,1180px); top: 50%; transform: translateY(-50%); z-index: -1; mask-image: linear-gradient(90deg, transparent 16%, black 26%), linear-gradient(transparent,black 6%,black 93%,transparent); mask-composite: intersect; }
   .art img { width: 100%; height: auto; display: block; }
-  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  circle, path { opacity: 0; }
+  .art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  circle { opacity: 0; }
+  .ray { position: absolute; }
+  .ray-win { position: absolute; top: 0; left: 0; width: calc(var(--len) * 1%); height: 100%; overflow: hidden; opacity: 0; }
+  .ray-win svg { display: block; max-width: none; width: calc(10000% / var(--len)); height: 100%; }
   @media (prefers-reduced-motion: no-preference) {
     .art { animation: float-art 7s ease-in-out infinite alternate; }
     .hero__brand::after {
@@ -72,11 +92,10 @@ const h1 = 'Building AI that Matters';
     }
     .hero__btn { transition: transform .22s ease, box-shadow .22s ease; }
     .hero__btn:is(:hover,:focus-visible) { transform: translateY(-3px); box-shadow: 0 8px 18px #0b1f3b22; }
-    .art .flow { stroke-dasharray: 8 110; animation: trend 8s linear infinite; }
-    .art .route { stroke-dasharray: 24 110; animation: trend 5s linear infinite; }
+    .ray-win { animation: light-window var(--secs) linear infinite; }
+    .ray-win svg { animation: light-line var(--secs) linear infinite; }
     .art .gauge { transform-origin: 1327px 111px; animation: gauge-light 5s ease-in-out infinite alternate; }
     circle:not(.gauge) { transform-box: fill-box; transform-origin: center; animation: signal 6s ease-out infinite; }
-    .trend { stroke-dasharray: 12 110; animation: trend 7s linear infinite; }
     .hero::before { animation: breathe 9s ease-in-out alternate infinite; }
   }
   @keyframes float-art {
@@ -92,10 +111,15 @@ const h1 = 'Building AI that Matters';
     0% { transform: scale(.8); opacity: .85; }
     35%,100% { transform: scale(2); opacity: 0; }
   }
-  @keyframes trend {
-    0% { stroke-dashoffset: 12; opacity: 0; }
+  /* The two move by equal and opposite distances, so the line itself stays still. */
+  @keyframes light-window {
+    0% { transform: translateX(calc(-1200% / var(--len))); opacity: 0; }
     10%,55% { opacity: .95; }
-    65%,100% { stroke-dashoffset: -100; opacity: 0; }
+    65%,100% { transform: translateX(calc(10000% / var(--len))); opacity: 0; }
+  }
+  @keyframes light-line {
+    0% { transform: translateX(12%); }
+    65%,100% { transform: translateX(-100%); }
   }
   @keyframes breathe { from { opacity: .42; } to { opacity: 1; } }
   @media (min-width: 960px) {

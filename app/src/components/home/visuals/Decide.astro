@@ -739,9 +739,9 @@ const spike = (() => {
         : `scale(${w / 1440})`;
       dd.setAttribute('data-scaled', '');
     };
+    /* Runs once by itself before the next paint; calling fit() here too would force an extra page layout. */
     new ResizeObserver(fit).observe(root);
     phone.addEventListener('change', fit);
-    fit();
 
     if (!motion()) return;
     const frame = root.closest<HTMLElement>('[data-vframe]');
