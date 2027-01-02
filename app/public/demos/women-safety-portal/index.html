@@ -81,7 +81,7 @@ nav.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
 .hood{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(11,11,11,0.55);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,0.6)}
 .hood .hh{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(255,255,255,.6)}
 .hood .hh i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}
-.hood .hh em{margin-left:auto;font-style:normal;color:#a1cef2}
+.hood .hh em{margin-left:auto;font-style:normal;color:#195086}
 .hbody{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .hcard{border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--cc);border-radius:10px;padding:11px 14px;background:rgba(255,255,255,.05);opacity:.25;transform:translateY(8px);transition:all .6s ease}
 .hcard.on{opacity:1;transform:none;background:rgba(255,255,255,.1)}
@@ -351,7 +351,7 @@ main section{content-visibility:auto;contain-intrinsic-size:auto var(--sec-h,900
   .equal{padding:20px}
 }
 </style>
-<meta name="sa-theme" content="dark">
+<meta name="sa-theme" content="light">
 <link rel="stylesheet" href="/demos/_shell/theme.css">
 <link rel="stylesheet" href="/demos/_shell/shell.css">
 <script src="/demos/_shell/shell.js" defer></script>
@@ -773,14 +773,14 @@ const ST=[
     <div class="card" style="padding:18px 20px;border-left:3px solid ${cc}">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
         <span class="itile" style="--cc:${cc};width:38px;height:38px;font-size:18px">${ic(c.ic)}</span>
-        <div><b style="font-family:var(--display);font-size:16.5px;color:#f5f5f4">${c.n}</b>
-        <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#a5a09b">${DOM[c.d].n.toUpperCase()}</span></div>
+        <div><b style="font-family:var(--display);font-size:16.5px;color:#0e2545">${c.n}</b>
+        <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#5d6776">${DOM[c.d].n.toUpperCase()}</span></div>
         <span class="cred cred-${c.cred}" style="margin-left:auto">${c.cred}</span></div>
-      <p style="font-size:13.5px;color:#c9c5c0">${c.p}</p>
+      <p style="font-size:13.5px;color:#2e4566">${c.p}</p>
     </div>
     <div class="card" style="padding:14px 18px;background:#181818">
-      <small style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#a5a09b;text-transform:uppercase;margin-bottom:5px">If this step fails</small>
-      <p style="font-size:13px;color:#c9c5c0">${c.f}</p>
+      <small style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#5d6776;text-transform:uppercase;margin-bottom:5px">If this step fails</small>
+      <p style="font-size:13px;color:#2e4566">${c.f}</p>
     </div></div>`;
  }
  function show(i){
@@ -846,7 +846,7 @@ const ST=[
   return `
    <div style="--cc:${col}"><div class="ih"><span class="itile" style="--cc:${col};width:40px;height:40px;font-size:19px">${ic(c.ic)}</span>
      <div><b>${c.n}</b>
-     <span style="font-size:12.5px;color:#a5a09b;display:block">${c.k}</span></div><span class="cred cred-${c.cred}" style="margin-left:auto">${c.cred}</span></div>
+     <span style="font-size:12.5px;color:#5d6776;display:block">${c.k}</span></div><span class="cred cred-${c.cred}" style="margin-left:auto">${c.cred}</span></div>
      <p>${c.p}</p></div>
    <div style="--cc:${col}"><small>Takes in</small><div class="io">${c.i.map(x=>`<span>${x}</span>`).join('')}</div>
      <small style="margin-top:12px">Produces</small><div class="io">${c.o.map(x=>`<span>${x}</span>`).join('')}</div></div>
@@ -862,7 +862,7 @@ const ST=[
   const v=VIEWS[vi],set=new Set(v[4]);
   Object.entries(nodes).forEach(([k,n])=>n.g.classList.toggle('dim',!set.has(k)));
   edges.forEach(e=>{const on=set.has(e.s)&&set.has(e.t);e.p.classList.toggle('dim',!on);if(e.dot)e.dot.classList.toggle('dim',!on);});
-  $('#viewText').innerHTML=`<b style="font-family:var(--display);color:#f5f5f4">${v[2]}.</b> ${v[3]}`;
+  $('#viewText').innerHTML=`<b style="font-family:var(--display);color:#0e2545">${v[2]}.</b> ${v[3]}`;
   $$('#views button').forEach((b,i)=>b.classList.toggle('on',i===vi));
   if(!set.has(sel))select(v[4][0]);
  }
@@ -925,7 +925,7 @@ const PRESET=[
    const key=COND[firstFail].id,[h,p]=FAILTXT[key];
    v.className='verdict fail';
    v.innerHTML=`<div class="vh">Condition ${firstFail+1} of 5 is false</div><b>${h}</b><p>${p}</p>
-    <p style="margin-top:12px;font-size:13px;color:#a5a09b">The attempt is still recorded in full — who asked, about whom, when, and why it was refused.</p>`;
+    <p style="margin-top:12px;font-size:13px;color:#5d6776">The attempt is still recorded in full — who asked, about whom, when, and why it was refused.</p>`;
   }
  }
  function setPreset(id){
