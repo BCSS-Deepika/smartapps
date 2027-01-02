@@ -6,6 +6,7 @@ import DemoClip from '@/components/media/DemoClip.astro';
 import { accentStyle } from '@/lib/accent';
 import type { Accent, ModuleItem, ModuleGroup } from '@/types/product';
 import type content from '@/content/products/access-genie.json';
+import KpiGuide from './KpiGuide.astro';
 import IndustryGuide from './IndustryGuide.astro';
 import { industries } from './industries';
 
@@ -71,7 +72,7 @@ const rollouts = [
   </section>
   <nav class="quick" aria-label="Access Genie sections">
     <div class="wrap">
-      {Object.entries({how:'How it works',where:'Industries',modules:'Capabilities',deployment:'Deployment',demo:'Demo'}).map(([id,label])=><a href={'#'+id}>{label}<Icon name="chevron-down" size={14}/></a>)}
+      {Object.entries({how:'How it works',kpis:'Video KPIs',where:'Industries',modules:'Capabilities',deployment:'Deployment',demo:'Demo'}).map(([id,label])=><a href={'#'+id}>{label}<Icon name="chevron-down" size={14}/></a>)}
     </div>
   </nav>
 
@@ -97,6 +98,9 @@ const rollouts = [
     </div>
   </section>
 
+  <section class="block" id="kpis" data-title="Video KPIs">
+    <div class="wrap"><KpiGuide /></div>
+  </section>
   <section class="block tint" id="where" data-title="Industries">
     <div class="wrap">
       <IndustryGuide />
@@ -250,6 +254,7 @@ const rollouts = [
   }
   .intro { --wash:#dbeaff; --glow:#ffab5c55; }
   #how, #deployment { --wash:#fff0df; --glow:#ffae614a; }
+  #kpis { --wash:#e3f3f1; --glow:#38b5b936; }
   #where { --wash:#e3efff; --glow:#629af24a; }
   #modules { --wash:#e9e7fa; --glow:#8781ea38; }
 
